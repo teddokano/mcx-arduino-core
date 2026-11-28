@@ -141,10 +141,10 @@ sudo udevadm control --reload && sudo udevadm trigger
 | FRDM-MCXA153 | FRDM-MCXA153 (mcx-arduino-core) | J15 | — | [PIN_MAPPING_A153.md](PIN_MAPPING_A153.md) |
 | FRDM-MCXA156 | FRDM-MCXA156 (mcx-arduino-core) | J21 | — | [PIN_MAPPING_A156.md](PIN_MAPPING_A156.md) |
 | FRDM-MCXN947 | FRDM-MCXN947 (mcx-arduino-core) | J17（「MCU-LINK」） | — | [PIN_MAPPING_N947.md](PIN_MAPPING_N947.md) |
-| FRDM-MCXN236 | FRDM-MCXN236 (mcx-arduino-core) | J10 | NXP LinkServer | [PIN_MAPPING_N236.md](PIN_MAPPING_N236.md) |
+| FRDM-MCXN236 | FRDM-MCXN236 (mcx-arduino-core) | J10 | — | [PIN_MAPPING_N236.md](PIN_MAPPING_N236.md) |
 | FRDM-MCXC444 | FRDM-MCXC444 (mcx-arduino-core) | J13 | NXP LinkServer | [PIN_MAPPING_C444.md](PIN_MAPPING_C444.md) |
 
-どのボードでも、MCU-LinkのUSBコネクタは、ピン配置の冒頭の図で**Serial**と書いてあるものです。FRDM-MCXN236とFRDM-MCXC444で使うNXP LinkServerは、[README.ja.md](README.ja.md#書き込みとデバッグ)の説明に従って別にインストールします。
+どのボードでも、MCU-LinkのUSBコネクタは、ピン配置の冒頭の図で**Serial**と書いてあるものです。FRDM-MCXC444で使うNXP LinkServerは、[README.ja.md](README.ja.md#書き込みとデバッグ)の説明に従って別にインストールします。
 
 第2章では、ボードによって次のスケッチに手直しが要ります（詳しくはそれぞれの節にあります）。
 

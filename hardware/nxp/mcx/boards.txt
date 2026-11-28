@@ -268,14 +268,17 @@ frdm_mcxn236.build.ldscript=MCXN236.ld
 frdm_mcxn236.build.pyocd_target=mcxn236
 frdm_mcxn236.build.linkserver_target=MCXN236:FRDM-MCXN236
 frdm_mcxn236.upload.tool=linkserver
-# Tools > Upload method (menu.upload_method at the top). LinkServer stays the
-# default here: probe-rs 0.32.0 uploads to this board but can't debug it.
+# Tools > Upload method (menu.upload_method at the top). The first option
+# listed is the menu's default: probe-rs, which comes with this package, so
+# nothing else needs installing to upload (from 0.14.0; LinkServer before).
+# probe-rs 0.32.0 can't debug this board: the Debug button then says so
+# (n236-probe-rs.cfg), and LinkServer, chosen here, debugs it.
 frdm_mcxn236.build.probe_rs_chip=MCXN236VDF
-frdm_mcxn236.menu.upload_method.linkserver=LinkServer
 frdm_mcxn236.menu.upload_method.probe_rs=probe-rs
 frdm_mcxn236.menu.upload_method.probe_rs.upload.tool=probe_rs
 frdm_mcxn236.menu.upload_method.probe_rs.upload.tool.default=probe_rs
 frdm_mcxn236.menu.upload_method.probe_rs.debug.server.openocd.script=n236-probe-rs.cfg
+frdm_mcxn236.menu.upload_method.linkserver=LinkServer
 frdm_mcxn236.upload.tool.default=linkserver
 frdm_mcxn236.upload.protocol=
 

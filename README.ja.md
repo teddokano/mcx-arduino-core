@@ -54,7 +54,7 @@ English version → [README.md](README.md)
 5. `NXP MCX`を検索して**Install**をクリック
 6. **Tools → Board**でボードを選ぶ
 
-これで、FRDM-MCXA153・FRDM-MCXA156・FRDM-MCXN947には書き込めます。FRDM-MCXN236とFRDM-MCXC444ではNXP LinkServerも要ります。また、Linuxではどのボードでも、最初に一度だけの手順があります。[書き込みとデバッグ](#書き込みとデバッグ)を参照してください。
+これで、FRDM-MCXC444以外のボードには書き込めます。FRDM-MCXC444（とFRDM-MCXN236のデバッグ）ではNXP LinkServerも要ります。また、Linuxではどのボードでも、最初に一度だけの手順があります。[書き込みとデバッグ](#書き込みとデバッグ)を参照してください。
 
 インストール→ビルド→書き込みの流れは、**macOS・Windows 11・Linux**で確かめてあります。
 
@@ -82,8 +82,8 @@ void loop() {
 スケッチの書き込みと、Arduino IDE 2の内蔵デバッガ（ブレークポイント、ステップ実行、変数参照）には、
 2つの道具が使えます。ボードごとに**Tools → Upload method**でどちらかを選びます。
 
-- **[probe-rs](https://probe.rs)**はボードパッケージに同梱されています。ほかに入れるものはありません。FRDM-MCXA153・FRDM-MCXA156・FRDM-MCXN947ではメニューの既定です
-- **NXP LinkServer**は別にインストールします。FRDM-MCXN236ではメニューの既定で、FRDM-MCXC444ではこれしか選べません
+- **[probe-rs](https://probe.rs)**はボードパッケージに同梱されています。ほかに入れるものはありません。FRDM-MCXC444以外のボードではメニューの既定です
+- **NXP LinkServer**は別にインストールします。FRDM-MCXC444ではこれしか選べません
 
 | ボード | probe-rs | NXP LinkServer |
 |-------|----------|----------------|
@@ -97,9 +97,8 @@ probe-rsもLinkServerも、macOS・Windows・Linuxで確かめてあります。
 
 ### probe-rsで
 
-FRDM-MCXA153・FRDM-MCXA156・FRDM-MCXN947では、**Tools → Upload method**は最初から**probe-rs**になっています。
-パッケージを入れればすぐ、UploadボタンとDebugボタンが使えます。
-FRDM-MCXN236でLinkServerなしに書き込むときは、メニューで**probe-rs**を選びます（arduino-cliでは`-b nxp:mcx:frdm_mcxn236:upload_method=probe_rs`）。
+FRDM-MCXC444以外のボードでは、**Tools → Upload method**は最初から**probe-rs**になっています。
+パッケージを入れればすぐ、Uploadボタンが使えます。Debugボタンも使えますが、FRDM-MCXN236だけは、LinkServerを選ぶようにというメッセージを出して止まります。
 書き込みで「LinkServer not found」と出たら、このメニューがLinkServerになっています。
 
 Linuxでは、probe-rsがボードのMCU-Linkを開けるようにする必要があります。probe-rsのudevのルールを一度入れ、
@@ -117,7 +116,7 @@ sudo udevadm control --reload && sudo udevadm trigger
 
 LinkServerはスケッチを書き込み、デバッガにはLinkServer自身のgdbserverを使います——本家OpenOCDはMCXチップファミリにまだ対応していないためです。
 **Tools → Upload method → LinkServer**でUpload/Debugボタンを使う前に、インストールしておいてください
-（FRDM-MCXN236ではメニューの既定です。ほかのボードでは、メニューで選ぶか、arduino-cliの`-b`に`:upload_method=linkserver`を付けます）。
+（FRDM-MCXC444ではこれしか選べません。ほかのボードでは、メニューで選ぶか、arduino-cliの`-b`に`:upload_method=linkserver`を付けます）。
 
 👉 ダウンロード: https://www.nxp.com/linkserver
 

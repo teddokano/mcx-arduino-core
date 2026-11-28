@@ -65,8 +65,8 @@ boards are in [fritzing/](fritzing/).
 5. Search for `NXP MCX` and click **Install**
 6. Choose the board under **Tools → Board**
 
-FRDM-MCXA153, FRDM-MCXA156 and FRDM-MCXN947 are then ready to upload to.
-FRDM-MCXN236 and FRDM-MCXC444 also need NXP LinkServer, and on Linux every
+Every board but FRDM-MCXC444 is then ready to upload to. FRDM-MCXC444 also
+needs NXP LinkServer (as does debugging FRDM-MCXN236), and on Linux every
 board needs a one-time step: see
 [Uploading and debugging](#uploading-and-debugging).
 
@@ -99,10 +99,10 @@ Two tools can upload sketches and run Arduino IDE 2's built-in debugger
 **Tools → Upload method**:
 
 - **[probe-rs](https://probe.rs)** comes with the board package: there is
-  nothing else to install. It is the menu's default on FRDM-MCXA153,
-  FRDM-MCXA156 and FRDM-MCXN947
-- **NXP LinkServer** is installed separately. It is the menu's default on
-  FRDM-MCXN236, and the only choice on FRDM-MCXC444
+  nothing else to install. It is the menu's default on every board but
+  FRDM-MCXC444
+- **NXP LinkServer** is installed separately. It is the only choice on
+  FRDM-MCXC444
 
 | Board | probe-rs | NXP LinkServer |
 |-------|----------|----------------|
@@ -117,12 +117,11 @@ Linux.
 
 ### With probe-rs
 
-On FRDM-MCXA153, FRDM-MCXA156 and FRDM-MCXN947, **Tools → Upload method**
-starts at **probe-rs**, so the Upload and Debug buttons work as soon as the
-package is installed. On FRDM-MCXN236, choose **probe-rs** in the menu to
-upload without LinkServer (with arduino-cli,
-`-b nxp:mcx:frdm_mcxn236:upload_method=probe_rs`). If an upload says
-"LinkServer not found", the menu is set to LinkServer.
+On every board but FRDM-MCXC444, **Tools → Upload method** starts at
+**probe-rs**, so the Upload button works as soon as the package is
+installed, and so does the Debug button but on FRDM-MCXN236: there it stops
+with a message saying to choose LinkServer. If an upload says "LinkServer
+not found", the menu is set to LinkServer.
 
 On Linux, probe-rs needs permission to open the board's MCU-Link. Install
 probe-rs's udev rules once, then unplug and replug the board (LinkServer's
@@ -141,9 +140,8 @@ sudo udevadm control --reload && sudo udevadm trigger
 LinkServer uploads sketches, and its own gdbserver runs the debugger, since
 upstream OpenOCD has no support for the MCX chip family yet. Install it
 before using the Upload or Debug buttons with **Tools → Upload method →
-LinkServer** (the menu's default on FRDM-MCXN236; on the other boards,
-choose it in the menu, or add `:upload_method=linkserver` to arduino-cli's
-`-b`).
+LinkServer** (on FRDM-MCXC444 the only choice; on the other boards, choose
+it in the menu, or add `:upload_method=linkserver` to arduino-cli's `-b`).
 
 👉 Download: https://www.nxp.com/linkserver
 

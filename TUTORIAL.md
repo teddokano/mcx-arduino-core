@@ -175,12 +175,12 @@ it as it is, with these changes:
 | FRDM-MCXA153 | FRDM-MCXA153 (mcx-arduino-core) | J15 | — | [PIN_MAPPING_A153.md](PIN_MAPPING_A153.md) |
 | FRDM-MCXA156 | FRDM-MCXA156 (mcx-arduino-core) | J21 | — | [PIN_MAPPING_A156.md](PIN_MAPPING_A156.md) |
 | FRDM-MCXN947 | FRDM-MCXN947 (mcx-arduino-core) | J17 ("MCU-LINK") | — | [PIN_MAPPING_N947.md](PIN_MAPPING_N947.md) |
-| FRDM-MCXN236 | FRDM-MCXN236 (mcx-arduino-core) | J10 | NXP LinkServer | [PIN_MAPPING_N236.md](PIN_MAPPING_N236.md) |
+| FRDM-MCXN236 | FRDM-MCXN236 (mcx-arduino-core) | J10 | — | [PIN_MAPPING_N236.md](PIN_MAPPING_N236.md) |
 | FRDM-MCXC444 | FRDM-MCXC444 (mcx-arduino-core) | J13 | NXP LinkServer | [PIN_MAPPING_C444.md](PIN_MAPPING_C444.md) |
 
 On every board, the MCU-Link USB connector is the one marked **Serial** in
 the picture at the top of the board's pin mapping. NXP LinkServer, for
-FRDM-MCXN236 and FRDM-MCXC444, is installed separately, as
+FRDM-MCXC444, is installed separately, as
 [README.md](README.md#uploading-and-debugging) describes.
 
 In chapter 2, these sketches need a change on some boards (each section has

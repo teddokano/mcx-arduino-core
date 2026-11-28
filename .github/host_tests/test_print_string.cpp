@@ -121,6 +121,27 @@ void strings( void )
 	expect_true( "indexOf", c.indexOf( "world" ) == 7 );
 	expect( "substring", c.substring( 7, 12 ).c_str(), "world" );
 
+	// lastIndexOf() with a place to search back from, as Arduino's WString
+	String	abc	= "abcabc";
+	expect_true( "lastIndexOf(ch)", abc.lastIndexOf( 'b' ) == 4 );
+	expect_true( "lastIndexOf(ch, from)", abc.lastIndexOf( 'b', 3 ) == 1 && abc.lastIndexOf( 'b', 4 ) == 4 );
+	expect_true( "lastIndexOf(ch, past end)", abc.lastIndexOf( 'b', 6 ) == -1 && abc.lastIndexOf( 'z', 5 ) == -1 );
+	expect_true( "lastIndexOf(s)", abc.lastIndexOf( "bc" ) == 4 );
+	expect_true( "lastIndexOf(s, from)", abc.lastIndexOf( "bc", 3 ) == 1 && abc.lastIndexOf( "bc", 4 ) == 4 && abc.lastIndexOf( "abc", 0 ) == 0 );
+	expect_true( "lastIndexOf(s, past end)", abc.lastIndexOf( "bc", 100 ) == 4 && abc.lastIndexOf( "", 3 ) == -1 );
+
+	// range-based for, through begin()/end()
+	String	copy;
+	for ( char ch : abc )
+		copy	+= ch;
+	int		n_empty	= 0;
+	for ( char ch : String() )
+	{
+		(void)ch;
+		n_empty++;
+	}
+	expect_true( "range for", copy == abc && n_empty == 0 );
+
 	String	u	= c;
 	u.toUpperCase();
 	expect( "toUpperCase", u.c_str(), "HELLO, WORLD!" );

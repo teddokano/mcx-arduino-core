@@ -49,6 +49,33 @@ void setup() {
 
   String f = "3.5";
   check("toFloat", f.toFloat() > 3.49f && f.toFloat() < 3.51f);
+
+  // lastIndexOf() with a place to search back from, as Arduino's WString:
+  // a char from fromIndex down (-1 if fromIndex is past the end), a
+  // substring starting at or before fromIndex (clamped to the end)
+  String t = "abcabc";
+  check("lastIndexOf(ch)", t.lastIndexOf('b') == 4);
+  check("lastIndexOf(ch, from)", t.lastIndexOf('b', 3) == 1 && t.lastIndexOf('b', 4) == 4);
+  check("lastIndexOf(ch, past end)", t.lastIndexOf('b', 6) == -1 && t.lastIndexOf('z', 5) == -1);
+  check("lastIndexOf(s)", t.lastIndexOf("bc") == 4);
+  check("lastIndexOf(s, from)", t.lastIndexOf("bc", 3) == 1 && t.lastIndexOf("bc", 4) == 4 && t.lastIndexOf("abc", 0) == 0);
+  check("lastIndexOf(s, past end)", t.lastIndexOf("bc", 100) == 4 && t.lastIndexOf("", 3) == -1);
+
+  // as the IDE's 08.Strings/StringIndexOf example calls it
+  String html = "<UL><LI>item<LI>item<LI>item</UL>";
+  int lastBracket = html.lastIndexOf('<');
+  check("lastIndexOf(\"<\", int)", html.lastIndexOf("<", lastBracket - 1) == 20);
+
+  // range-based for, through begin()/end()
+  String copy;
+  for (char ch : t)
+    copy += ch;
+  int n_empty = 0;
+  for (char ch : String()) {
+    (void)ch;
+    n_empty++;
+  }
+  check("range for", copy == t && n_empty == 0);
 }
 
 void loop() {

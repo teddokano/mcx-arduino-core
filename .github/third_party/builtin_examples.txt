@@ -1,0 +1,8 @@
+# The examples the Arduino IDE ships under File -> Examples (01.Basics to
+# 11.ArduinoISP), from the repository they come from, at the release the
+# current IDE has. compile_third_party.sh clones it and checks the commit,
+# and builds every sketch in it ("builtin:<path>" in expected_failures.txt
+# and in .github/sizes/). Move it on by hand.
+#
+# repository  tag  commit
+arduino/arduino-examples  1.10.3  33dddb8c8f6d28509fa035c3437df63e8d5c6d81

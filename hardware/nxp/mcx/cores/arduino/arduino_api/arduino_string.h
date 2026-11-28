@@ -70,6 +70,14 @@ public:
 	bool			isEmpty( void ) const	{ return _len == 0; }
 	/** @return NUL-terminated C string view of the contents; never nullptr, even when empty */
 	const char*		c_str( void ) const		{ return _buf ? _buf : ""; }
+	/** @return the first character, for a range-based for loop (as Arduino's WString) */
+	char*			begin( void )			{ return _buf; }
+	/** @return one past the last character */
+	char*			end( void )				{ return _buf + _len; }
+	/** @return the first character, for a range-based for loop */
+	const char*		begin( void ) const		{ return c_str(); }
+	/** @return one past the last character */
+	const char*		end( void ) const		{ return c_str() + _len; }
 
 	/*
 	 *  reserve() is a no-op here: this implementation always allocates each
@@ -156,8 +164,12 @@ public:
 	int		indexOf( const String &s, unsigned int fromIndex = 0 ) const;
 	/** @return index of the last occurrence of ch, or -1 if not found */
 	int		lastIndexOf( char ch ) const;
+	/** @param ch byte to search for @param fromIndex last index to look at @return index of the last match at/before fromIndex, or -1 if not found (also when fromIndex >= length(), as Arduino's WString) */
+	int		lastIndexOf( char ch, unsigned int fromIndex ) const;
 	/** @return index of the last occurrence of s, or -1 if not found */
 	int		lastIndexOf( const String &s ) const;
+	/** @param s substring to search for @param fromIndex last index a match may start at (length()-1 if past the end) @return index of the last match starting at/before fromIndex, or -1 if not found */
+	int		lastIndexOf( const String &s, unsigned int fromIndex ) const;
 
 	/** @return the substring from beginIndex to the end of the string (clamped to length()) */
 	String	substring( unsigned int beginIndex ) const;

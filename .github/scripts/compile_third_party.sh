@@ -22,7 +22,10 @@
 # true. On frdm_mcxn947 the Ethernet library's examples are also built
 # against the bundled MCXEthernet, with only their #include changed.
 # This repository's sketches listed in .github/third_party/repo_sketches.txt
-# (which need these libraries) are built too.
+# (which need these libraries) are built too, and so are the Arduino IDE's
+# own examples (File -> Examples), from the repository and commit
+# .github/third_party/builtin_examples.txt names: they are what a new user
+# opens first.
 #
 # Every example built is measured and checked against
 # .github/sizes/<board>.tsv, as in compile_examples.sh (the labels are the
@@ -45,11 +48,13 @@ source "${REPO_ROOT}/.github/scripts/run_builds.sh"
 LIB_LIST="${REPO_ROOT}/.github/third_party/libraries.txt"
 EXPECTED="${REPO_ROOT}/.github/third_party/expected_failures.txt"
 REPO_SKETCHES="${REPO_ROOT}/.github/third_party/repo_sketches.txt"
+BUILTIN_LIST="${REPO_ROOT}/.github/third_party/builtin_examples.txt"
 # a name ending in .noindex keeps Spotlight from indexing the build files
 WORK="$(mktemp -d)" && mv "$WORK" "${WORK}.noindex" && WORK="${WORK}.noindex"
 export ARDUINO_DIRECTORIES_USER="${TP_USER_DIR:-${WORK}/user}"
 export ARDUINO_BUILD_CACHE_PATH="${ARDUINO_BUILD_CACHE_PATH:-${WORK}/cache}"
 LIBS="${ARDUINO_DIRECTORIES_USER}/libraries"
+BUILTIN="${ARDUINO_DIRECTORIES_USER}/builtin-examples"
 
 if [[ $INSTALL -eq 1 ]]; then
   arduino-cli lib update-index >/dev/null
@@ -60,6 +65,13 @@ if [[ $INSTALL -eq 1 ]]; then
       exit 2
     fi
   done < "$LIB_LIST"
+  read -r b_repo b_tag b_commit < <(grep -v -e '^#' -e '^$' "$BUILTIN_LIST" | head -1)
+  rm -rf "$BUILTIN"
+  if ! git clone -q --depth 1 --branch "$b_tag" "https://github.com/${b_repo}.git" "$BUILTIN" 2>/dev/null \
+     || [[ "$(git -C "$BUILTIN" rev-parse HEAD)" != "$b_commit" ]]; then
+    echo "could not get ${b_repo} ${b_tag} at ${b_commit}" >&2
+    exit 2
+  fi
 fi
 if [[ "$BOARD" == "--install-only" ]]; then
   rm -rf "$WORK"
@@ -96,6 +108,7 @@ compile() {  # <sketch dir>
     case "$1" in  # the size's label: a name that is the same in every run
       "${LIBS}"/*)           record_size "${1#"$LIBS"/}" ;;
       "${WORK}/mcxethernet"/*) record_size "MCXEthernet:$(basename "$1")" ;;
+      "${BUILTIN}/examples"/*) record_size "builtin:${1#"$BUILTIN/examples"/}" ;;
       *)                     record_size "repo:${1#"$REPO_ROOT"/}" ;;
     esac
   fi
@@ -113,6 +126,9 @@ if [[ -d "${WORK}/mcxethernet" ]]; then
     printf '%s\t%s\n' "MCXEthernet:$(basename "$d")" "$d"
   done >> "$BUILDS"
 fi
+(cd "${BUILTIN}/examples" && find . -name '*.ino' | sed 's|^\./||' | sort) | while IFS= read -r rel; do
+  printf '%s\t%s\n' "builtin:$(dirname "$rel")" "${BUILTIN}/examples/$(dirname "$rel")"
+done >> "$BUILDS"
 grep -v -e '^#' -e '^$' "$REPO_SKETCHES" | while IFS= read -r rel; do
   printf '%s\t%s\n' "repo:${rel}" "${REPO_ROOT}/${rel}"
 done >> "$BUILDS"

@@ -434,6 +434,40 @@ int String::lastIndexOf( const String &s ) const
 	return	-1;
 }
 
+int String::lastIndexOf( char ch, unsigned int fromIndex ) const
+{
+	if ( fromIndex >= _len )
+		return	-1;
+
+	for ( int i = (int)fromIndex; i >= 0; i-- )
+	{
+		if ( _buf[ i ] == ch )
+			return	i;
+	}
+
+	return	-1;
+}
+
+int String::lastIndexOf( const String &s, unsigned int fromIndex ) const
+{
+	if ( s._len == 0 || s._len > _len )
+		return	-1;
+
+	if ( fromIndex >= _len )
+		fromIndex	= _len - 1;
+
+	unsigned int	last	= _len - s._len;
+	int				i		= (int)( fromIndex < last ? fromIndex : last );
+
+	for ( ; i >= 0; i-- )
+	{
+		if ( strncmp( c_str() + i, s.c_str(), s._len ) == 0 )
+			return	i;
+	}
+
+	return	-1;
+}
+
 String String::substring( unsigned int beginIndex ) const
 {
 	return	substring( beginIndex, _len );

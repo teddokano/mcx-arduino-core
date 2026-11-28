@@ -26,3 +26,21 @@
 # serial and D0/D1)
 frdm_mcxc444  Adafruit_BusIO/examples/genericdevice_uartregtest/genericdevice_uartregtest.ino
 frdm_mcxc444  Adafruit_BusIO/examples/genericdevice_uarttest/genericdevice_uarttest.ino
+
+# The Arduino IDE's own examples (builtin_examples.txt)
+# USB keyboard and mouse: this core has no USB device support
+*  builtin:09.USB/Keyboard/KeyboardLogout
+*  builtin:09.USB/Keyboard/KeyboardMessage
+*  builtin:09.USB/Keyboard/KeyboardReprogram
+*  builtin:09.USB/Keyboard/KeyboardSerial
+*  builtin:09.USB/KeyboardAndMouseControl
+*  builtin:09.USB/Mouse/ButtonMouseControl
+*  builtin:09.USB/Mouse/JoystickMouseControl
+# needs the CapacitiveSensor library, which isn't in libraries.txt
+*  builtin:10.StarterKit_BasicKit/p13_TouchSensorLamp
+# declares a class SPISettings of its own, which meets this core's: here
+# SPISettings is seen without SPI.h
+*  builtin:11.ArduinoISP/ArduinoISP
+# use Serial1, which FRDM-MCXC444 doesn't have
+frdm_mcxc444  builtin:04.Communication/MultiSerial
+frdm_mcxc444  builtin:04.Communication/SerialPassthrough

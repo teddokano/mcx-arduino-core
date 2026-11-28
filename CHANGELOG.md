@@ -21,6 +21,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   doesn't warn. API_COMPATIBILITY's known limitations now say which names a sketch can't use for its own
 
 ### Changed
+- **FRDM-MCXN236 uploads with the bundled probe-rs by default**, as FRDM-MCXA153, FRDM-MCXA156 and FRDM-MCXN947 do,
+  so nothing else needs installing to upload to it: **Tools → Upload method** starts at probe-rs there too. probe-rs
+  0.32.0 can't debug this board, and the Debug button says to choose LinkServer, which still debugs it. With
+  arduino-cli, `:upload_method=linkserver` keeps the old default. FRDM-MCXC444 is now the only board that needs
+  LinkServer to upload
 - **Each board's `variants/<board>/README.md` is a short English note** on what the directory holds, where its files
   came from and the board changes the core assumes; the record of each port, in Japanese, moved to
   `docs/DEVELOPMENT_LOG.md`. llms.txt now gives the LED and SPI pin names to use, says `while (!Serial);` doesn't wait
@@ -60,6 +65,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   Checked by `examples/Arduino_compatible_API/test_micros_noInterrupts`, which also writes the cycle counter back now
 
 ### Fixed
+- **`String::lastIndexOf()` takes a place to search back from**, as Arduino's `String` does:
+  `lastIndexOf(ch, fromIndex)` and `lastIndexOf(str, fromIndex)`. The Arduino IDE's own `08.Strings/StringIndexOf`
+  example didn't build without them. `String` also has `begin()` and `end()` now, for a range-based `for`. The
+  regression check now builds the IDE's own examples (File → Examples) on every board, from the release the current
+  IDE ships
 - **Right after an upload with probe-rs, a sketch on FRDM-MCXA153 or FRDM-MCXA156 could run up to four instructions it
   should have skipped**, once, about 100ms after it started. probe-rs 0.32.0's reset halts the core then (its
   watchpoint at the boot ROM's exit never hits), and letting it go again loses the state of an IT block, so the
