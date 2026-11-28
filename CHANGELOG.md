@@ -21,6 +21,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   doesn't warn. API_COMPATIBILITY's known limitations now say which names a sketch can't use for its own
 
 ### Changed
+- **The tutorial installs with the Arduino IDE and the board package alone**: it no longer has the reader choose
+  between probe-rs and LinkServer, as FRDM-MCXA153 uploads with the bundled probe-rs from the start. Linux's one-time
+  udev step has a section of its own. A new section, 1.7, takes the reader with another board through it: the board's
+  menu name, its MCU-Link connector, whether it needs LinkServer as well, and the sketches in chapter 2 that change on
+  it. Each sketch in chapter 2 now says what to connect and what it shows, runs as pasted, and leaves version history
+  and the core's internals to API_COMPATIBILITY.md. Troubleshooting moved to the end (chapter 3), and the UNO-style
+  helpers are one section (2.13); serial output and input have one each (2.2, 2.3). It no longer says `while (!Serial);` waits for the Serial Monitor, which on this
+  core it doesn't: a line printed in `setup()` is seen again with the RESET button
 - **Adafruit NeoPixel**: code for this core is offered to Adafruit
   ([adafruit/Adafruit_NeoPixel#476](https://github.com/adafruit/Adafruit_NeoPixel/pull/476)), as the released library
   builds here but sends nothing. API_COMPATIBILITY's third-party table says how to install it until it is merged, and
@@ -200,7 +208,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   stores no board name reports `MCU-LINK on-board ...` (an FRDM-MCXA156 here does): its port shows as `Unknown`,
   and the board is chosen by hand as before. Another installed core whose boards match every MCU-LINK port by
   VID/PID alone (Zephyr Community Boards does, for its FRDM-MCXN947 and FRDM-RW612) makes the port match more
-  than one board, and the IDE then doesn't choose ([TUTORIAL.md](TUTORIAL.md#17-troubleshooting)). Checked on
+  than one board, and the IDE then doesn't choose ([TUTORIAL.md](TUTORIAL.md#3-troubleshooting)). Checked on
   macOS with Arduino IDE 2.3.10 and all five boards; on Linux and Windows, `mcx-discovery` names the five ports as on macOS
 - **A guide to the bundled libraries**, [docs/bundled_libraries.md](docs/bundled_libraries.md) (and
   [in Japanese](docs/bundled_libraries.ja.md)), where the tutorial ends: which of the eight to use for what, a

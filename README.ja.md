@@ -276,4 +276,4 @@ mcx-arduino-coreはこれとは逆のアプローチを取っています。各�
 Zephyrのデフォルトのフラッシュランナーとしても使われています。収まらないのは
 LLEXTベースのArduinoレイヤーに固有の制約であって、Zephyr自体の限界ではありません。）
 
-2つのコアは1つのArduino IDEに一緒に入れられます。ただし、ArduinoCore-zephyrのZephyr Community BoardsのボードはUSBのIDだけでどのMCU-Linkのポートにも当てはまるので、入っているとIDEがボードを自動で選びません。[TUTORIAL.ja.mdのトラブルシューティング](TUTORIAL.ja.md#17-トラブルシューティング)を参照してください。
+2つのコアは1つのArduino IDEに一緒に入れられます。ただし、ArduinoCore-zephyrのZephyr Community BoardsのボードはUSBのIDだけでどのMCU-Linkのポートにも当てはまるので、入っているとIDEがボードを自動で選びません。[TUTORIAL.ja.mdのトラブルシューティング](TUTORIAL.ja.md#3-トラブルシューティング)を参照してください。
