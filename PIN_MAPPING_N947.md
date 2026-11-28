@@ -3,9 +3,10 @@
 Arduino pin names are defined in
 [`hardware/nxp/mcx/cores/arduino/r01lib/io.h`](hardware/nxp/mcx/cores/arduino/r01lib/io.h),
 which maps each one (`D0`-`D13`, `D18`/`D19`, `A0`-`A5`, `PWM0`-`PWM5`) to its
-physical MCU port pin. See that board's own
+physical MCU port pin. The board's own
 [`variants/frdm_mcxn947/README.md`](hardware/nxp/mcx/variants/frdm_mcxn947/README.md)
-for the full verification status and per-feature notes this table summarizes.
+has notes on how its peripherals are wired up (the I3C bus, and the pins
+three peripherals share).
 
 ![pins-FRDM-MCXN947](img/pins-FRDM-MCXN947.png)  
 *FRDM-MCXN947 Arduino shield and MicroBus socket pins*

@@ -56,7 +56,7 @@ void setup() {
   // Name(s)                    Pin      MUX  IBE  ODE  Pull  Owner        Status
   // --------------------------------------------------------------------------------
   // D2                         P0_29    0    ON   -    -     -            -
-  // D10, SS                    P0_27    0    ON   -    -     -            -
+  // D10, LEDG, SS              P0_27    0    ON   -    -     -            -
   // D18                        P4_0     4    ON   -    -     GPIO         OK
   // D19                        P4_1     4    ON   -    -     GPIO         OK
   // ...

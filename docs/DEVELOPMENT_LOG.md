@@ -3900,3 +3900,657 @@ CLAUDE.mdが大きくなったので、今は効かない経緯・確認の記�
    W5500系シールドなどで**実際に通信できるまでを確認**すること（コンパイルだけでは対応済みにしない。
    **0.11.0のN947のEthernetでの確認でこれを満たすとみなし、クラスそのものは0.10.0で出す**（2026-10-18、ユーザーが決定。0.10.0での確認は`test_network_base_classes`の実機と、ライブラリの作例のビルドまで）
 11. ~~リリースzipにライセンスの文書が入っていない~~ **0.12.0で入れた**（2026-10-31、形はユーザーが決定）: `hardware/nxp/mcx/`に`LICENSE`と`THIRD_PARTY_NOTICES.md`の写しを置き、hygieneの`license-copies`が直下と同じ中身で追跡下にあることを毎push見る。`MCXEthernet`のREADMEは写しを指す（`../../LICENSE`）。`THIRD_PARTY_NOTICES.md`に、パスの読み方と、gdb-bridge・mcx-discoveryのバイナリに入るGoの標準ライブラリの条文（BSD-3-Clause）を足した。以下はそれまでの記録。zipは`git archive --prefix=mcx/ HEAD:hardware/nxp/mcx`で作るので、リポジトリの直下の`LICENSE`と`THIRD_PARTY_NOTICES.md`（0.12.0で`LICENSE`から分けた）は入らない（今までの版も同じ）。`MCXEthernet`のREADMEのリンク（`../../../../../LICENSE`）もzipの中では切れる。案は、`hardware/nxp/mcx/`に写しを置き、hygieneで同じ内容かを見張るなど。形はまだ決めていない
+
+## variants/*/README.mdから移した記録（2026-11-29）
+
+各ボードの`hardware/nxp/mcx/variants/<board>/README.md`は、移植の作業記録（実機での確認、実機で見つけた不具合と直し方）を日本語で持っていた。
+リリースのzipに入る利用者向けの場所なので、2026-11-29にそのディレクトリの中身を説明する短い英語の文書にし、記録はここへそのまま移した（見出しの深さとリンクの相対パスだけ変えた）。
+いまの前提（ボードの改造、ファイルの出どころ、リンカスクリプト、FlexCommの共有など）は、英語にして各READMEに残してある。
+
+### FRDM-MCXA153（`variants/frdm_mcxa153/README.md`から）
+
+`v0.4.0`より、このボードはプリビルド`.a`ライブラリ方式を廃止し、フルソース
+配布に移行済み（詳細はCHANGELOG.mdの`[0.4.0]`エントリ、docs/DEVELOPMENT_LOG.mdの
+「`cores/arduino/`一本化・`platform.txt`書き換え完了」節を参照）。
+
+
+このファイル以降は、このボード固有の実機検証・実機バグ修正の記録。
+
+#### MikroBusのGPIO/SPI: `SPI1`（実機検証済み）
+
+MikroBusヘッダの全12ピン（`MB_AN`/`MB_RST`/`MB_CS`/`MB_SCK`/`MB_MISO`/
+`MB_MOSI`/`MB_PWM`/`MB_INT`/`MB_RX`/`MB_TX`/`MB_SCL`/`MB_SDA`）は
+`pinMode`/`digitalWrite`によるプレーンGPIOとして実機確認済み
+（`test_digitalWrite_mikrobus_pins`）。
+
+SPIについては、N947と同様に独立した`SPI1`インスタンスを追加した
+（`MB_MOSI`/`MB_MISO`/`MB_SCK`/`MB_CS`、`P1_0`/`P1_2`/`P1_1`/`P1_3`）。
+このチップは`LPSPI0`/`LPSPI1`の2系統を持ち、既存の`SPI`（Arduinoヘッダ、
+D10-D13）は`LPSPI1`のみを使用していたため、未使用の`LPSPI0`を
+`SPI1`用に割り当てた——Zephyrの`MCXA153VLH-pinctrl.h`（シリコン正確）で
+確認したところ、MikroBusの4ピンは全てAlt2で`LPSPI0`に接続されており、
+既存`SPI`のAlt2（`LPSPI1`側）と偶然同じ値だったため、ALT値の分岐は不要
+だった。
+
+I2CとUARTについては、このチップの物理制約によりMikroBus版の独立インス
+タンスは**実現不可能**と判明したため見送った:
+- I2C: このチップには`LPI2C0`が1系統しかなく（デバイスヘッダで確認）、
+  MikroBusの`MB_SCL`/`MB_SDA`も同じ`LPI2C0`への別ピンルートに過ぎない
+  （`Wire`と排他利用にしかならない）
+- UART: 既存の`Serial1`（D0/D1）はSerial.cppの`s_pinMap[]`で既に
+  `LPUART2`を使用しており、MikroBusの`MB_TX`/`MB_RX`もpinctrlで確認した
+  ところ同じ`LPUART2`にしか接続されていない（`Serial1`と排他利用にしか
+  ならない）
+
+- **実機バグ発見・修正: `LPSPI0`にクロックが供給されていなかった**:
+  `SPI1`実装直後の実機確認で、CS(`MB_CS`)は正常に切り替わるのに
+  `MB_MOSI`/`MB_MISO`/`MB_SCK`には何も出ないという症状が発生。`mcu.cpp`
+  を確認したところ、既存の`SPI`用`LPSPI1`にはクロック分周・アタッチの
+  設定があったが、新規追加した`LPSPI0`向けの設定が漏れていた（PORT MUX
+  は正しくAlt2に切り替わっていたが、ペリフェラル自体にクロックが供給
+  されておらず動作しなかった）。`CLOCK_SetClockDiv(kCLOCK_DivLPSPI0,1u)`
+  ＋`CLOCK_AttachClk(kFRO12M_to_LPSPI0)`を追加して解消——ロジアナ波形・
+  Serial出力（`transfer()`/`transfer16()`のループバック）とも実機確認済み
+- `pinMode()`もN947と同様、呼ばれるたびに明示的にALT0(GPIO)へ再設定する
+  よう修正済み（`arduino_io.cpp`）
+
+### FRDM-MCXN947（`variants/frdm_mcxn947/README.md`から）
+
+`v0.4.0`より、このボードはプリビルド`.a`ライブラリ方式を廃止し、フルソース
+配布に移行済み（詳細はCHANGELOG.mdの`[0.4.0]`エントリ、docs/DEVELOPMENT_LOG.mdの
+「`cores/arduino/`一本化・`platform.txt`書き換え完了」節を参照）。
+
+
+このファイル以降は、このボード固有の実機検証・実機バグ修正の記録。
+
+#### Wire / Wire1 の実機検証済み動作（既知の癖あり）
+
+- `Wire`（Arduino connectorのI2Cピン、D18/D19、プレーンI2Cクラス）: 実機で
+  バススキャン（ハング・クラッシュなし）に加え、**実デバイスとの実通信も
+  確認済み**。P3T1035xUK-ARD（LM75B/P3T1755と同じ温度レジスタフォーマット、
+  7-bitアドレス0x72）をD18/D19/3V3/GNDに接続し、`test_Wire_LM75B`
+  （レジスタポインタ0x00へのwrite→リピートスタートで2バイトread、
+  11-bit値をシフト＆0.125倍でdegC変換）で実機確認。ロジックアナライザで
+  `Write[0x72]+ACK`→`0x00+ACK`→`Read[0x72]+ACK`→データ2バイト
+  （最終バイトNAK）という正しいI2C読み出しシーケンスを確認し、Serial出力
+  の`temp = 27.375 degC`も室温として妥当な値だった。
+- `Wire1`（オンボードI3Cセンサーバス、MB_RX/MB_TX＝P1_16/P1_17、I3CをI2C_MODEで
+  使用）: オンボードP3T1755からの生レジスタ読み取りで実機動作確認済み。ただし
+  実装に2件の実機バグ修正が必要だった:
+  1. **I3C1_SDA/I3C1_SCLの入力バッファが有効化されていなかった**: pin_mux.cの
+     `BOARD_InitDEBUG_UARTPins()`（名前に反してI3C1のIBE設定も含む）がどこか
+     らも呼ばれておらず、`PORT_SetPinMux()`はMUXフィールドしか触らないため、
+     IBEがリセット後デフォルトのまま（無効）だった。I3Cペリフェラルはターゲッ
+     トへの書き込みはできてもACK/データを読み取れず、writeは成功するが
+     readは`kStatus_I3C_Nak`で失敗する、という形で発現した。`I3C::I3C()`
+     コンストラクタで`_scl.input_buffer(true)`/`_sda.input_buffer(true)`を
+     追加して解消（A153のSerial1 D0/D1バグと同じ問題パターン）。
+  2. **I2C_MODEに切り替える前に一度も実I3Cバス動作をしていないと、以降の
+     I2Cモード読み取りがアドレスフェーズで確実にNAKする**: `TwoWire::begin()`
+     で`new I3C(...)`した直後、`mode(I2C_MODE)`に切り替える前に
+     `ccc_broadcast(CCC::BROADCAST_RSTDAA, ...)`（それ自体は
+     `kStatus_I3C_WriteAbort`で失敗するのが正常——動的アドレスを持つデバイス
+     がまだ存在しないため）を一度実行することで解消。NXP公式デモ
+     （`P3T1755_FRDM_MCXN947_demo_DAA`、`ref/dm-i3c-temperature-sensor-main.zip`）
+     が常にこの順序（RSTDAA→I2Cモードアクセス）を踏んでいたことから発見。
+     根本原因は未特定（I3C仕様上はバスフリー/START/アドレスヘッダ期間の
+     プルアップアシストは常時有効なはずだが、`I3C_MasterInit()`だけでは
+     プルアップアシストのステートマシンが起動せず、実際のSTART/STOPサイク
+     ルを一度経験する必要がある、というSDK/シリコン側の初期化順序の問題で
+     はないかと推測）。実機での制御されたA/Bテスト（このコードを入れた版・
+     外した版を交互に書き込んで検証）で再現性を確認済み。**A153では確認上
+     不要**（理由は確かめていない。以前ここに「A153のI3C_SDA/I3C_SCLはD18/D19と
+     共有で実プルアップ抵抗があるため」と書いていたが誤り——A153のI3Cは
+     `P0_16`/`P0_17`、D18/D19は`P1_8`/`P1_9`で別のピン。N947のオンボードI3Cバスは固定プル
+     アップ抵抗R51/R52がschematic上でDNP、I3C1_PUR(P1_11)によるペリフェラル
+     駆動プルアップに完全依存する設計）——`#ifdef CPU_MCXN947VDF`でN947限定
+     にし、他チップに正体不明の追加I2Cバストランザクションが起きないように
+     してある。
+
+#### SPI の実機検証済み動作
+
+MOSI(D11)-MISO(D12)ジャンパーによるループバックで`transfer()`/`transfer16()`/
+`setBitOrder(LSBFIRST)`/`end()`→`begin()`再初期化まで一通り往復確認OK。
+
+- **テスト設計上の注意（ハマった点）**: 最初LEDでの合否表示に`GREEN`を使った
+  ところ「何も点灯していない」ように見えた。原因は`GREEN`がD10で、SPIの
+  デフォルトChip Select（`SPI_CS`/`ARD_CS`）と同じ物理ピンだったため、SPI
+  トランザクション中のCS制御とLED表示用の`digitalWrite`が同じピンを取り合っ
+  ていた。`BLUE`に変更して解消。**N947のLED定義（`RED=D9`, `GREEN=D10`,
+  `BLUE=D6`）のうちGREENだけがデフォルトSPI CSと重複するので、SPI関連の
+  テストスケッチではLED表示にGREENを使わないこと**（ユーザー提供の
+  `ref/r01lib_pin_table.xlsx`にピンの用途一覧あり、以後の確認で参照）。
+- **ロジックアナライザによる最終確認済み**: `test_SPI_bitorder_end_transfer16.ino`
+  をD10(CS)/D11(MOSI)/D12(MISO)/D13(SCLK)にプローブしてキャプチャ。
+  ロジアナのSPIデコーダをMSBファースト（デフォルト）のままにすると、
+  `LSBFIRST`設定時の`transfer16(0x5678)`はバイト内ビットが反転した値
+  （下位バイト`0x78`→`0x1E`、上位バイト`0x56`→`0x6A`、下位バイトが先）と
+  して表示される——デコーダ側を「Bit order: LSB first」に切り替えると
+  `0x78`→`0x56`と正しい値・順序で表示されることを確認し、`bitOrder`が
+  ハードウェアレベルで正しく反映されていることを実証した。CSが16ビット
+  転送の間ずっとLOWを維持していること（1ワード=1トランザクション）も
+  波形上で確認済み。Serial出力の`OK`判定と合わせて全項目確認完了。
+
+#### analogRead の実機検証済み動作
+
+`analogRead()`（A2-A5、LPADC/ADC0）は実機検証済み。当初A3をGND/3.3Vに
+ショートして読み取り値の変化を確認、後日、定電圧源を使って`A2`-`A5`の
+4チャンネル全てに既知の電圧（0-3.3V範囲）を与え、`test_analogRead_precision_N947`
+で算出した電圧値が実際の設定電圧と正確に一致することを確認済み。
+**A0/A1は非対応**（`io.h`で`DISABLED_PIN`——このボードでは配線されて
+いない）。
+
+- **訂正**: 当初「N947はLPADCではなくADC0/ADC1(`ADC_Type`)を持つためA153の
+  AnalogInクラスはそのまま使えない」と誤って判断していたが、これは誤り。
+  NXPのドライバは実際には両チップとも`ADC_Type`という同じ構造体型名を使っ
+  ており（A153の`ADC0`も`(ADC_Type*)ADC0_BASE`）、ドライバ自体
+  （`fsl_lpadc.c/h`、`LPADC_Init(ADC_Type *base, ...)`等）はA153と共通で
+  使える。一度誤って削除した`fsl_lpadc.c/h`を、既存の版元SDK
+  （`SDK_2_16_000_FRDM-MCXN947.zip`）から復元して実装した。
+- **A153との相違点**（NXP公式のFRDM-MCXN947 LPADC pollingサンプルと突き合わせ
+  て確認）:
+  - N947はLPADCの前段として`VREF`ブロック（`fsl_vref.c/h`、新規取得）の
+    初期化が必要（`SPC_EnableActiveModeAnalogModules(SPC0, kSPC_controlVref)`
+    → `VREF_Init(VREF0, ...)`）。A153ではこのステップは不要だった
+  - `FSL_FEATURE_LPADC_FIFO_COUNT`がN947では`2`（A153は`1`）のため、
+    `LPADC_GetConvResult()`/`LPADC_DoResetFIFO()`はFIFOインデックス引数
+    付きの版（`LPADC_DoResetFIFO0()`、`LPADC_GetConvResult(base,&r,0U)`）
+    を使う必要がある
+  - N947のA2-A5は`ADC0`の同じチャンネル番号をA/B面で共有する構成
+    （A2=ch14 Bside, A3=ch14 Aside, A4=ch15 Bside, A5=ch15 Aside）——
+    A153は各A-pinが別々のチャンネル番号だったため、この差を意識せずに
+    済んでいた。`lpadc_conv_command_config_t.sampleChannelMode`で明示的に
+    A/B面を指定する必要がある
+  - `port_pin_config_t`はビットフィールド構造体で、実際に存在するフィー
+    ルドは`FSL_FEATURE_PORT_HAS_*`マクロの組み合わせでチップごとに変わる
+    （N947には`driveStrength1`フィールドが存在しない）。A153のコードは
+    位置指定初期化（`{val1, val2, ...}`）を使っていたため、そのままN947
+    に持ってくるとコンパイルエラーになった——フィールド名を明示する初期
+    化に書き換えて解消
+- `analogReadResolution()`は実装済み（デフォルト10bit）。`analogReference()`
+  はA153と同様no-op（リファレンス電圧はハードウェア固定）
+
+#### analogWrite の実機検証済み動作
+
+`analogWrite()`はFlexPWM1（`PwmOut`クラス、A153のFlexPWM0版と同じ設計）
+で実装済み・実機検証済み。対応ピンは`PWM0`-`PWM5`（`P2_2`-`P2_7`、
+"Arduino Shield Compatible Headers"シート上のPWM専用ヘッダ）——A153と
+共通の名前で使える。
+
+- **ピン名`PWM0`/`PWM1`の名前衝突と解決（重要）**: このチップのSDKは
+  `PWM0`/`PWM1`という名前をFlexPWMペリフェラルのインスタンスマクロとして
+  既に使っている（`#define PWM0 ((PWM_Type*)PWM0_BASE)`等）。当初はこの
+  衝突を避けるため論理ピン名を`PWM_0`-`PWM_5`（アンダースコア付き）と
+  していたが、後日「マクロは共通で`PWM0`が使えるようにしたい」という
+  方針でA153と同じ素の`PWM0`-`PWM5`に統一した。`io.h`側でSDKの`PWM0`/
+  `PWM1`マクロを`#undef`してからArduinoピン名として再定義（この
+  パターン自体は別プロジェクト`LEDDriver_NXP_Arduino`の`LEDDriver.h`
+  における同種の衝突回避で既に前例あり）。`PwmOut.cpp`側は、この`#undef`が効く前（`io.h`を
+  includeする前）にSDKの`PWM1`（`FlexPWM1`インスタンスへのポインタ）の
+  値を`FLEXPWM1`という別名に退避してから使うことで、ドライバ呼び出し
+  自体は引き続き正しいペリフェラルを参照するようにした。A153はSDKの
+  インスタンスマクロが`FLEXPWM0`だったため、この衝突自体が最初から
+  起きていない。他チップへの移植時は同様の名前衝突に注意
+
+- **実機バグ発見・修正1: 物理ピンがA153流用のまま、実際は未配線の
+  テストポイントだった**: 初回実装ではA153と同じ物理ピン番号（`P3_6`..
+  `P3_11`）をそのまま流用していたが、`pin_mux.c`のラベルを確認すると
+  この範囲は`TP8`/`TP12`-`TP18`/`TP31`という**テストポイント**（基板上の
+  裸パッド）にしか繋がっておらず、`J3`/`J12`のようなコネクタには一切
+  出ていないと判明。実機ロジアナで該当ピンに何も出ていないことから発覚
+  し、ユーザー提供の回路図（`ref/FRDM-MCXN947SH.pdf`、"Arduino Shield
+  Compatible Headers"シート、12ページ）を確認したところ、実際にヘッダ
+  （`J12`、一部`J3`と共有）に出ているPWM対応ピンは`P2_2`-`P2_7`で、
+  使用ペリフェラルも`FlexPWM0`ではなく`FlexPWM1`だった。`PWM0`-`PWM5`
+  への割り当ては、その回路図のヘッダに直接印字された`PWM0`-`PWM5`の
+  シルク印刷ラベルに合わせた（そのため物理ピン順にはなっていない：
+  `PWM0`=`P2_3`、`PWM1`=`P2_2`、`PWM2`=`P2_5`、`PWM3`=`P2_4`、
+  `PWM4`=`P2_7`、`PWM5`=`P2_6`）
+
+- **実機バグ発見・修正2: ALT値の誤り（`P2_2`/`P2_3`のみ）**: 上記1の修正
+  直後、ロジアナを全6ピンに繋いだ状態で`PWM0`（`P2_3`）を単体動作させ
+  ても**どのピンにも何も出ない**という報告があり発覚。ALT値は
+  I3C1_SDAのAlt10確認で確立した「pin_mux.cのpin_signal文字列内の位置を
+  数える」方式で導出していたが（`P2_4`-`P2_7`の4ピンは結果的に正しく
+  Alt5だった）、`P2_2`/`P2_3`だけはこの方式が誤った値（Alt6/Alt4）を
+  出していた——`P2_2`のalt-function一覧に他のピンには無い`CLKOUT`という
+  項目が余分に挟まっており、この項目がマルチプレクサのスロットを消費
+  していないため、カウント方式が1つずれていた（`P2_3`も同様の理由で
+  ずれ）。ローカルにクローン済みのZephyrプロジェクト
+  （`~/dev/ArduinoCore/modules/hal/nxp/dts/nxp/mcx/MCXN947VDF-pinctrl.h`、
+  NXP公式データから生成されたシリコン正確なpinctrlヘッダ）の
+  `N9X_MUX(port,pin,mux)`マクロで全6ピンを突き合わせたところ、**全ピン
+  共通でAlt5**という単純な答えが判明。修正後、ロジアナで`PWM0`単体
+  動作を再確認し正常動作を確認
+  - **教訓**: pin_mux.cのコメント文字列内での位置カウントは有用な手段
+    だが単独では信頼しきれない。今回のように途中に「マルチプレクサの
+    スロットを消費しない特殊項目」（`CLOCK_OUT`等）が挟まるケースが
+    あるため、可能な場合はZephyrのpinctrlヘッダのような、より権威ある
+    ソースと突き合わせ、最終的には必ず実機で確認すること
+- **実機確認済み（全6チャンネル・独立性込み）**: `test_analogWrite_all_channels.ino`
+  で、(A) 6チャンネル同時に異なる固定duty比（PWM0≈10%〜PWM4≈90%）を
+  出力し全チャンネルが個別に正しい値で出ることを確認、(B) `PWM0`/`PWM1`
+  （sm2共有）・`PWM2`/`PWM3`（sm1共有）・`PWM4`/`PWM5`（sm0共有）の
+  各ペアで片方を50%固定しもう片方を0→100%で掃引しても固定側が影響を
+  受けないこと（周期はサブモジュール単位で共有・dutyはチャンネル単位で
+  独立という設計どおりの動作）を、ロジアナで全6ピン同時キャプチャして
+  確認済み
+
+#### tone / noTone の実機検証済み動作
+
+`tone()`/`noTone()`はCTIMER0ベースで実装済み・実機検証済み（A153とほぼ
+同一のロジック、任意のデジタルピンでソフトウェアトグル）。
+
+- このファイル（`arduino_tone.cpp`）はCPU依存の`#ifdef`分岐が一切ない、
+  完全にチップ非依存な実装だった。ただしN947のSDKではクロック分周器の
+  シンボル名がA153と異なる（A153=`kCLOCK_DivCTIMER0`、N947=
+  `kCLOCK_DivCtimer0Clk`——大文字小文字だけでなく"Clk"サフィックスの
+  有無も違う）。同様に分周設定関数自体も名前が異なる
+  （A153=`CLOCK_SetClockDiv`、N947=`CLOCK_SetClkDiv`）。NXP公式の
+  FRDM-MCXN947 CTIMER driver example（`simple_match_interrupt`）で
+  該当箇所を確認して修正
+- `CTIMER0`インスタンス・`CTIMER0_IRQn`・`kFRO12M_to_CTIMER0`・
+  `CLOCK_GetCTimerClkFreq()`はA153と共通の名前でそのまま使える
+- `drivers/subdir.mk`に`fsl_ctimer.c`（既にdriversフォルダには存在して
+  いたが未ビルドだった）を追加、`arduino_layer/subdir.mk`に
+  `arduino_tone.cpp`を追加
+- **実機確認済み**: `examples/Arduino_compatible_API/test_tone`
+  （D13、"Twinkle Twinkle Little Star"のメロディを262Hz-440Hzの範囲で
+  演奏）を実機フラッシュし、圧電サウンダで実際にメロディが鳴ることを
+  確認。`tone()`は任意のデジタルピンを使う汎用GPIOトグル実装のため、
+  analogWriteのような固定ピンテーブルに起因するバグのリスクはなく、
+  一度で正常動作を確認できた。`test_tone`/`test_shiftOut_pulseIn_random`
+  （tone()依存）が以前はN947でリンクエラーになっていたが、今回の実装で
+  解消したことも確認済み
+- `Serial1`（D0/D1ハードウェアUART）は**D0/D1では見送り（意図的に未対応）**。
+  D0/D1（ARD_D0/ARD_D1、物理ピンP4_3/P4_2）のFlexCommとしての alt機能は
+  FC2_P2/FC2_P3のみで、これは`Wire`（I2C_SDA/SCL=D18/D19、`LPI2C2`＝
+  FlexComm2）が既に専用で使っているのと**同じFlexComm2インスタンス**。
+  LP_FLEXCOMMは1インスタンスにつき同時にひとつのモード（UART/I2C/SPI）
+  しか持てないため、D0/D1をSerial1として使うには`Wire`を諦める必要があ
+  り、両方を同時に使うスケッチは書けない。この制約をユーザーに提示し、
+  見送りの判断となった（A153のようにD0/D1が独立したLPUART専用ピンでは
+  ない、N947固有の物理的制約）。
+  （経緯として、A153から`arduino_serial.cpp`をそのまま移植した際、D0/D1を
+  r01lib `Serial.cpp`の`s_pinMap[]`（USBTX/USBRX→LPUART4の1エントリのみ）に
+  解決できず`panic()`が`static`初期化時（`setup()`実行前）に発火し、SOSの
+  モールス信号でLEDが点滅し続ける実機バグが最初に見つかった。GDBで`_base`
+  が`nullptr`のままなことを確認して特定・修正済み——D0/D1で`Serial1`を参照
+  するスケッチは現在コンパイルエラー（`'Serial1' was not declared in this
+  scope`）になる。）
+  **後日、`Serial1`自体はMikroBusヘッダ（`MB_TX`/`MB_RX`）向けに実装・実機
+  検証済み——後述の「MikroBusのSPI/I2C/UART」セクション参照。**
+
+#### 全GPIOピンの出力確認と`pinMode()`のバグ修正（実機検証済み）
+
+`D0`-`D19`（16本）・`A2`-`A5`（4本）・MikroBusヘッダ（`J5`/`J6`、11本、
+`MB_AN`除く）の全`digitalWrite`対応ピンで出力が出ることを、それぞれ
+専用のテストスケッチ（1本ずつ200msのHIGHパルスを順番に出す「歩くビット」
+パターン）とロジックアナライザで実機確認済み。
+
+- **実機バグ発見・修正: `MB_RX`/`MB_TX`だけ出力が出ない**: MikroBus
+  ピンのテスト中、`MB_RX`/`MB_TX`（`P1_16`/`P1_17`）だけ信号が全く出ない
+  現象が発覚。原因を`pin_mux.c`で調査したところ、`BOARD_InitPins()`が
+  起動時にこの2ピンを**明示的にALT10（I3C1_SDA/I3C1_SCL）へ固定**して
+  いると判明——オンボードP3T1755温度センサー用のI3Cバスとして使うための
+  設計。一方`DigitalInOut`側の`pinMode()`実装は、ピンが既にGPIO(ALT0)で
+  ある前提でGPIOレジスタ（方向・出力値）だけを操作し、PORT MUXフィールド
+  には一切触れない作りだった。`I2C`/`I3C`クラスの`begin()`は`pin_mux()`
+  を明示的に呼んでALT変更するが、その逆方向（一度I2C/I3Cで使ったピンを
+  `pinMode()`でGPIOへ戻す）はコード上どこにも実装されていなかった——
+  他の全ピンはブート時デフォルトが偶然ALT0（GPIO）なため今まで問題が
+  表面化しなかっただけで、`D18`/`D19`（`Wire`用）も含め本来同じ欠陥を
+  抱えていたことが判明。`arduino_layer/arduino_io.cpp`（現在は`cores/arduino/arduino_api/arduino_io.cpp`）の`pinMode()`を
+  修正し、新規ピン生成時・既存ピン再設定時のどちらでも明示的に
+  `->pin_mux( 0 )`（ALT0=GPIO）を呼ぶよう変更。これにより`pinMode()`は
+  そのピンが直前にどの周辺機能（I2C/I3C/SPI/PWM等）で使われていたかに
+  関わらず、確実にGPIOとして再取得する
+- **双方向切り替えの実機確認**: `onboard_temperature_sensor.ino`
+  （`Wire1`経由でI3Cモードのオンボードセンサーにアクセス）→
+  `test_digitalWrite_mikrobus_pins.ino`（同じ`MB_RX`/`MB_TX`ピンを
+  プレーンGPIOとして駆動）の順に実機で連続実行し、`MB_RX`/`MB_TX`が
+  I3CモードとプレーンGPIOモードの間で正しく切り替わることを確認完了
+- 確認用スケッチ: `test_digitalWrite_all_pins`（D0-D13,D18,D19）、
+  `test_digitalWrite_mikrobus_pins`（MikroBusヘッダ）、
+  `test_digitalWrite_analog_pins`（A2-A5）。いずれも実機ロジアナで
+  確認済み
+
+#### MikroBusのSPI/I2C/UART: `Wire2`/`SPI1`/`Serial1`（実機検証済み）
+
+MikroBusヘッダの`MB_SDA`/`MB_SCL`（I2C）・`MB_MOSI`/`MB_MISO`/`MB_SCK`/
+`MB_CS`（SPI）を、`Wire`/`SPI`とは独立したペリフェラルインスタンスとして
+使えるようにした。新規グローバルインスタンス`Wire2`（I2C）・`SPI1`
+（SPI）を追加。
+
+- **ペリフェラルインスタンスの特定**: `I2C`/`SPI`クラスのコンストラクタ
+  は、渡されたピンに関わらず`unit_base`（実際に叩くLPI2C/LPSPIレジスタ）
+  がコンパイル時に単一のマクロへ固定されている作りだった（`Wire`は常に
+  `LPI2C2`、`SPI`は常に`LPSPI1`）。そのままMikroBusピンを渡しても、
+  MUXだけMikroBus側に切り替わり中身はD18/D19やD10-D13用のペリフェラルの
+  ままという不整合になるため、新規ペリフェラル追加が必要だった。
+  `pin_mux.c`のalt-function一覧とZephyrの`MCXN947VDF-pinctrl.h`
+  （シリコン正確、位置カウント方式の失敗を教訓に最初から採用）を突き合
+  わせ、`MB_SDA`(`P1_0`)/`MB_SCL`(`P1_1`)は`FlexComm3`(`LPI2C3`)・Alt2、
+  `MB_MOSI`(`P3_20`)/`MB_MISO`(`P3_22`)/`MB_SCK`(`P3_21`)/`MB_CS`(`P3_23`)
+  は`FlexComm6`(`LPSPI6`)・Alt3で、4ピンとも統一されていることを確認
+- **他ボードに既存パターンあり**: `i2c.cpp`/`r01lib_spi.cpp`を確認したと
+  ころ、A156向けの分岐には既に`MB_SDA`/`MB_SCL`・`MB_MOSI`/`MB_SCK`
+  （SPI版はMikroBus専用ピンセット）をサポートするコードが存在していた
+  （N947だけ未実装だった）。この既存パターンをそのままN947向けに移植
+- **実装**: `mcu.cpp`の`init_mcu()`にFlexComm3/FlexComm6のクロック供給
+  （`CLOCK_SetClkDiv`+`CLOCK_AttachClk(kFRO12M_to_FLEXCOMMx)`、既存の
+  FlexComm1/2と同じ設定）を追加。`i2c.cpp`の`I2C`コンストラクタに
+  `MB_SDA`/`MB_SCL`分岐（`unit_base=LPI2C3`）、`r01lib_spi.cpp`の`SPI`
+  コンストラクタに`MB_MOSI`/`MB_MISO`/`MB_SCK`/`MB_CS`分岐
+  （`unit_base=LPSPI6`）を追加
+- **`SPIClass`の構造変更**: 従来`SPIClass`は引数なしの単一インスタンス
+  固定（`D10`-`D13`決め打ち、内部の`r01libSPI*`もファイルstatic変数で
+  全インスタンス共有）だった。`TwoWire`と同じ設計（コンストラクタで
+  ピンを受け取る）に変更——`SPIClass(int mosi=ARD_MOSI, int miso=ARD_MISO,
+  int sclk=ARD_SCK, int cs=ARD_CS)`、`r01libSPI*`もインスタンスメンバに
+  変更。既存の`SPI`（引数なしデフォルト構築、後方互換）はそのまま、
+  新規`SPI1(MB_MOSI, MB_MISO, MB_SCK, MB_CS)`を追加
+- **実機確認済み**: `Wire2`は`test_Wire2_MikroBus_N947`（バススキャン、
+  デバイス未接続でもハング・クラッシュなし）、`SPI1`は
+  `test_SPI1_MikroBus`（`MB_MOSI`-`MB_MISO`ループバック、
+  `transfer()`/`transfer16()`）で実機確認——ロジアナ波形・Serial出力の
+  両方でOK
+
+##### `Serial1`（MikroBus UART、`MB_TX`/`MB_RX`）
+
+ユーザーから「`MB_RX`/`MB_TX`を`Serial1`にできる？」と依頼。D0/D1の
+`Serial1`は上記のとおりFlexComm2競合で見送り済みだったが、`MB_RX`/
+`MB_TX`（`P1_16`/`P1_17`）は事情が異なると判明——`pin_mux.c`のalt-function
+一覧を確認したところ`FC5_P0`/`FC5_P1`（`FlexComm5`、Zephyrのpinctrlヘッダ
+でAlt2と確認）という、`Wire2`が使う`FlexComm3`とも`I3C1`（専用ペリフェラ
+ルでFlexCommを消費しない）とも別の、**未使用のFlexCommインスタンス**が
+使えた。つまりこの2物理ピンは、GPIO・`Wire1`（I3C1）・`Serial1`
+（FlexComm5/LPUART5）の3用途を排他的に切り替えて使える。
+
+- **実装**: `mcu.cpp`にFlexComm5クロック分周設定を追加。`Serial.cpp`の
+  `s_pinMap[]`（USBTX/USBRX→LPUART4の1エントリのみだった）に`MB_TX`/
+  `MB_RX`→`LPUART5`のエントリを追加、`LP_FLEXCOMM5_IRQHandler`も追加。
+  `arduino_serial.cpp`/`.h`に、以前D0/D1向けに一度削除した`Serial1`グロー
+  バルインスタンスを、今度は`MB_TX`/`MB_RX`向けとして復活
+- **実機バグ発見・修正: SOSパニック（`arduino_io.h`のインクルードによる
+  ピン値の衝突）**: 実装直後、実機フラッシュしたところSOSのモールス信号
+  でLEDが点滅し続ける不具合が発生——過去のA153移植時のD0/D1バグと全く同じ
+  症状。原因は`arduino_serial.cpp`が`arduino_io.h`をincludeしていたこと。
+  `arduino_io.h`は`MB_TX`/`MB_RX`をArduinoピン番号リナンバリングの対象に
+  含んでおり（`#undef`してから小さな連番の`enum`値として再定義する仕組
+  み）、`SerialClass Serial1( MB_TX, MB_RX )`の宣言がこのincludeより後にあ
+  ったため、`MB_TX`/`MB_RX`が生のr01lib物理ピン値ではなく再番号化された
+  値に置き換わっていた。一方`Serial.cpp`の`s_pinMap[]`は生のr01lib
+  `io.h`の値と比較する作りのため一致せず、`Serial::resolve_pins()`が
+  `_base`を`nullptr`のままにし、コンストラクタ内の`panic()`が`static`初
+  期化時（`setup()`実行前）に発火していた。`arduino_io.h`のinclude・
+  リナンバリングが効く**前**に`constexpr int SERIAL1_TX_PIN = MB_TX;`等
+  で生の値を退避し、`Serial1`の構築にはその退避値を使うよう修正
+- **実機確認済み（3用途の排他切り替えを含む）**: `test_Serial1_MikroBus_N947`
+  （`MB_TX`-`MB_RX`ループバック）で波形・Serial出力とも問題なしを確認。
+  さらに`onboard_temperature_sensor`（`Wire1`でI3Cアクセス）→
+  `test_digitalWrite_mikrobus_pins`（プレーンGPIO）→
+  `test_Serial1_MikroBus_N947`（UART）の順に実機で連続実行し、同じ2本の
+  物理ピンがI3C・GPIO・UARTの3モードを正しく切り替えられることを確認
+
+#### 0.7.0で分かったこと（実機検証済み）
+
+- **`Wire2`はコントローラとしては動くが、I2Cターゲットにはなれない**:
+  `Wire`（LPI2C2）とジャンパでつなぎ、書き込み・読み出し・バススキャンが
+  通った（`Wire2`のコントローラとしての初めての実機確認）。一方、ターゲット
+  としては、自分宛てのアドレスが来てもLPI2C3のスレーブステータスが0のまま
+  で、スレーブ側のレジスタは動いている`Wire`とすべて一致していた。原因は
+  見つかっていない。`Wire2.begin(address)`はその旨のメッセージで止まる
+- **`setWireTimeout()`は`Wire2`でも効く**: `test_Wire_setWireTimeout`
+  （`release_check/14`）で、`MB_SCL`-`MB_PWM`＋`MB_SDA`-`MB_INT`のジャンパを
+  使って確認。上限はどのバス速度でも約87ms
+- **`EEPROM`はフラッシュの第2バンクの末尾64KB**: 1回の書き込みは128バイト
+  のレコード（このフラッシュが一度に書ける最小単位）。SDKの`fsl_flash.c`を
+  無改変で使う。書き換え中は割り込みは止まらないが、書き込みが終わるまで
+  スケッチが待つので、長い書き込み（約11ms）の間に受信が続くと`Serial`の
+  64バイトの受信バッファがあふれる（115200bpsの連続受信で約60バイト欠落）
+- **消去・書き込みの途中でリセットされたフラッシュは、読むとバスフォールトに
+  なる**: ECCが合わなくなるため。`EEPROM`は以前、その次の起動で最初に読んだ
+  所でハングしていた（アップロードではこの領域を消さないので、以後毎回）。
+  今はフォールトを止めて読み、読めない所は使っていない半分・途中で切れた
+  レコードとして扱う。ウォッチドッグで書き込み中に1000回リセットした試験で、
+  245回の起動が読めないフラッシュを見つけ、すべて正しく続いた（A153では
+  2000回で一度も起きていない）
+- **2枚つないだままのデバッグ**: gdb-bridgeは`LinkServer probes`の`Device`列
+  が`MCXN947`のプローブを選ぶ。macOS・Windows・Linuxで確認
+
+### FRDM-MCXA156（`variants/frdm_mcxa156/README.md`から）
+
+0.8.0で追加したFRDM-MCXA156のボード定義。
+
+
+#### 前提にしているボードの改造
+
+ピン配置の詳細は[`PIN_MAPPING_A156.md`](../PIN_MAPPING_A156.md)。
+
+- **R59・R60を2-3側へ付け替える**（工場出荷時は1-2側）。
+  付け替えるとArduinoヘッダのD10が`P2_6`（`LPSPI1_PCS1`）、D11が`P2_13`（`LPSPI1_SDO`）になり、
+  `SPI`がD10〜D13に出る。付け替えていないボードでは、D10・D11は`P3_13`・`P3_15`（PWM出力、`P3_13`は緑LEDとも共用）につながり、
+  `SPI`のCSとMOSIはシールドに届かない。このコアは付け替えたボードを前提にしている
+- **R75・R76を外す**。工場出荷時はA4（`P1_12`）・A5（`P1_13`）がCANトランシーバ（TJA1057）にもつながっていて、
+  A4はトランシーバに駆動される。A0〜A3は影響を受けない
+
+#### ファイルの出どころ
+
+`include/`・`src/`・`svd/`のファイルはすべて`SDK_2_16_000_FRDM-MCXA156.zip`（SDK Builderから取得）から**無改変で**コピーしたもの。
+コアが取り込んでいる共有ドライバ（`cores/arduino/sdk/`）と同じ2.16.000で、そちらはこのzipのものとバイト単位で一致する。
+
+| ファイル | zip内の場所 |
+|---|---|
+| `MCXA156.h`・`MCXA156_features.h`・`fsl_device_registers.h`・`system_MCXA156.{h,c}` | `devices/MCXA156/` |
+| `fsl_*.{h,c}` | `devices/MCXA156/drivers/` |
+| `board`・`clock_config`・`peripherals`・`pin_mux`の`.{h,c}` | `devices/MCXA156/project_template/` |
+| `startup_mcxa156.cpp` | `devices/MCXA156/mcuxpresso/` |
+| `cmsis_*.h`・`core_cm33.h`・`mpu_armv8.h`・`tz_context.h` | `CMSIS/Core/Include/` |
+| `svd/MCXA156.svd` | `devices/MCXA156/MCXA156.xml`（拡張子だけ変更。`SW-Content-Register.txt`の`SDK_Device`でBSD-3-Clause） |
+
+FRDM-MCXA153のvariantとの違い:
+- **`clock_config.c`・`pin_mux.c`がSDKのテンプレートそのもの**。A153はConfig Toolsで作った版で、
+  `BOARD_BootClockFRO96M()`がLPI2C・LPSPI・LPUART・I3C0などのクロックを`FRO_HF_DIV`に付け替え、
+  `BOARD_InitPins()`が全ポートのクロックとリセットを扱う。A156のテンプレートはどちらもしない
+  （`BOARD_InitPins()`はPORT0とデバッグUARTのピンだけ）ので、その分は`cores/arduino/r01lib/mcu.cpp`の
+  `init_mcu()`のA156分岐で行う。結果のクロックはA153と同じで、`Wire`・`Wire1`・`SPI`・`SPI1`は`FRO_HF_DIV`（96MHz）
+- **`fsl_lpadc`・`fsl_ctimer`が版どおり**。A153のこの2つは新しいSDKから持ってきたもの（`fsl_lpadc` 2.9.5）で、
+  A156は2.16.000の版（`fsl_lpadc` 2.8.4。N947と同じ）
+- **FPUあり**（`-mfpu=fpv5-sp-d16 -mfloat-abi=hard`、SDKのプロジェクトと同じ）
+
+#### リンカスクリプト
+
+メモリマップはSDKのマニフェスト（`FRDM-MCXA156_manifest_v3_14.xml`）の値:
+`PROGRAM_FLASH` 1MB、`SRAM` 120KB（`0x20000000`）、`SRAMX` 12KB（`0x04000000`）。
+フラッシュの末尾16KB（8KBセクタ2つ）を`EEPROM`ライブラリ用に`PROGRAM_FLASH`から外している。
+セクションの並びはA153のスクリプトと同じで、A153の`SRAMX1`に当たる領域が無いのでその分のセクションを除いた。
+ヒープ16KB・スタック4KBはN947と同じ。
+
+#### 実機で分かったこと
+
+- **リセット後、ほぼ全ピンの入力バッファ（`PCR.IBE`）が切れている**。`P0_6`（SW3）と、`pin_mux.c`がデバッグUART用に設定する`P0_2`以外は0。
+  そのままでは`digitalRead()`が常に0になり、`Wire`は最初の転送で止まる（LPI2CがSCLのHighを見られない）。
+  `cores/arduino/r01lib/io.cpp`の`DigitalInOut`が、コンストラクタと`pin_mux()`で入れる
+  （`pin_mux()`でも入れるのは、`AnalogIn`がアナログピンで切り、`pinMode()`が`pin_mux()`を呼ぶため。
+  この`AnalogIn`の分はA153・N947でも同じで、0.8.0から3ボードとも入れている）
+
+#### 実機確認
+
+| 項目 | 結果 |
+|---|---|
+| 起動、`Serial`（USB） | `hello_world`で確認 |
+| `EEPROM` | `test_EEPROM`がALL OK（リセットをまたいだ保持も）。もう一度書き込んでも前回のデータが残った |
+| `Wire`（D18/D19） | スキャンでオンボードのP3T1755（`0x48`）が見つかり、温度が読めた |
+| `Wire`・`Wire1`のターゲットモード | `test_Wire_target_self`が両方ともALL OK（`Wire1`の`LPI2C3`も応答する。N947の`LPI2C3`は応答しない） |
+| `release_check/01` | ALL OK（クロックの値、`Wire`でのセンサー、`Wire1`のスキャンを含む） |
+| `release_check/11`（D0-D1、D2-D3） | ALL OK（`Serial1`の12形式をRXピンからビット単位で、`end()`・`serialEvent1`、高速GPIO） |
+| `SPI`（D11-D12） | `test_SPI_bitorder_end_transfer16`が全項目OK |
+| `SPI1`（`MB_MOSI`-`MB_MISO`） | `test_SPI1_MikroBus`が全項目OK |
+| `release_check/12`（D11-D12、`MB_MOSI`-`MB_MISO`） | ALL OK（`SPI`の分割転送・旧API、`SPI1`を含む） |
+| `release_check/13`（D0-D1、D2-D3、D4-D5、D6-D7、`PWM0`（J3の5番）-D8） | ALL OK（`shiftOut`・`shiftIn`、`tone`を`pulseIn`で496us、`mcxRCServo`の16ビット分解能のパルスが499/1448/2399us） |
+| `release_check/21`（上の配線＋`MB_TX`-`MB_RX`） | 約57秒・285周でWARNINGなし。`Serial1`・`Serial2`のループバックは欠落なし、`SPI1`の折り返しは毎回一致、`Wire1`（何もつないでいないMikroBus）は毎回NAK（`134`。0.10.0までの値）で止まらない |
+| `release_check/14`（D19-D8、D18-D7、`MB_SCL`-`MB_PWM`、`MB_SDA`-`MB_INT`） | ALL PASS（`Wire`・`Wire1`とも。上限は100kHzで約88ms、400kHzで約22ms） |
+| `Wire`と`Wire1`をつないだ形（`MB_SDA`-D18、`MB_SCL`-D19） | `release_check/15`（当時の名前は`test_Wire_Wire1_jumpered_A156`）がALL OK（`Wire1`からP3T1755が`Wire`と同じ値で読める、400kHzでも読める、`Wire`↔`Wire1`のターゲットモードが両方向で動く、D18・D19をLOWに押さえると`Wire1`は8usで失敗を返し、離すと戻る） |
+| `release_check/04` | CONFLICT・MISMATCHなし（`Wire`・`Wire1`・`Serial1`・`Serial2`・`SPI1`・`PwmOut`・`AnalogIn`を同時に） |
+| `release_check/06` | 2回ともALL OK（自分でかけるリセットをまたいだ保持、前回のデータが書き込みのあとも残る） |
+| `release_check/07` | ALL OK（1000回のうち書き込み中に切られたのが759回、すべて書く前か書いた後の値に戻り、読めないフラッシュで起動したのは0回） |
+| `release_check/08` | ALL OK（`attachInterrupt()`のあとも`pinMode()`のプルと出力が残る、`CHANGE`が両エッジ、`analogRead()`のあとの`pinMode()`で入力バッファが戻る） |
+| `analogRead`（`A0`〜`A5`、R75・R76を外したあと） | 6本とも動く |
+| `release_check/23`（Waveshare 2.8インチTFTタッチシールド） | `SDBitmapViewer`でSDカードのBMPが正しく描かれた（LCDとSDカードが`SPI`を分け合い、CSは`D10`・`D5`。`SDBitmapViewerDemo`はライブラリ側がこのボードを対象にしていない） |
+| `release_check/22`（外付けのLM75系モジュールをD18/D19に） | 温度が読めた（オンボードのP3T1755と同じバスで） |
+| `release_check/24`（N947とD18-D18、D19-D19、GND-GND） | 両ボードともALL OK |
+| Arduino IDE（macOS） | 3枚つないだまま書き込みとDebugボタン（ブレークポイント、ステップ実行）が動く。このボードのプローブは`LinkServer probes`の`Device`列が空で、gdb-bridgeはそれを選ぶ |
+| `release_check/03`（SW2＝`P1_7`） | 立ち下がりエッジで3回とも数え青LEDが切り替わる、`detachInterrupt()`後は反応しない、LOWレベルで押している間に数百万回 |
+
+0.8.0の`attachInterrupt()`の修正のあと、R75・R76を外した同じ基板で`release_check`の`01`〜`04`・`06`〜`08`・`11`〜`15`・`21`〜`24`をすべて流し直し、どれも通った（2026-10-05）。
+
+`release_check/02`（目で見る確認）も通った: 全ピンの巡回、`PWM0`〜`PWM5`のduty、`PWM0`を変えても`PWM1`が変わらないこと、`analogWriteFrequency()`の4つの周波数、`D13`の`tone()`。`D2`のトグルは`digitalWrite()`で1.274MHz、SDKのAPIで43.619MHz。
+
+### FRDM-MCXN236（`variants/frdm_mcxn236/README.md`から）
+
+0.9.0で追加したFRDM-MCXN236（Rev C）のボード定義。
+
+
+#### 前提にしているボードの改造
+
+ピン配置の詳細は[`PIN_MAPPING_N236.md`](../PIN_MAPPING_N236.md)。
+
+- **R25・R67を外す**。工場出荷時はA1（`P4_15`）・A2（`P4_16`）がCANトランシーバ（TJA1057）の`RXD`・`TXD`にもつながっていて、
+  トランシーバは常に電源が入ったノーマルモードなので、A1はその出力に駆動される。外すとFlexCANは使えなくなる
+- A3（`P4_17`）は青色LEDと共用で切り離せないので、コアはデジタルピンとして扱い、`analogRead(A3)`は`-1`を返す
+- SJ1・SJ2は工場出荷時の1-2のまま（D10・D11が`SPI`）
+
+#### ファイルの出どころ
+
+`include/`・`src/`・`svd/`のファイルはすべて`SDK_2_16_000_FRDM-MCXN236.zip`（SDK Builderから取得）から**無改変で**コピーしたもの。
+コアが取り込んでいる共有ドライバ（`cores/arduino/sdk/`）と同じ2.16.000で、そちらはこのzipのものとバイト単位で一致する。
+
+| ファイル | zip内の場所 |
+|---|---|
+| `MCXN236.h`・`MCXN236_features.h`・`fsl_device_registers.h`・`system_MCXN236.{h,c}` | `devices/MCXN236/` |
+| `fsl_*.{h,c}`（下の3つを除く） | `devices/MCXN236/drivers/` |
+| `fsl_flash.{h,c}`・`fsl_flash_ffr.h`・`fsl_flexspi_nor_flash.h` | `devices/MCXN236/drivers/romapi/flash/`（`.c`は`src/`の下） |
+| `board`・`clock_config`・`peripherals`・`pin_mux`の`.{h,c}` | `boards/frdmmcxn236/project_template/` |
+| `startup_mcxn236.cpp` | `devices/MCXN236/mcuxpresso/` |
+| `cmsis_*.h`・`core_cm33.h`・`mpu_armv8.h`・`tz_context.h` | `CMSIS/Core/Include/` |
+| `svd/MCXN236.svd` | `devices/MCXN236/MCXN236.xml`（拡張子だけ変更。`SW-Content-Register.txt`の`SDK_Device`でBSD-3-Clause） |
+
+ボード用のテンプレート（`boards/frdmmcxn236/`）を使った。デバイス用（`devices/MCXN236/project_template/`）とは`board.h`・`pin_mux.c`などが違い、
+ボード用はデバッグUART（`P1_8`/`P1_9`）のピン設定とLEDの定義を持つ。
+
+FRDM-MCXN947のvariantとの違い:
+- **`clock_config.c`・`pin_mux.c`がSDKのテンプレートそのもの**。`BOARD_BootClockPLL150M()`はN947と同じく周辺のクロックをつながない。
+  `BOARD_InitBootPins()`はPORT1のクロックとデバッグUARTの2本だけを設定する（N947のConfig Tools版はPORT0〜4のクロックと多くのピンの入力バッファを入れる）。
+  残りは`cores/arduino/r01lib/mcu.cpp`の`init_mcu()`のN236分岐で行う
+- `fsl_*`のドライバは、`fsl_clock.{h,c}`・`fsl_reset.h`・`fsl_inputmux_connections.h`以外はN947のものとバイト単位で同じ
+- シングルコアなので`boot_multicore_slave.c`は無い
+- FPUあり（`-mfpu=fpv5-sp-d16 -mfloat-abi=hard`）、コアクロック150MHz（PLL0）はN947と同じ
+
+#### リンカスクリプト
+
+メモリマップはSDKのマニフェスト（`FRDM-MCXN236_manifest_v3_14.xml`）の値:
+`PROGRAM_FLASH0`・`PROGRAM_FLASH1`が512KBずつ（連続して1MB）、`SRAM` 224KB（`0x20000000`）、`SRAMX` 96KB（`0x04000000`）。
+フラッシュの末尾64KB（第2バンク、32KBずつ2つ）を`EEPROM`ライブラリ用に`PROGRAM_FLASH`から外している（N947と同じ作り）。
+セクションの並びはA156のスクリプトと同じ。ヒープ16KB・スタック4KBは他のボードと同じ。
+
+#### FlexComm2の共有
+
+`Serial1`（D0/D1、`LPUART2`）と`Wire1`（MikroBusのI2C、`LPI2C2`）は同じLP_FLEXCOMM2にある。D0/D1は`FC2_P3`/`FC2_P2`で、
+LPUARTがこの2本に出るのはFlexCommを「LPI2CとLPUARTの両方」のモード（`LP_FLEXCOMM_PERIPH_LPI2CAndLPUART`）にしたときだけ。
+SDKの`LPUART_Init()`・`LPI2C_MasterInit()`・`LPI2C_SlaveInit()`はモードを自分の分だけに書き換え、`LPUART_Deinit()`・`LPI2C_MasterDeinit()`は
+FlexComm全体をリセットする。そこでコアは:
+- 3つの初期化のあとで`flexcomm_keep_shared()`（`mcu.h`）を呼び、両方のモードに戻す
+- FC2では、`Serial`のコンストラクタでFlexCommをリセットせず、`Serial::reinit()`で`LPUART_Deinit()`を、`I2C`のデストラクタで`LPI2C_MasterDeinit()`を呼ばない
+  （`LPUART_Init()`はLPUARTだけをソフトウェアリセットし、`I2C`のデストラクタはLPI2Cのマスタだけをリセットする）
+- 割り込みは`Serial.cpp`の`LP_FLEXCOMM2_IRQHandler()`が受け、LPUARTの分を`Serial1`に渡したあと、SDKのハンドラ（`Wire1`のターゲットモード）を呼ぶ
+
+#### 実機確認
+
+開発用の基板（Rev C、R25・R67を外したもの）で確認した。
+
+| 項目 | 結果 |
+|---|---|
+| 起動、`Serial`（USB）、RGB LED | `hello_world`で確認 |
+| `release_check/01` | ALL OK（クロックの値、`Wire1`の加速度センサーFXLS8974CFのWHO_AM_I（`0x86`）と静止時の約1g、`Wire`のターゲットモード） |
+| `Wire`・`Wire1`のターゲットモード | `test_Wire_target_self`が両方ともALL OK |
+| `release_check/09` | ALL OK |
+| `release_check/04` | CONFLICT・MISMATCHなし |
+| `release_check/06` | 2回ともALL OK（自分でかけるリセットをまたいだ保持、前回のデータが書き込みのあとも残る） |
+| `release_check/07` | ALL OK（書き込み中のリセット1000回） |
+| `release_check/08` | ALL OK（アナログピンは`A0`・`A4`） |
+| `release_check/03`（SW2＝`P0_20`） | 立ち下がりエッジで3回とも数えLEDが切り替わる、`detachInterrupt()`後は反応しない、LOWレベル割り込み |
+| `analogRead` | `A0`・`A1`・`A2`・`A4`・`A5`が12ビットでGNDのとき0〜1、3V3のとき4083〜4095。1本ずつ3V3にしても、ほかのピンは追従しない。`analogRead(A3)`は`-1` |
+| `analogWrite`・`tone` | `PWM0`〜`PWM5`の1kHzとデューティ比、`analogWriteFrequency()`、`D2`の`tone()`をPDIRで確認。`test_analogWrite_pairs_and_pinMode`（組の周期、`pinMode()`のあとの`analogWrite()`、D-ピンの別名）が23項目ALL OK |
+| `release_check/11`（D0-D1、D2-D3） | ALL OK。`Serial1`と`Wire1`の交互・同時の使用、初期化と`end()`の順番の入れ替えも通った |
+| `release_check/12`（D11-D12） | ALL OK |
+| `release_check/13`（D0-D1、D2-D3、D4-D5、D6-D7） | ALL OK（`mcxRCServo`のパルスは`PWM0`＝D6から出し、D7で499/1449/2399us） |
+| `release_check/14`（D19-D8、D18-D7、`MB_SCL`-`MB_PWM`、`MB_SDA`-`MB_INT`） | ALL PASS（`Wire`・`Wire1`とも。400kHzでの上限の切り詰めも） |
+| `release_check/21` | N947のオンボードのP3T1755を、MikroBus（`MB_SDA`-N947の`MB_RX`、`MB_SCL`-`MB_TX`、GND-GND）経由でセンサーに使って約285周、WARNINGなし |
+| `release_check/24`（N947とD18-D18、D19-D19、GND-GND） | 両ボードともALL OK（N236はA153と同じ側） |
+| LinkServer 26.9.130 | フラッシュを`MCXNxxx (1024KB)`と正しく判定し、106KBの`release_check/01`を書き込めた |
+| `release_check/22`（外付けのLM75系モジュールをD18/D19に） | `stop=false`・`stop=true`とも毎回読めて、温度は20℃台 |
+| `release_check/23`（Waveshare 2.8インチTFTタッチシールド） | ライブラリ1.3.1の`SDBitmapViewer`で、SDカードのBMPが正しく、問題ない速さで描かれた（LCDとSDカードが`SPI`を分け合い、CSは`D10`・`D5`） |
+| `release_check/02`（目で見る確認） | 問題なし。`D2`のトグルは`digitalWrite()`で2.046MHz、SDKのAPIで68.166MHz |
+| Arduino IDE（macOS） | Debugボタンでブレークポイント、ステップ実行、変数、SVDの表示 |
+
+### FRDM-MCXC444（`variants/frdm_mcxc444/README.md`から）
+
+0.10.0で追加したFRDM-MCXC444のボード定義。Kinetis系のCortex-M0+（48MHz、FPU無し）で、ほかの4ボード（MCX A/N）とは周辺回路が違う。
+
+
+ピン配置の詳細は[`PIN_MAPPING_C444.md`](../PIN_MAPPING_C444.md)。
+
+#### ファイルの出どころ
+
+`include/`・`src/`・`svd/`のファイルは`SDK_2_16_000_FRDM-MCXC444.zip`からコピーしたもの。変えたのは`src/startup_mcxc444.cpp`のフラッシュ設定（FOPT）だけ（下記）。
+
+| ファイル | zipの中の場所 |
+|---|---|
+| `MCXC444.h`・`MCXC444_features.h`・`fsl_device_registers.h`・`system_MCXC444.{h,c}` | `devices/MCXC444/` |
+| `startup_mcxc444.cpp` | `devices/MCXC444/mcuxpresso/` |
+| `board.{h,c}`・`clock_config.{h,c}`・`pin_mux.{h,c}`・`peripherals.{h,c}` | `boards/frdmmcxc444/project_template/` |
+| `core_cm0plus.h`・`cmsis_*.h`・`mpu_armv7.h` | `CMSIS/Core/Include/` |
+| `fsl_clock`・`fsl_port`・`fsl_i2c`・`fsl_spi`・`fsl_lpuart`・`fsl_uart`・`fsl_adc16`・`fsl_tpm`・`fsl_smc`・`fsl_pit`・`fsl_flash`・`fsl_ftfx_*` | `devices/MCXC444/drivers/` |
+| `MCXC444.svd` | `devices/MCXC444/MCXC444.xml`の名前を変えたもの |
+
+`fsl_common`・`fsl_gpio`はコアの`cores/arduino/sdk/`のものと同じで、そちらを使う。
+
+##### フラッシュ設定（FOPT）
+
+`startup_mcxc444.cpp`の`Flash_Config`の4語目を`0xFFFF3FFE`から`0xFFFF3BFE`に変えた（FOPTを`0x3F`から`0x3B`）。
+`NMI_DIS`を0にして、NMIを常に止める。D4（`PTA4`、`SW3`）はリセット直後NMIの端子で、LOWのまま起動するとNMIで止まっていた。
+r01libのFRDM-MCXC444のテンプレートのプロジェクトと同じ値。`FSEC`は`0xFE`（保護なし）のまま。
+
+#### リンカスクリプト
+
+A153のものを元に、SRAMを1つ（`0x1FFFE000`から32KB）にし、Kinetisのフラッシュ設定（`.FlashConfig`）を`0x400`に置いた。
+フラッシュ256KBのうち最後の8KB（`0x3E000`〜）が`EEPROM`ライブラリの領域（1KBのセクタ4つずつの2面）で、スケッチは248KB。
+
+#### 実機確認
+
+2026-10-18に開発用のボードで確かめた（0.10.0の作業中。書き込みはLinkServer 26.6.137）。
+
+- `test_bringup_C444`（下記）がALL OK
+- `release_check`の`01`・`06`（2回。書き込みをまたいだ保持も）・`09`・`11`（D2-D3のジャンパだけ。`Serial1`の節はSKIP）・`12`（D11-D12のジャンパ）・`13`（D8-D9・D2-D3・D4-D5・D6-D7のジャンパ）・`14`（D19-D8・D18-D7のジャンパ）・`24`（FRDM-MCXN947との2枚）がALL OK。
+  `01`と`14`の`Wire`のターゲットの節はSKIP（KinetisのI2Cはマスターかスレーブのどちらかで、自分のターゲットを呼べない）。`test_Servo`（D6-D7）がALL PASS。同梱の`Servo`の作例`Sweep`・`Knob`と、同梱のmcxRCServoの作例3本（`D3`）も、実物のサーボで動いた。
+  `02`（人が見る）は最後まで流れ、`03`（SW2を押す）は立ち下がり・`detachInterrupt()`・LOWの割り込みとも期待どおり
+- `release_check`の`21`（FRDM-MCXN947のオンボードのP3T1755を`Wire`で読む。C444のD18-N947の`MB_RX`、D19-`MB_TX`、GND-GND、D11-D12のジャンパ）を約130周回してWARNINGなし。`Wire1`のオンボードの加速度センサーのWHO_AM_IとSPIのループバックも毎周正しい
+- `release_check`の`04`（mcxPinStateでピンの持ち主を表にする）で`CONFLICT`・`MISMATCH`なし
+- `release_check`の`08`（配線なし。PWMのピンの組と周期、D5/D6/D9の受け渡し、プル、割り込み、`analogRead()`のあとの入力）がALL OK
+- `test_analogRead_precision_C444`で、定電圧源の1V（テスターで0.97V、VDDAは3.27V）を`A2`が0.974Vと読んだ。GNDは0、3.3Vはフルスケール、内部のバンドギャップは0.994V
+- `release_check`の`07`（EEPROMの書き込み中に1000回リセット）がALL OK。ウォッチドッグはCOPで、`07`は起動コードにCOPを止めないよう伝え（`mcx_sketch_sets_cop`）、自分で設定する。`mcx_sketch_sets_cop`はテストのための内部の口で、利用者向けの機能ではない（名前や動きは予告なく変わりうる）
+- `release_check`の`22`（外付けのLM75系のセンサー）と`23`（`Waveshare_TFT_Touch`の`SDBitmapViewer`）は、ユーザーがIDEで流して問題なし（5つのボードとも）
+- `test_avr_pgmspace`（アドレスのそろっていない`pgm_read_*`も）と`test_network_base_classes`がALL PASS
+- `test_fault_report`: 8種類のうち7種類で`error: HardFault at PC ...`がクラッシュした行を指す。
+  Cortex-M0+には故障の種類を示すレジスタが無いので、種類は出ない。
+  スタックあふれ（4）は、1回リセットしてから`error: HardFault: stack overflow, most likely (the core locked up and reset)`を出して止まる。
+  M0+にはスタックの上限のレジスタが無いので、スタックをRAMの下端に置いた（`linker/MCXC444.ld`）。あふれると下の予約領域に書いてバスエラーになり、HardFaultを積めずにLOCKUPでリセットする。
+  何も上書きしないうちに止まる。起動時に`RCM_SRS1[LOCKUP]`を見て報告する（`mcu.cpp`の`start_mcu()`）
+
+ADCの基準電圧はVALTH（VDDA）にしている。このボードではVREFHの端子がJP6で切り離されていて、VREFHを基準にすると全部の入力が最大値になる（ボードの`board.h`の`BOARD_ADC_USE_ALT_VREF`、SDKのADC16の作例と同じ）。
+
+最初に流すのは[`examples/Arduino_compatible_API/test_bringup_C444`](../examples/Arduino_compatible_API/test_bringup_C444)。
+配線なしで、`docs/porting_a_new_board.md`の立ち上げの順（赤のLED、`Serial`、クロック、`millis()`/`micros()`、全ピンのプルアップ・プルダウン、割り込み、`analogRead()`、`analogWrite()`、`tone()`、`Wire1`の加速度センサー、`SPI`、`EEPROM`、`Servo`、`Wire`のスキャン）を1本で確かめる。
+TPMのレジスタと、ピンを`GPIOx_PDIR`で読んだ波形の両方を見る。D11-D12のジャンパがあれば`SPI`のループバックも見る。
+

@@ -286,7 +286,8 @@ Then, on hardware:
 - **`examples/`**: sketches referencing board-specific pins need a
   `#if defined(FRDM_…)` branch. Board-only sketches take a `_<board>`
   directory suffix, which CI uses to skip them elsewhere.
-- **Docs**: `PIN_MAPPING_<board>.md`, `variants/<board>/README.md`,
+- **Docs**: `PIN_MAPPING_<board>.md`, `variants/<board>/README.md` (short, in English: what the
+  directory holds and where its files came from; the port's record goes in `docs/DEVELOPMENT_LOG.md`),
   the `README.md` board table, `API_COMPATIBILITY.md` differences.
 
 ## 5. Traps that cost real time the first round
@@ -447,9 +448,8 @@ then hung on the first hardware run.
 
 ## See also
 
-- [`variants/frdm_mcxn947/README.md`](../hardware/nxp/mcx/variants/frdm_mcxn947/README.md) — the N947 port's own record, including verified behaviour and known quirks
-- [`variants/frdm_mcxa156/README.md`](../hardware/nxp/mcx/variants/frdm_mcxa156/README.md) — the A156 port's record (in Japanese): where its files came from, and what was checked on hardware
-- [`variants/frdm_mcxn236/README.md`](../hardware/nxp/mcx/variants/frdm_mcxn236/README.md) — the N236 port's record (in Japanese)
-- [`variants/frdm_mcxc444/README.md`](../hardware/nxp/mcx/variants/frdm_mcxc444/README.md) — the C444 port's record (in Japanese): the first board outside the MCX A/N family, and its bring-up on hardware
+- `variants/<board>/README.md` for FRDM-MCXA156, FRDM-MCXN236 and FRDM-MCXC444 — where each board's files came from in its SDK zip, its linker script, and the board changes the core assumes: the shape a new board's should take
+- [`variants/frdm_mcxn947/README.md`](../hardware/nxp/mcx/variants/frdm_mcxn947/README.md) — the N947 port's quirks: the I3C bus, pins shared by three peripherals, and the SDK's `PWM0`/`PWM1` names
+- [`docs/DEVELOPMENT_LOG.md`](DEVELOPMENT_LOG.md), at its end — each port's record (in Japanese), moved there from those READMEs: what was checked on hardware, and the bugs found there
 - [`docs/mcxpinstate_guide.md`](mcxpinstate_guide.md) — the pin-ownership auditor, which exists because of the conflicts described above
 - [`PIN_MAPPING_A153.md`](../PIN_MAPPING_A153.md), [`PIN_MAPPING_N947.md`](../PIN_MAPPING_N947.md), [`PIN_MAPPING_A156.md`](../PIN_MAPPING_A156.md), [`PIN_MAPPING_N236.md`](../PIN_MAPPING_N236.md), [`PIN_MAPPING_C444.md`](../PIN_MAPPING_C444.md) — the shape the new board's pin table should take; A156's and N236's also show how to state a board change the core assumes

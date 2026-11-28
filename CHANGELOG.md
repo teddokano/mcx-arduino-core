@@ -21,6 +21,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   doesn't warn. API_COMPATIBILITY's known limitations now say which names a sketch can't use for its own
 
 ### Changed
+- **Each board's `variants/<board>/README.md` is a short English note** on what the directory holds, where its files
+  came from and the board changes the core assumes; the record of each port, in Japanese, moved to
+  `docs/DEVELOPMENT_LOG.md`. llms.txt now gives the LED and SPI pin names to use, says `while (!Serial);` doesn't wait
+  on this core, and where Adafruit NeoPixel stands. The mcxPinState guide's example table shows the names it prints
+  now
+- **README is in the order a new user reads it**: the boards (with their pin mappings), installation, an example,
+  then uploading and debugging (probe-rs and LinkServer), the supported APIs as a short list, and the documents. It
+  no longer says probe-rs was checked on macOS only: it was checked on Windows and Linux too, in 0.13.0
 - **The tutorial installs with the Arduino IDE and the board package alone**: it no longer has the reader choose
   between probe-rs and LinkServer, as FRDM-MCXA153 uploads with the bundled probe-rs from the start. Linux's one-time
   udev step has a section of its own. A new section, 1.7, takes the reader with another board through it: the board's
