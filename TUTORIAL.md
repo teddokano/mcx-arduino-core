@@ -181,7 +181,7 @@ it as it is, with these changes:
 On every board, the MCU-Link USB connector is the one marked **Serial** in
 the picture at the top of the board's pin mapping. NXP LinkServer, for
 FRDM-MCXN236 and FRDM-MCXC444, is installed separately, as
-[README.md](README.md#requirements) describes.
+[README.md](README.md#uploading-and-debugging) describes.
 
 In chapter 2, these sketches need a change on some boards (each section has
 the details):

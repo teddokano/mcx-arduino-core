@@ -5,50 +5,34 @@
   <em>FRDM-MCXA153</em>
 </p>
 
-Arduino board support package for NXP FRDM MCX Series boards.
+Arduino board support package for NXP FRDM MCX Series boards: write
+sketches for them in the Arduino IDE, with the Arduino API you already know.
 
 日本語版はこちら → [README.ja.md](README.ja.md)
 
-New here? Start with the [tutorial](TUTORIAL.md) ([日本語版](TUTORIAL.ja.md)).
-See [API_COMPATIBILITY.md](API_COMPATIBILITY.md) for the full Arduino API support status,
-[PIN_MAPPING_A153.md](PIN_MAPPING_A153.md) / [PIN_MAPPING_N947.md](PIN_MAPPING_N947.md) /
-[PIN_MAPPING_A156.md](PIN_MAPPING_A156.md) / [PIN_MAPPING_N236.md](PIN_MAPPING_N236.md) /
-[PIN_MAPPING_C444.md](PIN_MAPPING_C444.md) for each board's pin assignments, [CHANGELOG.md](CHANGELOG.md) for release history, and
-the [API reference](https://teddokano.github.io/mcx-arduino-core/api/) for the generated Doxygen class
-reference (the r01lib driver core, the Arduino-compatible API layer and the bundled `EEPROM`, `Servo`,
-`MsTimer2`, `TimerOne`, `mcxTicker`, `WDT` and `MCXEthernet` libraries; also in [docs/api/](docs/api/index.html)).
-For LLMs and AI coding tools, [llms.txt](https://teddokano.github.io/mcx-arduino-core/llms.txt)
-lists these documents with a few points to know before writing a sketch for this core.
+**New here?** Start with the [tutorial](TUTORIAL.md) ([日本語版](TUTORIAL.ja.md)),
+or watch the [![youtube](img/youtube.png) setup guide video](https://youtu.be/g_rDAxnVnro).
 
-Past the standard Arduino API, a few advanced guides go deeper:
-[calling the MCUXpresso SDK directly](docs/advanced_sdk_tuning.md) for
-GPIO speed, [native I3C via r01lib](docs/advanced_r01lib_i3c.md) for
-functionality `Wire`-shaped APIs can't expose, and
-[debugging pin ownership with mcxPinState](docs/mcxpinstate_guide.md), a
-bundled companion library for exactly that. A second bundled library,
-[mcxRCServo](https://github.com/teddokano/mcxRCServo), drives hobby RC
-servos from the PWM pins (`PWM0`-`PWM5`, and `D3`/`D5`/`D6`/`D9` on
-FRDM-MCXA156 and FRDM-MCXN236; FRDM-MCXC444 has no `PWM0`-`PWM5`, and
-its examples use `D3`). The bundled `Servo` library takes the official
-Servo library's interface (`#include <Servo.h>`, `attach()`, `write()`), so
-sketches written for it build unchanged: from the PWM hardware on those
-pins, and from a timer interrupt on any other pin, as on AVR.
-
-Adding another FRDM-MCX board to this core is a different job from using
-it, and has its own guide:
-[porting a new board](docs/porting_a_new_board.md).
-
-[![youtube](img/youtube.png) Setup guide video](https://youtu.be/g_rDAxnVnro) is available. 
+> **Note**: mcx-arduino-core is an independent, community project and is not
+> part of or affiliated with Arduino's official
+> [ArduinoCore-zephyr](https://github.com/arduino/ArduinoCore-zephyr). See
+> [Relationship to ArduinoCore-zephyr](#relationship-to-arduinocore-zephyr)
+> at the end of this document for why this project exists alongside it.
 
 ## Supported Boards
 
-| Board | MCU | Core |
-|-------|-----|------|
-| FRDM-MCXA153 | MCXA153 (Cortex-M33) | ✅ |
-| FRDM-MCXA156 | MCXA156 (Cortex-M33) | ✅ (from 0.8.0; see below) |
-| FRDM-MCXN947 | MCXN947 (Cortex-M33) | ✅ |
-| FRDM-MCXN236 | MCXN236 (Cortex-M33) | ✅ (from 0.9.0; see below) |
-| FRDM-MCXC444 | MCXC444 (Cortex-M0+) | ✅ (from 0.10.0; see below) |
+| Board | MCU | Pin mapping |
+|-------|-----|-------------|
+| FRDM-MCXA153 | MCXA153 (Cortex-M33) | [PIN_MAPPING_A153.md](PIN_MAPPING_A153.md) |
+| FRDM-MCXA156 | MCXA156 (Cortex-M33) | [PIN_MAPPING_A156.md](PIN_MAPPING_A156.md) |
+| FRDM-MCXN947 | MCXN947 (Cortex-M33) | [PIN_MAPPING_N947.md](PIN_MAPPING_N947.md) |
+| FRDM-MCXN236 | MCXN236 (Cortex-M33) | [PIN_MAPPING_N236.md](PIN_MAPPING_N236.md) |
+| FRDM-MCXC444 | MCXC444 (Cortex-M0+) | [PIN_MAPPING_C444.md](PIN_MAPPING_C444.md) |
+
+Each pin mapping has a picture of the board's pins and the full
+Arduino-pin-to-MCU-pin table, with the on-board LEDs, buttons and
+peripheral pins. For [Fritzing](https://fritzing.org/), parts for the five
+boards are in [fritzing/](fritzing/).
 
 > **FRDM-MCXA156 needs two small board changes** for the Arduino header to
 > work fully: move R59 and R60 to their 2-3 position, or `SPI`'s CS and
@@ -66,23 +50,53 @@ it, and has its own guide:
 > `D3`, `D5`, `D6`, `D9` and `D10` (there are no `PWM0`-`PWM5` pins; `D5`,
 > `D6` and `D9` share one PWM channel). It is a Cortex-M0+ with no FPU. Its
 > I2C buses can't address their own target, and `Wire.setWireTimeout`
-> watches SCL only. New in 0.10.0. See
-> [PIN_MAPPING_C444.md](PIN_MAPPING_C444.md) and
+> watches SCL only. See [PIN_MAPPING_C444.md](PIN_MAPPING_C444.md) and
 > [API_COMPATIBILITY.md](API_COMPATIBILITY.md).
 
-> **Note**: mcx-arduino-core is an independent, community project and is not
-> part of or affiliated with Arduino's official
-> [ArduinoCore-zephyr](https://github.com/arduino/ArduinoCore-zephyr). See
-> [Relationship to ArduinoCore-zephyr](#relationship-to-arduinocore-zephyr)
-> at the end of this document for why this project exists alongside it.
+## Installation
 
-## Requirements
+1. Open [Arduino IDE](https://docs.arduino.cc/software/ide/) 2.x
+2. Go to **Arduino IDE → Preferences** (macOS) or **File → Preferences** (Windows, Linux)
+3. Add the following URL to **Additional boards manager URLs**:
+   ```
+   https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/package_nxp_mcx_index.json
+   ```
+4. Go to **Tools → Board → Boards Manager**
+5. Search for `NXP MCX` and click **Install**
+6. Choose the board under **Tools → Board**
 
-### Uploading and debugging: probe-rs or NXP LinkServer
+FRDM-MCXA153, FRDM-MCXA156 and FRDM-MCXN947 are then ready to upload to.
+FRDM-MCXN236 and FRDM-MCXC444 also need NXP LinkServer, and on Linux every
+board needs a one-time step: see
+[Uploading and debugging](#uploading-and-debugging).
+
+The install → build → upload flow has been checked on **macOS, Windows 11
+and Linux**.
+
+## Example Sketch
+
+```cpp
+#include <Arduino.h>
+
+void setup() {
+    Serial.begin(115200);
+    Serial.println("Hello from FRDM-MCXA153!");
+    pinMode(LEDR, OUTPUT);
+}
+
+void loop() {
+    digitalWrite(LEDR, LOW);
+    delay(500);
+    digitalWrite(LEDR, HIGH);
+    delay(500);
+}
+```
+
+## Uploading and debugging
 
 Two tools can upload sketches and run Arduino IDE 2's built-in debugger
-(breakpoints, stepping, variable inspection). From 0.13.0, each board picks
-one under **Tools → Upload method**:
+(breakpoints, stepping, variable inspection). Each board picks one under
+**Tools → Upload method**:
 
 - **[probe-rs](https://probe.rs)** comes with the board package: there is
   nothing else to install. It is the menu's default on FRDM-MCXA153,
@@ -98,15 +112,17 @@ one under **Tools → Upload method**:
 | FRDM-MCXN236 | Uploads only: the bundled probe-rs 0.32.0 can't debug it | Optional for uploading, **required for debugging** |
 | FRDM-MCXC444 | — (probe-rs doesn't know this chip) | **Required** |
 
-#### Without LinkServer: Tools → Upload method → probe-rs
+probe-rs and LinkServer have both been checked on macOS, Windows and
+Linux.
+
+### With probe-rs
 
 On FRDM-MCXA153, FRDM-MCXA156 and FRDM-MCXN947, **Tools → Upload method**
 starts at **probe-rs**, so the Upload and Debug buttons work as soon as the
-package is installed, with the probe-rs that Boards Manager installed with
-it. On FRDM-MCXN236, choose **probe-rs** in the menu to upload without
-LinkServer. On FRDM-MCXA153, probe-rs also writes sketches of any size,
-where LinkServer 26.9 stops at 32KB (below). If an upload says "LinkServer
-not found", the menu is set to LinkServer.
+package is installed. On FRDM-MCXN236, choose **probe-rs** in the menu to
+upload without LinkServer (with arduino-cli,
+`-b nxp:mcx:frdm_mcxn236:upload_method=probe_rs`). If an upload says
+"LinkServer not found", the menu is set to LinkServer.
 
 On Linux, probe-rs needs permission to open the board's MCU-Link. Install
 probe-rs's udev rules once, then unplug and replug the board (LinkServer's
@@ -120,18 +136,14 @@ curl -fsSL https://probe.rs/files/69-probe-rs.rules | sudo tee /etc/udev/rules.d
 sudo udevadm control --reload && sudo udevadm trigger
 ```
 
-probe-rs has been checked on macOS so far, with Arduino IDE 2 and
-arduino-cli (`-b nxp:mcx:frdm_mcxa153`, or
-`-b nxp:mcx:frdm_mcxn236:upload_method=probe_rs` on FRDM-MCXN236).
-
-#### With LinkServer (FRDM-MCXC444, and debugging FRDM-MCXN236)
+### With LinkServer (FRDM-MCXC444, and debugging FRDM-MCXN236)
 
 LinkServer uploads sketches, and its own gdbserver runs the debugger, since
 upstream OpenOCD has no support for the MCX chip family yet. Install it
 before using the Upload or Debug buttons with **Tools → Upload method →
-LinkServer** (the menu's default on FRDM-MCXN236; on FRDM-MCXA153,
-FRDM-MCXA156 and FRDM-MCXN947, choose it in the menu, or add
-`:upload_method=linkserver` to arduino-cli's `-b`).
+LinkServer** (the menu's default on FRDM-MCXN236; on the other boards,
+choose it in the menu, or add `:upload_method=linkserver` to arduino-cli's
+`-b`).
 
 👉 Download: https://www.nxp.com/linkserver
 
@@ -141,13 +153,14 @@ FRDM-MCXA156 and FRDM-MCXN947, choose it in the menu, or add
 | Windows | `.exe` installer |
 | Linux | `.deb.bin` file |
 
-After installation, the upload script will automatically detect LinkServer — no path configuration needed.
+After installation, the upload script finds LinkServer by itself — no path
+configuration needed.
 
 > **FRDM-MCXA153 and LinkServer 26.9:** LinkServer 26.9.130 reads the FRDM-MCXA153's flash as 32KB, so a sketch
 > larger than that fails to upload ("Attempt to load into missing flash area"). Also install an earlier version
 > (26.6 or before); having both installed is fine. Uploading and debugging then pass over 26.9 by themselves, for every board
 > (FRDM-MCXN947, FRDM-MCXA156 and FRDM-MCXN236 work with 26.9, but all boards have to use the same LinkServer version, or the second one to upload fails;
-> FRDM-MCXC444 has been checked with 26.6.137 only).
+> FRDM-MCXC444 has been checked with 26.6.137 only). probe-rs writes sketches of any size on FRDM-MCXA153.
 >
 > NXP's LinkServer page lists only the newest version. 26.6.137 can be downloaded directly:
 >
@@ -161,30 +174,59 @@ After installation, the upload script will automatically detect LinkServer — n
 >
 > As with the download page, downloading LinkServer means accepting NXP's software license agreement.
 
-#### Debugging
+### Debugging
 
-Tick **Sketch → Optimize for Debugging** before uploading (from 0.13.0): it
-builds with `-Og`, which keeps variables and the order of the source lines
-for the debugger, where the usual `-O2` (or `-Os`, from **Tools →
-Optimize**) rearranges them.
+Tick **Sketch → Optimize for Debugging** before uploading: it builds with
+`-Og`, which keeps variables and the order of the source lines for the
+debugger, where the usual `-O2` (or `-Os`, from **Tools → Optimize**)
+rearranges them.
 
-The install → build → upload flow has been verified on **macOS, Windows 11, and Linux** (with LinkServer).
+## Supported Arduino APIs
 
-## Installation
+- **Pins**: `pinMode`/`digitalWrite`/`digitalRead`, `attachInterrupt`,
+  `analogRead`, `analogWrite` (PWM), `shiftOut`/`shiftIn`/`pulseIn`
+- **Serial ports**: `Serial` over USB, and hardware UARTs (`Serial1`, ...)
+- **I2C and SPI**: `Wire` (controller and target), `SPI`, and the on-board
+  sensors on `Wire1`
+- **Time and sound**: `millis`/`micros`/`delay`, `tone`/`noTone`
+- **Text**: `String`, the `Print`/`Stream`/`Printable` base classes,
+  `F()`/`PROGMEM`, and the UNO R3/R4 helpers and macros
+- **Bundled libraries**: `EEPROM`, `Servo`, the timer-interrupt libraries
+  `MsTimer2`, `TimerOne` and `mcxTicker`, the watchdog (`<avr/wdt.h>` and
+  `WDT`), and `mcxRCServo` and `mcxPinState`
+  ([what each is for](docs/bundled_libraries.md))
+- **Ethernet**: the official Ethernet library with a WIZnet W5500 module on
+  every board, and FRDM-MCXN947's on-board Ethernet with the bundled
+  `MCXEthernet` (no TLS, IPv6 or Wi-Fi)
+- **Third-party libraries** that use `Print`, `Stream` or `Wire`, such as
+  ArduinoJson, LiquidCrystal and the Adafruit sensor libraries
 
-1. Open [Arduino IDE](https://docs.arduino.cc/software/ide/) 2.x
-2. Go to **Arduino IDE → Preferences** (macOS) or **File → Preferences** (Windows, Linux)
-3. Add the following URL to **Additional boards manager URLs**:
-```
-https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/package_nxp_mcx_index.json
-```
+What each board supports, and the details and limits of each function, are
+in [API_COMPATIBILITY.md](API_COMPATIBILITY.md).
 
-4. Go to **Tools → Board → Boards Manager**
-5. Search for `NXP MCX` and click **Install**
-6. Choose the board under **Tools → Board**. **Tools → Upload method**
-   starts at probe-rs on FRDM-MCXA153, FRDM-MCXA156 and FRDM-MCXN947, and
-   at LinkServer on FRDM-MCXN236 and FRDM-MCXC444
-   (see [Requirements](#requirements))
+## Documentation
+
+- [Tutorial](TUTORIAL.md) ([日本語版](TUTORIAL.ja.md)) — from installation to
+  every peripheral, one sketch at a time
+- [API_COMPATIBILITY.md](API_COMPATIBILITY.md) — the full API support
+  table, with each board's differences and limits
+- [Bundled libraries](docs/bundled_libraries.md) — what each bundled
+  library is for, with a short sketch
+- Pin mapping: [FRDM-MCXA153](PIN_MAPPING_A153.md),
+  [FRDM-MCXA156](PIN_MAPPING_A156.md), [FRDM-MCXN947](PIN_MAPPING_N947.md),
+  [FRDM-MCXN236](PIN_MAPPING_N236.md), [FRDM-MCXC444](PIN_MAPPING_C444.md)
+- [API reference](https://teddokano.github.io/mcx-arduino-core/api/) — the
+  Doxygen class reference (also in [docs/api/](docs/api/index.html))
+- [CHANGELOG.md](CHANGELOG.md) — what changed in each release
+- [llms.txt](https://teddokano.github.io/mcx-arduino-core/llms.txt) — for
+  LLMs and AI coding tools: these documents, with a few points to know
+  before writing a sketch for this core
+- Advanced guides, past the standard Arduino API:
+  [calling the MCUXpresso SDK directly](docs/advanced_sdk_tuning.md),
+  [native I3C via r01lib](docs/advanced_r01lib_i3c.md), and
+  [debugging pin ownership with mcxPinState](docs/mcxpinstate_guide.md)
+- [Porting a new board](docs/porting_a_new_board.md) — adding another
+  FRDM-MCX board to this core
 
 ## Architecture
 
@@ -239,70 +281,10 @@ actual implementing `.cpp`, not just its header declaration.
 most of it in a handful of flashes instead, see
 [`examples/release_check/`](examples/release_check).
 
-## Example Sketch
-```cpp
-#include <Arduino.h>
-
-void setup() {
-    Serial.begin(115200);
-    Serial.println("Hello from FRDM-MCXA153!");
-    pinMode(LEDR, OUTPUT);
-}
-
-void loop() {
-    digitalWrite(LEDR, LOW);
-    delay(500);
-    digitalWrite(LEDR, HIGH);
-    delay(500);
-}
-```
-
 ## License
 
 MIT License — see [LICENSE](LICENSE). The code from other projects, and the projects whose interfaces it was
 written to match, are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-
-## Pin Mapping
-
-See [PIN_MAPPING_A153.md](PIN_MAPPING_A153.md) / [PIN_MAPPING_N947.md](PIN_MAPPING_N947.md) /
-[PIN_MAPPING_A156.md](PIN_MAPPING_A156.md) / [PIN_MAPPING_N236.md](PIN_MAPPING_N236.md) /
-[PIN_MAPPING_C444.md](PIN_MAPPING_C444.md)
-for the full Arduino-pin-to-MCU-pin table for each supported board, including
-the on-board LEDs/buttons and peripheral pins (`Wire1`, `SPI`, `PWM`, etc.).
-
-For [Fritzing](https://fritzing.org/), parts for the five supported boards are in [fritzing/](fritzing/).
-
-## Supported Arduino APIs
-
-GPIO, interrupts, Serial (USB + hardware UART), Wire (I2C and I3C-as-I2C),
-SPI, analogRead/analogWrite, millis/micros, tone/noTone, delay family,
-String, real `Print`/`Stream`/`Printable` base classes, F()/PROGMEM and
-`<avr/pgmspace.h>`, the network base classes (`Client`/`Server`/`UDP`/`IPAddress`),
-and UNO R3/R4 compatibility macros are all supported. I2C target (slave) mode
-works on `Wire`, and `Wire.setWireTimeout` on `Wire` and FRDM-MCXN947's `Wire2`
-(neither on `Wire1`, which runs on I3C there and on FRDM-MCXA153; on
-FRDM-MCXA156 and FRDM-MCXN236, `Wire1` is the MikroBus I2C and both work on it;
-on FRDM-MCXC444 both work on `Wire`, a bus can't address its own target, and
-the timeout watches SCL only); `Wire.setPins(A4, A5)` puts a bus on `A4`/`A5`
-for UNO shields on FRDM-MCXA156, FRDM-MCXN236 and FRDM-MCXC444,
-and the bundled `EEPROM` library keeps 1KB in on-chip flash across resets
-and uploads. The bundled `Servo` library takes the official Servo library's
-interface, and the bundled `MsTimer2` and `TimerOne` take the interfaces of
-the timer-interrupt libraries of those names for AVR (TimerOne without its
-PWM functions); the bundled `mcxTicker` takes the interface of the ESP32 and
-ESP8266 cores' `Ticker`, for any number of functions, each at a period of its own. The watchdog
-has avr-libc's `<avr/wdt.h>` and, in the bundled `WDT` library, the UNO R4's
-interface (it can't be stopped once started). Ethernet works on every board with the official Ethernet library
-and a WIZnet W5500 module, and on FRDM-MCXN947 the bundled `MCXEthernet`
-library also drives the on-board Ethernet with the same interface
-(`#include <MCXEthernet.h>` in place of `<Ethernet.h>`; TLS, IPv6 and Wi-Fi
-are not supported). Third-party libraries that
-inherit `Print` directly or take `Stream&` (e.g. ArduinoJson, LiquidCrystal,
-Adafruit sensor libraries) compile against this core.
-
-See [API_COMPATIBILITY.md](API_COMPATIBILITY.md) for the full per-API status
-table and notes/caveats, and [docs/bundled_libraries.md](docs/bundled_libraries.md)
-for what each bundled library is for, with a short sketch.
 
 ## Relationship to ArduinoCore-zephyr
 

@@ -5,38 +5,29 @@
   <em>FRDM-MCXA153</em>
 </p>
 
-NXP FRDM MCXシリーズボード向けのArduinoボードサポートパッケージです。
+NXP FRDM MCXシリーズボード向けのArduinoボードサポートパッケージです。Arduino IDEで、いつものArduino APIを使ってスケッチを書けます。
 
 English version → [README.md](README.md)
 
-初めての方は[チュートリアル日本語版](TUTORIAL.ja.md)（[英語版もあります](TUTORIAL.md)）から始めてください。
-Arduino API対応状況の一覧は[API_COMPATIBILITY.md](API_COMPATIBILITY.md)、
-各ボードのピン配置は[PIN_MAPPING_A153.md](PIN_MAPPING_A153.md) / [PIN_MAPPING_N947.md](PIN_MAPPING_N947.md) / [PIN_MAPPING_A156.md](PIN_MAPPING_A156.md) / [PIN_MAPPING_N236.md](PIN_MAPPING_N236.md) / [PIN_MAPPING_C444.md](PIN_MAPPING_C444.md)、
-バージョン間の変更点は[CHANGELOG.md](CHANGELOG.md)、
-生成済みDoxygenクラスリファレンス（r01libドライバコア、Arduino互換APIレイヤー、同梱の`EEPROM`・`Servo`・`MsTimer2`・`TimerOne`・`mcxTicker`・`MCXEthernet`ライブラリ）は
-[APIリファレンス](https://teddokano.github.io/mcx-arduino-core/api/)（[docs/api/](docs/api/index.html)にも同じもの）を参照してください（これらは英語のみです）。
-LLMやAIのコーディングツール向けには、これらの文書と、このコアでスケッチを書く前に知っておくことをまとめた[llms.txt](https://teddokano.github.io/mcx-arduino-core/llms.txt)（英語）があります。
+**初めての方は**[チュートリアル日本語版](TUTORIAL.ja.md)（[英語版もあります](TUTORIAL.md)）から始めてください。[![youtube](img/youtube.png) セットアップガイド動画](https://youtu.be/g_rDAxnVnro)もあります。
 
-標準Arduino APIの先にある上級者向けガイドもあります（いずれも英語のみ）:
-[MCUXpresso SDKを直接呼び出す](docs/advanced_sdk_tuning.md)（GPIO速度チューニング）、
-[r01libによるネイティブI3C](docs/advanced_r01lib_i3c.md)（`Wire`形式のAPIでは扱えない機能向け）、
-[mcxPinStateによるピン所有状況のデバッグ](docs/mcxpinstate_guide.md)（そのためのライブラリ、本パッケージに同梱済み）。
-同梱ライブラリはもう1つあります——[mcxRCServo](https://github.com/teddokano/mcxRCServo)はPWMのピン（`PWM0`〜`PWM5`と、FRDM-MCXA156・FRDM-MCXN236では`D3`・`D5`・`D6`・`D9`。FRDM-MCXC444には`PWM0`〜`PWM5`が無く、作例は`D3`を使います）からRCサーボを駆動します。同梱の`Servo`ライブラリは公式のServoライブラリと同じ使い方（`#include <Servo.h>`、`attach()`、`write()`）ができ、公式向けに書かれたスケッチがそのままビルドできます。これらのPWMのピンではPWMのハードウェアで、それ以外のピンではAVRと同じくタイマーの割り込みでパルスを出します。
-
-このコアにFRDM-MCXボードを追加する作業は、コアを使う作業とは別物なので専用の手順書があります:
-[新しいボードの移植](docs/porting_a_new_board.md)（英語のみ）。
-
-[![youtube](img/youtube.png) セットアップガイド動画](https://youtu.be/g_rDAxnVnro)もあります。
+> **注**: mcx-arduino-coreは独立したコミュニティプロジェクトであり、Arduino公式の
+> [ArduinoCore-zephyr](https://github.com/arduino/ArduinoCore-zephyr)の一部でも
+> 関連プロジェクトでもありません。このプロジェクトが（ArduinoCore-zephyrと並行して）
+> 存在する理由は、本ドキュメント末尾の
+> [ArduinoCore-zephyrとの関係](#arduinocore-zephyrとの関係)を参照してください。
 
 ## 対応ボード
 
-| ボード | MCU | コア |
-|-------|-----|------|
-| FRDM-MCXA153 | MCXA153 (Cortex-M33) | ✅ |
-| FRDM-MCXA156 | MCXA156 (Cortex-M33) | ✅（0.8.0から。下の注を参照） |
-| FRDM-MCXN947 | MCXN947 (Cortex-M33) | ✅ |
-| FRDM-MCXN236 | MCXN236 (Cortex-M33) | ✅（0.9.0から。下の注を参照） |
-| FRDM-MCXC444 | MCXC444 (Cortex-M0+) | ✅（0.10.0から。下の注を参照） |
+| ボード | MCU | ピン配置 |
+|-------|-----|---------|
+| FRDM-MCXA153 | MCXA153 (Cortex-M33) | [PIN_MAPPING_A153.md](PIN_MAPPING_A153.md) |
+| FRDM-MCXA156 | MCXA156 (Cortex-M33) | [PIN_MAPPING_A156.md](PIN_MAPPING_A156.md) |
+| FRDM-MCXN947 | MCXN947 (Cortex-M33) | [PIN_MAPPING_N947.md](PIN_MAPPING_N947.md) |
+| FRDM-MCXN236 | MCXN236 (Cortex-M33) | [PIN_MAPPING_N236.md](PIN_MAPPING_N236.md) |
+| FRDM-MCXC444 | MCXC444 (Cortex-M0+) | [PIN_MAPPING_C444.md](PIN_MAPPING_C444.md) |
+
+ピン配置の文書には、ボードのピンの図と、Arduinoのピン↔MCUのピンの対応表（オンボードのLED・ボタン・ペリフェラルのピンを含む）があります（英語のみ）。[Fritzing](https://fritzing.org/)用の5つのボードのパーツは[fritzing/](fritzing/)にあります。
 
 > **FRDM-MCXA156はボードの抵抗を2か所変える前提です**。R59とR60を2-3側へ付け替えないと、
 > `SPI`のCSとMOSIが`D10`/`D11`に出ません。R75とR76を外さないと、オンボードのCANトランシーバが`A4`を駆動します。
@@ -48,21 +39,48 @@ LLMやAIのコーディングツール向けには、これらの文書と、こ
 
 > **FRDM-MCXC444はUNO R3と同じ並びです**。`Serial`は`D0`/`D1`（USBのシリアルポートも同じ）で、`Serial1`はありません。
 > `analogWrite`は`D3`・`D5`・`D6`・`D9`・`D10`で使えます（`PWM0`〜`PWM5`のピンはありません。`D5`・`D6`・`D9`は1つのPWMのチャネルを共有します）。
-> FPUの無いCortex-M0+です。I2Cは自分のターゲットを呼べず、`Wire.setWireTimeout`はSCLだけを見ます。0.10.0から。
+> FPUの無いCortex-M0+です。I2Cは自分のターゲットを呼べず、`Wire.setWireTimeout`はSCLだけを見ます。
 > 詳しくは[PIN_MAPPING_C444.md](PIN_MAPPING_C444.md)と[API_COMPATIBILITY.md](API_COMPATIBILITY.md)を参照してください。
 
-> **注**: mcx-arduino-coreは独立したコミュニティプロジェクトであり、Arduino公式の
-> [ArduinoCore-zephyr](https://github.com/arduino/ArduinoCore-zephyr)の一部でも
-> 関連プロジェクトでもありません。このプロジェクトが（ArduinoCore-zephyrと並行して）
-> 存在する理由は、本ドキュメント末尾の
-> [ArduinoCore-zephyrとの関係](#arduinocore-zephyrとの関係)を参照してください。
+## インストール
 
-## 必要なもの
+1. [Arduino IDE](https://docs.arduino.cc/software/ide/) 2.xを開く
+2. **Arduino IDE → Preferences**（macOS）または**File → Preferences**（Windows・Linux）を開く
+3. **Additional boards manager URLs**に以下のURLを追加:
+   ```
+   https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/package_nxp_mcx_index.json
+   ```
+4. **Tools → Board → Boards Manager**を開く
+5. `NXP MCX`を検索して**Install**をクリック
+6. **Tools → Board**でボードを選ぶ
 
-### 書き込みとデバッグ: probe-rsかNXP LinkServer
+これで、FRDM-MCXA153・FRDM-MCXA156・FRDM-MCXN947には書き込めます。FRDM-MCXN236とFRDM-MCXC444ではNXP LinkServerも要ります。また、Linuxではどのボードでも、最初に一度だけの手順があります。[書き込みとデバッグ](#書き込みとデバッグ)を参照してください。
+
+インストール→ビルド→書き込みの流れは、**macOS・Windows 11・Linux**で確かめてあります。
+
+## サンプルスケッチ
+
+```cpp
+#include <Arduino.h>
+
+void setup() {
+    Serial.begin(115200);
+    Serial.println("Hello from FRDM-MCXA153!");
+    pinMode(LEDR, OUTPUT);
+}
+
+void loop() {
+    digitalWrite(LEDR, LOW);
+    delay(500);
+    digitalWrite(LEDR, HIGH);
+    delay(500);
+}
+```
+
+## 書き込みとデバッグ
 
 スケッチの書き込みと、Arduino IDE 2の内蔵デバッガ（ブレークポイント、ステップ実行、変数参照）には、
-2つの道具が使えます。0.13.0から、ボードごとに**Tools → Upload method**でどちらかを選びます。
+2つの道具が使えます。ボードごとに**Tools → Upload method**でどちらかを選びます。
 
 - **[probe-rs](https://probe.rs)**はボードパッケージに同梱されています。ほかに入れるものはありません。FRDM-MCXA153・FRDM-MCXA156・FRDM-MCXN947ではメニューの既定です
 - **NXP LinkServer**は別にインストールします。FRDM-MCXN236ではメニューの既定で、FRDM-MCXC444ではこれしか選べません
@@ -75,12 +93,13 @@ LLMやAIのコーディングツール向けには、これらの文書と、こ
 | FRDM-MCXN236 | 書き込みだけ（同梱のprobe-rs 0.32.0ではデバッグできない） | 書き込みにはなくてもよい。**デバッグには必要** |
 | FRDM-MCXC444 | —（probe-rsがこのチップを知らない） | **必要** |
 
-#### LinkServerなしで: Tools → Upload method → probe-rs
+probe-rsもLinkServerも、macOS・Windows・Linuxで確かめてあります。
+
+### probe-rsで
 
 FRDM-MCXA153・FRDM-MCXA156・FRDM-MCXN947では、**Tools → Upload method**は最初から**probe-rs**になっています。
-パッケージを入れればすぐ、UploadボタンとDebugボタンが、Boards Managerがパッケージと一緒に入れたprobe-rsで動きます。
-FRDM-MCXN236でLinkServerなしに書き込むときは、メニューで**probe-rs**を選びます。
-FRDM-MCXA153では、LinkServer 26.9が32KBで止まるスケッチ（下記）も、大きさにかかわらず書き込めます。
+パッケージを入れればすぐ、UploadボタンとDebugボタンが使えます。
+FRDM-MCXN236でLinkServerなしに書き込むときは、メニューで**probe-rs**を選びます（arduino-cliでは`-b nxp:mcx:frdm_mcxn236:upload_method=probe_rs`）。
 書き込みで「LinkServer not found」と出たら、このメニューがLinkServerになっています。
 
 Linuxでは、probe-rsがボードのMCU-Linkを開けるようにする必要があります。probe-rsのudevのルールを一度入れ、
@@ -94,13 +113,11 @@ curl -fsSL https://probe.rs/files/69-probe-rs.rules | sudo tee /etc/udev/rules.d
 sudo udevadm control --reload && sudo udevadm trigger
 ```
 
-probe-rsは、いまのところmacOSで、Arduino IDE 2とarduino-cli（`-b nxp:mcx:frdm_mcxa153`、FRDM-MCXN236では`-b nxp:mcx:frdm_mcxn236:upload_method=probe_rs`）で確かめています。
-
-#### LinkServerで（FRDM-MCXC444と、FRDM-MCXN236のデバッグ）
+### LinkServerで（FRDM-MCXC444と、FRDM-MCXN236のデバッグ）
 
 LinkServerはスケッチを書き込み、デバッガにはLinkServer自身のgdbserverを使います——本家OpenOCDはMCXチップファミリにまだ対応していないためです。
 **Tools → Upload method → LinkServer**でUpload/Debugボタンを使う前に、インストールしておいてください
-（FRDM-MCXN236ではメニューの既定です。FRDM-MCXA153・FRDM-MCXA156・FRDM-MCXN947では、メニューで選ぶか、arduino-cliの`-b`に`:upload_method=linkserver`を付けます）。
+（FRDM-MCXN236ではメニューの既定です。ほかのボードでは、メニューで選ぶか、arduino-cliの`-b`に`:upload_method=linkserver`を付けます）。
 
 👉 ダウンロード: https://www.nxp.com/linkserver
 
@@ -110,13 +127,13 @@ LinkServerはスケッチを書き込み、デバッガにはLinkServer自身の
 | Windows | `.exe`インストーラー |
 | Linux | `.deb.bin`ファイル |
 
-インストール後、アップロードスクリプトが自動的にLinkServerを検出します——パス設定は不要です。
+インストール後、アップロードスクリプトが自動的にLinkServerを見つけます——パス設定は不要です。
 
 > **FRDM-MCXA153とLinkServer 26.9について:** LinkServer 26.9.130はFRDM-MCXA153のフラッシュを32KBと読むため、
 > それより大きいスケッチは書き込めません（「Attempt to load into missing flash area」）。
 > 以前の版（26.6以前）もインストールしておいてください。両方がインストールされていても問題ありません。書き込みとデバッグは、どのボードでも自動で26.9を避けてそちらを使います
 > （FRDM-MCXN947・FRDM-MCXA156・FRDM-MCXN236は26.9でも動きますが、ボードごとに違う版を使うと、後から書き込んだほうが失敗します。
-> FRDM-MCXC444は26.6.137でだけ確かめています）。
+> FRDM-MCXC444は26.6.137でだけ確かめています）。probe-rsなら、FRDM-MCXA153でも大きさにかかわらず書き込めます。
 >
 > NXPのLinkServerのページには最新版しか載っていません。26.6.137は次のURLから直接ダウンロードできます。
 >
@@ -130,26 +147,38 @@ LinkServerはスケッチを書き込み、デバッガにはLinkServer自身の
 >
 > ダウンロードページから入手する場合と同じく、ダウンロードするとNXPのソフトウェア使用許諾に同意したことになります。
 
-#### デバッグ
+### デバッグ
 
-書き込む前に**Sketch → Optimize for Debugging**にチェックを入れてください（0.13.0から）。`-Og`でビルドされ、
+書き込む前に**Sketch → Optimize for Debugging**にチェックを入れてください。`-Og`でビルドされ、
 変数やソースの行の順番がデバッガから見えるまま残ります。ふだんの`-O2`（**Tools → Optimize**で選べる`-Os`も）では、これらが入れ替わります。
 
-インストール→ビルド→アップロードの一連の流れは**macOS・Windows 11・Linux**で（LinkServerで）検証済みです。
+## 対応Arduino API
 
-## インストール
+- **ピン**: `pinMode`/`digitalWrite`/`digitalRead`、`attachInterrupt`、`analogRead`、`analogWrite`（PWM）、`shiftOut`/`shiftIn`/`pulseIn`
+- **シリアル**: USB経由の`Serial`と、ハードウェアのUART（`Serial1`など）
+- **I2CとSPI**: `Wire`（コントローラとターゲット）、`SPI`、`Wire1`のオンボードのセンサー
+- **時間と音**: `millis`/`micros`/`delay`、`tone`/`noTone`
+- **文字列と出力**: `String`、`Print`/`Stream`/`Printable`の基底クラス、`F()`/`PROGMEM`、UNO R3/R4の関数とマクロ
+- **同梱ライブラリ**: `EEPROM`、`Servo`、タイマー割り込みの`MsTimer2`・`TimerOne`・`mcxTicker`、ウォッチドッグ（`<avr/wdt.h>`と`WDT`）、`mcxRCServo`と`mcxPinState`（[それぞれ何のためのものか](docs/bundled_libraries.ja.md)）
+- **Ethernet**: どのボードでも公式のEthernetライブラリとWIZnetのW5500のモジュールで、FRDM-MCXN947ではオンボードのEthernetを同梱の`MCXEthernet`で（TLS・IPv6・Wi-Fiは非対応）
+- **サードパーティのライブラリ**: `Print`・`Stream`・`Wire`を使うもの（ArduinoJson、LiquidCrystal、Adafruitのセンサーのライブラリなど）
 
-1. [Arduino IDE](https://docs.arduino.cc/software/ide/) 2.xを開く
-2. **Arduino IDE → Preferences**（macOS）または**File → Preferences**（Windows・Linux）を開く
-3. **Additional boards manager URLs**に以下のURLを追加:
-```
-https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/package_nxp_mcx_index.json
-```
+ボードごとに何が使えるか、関数ごとの細かい点と制限は、[API_COMPATIBILITY.md](API_COMPATIBILITY.md)にあります（英語のみ）。
 
-4. **Tools → Board → Boards Manager**を開く
-5. `NXP MCX`を検索して**Install**をクリック
-6. **Tools → Board**でボードを選ぶ。**Tools → Upload method**は、FRDM-MCXA153・FRDM-MCXA156・FRDM-MCXN947ではprobe-rs、
-   FRDM-MCXN236・FRDM-MCXC444ではLinkServerが最初から選ばれています（[必要なもの](#必要なもの)を参照）
+## ドキュメント
+
+- [チュートリアル](TUTORIAL.ja.md)（[英語版](TUTORIAL.md)）— インストールから各ペリフェラルまで、1つずつスケッチで
+- [API_COMPATIBILITY.md](API_COMPATIBILITY.md) — APIの対応表。ボードごとの違いと制限も（英語のみ）
+- [同梱ライブラリ](docs/bundled_libraries.ja.md) — 同梱ライブラリそれぞれが何のためのものかと、短いスケッチ
+- ピン配置: [FRDM-MCXA153](PIN_MAPPING_A153.md)、[FRDM-MCXA156](PIN_MAPPING_A156.md)、[FRDM-MCXN947](PIN_MAPPING_N947.md)、[FRDM-MCXN236](PIN_MAPPING_N236.md)、[FRDM-MCXC444](PIN_MAPPING_C444.md)（英語のみ）
+- [APIリファレンス](https://teddokano.github.io/mcx-arduino-core/api/) — Doxygenのクラスリファレンス（[docs/api/](docs/api/index.html)にも同じもの。英語のみ）
+- [CHANGELOG.md](CHANGELOG.md) — リリースごとの変更点（英語のみ）
+- [llms.txt](https://teddokano.github.io/mcx-arduino-core/llms.txt) — LLMやAIのコーディングツール向けに、これらの文書と、このコアでスケッチを書く前に知っておくことをまとめたもの（英語）
+- 標準Arduino APIの先にある上級者向けガイド（英語のみ）:
+  [MCUXpresso SDKを直接呼び出す](docs/advanced_sdk_tuning.md)、
+  [r01libによるネイティブI3C](docs/advanced_r01lib_i3c.md)、
+  [mcxPinStateによるピン所有状況のデバッグ](docs/mcxpinstate_guide.md)
+- [新しいボードの移植](docs/porting_a_new_board.md) — このコアにFRDM-MCXボードを追加する手順（英語のみ）
 
 ## アーキテクチャ
 
@@ -172,6 +201,7 @@ mcx-arduino-core/
 │   │   ├── MsTimer2/          #   MsTimer2と同じAPI、1msの割り込みでNミリ秒ごとに関数を呼ぶ（本体はここ）
 │   │   ├── Servo/             #   公式のServoライブラリと同じAPI、どのピンでも（本体はここ）
 │   │   ├── TimerOne/          #   TimerOneと同じAPI、Nマイクロ秒ごとに関数を呼ぶ。PWMの関数は無し（本体はここ）
+│   │   ├── WDT/               #   UNO R4のWDTと同じAPI、ウォッチドッグ（本体はここ。<avr/wdt.h>はコアにある）
 │   │   ├── mcxTicker/         #   ESP32・ESP8266のコアのTickerと同じAPI、いくつもの関数をそれぞれNミリ秒ごとに（本体はここ）
 │   │   ├── mcxPinState/       #   ピン所有状況のデバッグ（docs/mcxpinstate_guide.md参照）。
 │   │   │                      #   開発は専用リポジトリで行い、リリース時にここへ同期
@@ -202,49 +232,10 @@ mcx-arduino-core/
 辿るもの）が揃っています。少ない書き込み回数でひと通り確認したい場合は
 [`examples/release_check/`](examples/release_check)を参照してください。
 
-## サンプルスケッチ
-```cpp
-#include <Arduino.h>
-
-void setup() {
-    Serial.begin(115200);
-    Serial.println("Hello from FRDM-MCXA153!");
-    pinMode(LEDR, OUTPUT);
-}
-
-void loop() {
-    digitalWrite(LEDR, LOW);
-    delay(500);
-    digitalWrite(LEDR, HIGH);
-    delay(500);
-}
-```
-
 ## ライセンス
 
 MIT License — [LICENSE](LICENSE)を参照。ほかのプロジェクトから取り込んだコードと、インターフェースを合わせたプロジェクトは
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)にまとめてある。
-
-## ピン配置
-
-対応ボードごとのArduinoピン↔MCUピンの完全な対応表（オンボードLED/ボタン・ペリフェラルピン
-（`Wire1`、`SPI`、`PWM`等）込み）は
-[PIN_MAPPING_A153.md](PIN_MAPPING_A153.md) / [PIN_MAPPING_N947.md](PIN_MAPPING_N947.md) / [PIN_MAPPING_A156.md](PIN_MAPPING_A156.md) / [PIN_MAPPING_N236.md](PIN_MAPPING_N236.md) / [PIN_MAPPING_C444.md](PIN_MAPPING_C444.md)
-を参照してください。
-
-[Fritzing](https://fritzing.org/)用の5つの対応ボードのパーツは[fritzing/](fritzing/)にあります。
-
-## 対応Arduino API
-
-GPIO、割り込み、Serial（USB＋ハードウェアUART）、Wire（I2CおよびI3CのI2Cモード）、SPI、
-analogRead/analogWrite、millis/micros、tone/noTone、delay系、String、本物の
-`Print`/`Stream`/`Printable`基底クラス、F()/PROGMEMと`<avr/pgmspace.h>`、ネットワークの基底クラス（`Client`/`Server`/`UDP`/`IPAddress`）、UNO R3/R4互換マクロ、いずれも対応済みです。
-I2Cターゲット（スレーブ）モードは`Wire`で、`Wire.setWireTimeout`は`Wire`とFRDM-MCXN947の`Wire2`で使えます（FRDM-MCXA153・FRDM-MCXN947でI3C上で動く`Wire1`ではどちらも使えません。FRDM-MCXA156とFRDM-MCXN236の`Wire1`はMikroBusのI2Cで、どちらも使えます。FRDM-MCXC444では`Wire`でどちらも使えますが、自分のターゲットは呼べず、タイムアウトはSCLだけを見ます）。FRDM-MCXA156・FRDM-MCXN236・FRDM-MCXC444では、`Wire.setPins(A4, A5)`でバスを`A4`/`A5`へ移せます（I2Cが`A4`/`A5`にあるUNO向けのシールドのため）。
-同梱の`EEPROM`ライブラリは、リセットや書き込みをまたいで1KBをオンチップのフラッシュに保持します。同梱の`Servo`ライブラリは公式のServoライブラリと同じ使い方ができます。同梱の`MsTimer2`と`TimerOne`は、AVR向けの同じ名前のタイマー割り込みのライブラリと同じ使い方ができます（TimerOneのPWMの関数は除きます）。同梱の`mcxTicker`は、ESP32・ESP8266のコアの`Ticker`と同じ使い方で、いくつもの関数をそれぞれの周期で呼べます。Ethernetは、どのボードでも公式のEthernetライブラリとWIZnetのW5500のモジュールで使えます。FRDM-MCXN947では、同梱の`MCXEthernet`ライブラリで、オンボードのEthernetも同じ使い方で動かせます（`<Ethernet.h>`の代わりに`#include <MCXEthernet.h>`。TLS・IPv6・Wi-Fiには対応していません）。`Print`を直接継承する、
-または`Stream&`を受け取るサードパーティライブラリ（ArduinoJson、LiquidCrystal、Adafruit系
-センサーライブラリ等）もこのコア上でコンパイルできます。
-
-API単位の対応状況・注意点の全表は[API_COMPATIBILITY.md](API_COMPATIBILITY.md)を参照してください。同梱ライブラリが何のためのものかと短いスケッチは[docs/bundled_libraries.ja.md](docs/bundled_libraries.ja.md)にあります。
 
 ## ArduinoCore-zephyrとの関係
 
