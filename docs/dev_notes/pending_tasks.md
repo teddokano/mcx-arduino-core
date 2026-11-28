@@ -40,3 +40,8 @@ CLAUDE.mdが大きくなったので、読むときだけ開くようにここ�
    A4/A5の基板上のプルアップ: A156は無し、N236は無し（R298・R299は未実装）、C444は4.7kΩ（R26・R27）。`begin()`はどのピンでも内蔵のプルアップを入れる。
    `TwoWire`のコンストラクタは今のまま、生のピン値を取るコア用（memoの§5-2）。確認は`release_check/16_wire_setpins_A4A5`（A156・N236はA4-D18・A5-D19、C444はA5-D8・A4-D7、いずれもジャンパ線2本でブレッドボード無し。A153・N947は配線なしで`false`の場合だけ）。
    mcxPinStateの`Wire`の行は、`TwoWire`の今のピンを見るようにした（2026-10-30、ユーザーが決定）: コアに内部用の`raw_sda()`/`raw_scl()`（APIではない）を足し、ライブラリは`TwoWire`にそれがあるかをテンプレート（SFINAE）で見て、無い古いコアでは表のピンのまま。コアの版の番号では分けない（開発中の`platform.txt`はまだ0.11.0なので）。同梱のコピーと上流（`~/dev/Arduino/mcxPinState`）の両方を直した。上流は`18e61da`でコミットしてpush済み（2026-10-31に、GitHubの`main`がこのコミットであることを確かめた）
+11. **PWMの無いピンへの`analogWrite()`をソフトウェアのPWMにする**（2026-11-29、ユーザーが後回しに決定。1.0のあと）: IDEの組み込みの`01.Basics/Fade`は`D9`を使うが、A153・N947の`D0`〜`D13`にはFlexPWMが無く（A156・N236は`D10`・`D11`が無い）、今は`digitalWrite()`に落ちて光が変わらない（AVRと同じ扱いで、API_COMPATIBILITYにもそう書いてある）。
+   `Servo`のPWMの無いピンと同じく、CTIMERの割り込みでGPIOを上げ下げすれば作れる（LEDなら1kHz・8ビット、1刻み約3.9µsで足りる）。決めること・大きくなるところ:
+   CTIMERが空いていない（CTIMER0=`tone()`、CTIMER1=`TimerOne`、CTIMER2=`Servo`、N947はCTIMER2=`MCXEthernet`・CTIMER3=`Servo`。A153はCTIMERが3つで全部埋まっている）ので、`Servo`と1つのCTIMERを別のマッチチャンネルで分け合うことになり、タイマーの持ち主をライブラリからコアへ移す。
+   ピンごとに1周期に2回の割り込み、`pinMode()`・`digitalWrite()`とのピンの取り合い、そのピンでの`analogWriteFrequency()`、デューティが0と最大のとき（割り込みを止める）、対象のピン（UNOのPWMピン3・5・6・9・10・11のうちハードのPWMが無いものだけか）。
+   今の振る舞い（`digitalWrite()`に落ちる）を変えるので、API_COMPATIBILITYとCHANGELOGに書く。機能が増えるだけなので1.xで足しても互換は壊れない。確認はロジックアナライザで4ボード（C444は`D3`/`D5`/`D6`/`D9`/`D10`にTPMがあるので対象外）

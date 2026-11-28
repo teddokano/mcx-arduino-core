@@ -175,3 +175,4 @@
 - **7**: GPIO治具は作らない。
 - **9**: LinkServer 26.9.130はA153のフラッシュを32KBと読む。避ける版の一覧は`upload.sh`の`flash_size_bug()`、`upload.bat`の`:consider`、`gdb-bridge`の`flashSizeBug`の3か所。公開リポジトリには症状だけを書く。0.13.0からは、Upload method → probe-rsならこの件に当たらない。
 - **10**: A4/A5の`Wire.setPins()`は0.12.0で入れた（解消）。
+- **11**: PWMの無いピンへの`analogWrite()`をソフトウェアのPWMにするのは1.0のあと（2026-11-29、ユーザーが決定）。`Servo`とCTIMERを分け合う必要がある。
