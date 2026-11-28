@@ -21,6 +21,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   doesn't warn. API_COMPATIBILITY's known limitations now say which names a sketch can't use for its own
 
 ### Changed
+- **Adafruit NeoPixel**: code for this core is offered to Adafruit
+  ([adafruit/Adafruit_NeoPixel#476](https://github.com/adafruit/Adafruit_NeoPixel/pull/476)), as the released library
+  builds here but sends nothing. API_COMPATIBILITY's third-party table says how to install it until it is merged, and
+  what it was tried with (a WS2812B stick on all five boards, an SK6812 strip on FRDM-MCXN236 and FRDM-MCXC444)
 - **`analogRead()` of a number that is no pin at all stops the sketch** (`analogRead: no such pin`), as a pin with
   no ADC does; it read 0, which hid the mistake. `analogRead(0)`-`analogRead(5)` still read `A0`-`A5`
 - **What stays compatible from 1.0** says that a 1.x release may lift a limit the file describes (make something work

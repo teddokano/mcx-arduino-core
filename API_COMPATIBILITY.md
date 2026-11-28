@@ -97,7 +97,8 @@ Each row below has the details.
 - **The watchdog can't be stopped** once started; `wdt_disable()` only stops it
   resetting the board ([Watchdog](#watchdog)).
 - **Third-party libraries that pick code by chip** may not know this core:
-  Adafruit NeoPixel builds but sends nothing, and OneWire runs in its slower
+  Adafruit NeoPixel from Library Manager builds but sends nothing (its fix is
+  offered upstream), and OneWire runs in its slower
   fallback mode ([Third-party libraries](#third-party-libraries)).
 - **Flash on FRDM-MCXA153**: 112KB for the sketch, as the `EEPROM` library
   keeps the top 16KB. When a sketch doesn't fit, **Tools → EEPROM → None** gives
@@ -193,7 +194,7 @@ On FRDM-MCXC444 (see [PIN_MAPPING_C444.md](PIN_MAPPING_C444.md)):
 |-----|--------|-------|
 | `delay` | ✅ | Counts SysTick's counter, on every board since v0.14.0 (on FRDM-MCXC444 since v0.12.0, where time spent in interrupts during it used to add to it: `delay(500)` took 501 ms, and 514 ms under a 10 kHz `TimerOne`; now 500.005 ms by `micros()`) |
 | `delayMicroseconds` | ✅ | Counts SysTick's counter, as `delay()` does (since v0.14.0 on the Cortex-M33 boards, where it waited about 14us too long on FRDM-MCXA153 and FRDM-MCXA156) |
-| `millis` / `micros` | ✅ | SysTick: its 1ms interrupt counts the milliseconds, and `micros()` adds how far SysTick has counted into the next one, on every board (since v0.14.0; the Cortex-M33 boards used the DWT cycle counter for that part before, which a debugger can stop or write back). They count from before `setup()`, as on AVR (since v0.11.0; before, from their first call). A tick held back (by interrupts off, or by `MCXEthernet`'s tick, which shares its lowest priority) doesn't shift `micros()` while it is under 1 ms late; ticks missed while interrupts are off for over 1 ms are lost, as on AVR (`EEPROM` writes keep interrupts off while flash is erased). At a breakpoint they stand still with the core |
+| `millis` / `micros` | ✅ | SysTick: its 1ms interrupt counts the milliseconds, and `micros()` adds how far SysTick has counted into the next one, on every board (since v0.14.0; the Cortex-M33 boards used the DWT cycle counter for that part before, which a debugger can stop or write back). They count from before `setup()`, as on AVR (since v0.11.0; before, from their first call). A tick held back (by interrupts off, or by `MCXEthernet`'s tick, which shares its lowest priority) doesn't shift `micros()` while it is under 1 ms late; ticks missed while interrupts are off for over 1 ms are lost, as on AVR (`EEPROM` writes keep interrupts off while flash is erased, and Adafruit NeoPixel's `show()` while it sends to more than about 34 pixels). At a breakpoint they stand still with the core |
 | `tone` / `noTone` | ✅ | CTIMER0, any digital pin, 1 tone at a time |
 
 ## Analog I/O
@@ -308,7 +309,7 @@ done.
 | ArduinoJson 7.4.3 | ✅ | |
 | LiquidCrystal 1.0.7 | ✅ | |
 | DHT sensor library 1.4.7 | ✅ | Times the sensor's pulses with `digitalRead()` (its AVR-only register path is left out), and `microsecondsToClockCycles()` from this core. Not run on a board |
-| Adafruit NeoPixel 1.15.5 | ✅ (except the BLE examples) | **Builds but sends nothing**: `show()` picks its signal code by chip, and has none for this core, so it does nothing, with no error or warning. The BLE examples also need a BLE library and radio |
+| Adafruit NeoPixel 1.15.6 | ✅ (except the BLE examples) | **Builds but sends nothing** as released: `show()` picks its signal code by chip, and has none for this core, so it does nothing, with no error or warning. Code for this core is offered to Adafruit ([adafruit/Adafruit_NeoPixel#476](https://github.com/adafruit/Adafruit_NeoPixel/pull/476), not merged yet). Until it is, the [branch it comes from](https://github.com/teddokano/Adafruit_NeoPixel/archive/refs/heads/mcx-arduino-core.zip) can be installed with **Sketch → Include Library → Add .ZIP Library...**; uninstall the Library Manager copy first, as with both installed the IDE may pick that one. With it, an 8-pixel WS2812B stick lit correctly on all five boards, and a 60-pixel SK6812 strip on 5.0 V on FRDM-MCXN236 and FRDM-MCXC444, driven straight from the 3.3 V pin. `show()` keeps interrupts off while it sends, about 30 µs a pixel at 800 kHz, so with more than about 34 pixels each `show()` loses `millis()` ticks (about one with 60 pixels). The BLE examples also need a BLE library and radio |
 | OneWire 2.3.8 | ✅ | Runs in its "fallback mode" (it warns so when built): it doesn't know this core, so it moves the pin with `pinMode()`, `digitalWrite()` and `digitalRead()` instead of the GPIO registers. Whether that keeps 1-Wire's microsecond timing has not been checked on a board |
 | Adafruit BusIO 1.17.4 | ✅ (except 2 examples on FRDM-MCXC444) | `genericdevice_uartregtest` and `genericdevice_uarttest` use `Serial1`, which FRDM-MCXC444 doesn't have. Moves its pins through this core's `portOutputRegister()` / `portInputRegister()` (its "fast pin I/O" for Arm chips) |
 | Adafruit Unified Sensor 1.1.15 | ✅ (except `sensortest`) | `sensortest` needs the Adafruit_ADXL343 library |
