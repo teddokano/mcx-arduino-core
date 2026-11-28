@@ -514,7 +514,7 @@
 - **NeoPixelのM33の分岐もCYCCNTを使う**: 時間の元から外したのと同じ理由で、デバッガがCYCCNTを書き戻すとそのフレームの波形が崩れる。デバッグ中だけなので、PRの説明に一言書けば足りる案
 
 ### 12-3. 0.14.0のリリースで
-- **mcxPinStateの`#warning`がまた出る**: 0.14.0で`arduino_io.h`を変えた（`LEDR`・`LEDG`・`LEDB`、`MCX_SPI_*`、`[[deprecated]]`）。`MCXPINSTATE_VERIFIED_AGAINST`を上げる前に、表と`ALIAS_NAMES`を照らし合わせ直す。上流（`~/dev/Arduino/mcxPinState`）に、コミットしていない変更（`README.md`と`src/PinState.cpp`。`PinState.cpp`には`MOSI`・`MISO`・`SCK`に変えた行とユーザーの変更が混ざっている）が残っているので、先に片付ける
-- コアの追跡していないファイル（`examples/tests/`、`memo/ai_development_timeline.md`）を入れるか消すか
+- ~~**mcxPinStateの`#warning`がまた出る**~~ → **2026-11-29に済んだ**: 表を照らし合わせ直し、`MCXPINSTATE_VERIFIED_AGAINST`を0.14.0に上げた。表は非推奨の名前の代わりに`LEDR`・`LEDG`・`LEDB`・`SS`・`MOSI`・`MISO`・`SCK`を出す（`ARD_*`は出さない。ユーザーが決定。A153とC444で確かめた）。上流のコミットしていない変更は同梱の版と同じもので、混ざった変更は無かった（上流`daf7e4f`・`8faaf55`、コア`75d4ecf`。どちらもpushしていない）
+- ~~コアの追跡していないファイル（`examples/tests/`、`memo/ai_development_timeline.md`）を入れるか消すか~~ → **2026-11-29に決めた**（ユーザーが決定）: `examples/tests/FXLS89xx_Arduino/`はほかのテスト用ライブラリと同じく`.gitignore`に入れた。`memo/ai_development_timeline.md`はリポジトリに入れず手元に置く（公開しない。`.git/info/exclude`で外した）
 - LinkServerとprobe-rsの新しい版が出ていないか（`CLAUDE.md`のPendingタスク9、probe-rs/probe-rs#4757）
 - ~~**1.0.0の時期**~~ → **12月初旬**（2026-11-28、ユーザーが決定。使う人がまだ多くないので、非推奨にした`RED`系・`SPI_*`・`ARD_*`を外すまでの猶予が短くても問題ないと判断）。~~0.14.0を別に出すか（実機の確認と3つのOSのステージングが2回になる）、0.14.0の中身を1.0.0にまとめるか~~ → **0.14.0を別に出す**（2026-11-29、ユーザーが決定）。非推奨の警告を出す最後の版になる
