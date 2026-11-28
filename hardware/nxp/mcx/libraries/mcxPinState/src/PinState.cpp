@@ -29,7 +29,7 @@ namespace {
 // 0.4.0 onward (mcx_arduino_core_version.h) -- on an older core this
 // whole check is silently skipped, not an error, since there's nothing
 // to compare against.
-#define MCXPINSTATE_VERIFIED_AGAINST	MCX_ARDUINO_CORE_VERSION_VAL( 0, 13, 0 )
+#define MCXPINSTATE_VERIFIED_AGAINST	MCX_ARDUINO_CORE_VERSION_VAL( 0, 14, 0 )
 
 #if defined( MCX_ARDUINO_CORE_VERSION ) && ( MCX_ARDUINO_CORE_VERSION > MCXPINSTATE_VERIFIED_AGAINST )
 #warning "mcxPinState's ALIAS_NAMES/KNOWN_INSTANCES (PinState.cpp) were last verified against an older mcx-arduino-core release than this build -- re-check them against the current arduino_io.h, then bump MCXPINSTATE_VERIFIED_AGAINST"
@@ -81,8 +81,37 @@ static_assert(
 
 constexpr uint8_t	ALIAS_COUNT	= sizeof( arduino_pin_by_number ) / sizeof( arduino_pin_by_number[ 0 ] );
 
+// The names the table shows for those that mcx-arduino-core 0.14.0
+// deprecated and 1.0.0 removes: the ones a sketch should use instead, so
+// that the table doesn't teach the old ones. SPI_* and ARD_* name the same
+// pins, so only SPI_* shows (as SS/MOSI/MISO/SCK), and ARD_* not at all.
+// ALIAS_NAMES itself keeps arduino_io.h's names, which the repository's
+// hygiene check compares it with.
+struct ShownAs
+{
+	const char	*name;
+	const char	*shown;		// nullptr: not shown
+};
+
+constexpr ShownAs	SHOWN_AS[]	=
+{
+	{ "RED", "LEDR" }, { "GREEN", "LEDG" }, { "BLUE", "LEDB" },
+	{ "SPI_CS", "SS" }, { "SPI_MOSI", "MOSI" }, { "SPI_MISO", "MISO" }, { "SPI_SCLK", "SCK" },
+	{ "ARD_CS", nullptr }, { "ARD_MOSI", nullptr }, { "ARD_MISO", nullptr }, { "ARD_SCK", nullptr },
+};
+
+const char *shown_name( const char *name )
+{
+	for ( const ShownAs &s : SHOWN_AS )
+		if ( !strcmp( s.name, name ) )
+			return s.shown;
+
+	return name;
+}
+
 // Every ALIAS_NAMES entry that shares raw_pin's value, comma-joined, in
-// ALIAS_NAMES order (e.g. raw_pin == D10's pin -> "D10, SPI_CS, ARD_CS").
+// ALIAS_NAMES order, by the name shown_name() gives it (e.g. raw_pin ==
+// D10's pin -> "D10, SS").
 // Linear scan is fine here: this only runs inside print(), a few dozen
 // entries, never in a hot path.
 void names_for( uint8_t raw_pin, char *buf, uint8_t buf_size )
@@ -94,10 +123,12 @@ void names_for( uint8_t raw_pin, char *buf, uint8_t buf_size )
 
 	for ( uint8_t i = 0; i < ALIAS_COUNT && pos < buf_size; i++ )
 	{
-		if ( arduino_pin_by_number[ i ] != raw_pin )
+		const char	*name	= shown_name( ALIAS_NAMES[ i ] );
+
+		if ( arduino_pin_by_number[ i ] != raw_pin || !name )
 			continue;
 
-		int	n	= snprintf( buf + pos, buf_size - pos, "%s%s", first ? "" : ", ", ALIAS_NAMES[ i ] );
+		int	n	= snprintf( buf + pos, buf_size - pos, "%s%s", first ? "" : ", ", name );
 
 		if ( n < 0 )
 			break;

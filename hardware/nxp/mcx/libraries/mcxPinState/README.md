@@ -5,7 +5,7 @@ Prints two tables.
 
 The first has one row per named pin (every pin with at least one
 Arduino-level alias -- D0, A2, MB_SDA, etc; pins sharing one physical pin,
-like D10/SPI_CS/ARD_CS, are grouped into a single row), showing which
+like D10/SS, are grouped into a single row), showing which
 r01lib peripheral/GPIO instance currently holds it, its live PORT MUX
 (ALT) register value, input-buffer-enable/open-drain/pull-resistor state,
 and a Status column flagging two kinds of problem: more than one live
@@ -56,7 +56,7 @@ void setup() {
   // Name(s)                    Pin      MUX  IBE  ODE  Pull  Owner        Status
   // --------------------------------------------------------------------------------
   // D2                         P0_29    0    ON   -    -     -            -
-  // D10, SPI_CS, ARD_CS        P0_27    0    ON   -    -     -            -
+  // D10, SS                    P0_27    0    ON   -    -     -            -
   // D18                        P4_0     4    ON   -    -     GPIO         OK
   // D19                        P4_1     4    ON   -    -     GPIO         OK
   // ...
@@ -83,8 +83,10 @@ the conflict flag.
 Pin names combine a physical name ("P1_17" style, synthesized from data
 mcx-arduino-core's own io.cpp already keeps for itself -- no string table
 added there) with any Arduino-level aliases that share it (e.g. "D18",
-"MB_SDA", or "D10, SPI_CS, ARD_CS" when several names point at the same
-physical pin). The alias table lives entirely in this library, not
+"MB_SDA", or "D10, SS" when several names point at the same physical
+pin). From mcx-arduino-core 0.14.0 the RGB LED shows as LEDR/LEDG/LEDB
+and the Arduino header's SPI pins as SS/MOSI/MISO/SCK, not by the names
+that release deprecated (RED/GREEN/BLUE, SPI_\*, ARD_\*). The alias table lives entirely in this library, not
 mcx-arduino-core: its *values* come straight from mcx-arduino-core's own
 `arduino_pin_by_number[]` (via `<Arduino.h>`), so they can't drift, and a
 `static_assert` in `PinState.cpp` catches a length mismatch (an alias

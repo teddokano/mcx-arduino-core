@@ -54,8 +54,8 @@ public:
 	/** Print a table with one row per *named* pin (every raw pin that
 	 *  appears in mcx-arduino-core's arduino_pin_by_number[], i.e. has at
 	 *  least one Arduino-level alias) -- not just pins currently claimed
-	 *  by a live object. Pins sharing one physical pin (e.g. D10/SPI_CS/
-	 *  ARD_CS) are grouped into a single row, their names comma-joined.
+	 *  by a live object. Pins sharing one physical pin (e.g. D10/SS) are
+	 *  grouped into a single row, their names comma-joined.
 	 *
 	 *  Columns: Name(s), physical Pin name, live MUX/IBE/ODE/Pull register
 	 *  state (all "-" if nothing currently owns the pin), Owner(s)
