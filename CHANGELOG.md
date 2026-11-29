@@ -5,7 +5,16 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.14.0] - 2026-11-29
+
+### Highlights
+- The release before 1.0.0: **`RED`, `GREEN`, `BLUE`, `SPI_*` and `ARD_*` are deprecated and go in 1.0.0**. Use
+  `LEDR`, `LEDG` and `LEDB` (new) for the RGB LED, and `SS`, `MOSI`, `MISO` and `SCK` for the Arduino header's SPI pins
+- `millis()`, `micros()` and `delay()` count SysTick on every board, so a debugger no longer stops or jumps them; and
+  a sketch on FRDM-MCXA153 or FRDM-MCXA156 no longer runs instructions it should skip just after a probe-rs upload
+- FRDM-MCXN236 uploads with the bundled probe-rs by default: only FRDM-MCXC444 needs LinkServer to upload
+- `String` gets `lastIndexOf()` with a starting place and `begin()`/`end()`; the tutorial and README are easier to
+  follow, and the tutorial takes boards other than FRDM-MCXA153 through the same steps
 
 ### Added
 - **`LEDR`, `LEDG` and `LEDB`** for the on-board RGB LED, the names Arduino's own boards with one use (Nano 33 BLE,
@@ -42,6 +51,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   and the core's internals to API_COMPATIBILITY.md. Troubleshooting moved to the end (chapter 3), and the UNO-style
   helpers are one section (2.13); serial output and input have one each (2.2, 2.3). It no longer says `while (!Serial);` waits for the Serial Monitor, which on this
   core it doesn't: a line printed in `setup()` is seen again with the RESET button
+- **mcxPinState's tables show the names to use**: `LEDR`, `LEDG`, `LEDB` and `SS`, `MOSI`, `MISO`, `SCK` where they
+  showed the deprecated ones (`D10`'s row on FRDM-MCXA153 reads `D10, SS`)
 - **Adafruit NeoPixel**: code for this core is offered to Adafruit
   ([adafruit/Adafruit_NeoPixel#476](https://github.com/adafruit/Adafruit_NeoPixel/pull/476)), as the released library
   builds here but sends nothing. API_COMPATIBILITY's third-party table says how to install it until it is merged, and

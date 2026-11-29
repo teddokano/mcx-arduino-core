@@ -23,7 +23,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">mcx-arduino-core<span id="projectnumber">&#160;0.13.0</span>
+   <div id="projectname">mcx-arduino-core<span id="projectnumber">&#160;0.14.0</span>
    </div>
    <div id="projectbrief">Arduino board support package for NXP FRDM MCX Series boards</div>
   </td>
@@ -100,6 +100,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="header">
   <div class="summary">
 <a href="#nested-classes">Classes</a> &#124;
+<a href="#define-members">Macros</a> &#124;
 <a href="#enum-members">Enumerations</a> &#124;
 <a href="#var-members">Variables</a>  </div>
   <div class="headertitle"><div class="title">arduino_spi.h File Reference</div></div>
@@ -118,6 +119,10 @@ Classes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
+<tr class="memitem:aaba019a5af6469b3ba1ec2a21a0fb2a6" id="r_aaba019a5af6469b3ba1ec2a21a0fb2a6"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aaba019a5af6469b3ba1ec2a21a0fb2a6">MCX_SPI_DEFAULT_CS</a>&#160;&#160;&#160;<a class="el" href="io_8h.html#a8b19a9b51ecc27bc3f48ad3ccaeab335">ARD_CS</a></td></tr>
+<tr class="memitem:a8d9be142167e9e9f3d42eb726b68d874" id="r_a8d9be142167e9e9f3d42eb726b68d874"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a8d9be142167e9e9f3d42eb726b68d874">MCX_SPI_DEFAULT_MOSI</a>&#160;&#160;&#160;<a class="el" href="io_8h.html#a75e7a87f2afb2a71f29421f047879f16">ARD_MOSI</a></td></tr>
+<tr class="memitem:a508b79abb92192a4861efee44d8f6247" id="r_a508b79abb92192a4861efee44d8f6247"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a508b79abb92192a4861efee44d8f6247">MCX_SPI_DEFAULT_MISO</a>&#160;&#160;&#160;<a class="el" href="io_8h.html#a16a9b086d9046d5e1b71c0df4d4892b7">ARD_MISO</a></td></tr>
+<tr class="memitem:a2089acd91ca28f8eccbc922b5ddaa1bd" id="r_a2089acd91ca28f8eccbc922b5ddaa1bd"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a2089acd91ca28f8eccbc922b5ddaa1bd">MCX_SPI_DEFAULT_SCK</a>&#160;&#160;&#160;<a class="el" href="io_8h.html#aca79dc1464304e3028ccad88e76e0443">ARD_SCK</a></td></tr>
 <tr id="define-members-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Legacy setClockDivider() constants &ndash; divide r01lib SPI::clock_freq() by N</div></td></tr>
 <tr class="memitem:aa5277a58d46a44a61456b5c32b70d596" id="r_aa5277a58d46a44a61456b5c32b70d596"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aa5277a58d46a44a61456b5c32b70d596">SPI_CLOCK_DIV4</a>&#160;&#160;&#160;0x00</td></tr>
 <tr class="memitem:a84c3e36d173ca9b2bf4314da5fb688a9" id="r_a84c3e36d173ca9b2bf4314da5fb688a9"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a84c3e36d173ca9b2bf4314da5fb688a9">SPI_CLOCK_DIV16</a>&#160;&#160;&#160;0x01</td></tr>
@@ -140,11 +145,75 @@ Enumerations</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:a34f6b1382e139778659e7be8367aef0b" id="r_a34f6b1382e139778659e7be8367aef0b"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#a34f6b1382e139778659e7be8367aef0b">SS</a> = <a class="el" href="io_8h.html#a8b19a9b51ecc27bc3f48ad3ccaeab335">ARD_CS</a></td></tr>
+<tr class="memitem:a34f6b1382e139778659e7be8367aef0b" id="r_a34f6b1382e139778659e7be8367aef0b"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#a34f6b1382e139778659e7be8367aef0b">SS</a> = <a class="el" href="#aaba019a5af6469b3ba1ec2a21a0fb2a6">MCX_SPI_DEFAULT_CS</a></td></tr>
 <tr class="memitem:a56953eb3affc2a9f56e1680bbc537bf7" id="r_a56953eb3affc2a9f56e1680bbc537bf7"><td class="memItemLeft"><a class="el" href="class_s_p_i_class.html">SPIClass</a>&#160;</td><td class="memItemRight"><a class="el" href="#a56953eb3affc2a9f56e1680bbc537bf7">SPI</a></td></tr>
 <tr class="memitem:ad377f27ce014280acba537e2a2246353" id="r_ad377f27ce014280acba537e2a2246353"><td class="memItemLeft"><a class="el" href="class_s_p_i_class.html">SPIClass</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad377f27ce014280acba537e2a2246353">SPI1</a></td></tr>
 </table>
 <a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a id="aaba019a5af6469b3ba1ec2a21a0fb2a6" name="aaba019a5af6469b3ba1ec2a21a0fb2a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaba019a5af6469b3ba1ec2a21a0fb2a6">&#9670;&#160;</a></span>MCX_SPI_DEFAULT_CS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MCX_SPI_DEFAULT_CS&#160;&#160;&#160;<a class="el" href="io_8h.html#a8b19a9b51ecc27bc3f48ad3ccaeab335">ARD_CS</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="arduino__spi_8h_source.html#l00057">57</a> of file <a class="el" href="arduino__spi_8h_source.html">arduino_spi.h</a>.</p>
+
+</div>
+</div>
+<a id="a508b79abb92192a4861efee44d8f6247" name="a508b79abb92192a4861efee44d8f6247"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a508b79abb92192a4861efee44d8f6247">&#9670;&#160;</a></span>MCX_SPI_DEFAULT_MISO</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MCX_SPI_DEFAULT_MISO&#160;&#160;&#160;<a class="el" href="io_8h.html#a16a9b086d9046d5e1b71c0df4d4892b7">ARD_MISO</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="arduino__spi_8h_source.html#l00059">59</a> of file <a class="el" href="arduino__spi_8h_source.html">arduino_spi.h</a>.</p>
+
+</div>
+</div>
+<a id="a8d9be142167e9e9f3d42eb726b68d874" name="a8d9be142167e9e9f3d42eb726b68d874"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d9be142167e9e9f3d42eb726b68d874">&#9670;&#160;</a></span>MCX_SPI_DEFAULT_MOSI</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MCX_SPI_DEFAULT_MOSI&#160;&#160;&#160;<a class="el" href="io_8h.html#a75e7a87f2afb2a71f29421f047879f16">ARD_MOSI</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="arduino__spi_8h_source.html#l00058">58</a> of file <a class="el" href="arduino__spi_8h_source.html">arduino_spi.h</a>.</p>
+
+</div>
+</div>
+<a id="a2089acd91ca28f8eccbc922b5ddaa1bd" name="a2089acd91ca28f8eccbc922b5ddaa1bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2089acd91ca28f8eccbc922b5ddaa1bd">&#9670;&#160;</a></span>MCX_SPI_DEFAULT_SCK</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MCX_SPI_DEFAULT_SCK&#160;&#160;&#160;<a class="el" href="io_8h.html#aca79dc1464304e3028ccad88e76e0443">ARD_SCK</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="arduino__spi_8h_source.html#l00060">60</a> of file <a class="el" href="arduino__spi_8h_source.html">arduino_spi.h</a>.</p>
+
+</div>
+</div>
 <a id="ae7bbb331aa1b0f066aeaf652b3a1fdec" name="ae7bbb331aa1b0f066aeaf652b3a1fdec"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae7bbb331aa1b0f066aeaf652b3a1fdec">&#9670;&#160;</a></span>SPI_CLOCK_DIV128</h2>
 
@@ -365,7 +434,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">int SS = <a class="el" href="io_8h.html#a8b19a9b51ecc27bc3f48ad3ccaeab335">ARD_CS</a></td>
+          <td class="memname">int SS = <a class="el" href="#aaba019a5af6469b3ba1ec2a21a0fb2a6">MCX_SPI_DEFAULT_CS</a></td>
         </tr>
       </table>
   </td>
@@ -376,7 +445,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p>Default <a class="el" href="class_s_p_i.html">SPI</a> chip-select pin (this board's Arduino-header CS). </p>
 
-<p class="definition">Definition at line <a class="el" href="arduino__spi_8h_source.html#l00047">47</a> of file <a class="el" href="arduino__spi_8h_source.html">arduino_spi.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__spi_8h_source.html#l00064">64</a> of file <a class="el" href="arduino__spi_8h_source.html">arduino_spi.h</a>.</p>
 
 </div>
 </div>

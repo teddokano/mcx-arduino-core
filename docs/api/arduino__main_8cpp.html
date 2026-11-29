@@ -23,7 +23,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">mcx-arduino-core<span id="projectnumber">&#160;0.13.0</span>
+   <div id="projectname">mcx-arduino-core<span id="projectnumber">&#160;0.14.0</span>
    </div>
    <div id="projectbrief">Arduino board support package for NXP FRDM MCX Series boards</div>
   </td>
@@ -117,8 +117,8 @@ Functions</h2></td></tr>
 <tr class="memitem:a77868085315562e92c19e63a62a4097a" id="r_a77868085315562e92c19e63a62a4097a"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a77868085315562e92c19e63a62a4097a">main</a> () <a class="el" href="mcu_8cpp.html#a2e8f27ca5475299bb25d3263939c69c8">__attribute__</a>((weak))</td></tr>
 <tr class="memitem:ac2a511e584ca61037c6553cdd51d9bbe" id="r_ac2a511e584ca61037c6553cdd51d9bbe"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac2a511e584ca61037c6553cdd51d9bbe">serialEvent</a> (void) <a class="el" href="mcu_8cpp.html#a2e8f27ca5475299bb25d3263939c69c8">__attribute__</a>((weak))</td></tr>
 <tr class="memitem:aa93790bb0cc6c6fca64ef2fb736b6b3a" id="r_aa93790bb0cc6c6fca64ef2fb736b6b3a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa93790bb0cc6c6fca64ef2fb736b6b3a">serialEvent1</a> (void) <a class="el" href="mcu_8cpp.html#a2e8f27ca5475299bb25d3263939c69c8">__attribute__</a>((weak))</td></tr>
-<tr class="memitem:a6bc5f943544a887f8b23cadfb26a5e30" id="r_a6bc5f943544a887f8b23cadfb26a5e30"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6bc5f943544a887f8b23cadfb26a5e30">delay</a> (unsigned long ms)</td></tr>
 <tr class="memitem:a62e0a53bc261f9de8700cc5a92307e85" id="r_a62e0a53bc261f9de8700cc5a92307e85"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a62e0a53bc261f9de8700cc5a92307e85">delayMicroseconds</a> (unsigned int us)</td></tr>
+<tr class="memitem:a6bc5f943544a887f8b23cadfb26a5e30" id="r_a6bc5f943544a887f8b23cadfb26a5e30"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6bc5f943544a887f8b23cadfb26a5e30">delay</a> (unsigned long ms)</td></tr>
 <tr class="memitem:ab5e09814056d617c521549e542639b7e" id="r_ab5e09814056d617c521549e542639b7e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab5e09814056d617c521549e542639b7e">SysTick_Handler</a> (void)</td></tr>
 <tr class="memitem:a1871228c14c912ca1479cf826ddcb07f" id="r_a1871228c14c912ca1479cf826ddcb07f"><td class="memItemLeft">unsigned long&#160;</td><td class="memItemRight"><a class="el" href="#a1871228c14c912ca1479cf826ddcb07f">millis</a> (void)</td></tr>
 <tr class="memitem:a705e7f8e2a34e0e2447e933ebf56b4d4" id="r_a705e7f8e2a34e0e2447e933ebf56b4d4"><td class="memItemLeft">unsigned long&#160;</td><td class="memItemRight"><a class="el" href="#a705e7f8e2a34e0e2447e933ebf56b4d4">micros</a> (void)</td></tr>
@@ -150,7 +150,7 @@ Variables</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="arduino__main_8cpp_source.html#l00065">65</a> of file <a class="el" href="arduino__main_8cpp_source.html">arduino_main.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__main_8cpp_source.html#l00132">132</a> of file <a class="el" href="arduino__main_8cpp_source.html">arduino_main.cpp</a>.</p>
 
 </div>
 </div>
@@ -175,7 +175,7 @@ Variables</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="arduino__main_8cpp_source.html#l00070">70</a> of file <a class="el" href="arduino__main_8cpp_source.html">arduino_main.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__main_8cpp_source.html#l00106">106</a> of file <a class="el" href="arduino__main_8cpp_source.html">arduino_main.cpp</a>.</p>
 
 </div>
 </div>
@@ -212,9 +212,9 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<dl class="section return"><dt>Returns</dt><dd>microseconds since boot (DWT cycle-count based) </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>microseconds since boot (counted with SysTick) </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="arduino__main_8cpp_source.html#l00227">227</a> of file <a class="el" href="arduino__main_8cpp_source.html">arduino_main.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__main_8cpp_source.html#l00199">199</a> of file <a class="el" href="arduino__main_8cpp_source.html">arduino_main.cpp</a>.</p>
 
 </div>
 </div>
@@ -234,7 +234,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>milliseconds since boot (SysTick-driven, wraps after ~49 days like classic Arduino) </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="arduino__main_8cpp_source.html#l00219">219</a> of file <a class="el" href="arduino__main_8cpp_source.html">arduino_main.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__main_8cpp_source.html#l00191">191</a> of file <a class="el" href="arduino__main_8cpp_source.html">arduino_main.cpp</a>.</p>
 
 </div>
 </div>
@@ -287,7 +287,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="arduino__main_8cpp_source.html#l00176">176</a> of file <a class="el" href="arduino__main_8cpp_source.html">arduino_main.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__main_8cpp_source.html#l00156">156</a> of file <a class="el" href="arduino__main_8cpp_source.html">arduino_main.cpp</a>.</p>
 
 </div>
 </div>
@@ -306,7 +306,7 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Called from <a class="el" href="#ab5e09814056d617c521549e542639b7e">SysTick_Handler()</a> (the lowest interrupt priority) with the milliseconds this tick counted: 1, or more after interrupts were off for over 1 ms (never 0). nullptr when nothing is hooked (<a class="el" href="namespace_ms_timer2.html">MsTimer2</a>). </p>
+<p>Called from <a class="el" href="#ab5e09814056d617c521549e542639b7e">SysTick_Handler()</a> (the lowest interrupt priority) with the milliseconds this tick counted: always 1 from 0.14.0 (before, on the Cortex-M33 boards, more after interrupts were off for over 1 ms). Kept as an argument for the libraries that add it up. nullptr when nothing is hooked (<a class="el" href="namespace_ms_timer2.html">MsTimer2</a>). </p>
 
 <p class="definition">Definition at line <a class="el" href="arduino__main_8cpp_source.html#l00016">16</a> of file <a class="el" href="arduino__main_8cpp_source.html">arduino_main.cpp</a>.</p>
 

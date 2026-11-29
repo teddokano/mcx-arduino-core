@@ -23,7 +23,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">mcx-arduino-core<span id="projectnumber">&#160;0.13.0</span>
+   <div id="projectname">mcx-arduino-core<span id="projectnumber">&#160;0.14.0</span>
    </div>
    <div id="projectbrief">Arduino board support package for NXP FRDM MCX Series boards</div>
   </td>
@@ -105,6 +105,8 @@ document.addEventListener('DOMContentLoaded', codefold.init);
   <tr class="even"><td class="entry"><a class="el" href="class_string.html#ac55ecdbb1ec44be12d58f003e480d61a">_from_double</a>(double value, unsigned char decimalPlaces)</td><td class="entry"><a class="el" href="class_string.html">String</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="class_string.html#ae8d443eb2dc815a8673fea2efe3aceaa">_init</a>(void)</td><td class="entry"><a class="el" href="class_string.html">String</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="class_string.html#aa04332ad80c5d745d38c86ed000cec71">_len</a></td><td class="entry"><a class="el" href="class_string.html">String</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_string.html#a34ed85976ab389c74139507c98492d1d">begin</a>(void)</td><td class="entry"><a class="el" href="class_string.html">String</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_string.html#aafb2d32d1e9797fb5b44724f37608dda">begin</a>(void) const</td><td class="entry"><a class="el" href="class_string.html">String</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="class_string.html#a0a9ef010e1120d88d2048a2940eebad1">c_str</a>(void) const</td><td class="entry"><a class="el" href="class_string.html">String</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="class_string.html#aee512943b0a68596e1f946fcfda757af">charAt</a>(unsigned int index) const</td><td class="entry"><a class="el" href="class_string.html">String</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="class_string.html#ab95c64acc3d5105efdc9709a4cc31e76">compareTo</a>(const String &amp;s) const</td><td class="entry"><a class="el" href="class_string.html">String</a></td><td class="entry"></td></tr>
@@ -120,6 +122,8 @@ document.addEventListener('DOMContentLoaded', codefold.init);
   <tr class="odd"><td class="entry"><a class="el" href="class_string.html#a989403e7b1ffe195972a7c15e4330530">concat</a>(unsigned long long num)</td><td class="entry"><a class="el" href="class_string.html">String</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="class_string.html#a7e70c7b1c38ea1429df5113579954d32">concat</a>(float num)</td><td class="entry"><a class="el" href="class_string.html">String</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="class_string.html#a3114a3f90e044f121410eb8dee8900ba">concat</a>(double num)</td><td class="entry"><a class="el" href="class_string.html">String</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_string.html#a75d9445f04b6fbbcb3a8f2a6c7632136">end</a>(void)</td><td class="entry"><a class="el" href="class_string.html">String</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_string.html#a1ec6dd129d77ff60245241366e2251ff">end</a>(void) const</td><td class="entry"><a class="el" href="class_string.html">String</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="class_string.html#a03fa01871197c778ae0db59832f299f9">endsWith</a>(const String &amp;s) const</td><td class="entry"><a class="el" href="class_string.html">String</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="class_string.html#a2326ff92957d6fde3765eb8c9e975f54">equals</a>(const String &amp;s) const</td><td class="entry"><a class="el" href="class_string.html">String</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="class_string.html#abd9e9fb535542de37ab46c8645e812d6">equals</a>(const char *cstr) const</td><td class="entry"><a class="el" href="class_string.html">String</a></td><td class="entry"></td></tr>
@@ -129,7 +133,9 @@ document.addEventListener('DOMContentLoaded', codefold.init);
   <tr class="even"><td class="entry"><a class="el" href="class_string.html#aa66583037fa980755e8a2cbe6708e26c">indexOf</a>(const String &amp;s, unsigned int fromIndex=0) const</td><td class="entry"><a class="el" href="class_string.html">String</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="class_string.html#ae4658e278f41e292dff17c48b7131db0">isEmpty</a>(void) const</td><td class="entry"><a class="el" href="class_string.html">String</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="class_string.html#a63a465c7d1e67129b04cf4693b756e5b">lastIndexOf</a>(char ch) const</td><td class="entry"><a class="el" href="class_string.html">String</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_string.html#ab2fe4662ee730c3718bc4f9b1648c583">lastIndexOf</a>(const String &amp;s) const</td><td class="entry"><a class="el" href="class_string.html">String</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_string.html#af9b32bb5cf68844c04792b4368f69883">lastIndexOf</a>(char ch, unsigned int fromIndex) const</td><td class="entry"><a class="el" href="class_string.html">String</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_string.html#ab2fe4662ee730c3718bc4f9b1648c583">lastIndexOf</a>(const String &amp;s) const</td><td class="entry"><a class="el" href="class_string.html">String</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_string.html#af03299025e14e6c5d0d2eac468910c96">lastIndexOf</a>(const String &amp;s, unsigned int fromIndex) const</td><td class="entry"><a class="el" href="class_string.html">String</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="class_string.html#a21691d4bac5ec852977018fef6fb9c8a">length</a>(void) const</td><td class="entry"><a class="el" href="class_string.html">String</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="class_string.html#ad3575334e380ed524d72bf52baf1b24d">operator!=</a>(const String &amp;rhs) const</td><td class="entry"><a class="el" href="class_string.html">String</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="class_string.html#a42523a56775d559bb29afbd1b8bc0660">operator!=</a>(const char *cstr) const</td><td class="entry"><a class="el" href="class_string.html">String</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>

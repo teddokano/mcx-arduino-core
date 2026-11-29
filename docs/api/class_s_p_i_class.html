@@ -23,7 +23,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">mcx-arduino-core<span id="projectnumber">&#160;0.13.0</span>
+   <div id="projectname">mcx-arduino-core<span id="projectnumber">&#160;0.14.0</span>
    </div>
    <div id="projectbrief">Arduino board support package for NXP FRDM MCX Series boards</div>
   </td>
@@ -107,7 +107,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:acbb3f0d9029e0055b537e52f73916998" id="r_acbb3f0d9029e0055b537e52f73916998"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#acbb3f0d9029e0055b537e52f73916998">SPIClass</a> (int mosi=<a class="el" href="io_8h.html#a75e7a87f2afb2a71f29421f047879f16">ARD_MOSI</a>, int miso=<a class="el" href="io_8h.html#a16a9b086d9046d5e1b71c0df4d4892b7">ARD_MISO</a>, int sclk=<a class="el" href="io_8h.html#aca79dc1464304e3028ccad88e76e0443">ARD_SCK</a>, int cs=<a class="el" href="io_8h.html#a8b19a9b51ecc27bc3f48ad3ccaeab335">ARD_CS</a>)</td></tr>
+<tr class="memitem:a75a9143e6e08e9611b6d990b9e37d30a" id="r_a75a9143e6e08e9611b6d990b9e37d30a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a75a9143e6e08e9611b6d990b9e37d30a">SPIClass</a> (int mosi=<a class="el" href="arduino__spi_8h.html#a8d9be142167e9e9f3d42eb726b68d874">MCX_SPI_DEFAULT_MOSI</a>, int miso=<a class="el" href="arduino__spi_8h.html#a508b79abb92192a4861efee44d8f6247">MCX_SPI_DEFAULT_MISO</a>, int sclk=<a class="el" href="arduino__spi_8h.html#a2089acd91ca28f8eccbc922b5ddaa1bd">MCX_SPI_DEFAULT_SCK</a>, int cs=<a class="el" href="arduino__spi_8h.html#aaba019a5af6469b3ba1ec2a21a0fb2a6">MCX_SPI_DEFAULT_CS</a>)</td></tr>
 <tr class="memitem:a95193d135059e061214bb5348cda14fa" id="r_a95193d135059e061214bb5348cda14fa"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a95193d135059e061214bb5348cda14fa">begin</a> (void)</td></tr>
 <tr class="memitem:a4e6b1133b5a5e817013c688c275aeaa4" id="r_a4e6b1133b5a5e817013c688c275aeaa4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4e6b1133b5a5e817013c688c275aeaa4">end</a> (void)</td></tr>
 <tr class="memitem:ae57b61b624decf76a9845c66fe120149" id="r_ae57b61b624decf76a9845c66fe120149"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae57b61b624decf76a9845c66fe120149">beginTransaction</a> (<a class="el" href="class_s_p_i_settings.html">SPISettings</a> settings)</td></tr>
@@ -139,10 +139,10 @@ Private Attributes</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Arduino-compatible <a class="el" href="class_s_p_i.html">SPI</a> class, wrapping an r01lib <a class="el" href="class_s_p_i.html">SPI</a> instance. </p>
 
-<p class="definition">Definition at line <a class="el" href="arduino__spi_8h_source.html#l00075">75</a> of file <a class="el" href="arduino__spi_8h_source.html">arduino_spi.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__spi_8h_source.html#l00092">92</a> of file <a class="el" href="arduino__spi_8h_source.html">arduino_spi.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="acbb3f0d9029e0055b537e52f73916998" name="acbb3f0d9029e0055b537e52f73916998"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acbb3f0d9029e0055b537e52f73916998">&#9670;&#160;</a></span>SPIClass()</h2>
+<a id="a75a9143e6e08e9611b6d990b9e37d30a" name="a75a9143e6e08e9611b6d990b9e37d30a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a75a9143e6e08e9611b6d990b9e37d30a">&#9670;&#160;</a></span>SPIClass()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -150,22 +150,22 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="memname">SPIClass::SPIClass </td>
           <td>(</td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>mosi</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="io_8h.html#a75e7a87f2afb2a71f29421f047879f16">ARD_MOSI</a></span>, </td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>mosi</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="arduino__spi_8h.html#a8d9be142167e9e9f3d42eb726b68d874">MCX_SPI_DEFAULT_MOSI</a></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>miso</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="io_8h.html#a16a9b086d9046d5e1b71c0df4d4892b7">ARD_MISO</a></span>, </td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>miso</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="arduino__spi_8h.html#a508b79abb92192a4861efee44d8f6247">MCX_SPI_DEFAULT_MISO</a></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>sclk</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="io_8h.html#aca79dc1464304e3028ccad88e76e0443">ARD_SCK</a></span>, </td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>sclk</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="arduino__spi_8h.html#a2089acd91ca28f8eccbc922b5ddaa1bd">MCX_SPI_DEFAULT_SCK</a></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>cs</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="io_8h.html#a8b19a9b51ecc27bc3f48ad3ccaeab335">ARD_CS</a></span>&#160;)</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>cs</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="arduino__spi_8h.html#aaba019a5af6469b3ba1ec2a21a0fb2a6">MCX_SPI_DEFAULT_CS</a></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -292,7 +292,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="arduino__spi_8h_source.html#l00132">132</a> of file <a class="el" href="arduino__spi_8h_source.html">arduino_spi.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__spi_8h_source.html#l00149">149</a> of file <a class="el" href="arduino__spi_8h_source.html">arduino_spi.h</a>.</p>
 
 </div>
 </div>
@@ -507,7 +507,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="arduino__spi_8h_source.html#l00131">131</a> of file <a class="el" href="arduino__spi_8h_source.html">arduino_spi.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__spi_8h_source.html#l00148">148</a> of file <a class="el" href="arduino__spi_8h_source.html">arduino_spi.h</a>.</p>
 
 </div>
 </div>
@@ -532,7 +532,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="arduino__spi_8h_source.html#l00157">157</a> of file <a class="el" href="arduino__spi_8h_source.html">arduino_spi.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__spi_8h_source.html#l00174">174</a> of file <a class="el" href="arduino__spi_8h_source.html">arduino_spi.h</a>.</p>
 
 </div>
 </div>
@@ -556,7 +556,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="arduino__spi_8h_source.html#l00160">160</a> of file <a class="el" href="arduino__spi_8h_source.html">arduino_spi.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__spi_8h_source.html#l00177">177</a> of file <a class="el" href="arduino__spi_8h_source.html">arduino_spi.h</a>.</p>
 
 </div>
 </div>
@@ -580,7 +580,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="arduino__spi_8h_source.html#l00161">161</a> of file <a class="el" href="arduino__spi_8h_source.html">arduino_spi.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__spi_8h_source.html#l00178">178</a> of file <a class="el" href="arduino__spi_8h_source.html">arduino_spi.h</a>.</p>
 
 </div>
 </div>
@@ -604,7 +604,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="arduino__spi_8h_source.html#l00162">162</a> of file <a class="el" href="arduino__spi_8h_source.html">arduino_spi.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__spi_8h_source.html#l00179">179</a> of file <a class="el" href="arduino__spi_8h_source.html">arduino_spi.h</a>.</p>
 
 </div>
 </div>
@@ -628,7 +628,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="arduino__spi_8h_source.html#l00155">155</a> of file <a class="el" href="arduino__spi_8h_source.html">arduino_spi.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__spi_8h_source.html#l00172">172</a> of file <a class="el" href="arduino__spi_8h_source.html">arduino_spi.h</a>.</p>
 
 </div>
 </div>
@@ -652,7 +652,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="arduino__spi_8h_source.html#l00154">154</a> of file <a class="el" href="arduino__spi_8h_source.html">arduino_spi.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__spi_8h_source.html#l00171">171</a> of file <a class="el" href="arduino__spi_8h_source.html">arduino_spi.h</a>.</p>
 
 </div>
 </div>
@@ -676,7 +676,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="arduino__spi_8h_source.html#l00156">156</a> of file <a class="el" href="arduino__spi_8h_source.html">arduino_spi.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__spi_8h_source.html#l00173">173</a> of file <a class="el" href="arduino__spi_8h_source.html">arduino_spi.h</a>.</p>
 
 </div>
 </div>
@@ -700,7 +700,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="arduino__spi_8h_source.html#l00158">158</a> of file <a class="el" href="arduino__spi_8h_source.html">arduino_spi.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__spi_8h_source.html#l00175">175</a> of file <a class="el" href="arduino__spi_8h_source.html">arduino_spi.h</a>.</p>
 
 </div>
 </div>

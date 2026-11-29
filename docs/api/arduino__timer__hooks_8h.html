@@ -23,7 +23,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">mcx-arduino-core<span id="projectnumber">&#160;0.13.0</span>
+   <div id="projectname">mcx-arduino-core<span id="projectnumber">&#160;0.14.0</span>
    </div>
    <div id="projectbrief">Arduino board support package for NXP FRDM MCX Series boards</div>
   </td>
@@ -135,7 +135,7 @@ Variables</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Called from <a class="el" href="arduino__main_8cpp.html#ab5e09814056d617c521549e542639b7e">SysTick_Handler()</a> (the lowest interrupt priority) with the milliseconds this tick counted: 1, or more after interrupts were off for over 1 ms (never 0). nullptr when nothing is hooked (<a class="el" href="namespace_ms_timer2.html">MsTimer2</a>). </p>
+<p>Called from <a class="el" href="arduino__main_8cpp.html#ab5e09814056d617c521549e542639b7e">SysTick_Handler()</a> (the lowest interrupt priority) with the milliseconds this tick counted: always 1 from 0.14.0 (before, on the Cortex-M33 boards, more after interrupts were off for over 1 ms). Kept as an argument for the libraries that add it up. nullptr when nothing is hooked (<a class="el" href="namespace_ms_timer2.html">MsTimer2</a>). </p>
 
 <p class="definition">Definition at line <a class="el" href="arduino__main_8cpp_source.html#l00016">16</a> of file <a class="el" href="arduino__main_8cpp_source.html">arduino_main.cpp</a>.</p>
 

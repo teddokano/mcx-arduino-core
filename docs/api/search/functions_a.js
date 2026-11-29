@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['lastindexof_0',['lastIndexOf',['../class_string.html#a63a465c7d1e67129b04cf4693b756e5b',1,'String::lastIndexOf(char ch) const'],['../class_string.html#ab2fe4662ee730c3718bc4f9b1648c583',1,'String::lastIndexOf(const String &amp;s) const']]],
+  ['lastindexof_0',['lastIndexOf',['../class_string.html#a63a465c7d1e67129b04cf4693b756e5b',1,'String::lastIndexOf(char ch) const'],['../class_string.html#af9b32bb5cf68844c04792b4368f69883',1,'String::lastIndexOf(char ch, unsigned int fromIndex) const'],['../class_string.html#ab2fe4662ee730c3718bc4f9b1648c583',1,'String::lastIndexOf(const String &amp;s) const'],['../class_string.html#af03299025e14e6c5d0d2eac468910c96',1,'String::lastIndexOf(const String &amp;s, unsigned int fromIndex) const']]],
   ['laststatus_1',['lastStatus',['../class_two_wire.html#ac1d3082a4e621256b8244770c0071109',1,'TwoWire']]],
   ['length_2',['length',['../class_string.html#a21691d4bac5ec852977018fef6fb9c8a',1,'String::length()'],['../class_e_e_p_r_o_m_class.html#a87eb37bbd0d65f558c8935ed6189e127',1,'EEPROMClass::length()']]],
   ['link_3',['link',['../classmcx_ticker.html#ada02ae056d27b6fd6ddb5a20bff8b34b',1,'mcxTicker']]],

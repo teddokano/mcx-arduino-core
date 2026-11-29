@@ -23,7 +23,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">mcx-arduino-core<span id="projectnumber">&#160;0.13.0</span>
+   <div id="projectname">mcx-arduino-core<span id="projectnumber">&#160;0.14.0</span>
    </div>
    <div id="projectbrief">Arduino board support package for NXP FRDM MCX Series boards</div>
   </td>
@@ -129,6 +129,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a21691d4bac5ec852977018fef6fb9c8a" id="r_a21691d4bac5ec852977018fef6fb9c8a"><td class="memItemLeft">unsigned int&#160;</td><td class="memItemRight"><a class="el" href="#a21691d4bac5ec852977018fef6fb9c8a">length</a> (void) const</td></tr>
 <tr class="memitem:ae4658e278f41e292dff17c48b7131db0" id="r_ae4658e278f41e292dff17c48b7131db0"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ae4658e278f41e292dff17c48b7131db0">isEmpty</a> (void) const</td></tr>
 <tr class="memitem:a0a9ef010e1120d88d2048a2940eebad1" id="r_a0a9ef010e1120d88d2048a2940eebad1"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#a0a9ef010e1120d88d2048a2940eebad1">c_str</a> (void) const</td></tr>
+<tr class="memitem:a34ed85976ab389c74139507c98492d1d" id="r_a34ed85976ab389c74139507c98492d1d"><td class="memItemLeft">char *&#160;</td><td class="memItemRight"><a class="el" href="#a34ed85976ab389c74139507c98492d1d">begin</a> (void)</td></tr>
+<tr class="memitem:a75d9445f04b6fbbcb3a8f2a6c7632136" id="r_a75d9445f04b6fbbcb3a8f2a6c7632136"><td class="memItemLeft">char *&#160;</td><td class="memItemRight"><a class="el" href="#a75d9445f04b6fbbcb3a8f2a6c7632136">end</a> (void)</td></tr>
+<tr class="memitem:aafb2d32d1e9797fb5b44724f37608dda" id="r_aafb2d32d1e9797fb5b44724f37608dda"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#aafb2d32d1e9797fb5b44724f37608dda">begin</a> (void) const</td></tr>
+<tr class="memitem:a1ec6dd129d77ff60245241366e2251ff" id="r_a1ec6dd129d77ff60245241366e2251ff"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#a1ec6dd129d77ff60245241366e2251ff">end</a> (void) const</td></tr>
 <tr class="memitem:a4669cc8cd5ff06359d294c19eba8b729" id="r_a4669cc8cd5ff06359d294c19eba8b729"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a4669cc8cd5ff06359d294c19eba8b729">reserve</a> (unsigned int size)</td></tr>
 <tr class="memitem:a2a0df0b149ddc0f73ad12fdeb5ef4430" id="r_a2a0df0b149ddc0f73ad12fdeb5ef4430"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2a0df0b149ddc0f73ad12fdeb5ef4430">getBytes</a> (unsigned char *buf, unsigned int bufsize) const</td></tr>
 <tr class="memitem:acbfc578f8d1098e1bb0e1ea888965b7d" id="r_acbfc578f8d1098e1bb0e1ea888965b7d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#acbfc578f8d1098e1bb0e1ea888965b7d">toCharArray</a> (char *buf, unsigned int bufsize) const</td></tr>
@@ -178,7 +182,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a6baae7cb75163973adfbd06e5d868a09" id="r_a6baae7cb75163973adfbd06e5d868a09"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a6baae7cb75163973adfbd06e5d868a09">indexOf</a> (char ch, unsigned int fromIndex=0) const</td></tr>
 <tr class="memitem:aa66583037fa980755e8a2cbe6708e26c" id="r_aa66583037fa980755e8a2cbe6708e26c"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#aa66583037fa980755e8a2cbe6708e26c">indexOf</a> (const <a class="el" href="class_string.html">String</a> &amp;s, unsigned int fromIndex=0) const</td></tr>
 <tr class="memitem:a63a465c7d1e67129b04cf4693b756e5b" id="r_a63a465c7d1e67129b04cf4693b756e5b"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a63a465c7d1e67129b04cf4693b756e5b">lastIndexOf</a> (char ch) const</td></tr>
+<tr class="memitem:af9b32bb5cf68844c04792b4368f69883" id="r_af9b32bb5cf68844c04792b4368f69883"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#af9b32bb5cf68844c04792b4368f69883">lastIndexOf</a> (char ch, unsigned int fromIndex) const</td></tr>
 <tr class="memitem:ab2fe4662ee730c3718bc4f9b1648c583" id="r_ab2fe4662ee730c3718bc4f9b1648c583"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ab2fe4662ee730c3718bc4f9b1648c583">lastIndexOf</a> (const <a class="el" href="class_string.html">String</a> &amp;s) const</td></tr>
+<tr class="memitem:af03299025e14e6c5d0d2eac468910c96" id="r_af03299025e14e6c5d0d2eac468910c96"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#af03299025e14e6c5d0d2eac468910c96">lastIndexOf</a> (const <a class="el" href="class_string.html">String</a> &amp;s, unsigned int fromIndex) const</td></tr>
 <tr class="memitem:a36b10b81c1556de6e5c63fd060347f30" id="r_a36b10b81c1556de6e5c63fd060347f30"><td class="memItemLeft"><a class="el" href="class_string.html">String</a>&#160;</td><td class="memItemRight"><a class="el" href="#a36b10b81c1556de6e5c63fd060347f30">substring</a> (unsigned int beginIndex) const</td></tr>
 <tr class="memitem:ad04cc1c85089951dc3a182b4397a9f40" id="r_ad04cc1c85089951dc3a182b4397a9f40"><td class="memItemLeft"><a class="el" href="class_string.html">String</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad04cc1c85089951dc3a182b4397a9f40">substring</a> (unsigned int beginIndex, unsigned int endIndex) const</td></tr>
 <tr class="memitem:ada3e4ff53c15f6cd12626ebcd495cd91" id="r_ada3e4ff53c15f6cd12626ebcd495cd91"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ada3e4ff53c15f6cd12626ebcd495cd91">replace</a> (char find, char rep)</td></tr>
@@ -766,6 +772,62 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a34ed85976ab389c74139507c98492d1d" name="a34ed85976ab389c74139507c98492d1d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a34ed85976ab389c74139507c98492d1d">&#9670;&#160;</a></span>begin() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">char * String::begin </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="section return"><dt>Returns</dt><dd>the first character, for a range-based for loop (as Arduino's WString) </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00074">74</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
+
+</div>
+</div>
+<a id="aafb2d32d1e9797fb5b44724f37608dda" name="aafb2d32d1e9797fb5b44724f37608dda"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aafb2d32d1e9797fb5b44724f37608dda">&#9670;&#160;</a></span>begin() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * String::begin </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="section return"><dt>Returns</dt><dd>the first character, for a range-based for loop </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00078">78</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
+
+</div>
+</div>
 <a id="a0a9ef010e1120d88d2048a2940eebad1" name="a0a9ef010e1120d88d2048a2940eebad1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0a9ef010e1120d88d2048a2940eebad1">&#9670;&#160;</a></span>c_str()</h2>
 
@@ -1074,6 +1136,62 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a75d9445f04b6fbbcb3a8f2a6c7632136" name="a75d9445f04b6fbbcb3a8f2a6c7632136"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a75d9445f04b6fbbcb3a8f2a6c7632136">&#9670;&#160;</a></span>end() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">char * String::end </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="section return"><dt>Returns</dt><dd>one past the last character </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00076">76</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
+
+</div>
+</div>
+<a id="a1ec6dd129d77ff60245241366e2251ff" name="a1ec6dd129d77ff60245241366e2251ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ec6dd129d77ff60245241366e2251ff">&#9670;&#160;</a></span>end() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * String::end </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="section return"><dt>Returns</dt><dd>one past the last character </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00080">80</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
+
+</div>
+</div>
 <a id="a03fa01871197c778ae0db59832f299f9" name="a03fa01871197c778ae0db59832f299f9"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a03fa01871197c778ae0db59832f299f9">&#9670;&#160;</a></span>endsWith()</h2>
 
@@ -1272,7 +1390,7 @@ Private Attributes</h2></td></tr>
 </div>
 </div>
 <a id="a63a465c7d1e67129b04cf4693b756e5b" name="a63a465c7d1e67129b04cf4693b756e5b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a63a465c7d1e67129b04cf4693b756e5b">&#9670;&#160;</a></span>lastIndexOf() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a63a465c7d1e67129b04cf4693b756e5b">&#9670;&#160;</a></span>lastIndexOf() <span class="overload">[1/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1291,8 +1409,39 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="af9b32bb5cf68844c04792b4368f69883" name="af9b32bb5cf68844c04792b4368f69883"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af9b32bb5cf68844c04792b4368f69883">&#9670;&#160;</a></span>lastIndexOf() <span class="overload">[2/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int String::lastIndexOf </td>
+          <td>(</td>
+          <td class="paramtype">char</td>          <td class="paramname"><span class="paramname"><em>ch</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int</td>          <td class="paramname"><span class="paramname"><em>fromIndex</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ch</td><td>byte to search for</td></tr>
+    <tr><td class="paramname">fromIndex</td><td>last index to look at </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>index of the last match at/before fromIndex, or -1 if not found (also when fromIndex &gt;= <a class="el" href="#a21691d4bac5ec852977018fef6fb9c8a">length()</a>, as Arduino's WString) </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="arduino__string_8cpp_source.html#l00437">437</a> of file <a class="el" href="arduino__string_8cpp_source.html">arduino_string.cpp</a>.</p>
+
+</div>
+</div>
 <a id="ab2fe4662ee730c3718bc4f9b1648c583" name="ab2fe4662ee730c3718bc4f9b1648c583"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab2fe4662ee730c3718bc4f9b1648c583">&#9670;&#160;</a></span>lastIndexOf() <span class="overload">[2/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ab2fe4662ee730c3718bc4f9b1648c583">&#9670;&#160;</a></span>lastIndexOf() <span class="overload">[3/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1308,6 +1457,37 @@ Private Attributes</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>index of the last occurrence of s, or -1 if not found </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="arduino__string_8cpp_source.html#l00423">423</a> of file <a class="el" href="arduino__string_8cpp_source.html">arduino_string.cpp</a>.</p>
+
+</div>
+</div>
+<a id="af03299025e14e6c5d0d2eac468910c96" name="af03299025e14e6c5d0d2eac468910c96"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af03299025e14e6c5d0d2eac468910c96">&#9670;&#160;</a></span>lastIndexOf() <span class="overload">[4/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int String::lastIndexOf </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="class_string.html">String</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int</td>          <td class="paramname"><span class="paramname"><em>fromIndex</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">s</td><td>substring to search for</td></tr>
+    <tr><td class="paramname">fromIndex</td><td>last index a match may start at (<a class="el" href="#a21691d4bac5ec852977018fef6fb9c8a">length()</a>-1 if past the end) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>index of the last match starting at/before fromIndex, or -1 if not found </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="arduino__string_8cpp_source.html#l00451">451</a> of file <a class="el" href="arduino__string_8cpp_source.html">arduino_string.cpp</a>.</p>
 
 </div>
 </div>
@@ -1362,7 +1542,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00133">133</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00141">141</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
 
 </div>
 </div>
@@ -1389,7 +1569,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00132">132</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00140">140</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
 
 </div>
 </div>
@@ -1416,7 +1596,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00114">114</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00122">122</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
 
 </div>
 </div>
@@ -1443,7 +1623,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00113">113</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00121">121</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
 
 </div>
 </div>
@@ -1470,7 +1650,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00112">112</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00120">120</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
 
 </div>
 </div>
@@ -1497,7 +1677,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00111">111</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00119">119</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
 
 </div>
 </div>
@@ -1524,7 +1704,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00122">122</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00130">130</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
 
 </div>
 </div>
@@ -1551,7 +1731,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00121">121</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00129">129</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
 
 </div>
 </div>
@@ -1578,7 +1758,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00115">115</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00123">123</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
 
 </div>
 </div>
@@ -1605,7 +1785,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00119">119</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00127">127</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
 
 </div>
 </div>
@@ -1632,7 +1812,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00117">117</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00125">125</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
 
 </div>
 </div>
@@ -1659,7 +1839,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00116">116</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00124">124</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
 
 </div>
 </div>
@@ -1686,7 +1866,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00120">120</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00128">128</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
 
 </div>
 </div>
@@ -1713,7 +1893,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00118">118</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00126">126</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
 
 </div>
 </div>
@@ -1740,7 +1920,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00134">134</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00142">142</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
 
 </div>
 </div>
@@ -1767,7 +1947,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00136">136</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00144">144</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
 
 </div>
 </div>
@@ -1859,7 +2039,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00131">131</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00139">139</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
 
 </div>
 </div>
@@ -1886,7 +2066,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00130">130</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00138">138</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
 
 </div>
 </div>
@@ -1913,7 +2093,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00135">135</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00143">143</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
 
 </div>
 </div>
@@ -1940,7 +2120,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00137">137</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00145">145</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
 
 </div>
 </div>
@@ -1998,7 +2178,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Remove everything from index to the end of the string. </p>
 
-<p class="definition">Definition at line <a class="el" href="arduino__string_8cpp_source.html#l00490">490</a> of file <a class="el" href="arduino__string_8cpp_source.html">arduino_string.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__string_8cpp_source.html#l00524">524</a> of file <a class="el" href="arduino__string_8cpp_source.html">arduino_string.cpp</a>.</p>
 
 </div>
 </div>
@@ -2022,7 +2202,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Remove up to count bytes starting at index (clamped to the string's actual length). </p>
 
-<p class="definition">Definition at line <a class="el" href="arduino__string_8cpp_source.html#l00495">495</a> of file <a class="el" href="arduino__string_8cpp_source.html">arduino_string.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__string_8cpp_source.html#l00529">529</a> of file <a class="el" href="arduino__string_8cpp_source.html">arduino_string.cpp</a>.</p>
 
 </div>
 </div>
@@ -2046,7 +2226,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Replace every occurrence of one byte with another, in place. </p>
 
-<p class="definition">Definition at line <a class="el" href="arduino__string_8cpp_source.html#l00456">456</a> of file <a class="el" href="arduino__string_8cpp_source.html">arduino_string.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__string_8cpp_source.html#l00490">490</a> of file <a class="el" href="arduino__string_8cpp_source.html">arduino_string.cpp</a>.</p>
 
 </div>
 </div>
@@ -2070,7 +2250,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Replace every non-overlapping occurrence of find with rep, in place. No-op if find is empty. </p>
 
-<p class="definition">Definition at line <a class="el" href="arduino__string_8cpp_source.html#l00465">465</a> of file <a class="el" href="arduino__string_8cpp_source.html">arduino_string.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__string_8cpp_source.html#l00499">499</a> of file <a class="el" href="arduino__string_8cpp_source.html">arduino_string.cpp</a>.</p>
 
 </div>
 </div>
@@ -2177,7 +2357,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>the substring from beginIndex to the end of the string (clamped to <a class="el" href="#a21691d4bac5ec852977018fef6fb9c8a">length()</a>) </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="arduino__string_8cpp_source.html#l00437">437</a> of file <a class="el" href="arduino__string_8cpp_source.html">arduino_string.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__string_8cpp_source.html#l00471">471</a> of file <a class="el" href="arduino__string_8cpp_source.html">arduino_string.cpp</a>.</p>
 
 </div>
 </div>
@@ -2201,7 +2381,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>the substring [beginIndex, endIndex) (both clamped to <a class="el" href="#a21691d4bac5ec852977018fef6fb9c8a">length()</a>; empty if beginIndex &gt;= endIndex) </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="arduino__string_8cpp_source.html#l00442">442</a> of file <a class="el" href="arduino__string_8cpp_source.html">arduino_string.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__string_8cpp_source.html#l00476">476</a> of file <a class="el" href="arduino__string_8cpp_source.html">arduino_string.cpp</a>.</p>
 
 </div>
 </div>
@@ -2251,7 +2431,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>the string parsed as a floating-point number, or 0 if it doesn't start with a valid number </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="arduino__string_8cpp_source.html#l00547">547</a> of file <a class="el" href="arduino__string_8cpp_source.html">arduino_string.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__string_8cpp_source.html#l00581">581</a> of file <a class="el" href="arduino__string_8cpp_source.html">arduino_string.cpp</a>.</p>
 
 </div>
 </div>
@@ -2271,7 +2451,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>the string parsed as a floating-point number, or 0 if it doesn't start with a valid number </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="arduino__string_8cpp_source.html#l00542">542</a> of file <a class="el" href="arduino__string_8cpp_source.html">arduino_string.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__string_8cpp_source.html#l00576">576</a> of file <a class="el" href="arduino__string_8cpp_source.html">arduino_string.cpp</a>.</p>
 
 </div>
 </div>
@@ -2291,7 +2471,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>the string parsed as a base-10 integer (leading whitespace/sign allowed, like strtol), or 0 if it doesn't start with a valid number </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="arduino__string_8cpp_source.html#l00537">537</a> of file <a class="el" href="arduino__string_8cpp_source.html">arduino_string.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__string_8cpp_source.html#l00571">571</a> of file <a class="el" href="arduino__string_8cpp_source.html">arduino_string.cpp</a>.</p>
 
 </div>
 </div>
@@ -2310,7 +2490,7 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="arduino__string_8cpp_source.html#l00515">515</a> of file <a class="el" href="arduino__string_8cpp_source.html">arduino_string.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__string_8cpp_source.html#l00549">549</a> of file <a class="el" href="arduino__string_8cpp_source.html">arduino_string.cpp</a>.</p>
 
 </div>
 </div>
@@ -2329,7 +2509,7 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="arduino__string_8cpp_source.html#l00509">509</a> of file <a class="el" href="arduino__string_8cpp_source.html">arduino_string.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__string_8cpp_source.html#l00543">543</a> of file <a class="el" href="arduino__string_8cpp_source.html">arduino_string.cpp</a>.</p>
 
 </div>
 </div>
@@ -2349,7 +2529,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Remove leading and trailing whitespace, in place. </p>
 
-<p class="definition">Definition at line <a class="el" href="arduino__string_8cpp_source.html#l00521">521</a> of file <a class="el" href="arduino__string_8cpp_source.html">arduino_string.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__string_8cpp_source.html#l00555">555</a> of file <a class="el" href="arduino__string_8cpp_source.html">arduino_string.cpp</a>.</p>
 
 </div>
 </div>
@@ -2374,7 +2554,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00189">189</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00201">201</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
 
 </div>
 </div>
@@ -2398,7 +2578,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00190">190</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="arduino__string_8h_source.html#l00202">202</a> of file <a class="el" href="arduino__string_8h_source.html">arduino_string.h</a>.</p>
 
 </div>
 </div>

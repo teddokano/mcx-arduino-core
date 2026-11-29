@@ -235,7 +235,7 @@ void	delay( unsigned long ms );
 void	delayMicroseconds( unsigned int us );
 /** @return milliseconds since boot (SysTick-driven, wraps after ~49 days like classic Arduino) */
 unsigned long	millis( void );
-/** @return microseconds since boot (DWT cycle-count based) */
+/** @return microseconds since boot (counted with SysTick) */
 unsigned long	micros( void );
 
 // yield() is a no-op here: there's no cooperative scheduler to hand control
