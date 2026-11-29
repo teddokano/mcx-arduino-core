@@ -11,7 +11,7 @@
   前の2つは別リポジトリが開発の本拠地で、`hardware/nxp/mcx/libraries/`配下はリリース時に同期する取り込みコピー。
   `EEPROM`はこのリポジトリが本体（フラッシュの配置がリンカスクリプトと一体なので）。`Servo`もこのリポジトリが本体で、コアの`analog_pwm_out()`（`arduino_analog.h`）でピンの`PwmOut`を受け取り、マイクロ秒でパルス幅を設定する（`analogWriteResolution()`に触らない）。PWMの無いピンはタイマーの割り込みでGPIOを上げ下げする（下の`Servo`の項目）
 - **現在のリリース**: **v0.14.0**（2026-11-29）。リリースzipはSHA-256 `07d3163649bc79fc07e8143c64ade7d2ee8b0ce6087690e87a63d475c54e871b`、19007122 bytes。タグ`0.14.0`は`8dc410f`、`main`の索引のエントリは`90b3989`。ステージングと本番（`main`）の索引から、macOS・Windows・Linuxで確かめた（本番はインストール・書き込み・デバッグまで）。前の版は0.13.0（2026-11-22）。
-- **開発中**: なし（次の`-dev`ブランチはまだ切っていない。それまでの記録は`0.14.0-dev`に書く）。
+- **開発中**: `0.15.0-dev`（2026-11-30に`0.14.0-dev`の`0b715c5`から切った。0.15.0は仮の番号で、次に出すのは1.0.0の予定。`platform.txt`はまだ0.14.0）。
 - **リリースごとの変更点**: [CHANGELOG.md](CHANGELOG.md)
 - **各リリースで何をやり、どこで詰まったかの詳細**: [docs/DEVELOPMENT_LOG.md](docs/DEVELOPMENT_LOG.md)
   （v0.1.5〜v0.14.0の全作業記録と、CLAUDE.mdから移した記述。自動では読み込まれないので、経緯が必要なときだけ開く）
@@ -163,7 +163,7 @@
 
 ## 開発の進め方（要点。詳細は`docs/dev_notes/workflow.md`）
 - 開発は`<version>-dev`ブランチで行い、ドキュメントとCLAUDE.mdもそのブランチに入れる。`main`にはリリース時にまとめてマージする。
-- IDEとの連携は`~/Library/Arduino15/packages/nxp/hardware/mcx/<version>-dev`（symlink、今は`0.14.0-dev`）。Boards Managerで入れたリリース版が並ぶとそちらが選ばれるので、実機確認の前に`arduino-cli compile -v`の`Using core ... from platform in folder:`を見る。退避と復帰は`script/dev_env_*.command`。
+- IDEとの連携は`~/Library/Arduino15/packages/nxp/hardware/mcx/<version>-dev`（symlink。ブランチ名と同じにする）。Boards Managerで入れたリリース版が並ぶとそちらが選ばれるので、実機確認の前に`arduino-cli compile -v`の`Using core ... from platform in folder:`を見る。退避と復帰は`script/dev_env_*.command`。
 - リリース前は`staging-<version>`ブランチで3OSのインストールと動作を確かめてから、`main`に索引のエントリを入れる。
 
 ## リリース準備（`docs/dev_notes/release_checklist.md`に全文。入るときは全部読む）
