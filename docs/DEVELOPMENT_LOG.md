@@ -3697,7 +3697,33 @@ Toolsメニューに「Optimize」（`-O2`/`-Os`）・A153の「EEPROM」（1KB/
 
 **0.13.0のリリース（2026-11-22）**: `main`を`dbf4128`へfast-forwardし、タグ`0.13.0`とGitHub Release（zipとWindows用probe-rsのzip）を作った。Windowsで`upload_probe-rs.bat`がprobe-rsの太字のエスケープコード（`ESC[1mFinishedESC[0m`）をIDEのOutputにそのまま出したので、PowerShellで取り除くようにし（`f66e1e5`。Windowsで確かめた）、`main`とタグ（注釈なしのまま）を`f66e1e5`に移してzipを作り直した（SHA-256 `94bb6612a08dde503aee4487e630ee8d01697eb636a7869b13506cf57f931f27`、19022371 bytes。前の`9dd7a43e…`とは`.bat`だけが違う）。`staging-0.13.0`も`f66e1e5`の上に載せ直した（`8635995`）。`staging-0.13.0`に索引のエントリを入れ、**macOSは隔離した`ARDUINO_DIRECTORIES_DATA`でステージングの索引から`core install nxp:mcx@0.13.0`**（probe-rsも入る）して、5ボードの書き込みとデバッグ（`gdb-bridge`と`arm-none-eabi-gdb`で`setup()`のブレークポイント・`bt`・`next`）を確かめた。A153・A156・N947はprobe-rs、N236・C444はLinkServer（N236は`load`してからでないと`monitor reset halt`が「No image address available for soft reset」で失敗する）。ソースのパス（`__FILE__`を短くしたあとも、デバッグ情報のパスは実際の場所のまま）でブレークポイントからソースに飛べることも確かめた。作り直したzipで、WindowsとLinuxもステージングの索引から入れて書き込みとデバッグを確かめ、LinkServerを入れていない古いmacOSのマシンでもA153・N947の書き込みとデバッグ（probe-rs）を確かめた（2026-11-22、ユーザーが確認）。`main`を`staging-0.13.0`（`8635995`）へfast-forwardし、`update_package_index.yml`を`main`で流して索引を確定した（値は同じで、ワークフローのコミットは無し。タグのpushで起きた実行は、いつものdetached HEADで失敗）。Boards Managerに0.13.0が出ている。本番の索引（`main`）からも、macOS・Windows・Linuxでインストールから動作まで確かめた（2026-11-22、ユーザーが確認）。probe-rsでの書き込みとデバッグは、ステージングと本番の両方で、A153・A156・N947とも確かめた（ユーザーが確認）
 
-## v0.14.0（`0.14.0-dev` ブランチ、2026-11-22に`0.13.0-dev`から切った。開発中）
+## v0.14.0（`0.14.0-dev` ブランチ、2026-11-22に`0.13.0-dev`から切った。2026-11-29からリリース作業）
+
+`CLAUDE.md`の「開発中」の節の記録は、リリース準備の項目8でここへ移した（2026-11-29）。変更の一覧と理由は[CHANGELOG.md](../CHANGELOG.md)の0.14.0の節にある。
+
+### 入れたもの
+
+`0.13.0-dev`から切り、`main`の索引のコミット`8635995`をマージした。M33の`millis()`・`micros()`・`delay()`をSysTickにし、A153・A156は起動でprobe-rsが離すのを待つようにした。LEDの名前`LEDR`・`LEDG`・`LEDB`を足し、`RED`系・`SPI_*`・`ARD_*`を非推奨にした。r01libを上流と同じ1つの実体にした。`String`の`lastIndexOf()`の開始位置と`begin()`・`end()`を足し、CIでIDEの組み込みサンプルもビルドするようにした。N236の書き込みの既定をprobe-rsにした。チュートリアルとREADMEを読みやすく直した。Adafruit NeoPixelのこのコア向けの分岐は、PR [adafruit/Adafruit_NeoPixel#476](https://github.com/adafruit/Adafruit_NeoPixel/pull/476)にした（実物のLEDで確かめてから）。
+
+### リリース準備（項目1〜6、2026-11-29）
+
+- 文書の監査（Explore agent）で出た指摘を直した。大きいものは、チュートリアルにN947の`Serial1`が`MB_TX`・`MB_RX`にあることが書かれていなかったこと
+- 全サンプル×全ボードのビルドは失敗なし（A153 112件、N947 127件、A156 113件、N236 112件、C444 114件）。サイズが動いたのは`test_String`（確認を足した、+1504バイト）と、mcxPinStateを使う8件（+164〜204バイト。表示する名前を変えた）だけで、基準を更新した
+- probe-rsは0.32.0が最新のまま、probe-rs/probe-rs#4757は開いたまま。LinkServerの新しい版は確かめていない
+
+### 実機での確認（項目7、macOS、2026-11-29）
+
+どれもコアは`0.14.0-dev`。arduino-cliで書き込み、シリアルの出力で見た。
+
+- **`0n`**: `01`・`04`・`06`（2回）・`07`・`08`・`09`・`0A`は5ボードともOK。`02`は5ボードとも期待どおり（目視と計測）。`03`は5ボードとも通った。`05`（N947）はユーザーが目視で確認した（こちらのLogic 2のキャプチャはI2Cの解析結果が空で、原因は調べていない）
+  - A153は最初、固有のジャンパ設定をした別の基板（`VZPF1KW3WACLY`）がつながっていた。リリース確認用の`AM1N3ZFSNDWRL`に替えて、`0n`を流し直した。ボード名だけを見てポートを選んでいて気づかなかったので、始める前にプローブの番号を突き合わせる
+  - `03`のA153は、押下が1回も記録されない回が3回あった（基板を替える前に2回、替えた直後に1回）。次の回は通った。原因は確かめていない
+- **`1n`**: `11`〜`16`は通った（`15`はA156）。落ちたのはN947の`11`だけで、`MB_TX`-`MB_RX`の線を挿し直して通った
+- **`2n`**: `21`は5ボードとも約20秒でWARNINGが0行（N236は最初、折り返しの2本が効いていなかった。挿し直しと線の交換で通った）。`22`（P3T1035xUK-ARD）は5ボードとも`stop=false`・`stop=true`の読みがOK（24.6〜27.0℃）。`23`（`Waveshare_TFT_Touch` 1.4.0-devの`SDBitmapViewer`）は5ボードとも表示・タッチ・速さがOK。`24`はN947を相手に4組ともALL OK。`25`はALL OK（最初はMacのインターネット共有が切れていてDHCPで取れなかった。lwIPの1msの割り込みは最長398us）。`26`（任意）は流していない
+  - `23`のA156とN236は、書き込みの直後に`SD.begin()`が失敗し、USBを抜き差しして電源を入れ直すと表示できた。A156では0.13.0のコアでも同じ失敗になったので、0.14.0で入ったものではないと見ている。原因は調べていない（A153・N947・C444は書き込みの直後から読めた。A156も、あとの書き込みでは直後から読めた）
+- **別に流す4本**: `test_Servo`・`test_avr_pgmspace`・`test_network_base_classes`・`test_micros_noInterrupts`は5ボードともALL OK/ALL PASS
+- **書き込みとデバッグ**: 5ボードをつないだままの書き込みと、IDEのDebugボタンは5ボードとも動いた（ユーザーが確認）。デバッグのあと、`test_Servo`の書き込みでA156のプローブだけをprobe-rsが開けなくなった（`Could not determine a suitable packet size for this probe`）。USBを抜き差しすると直った。LinkServerの`redlinkserv`が残っていたが、関係は確かめていない
+- Windows・Linuxは、ステージングで確かめる
 
 ### 0.13.0から持ち越した確認
 

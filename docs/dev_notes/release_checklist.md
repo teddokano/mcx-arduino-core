@@ -20,6 +20,7 @@ v0.4.0の`main`マージ直前、ユーザーから「今回のリリース準�
      `07`（EEPROMの書き込み中リセット）はウォッチドッグで1000回リセットをかけ、1ボード約6分。EEPROMを上書きするので`06`の2回が済んでから流す
    - **`1n`**（`11`〜`15`）: ジャンパのみ。`11`のSerial1配線は**ボードで違う**（A153・A156=D0-D1、N947=MikroBus `MB_TX`-`MB_RX`）。`14`（`setWireTimeout`）は全ボード共通で`D19`-`D8`＋`D18`-`D7`、N947は`Wire2`用に、A156は`Wire1`用に`MB_SCL`-`MB_PWM`＋`MB_SDA`-`MB_INT`も。`15`はA156限定で`MB_SDA`-`D18`＋`MB_SCL`-`D19`
    - **`2n`**（`21`〜`26`。`25`はN947だけ、`26`（W5500）は**オプション**で、流さなくてよい（2026-10-25、ユーザーが決定））: 外部`P3T1755.h`＋MikroBus配線／外部LM75系センサー／`Waveshare_TFT_Touch`の`SDBitmapViewer`（ライブラリの1.3.1以降。0.9.0から全ボードでこれを使う（2026-10-09、ユーザー判断）。1.3.1で互換性が改善され、`SDBitmapViewerDemo`用の`/PLAYLIST.JSN`のままのカードでも動く。0.8.0までは`SDBitmapViewerDemo`だった）／もう1枚のボード（`24`は2枚（0.8.0ではA153とN947、A156とN947）をD18-D18、D19-D19、GND-GNDでつなぎ、両方に書き込む。どちらかが前から同じスケッチを動かしていたら、両方をほぼ同時にリセットしてから始める）。`21`/`22`は**CIスタブではなく実物のライブラリ**を`--library`で指定すること（`~/dev/Arduino/libraries/TempSensor_NXP_Arduino`と、それが使う`~/dev/Arduino/libraries/I2C_device_Arduino`の2つ）
+   - **`23`で書き込みの直後に`SD.begin()`が失敗したら**（0.14.0のA156・N236）: USBを抜き差しして電源を入れ直してから判定する（A156では0.13.0のコアでも同じだった）
    - **全ボード同時接続での書き込みも各プラットフォームで1回**: 対応ボードをすべて（0.8.0ではA153・N947・A156の3枚）つなぎ、ポートを切り替えてそれぞれに書き込めること。
      `upload.sh`/`upload.bat`はポートのUSBシリアル番号（`{upload.port.properties.serialNumber}`）を
      LinkServerの`--probe`に渡すので、**Windows/Linuxのポート検出がこの番号を同じ形で返すか**が肝。0.7.0でmacOS・Windows・Linuxの全てで2枚での書き込みを確認した（どれもLinkServerと同じ形の番号を返す）。
