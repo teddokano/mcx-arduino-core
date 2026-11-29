@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="25.16mm" height="20.0mm" viewBox="0 0 25.16 20.0">
+<g id="breadboardbreadboard">
+<polygon points="3.000,0.000 22.160,0.000 22.160,2.000 25.160,2.000 25.160,18.000 22.160,18.000 22.160,20.000 3.000,20.000 3.000,18.000 0.000,18.000 0.000,2.000 3.000,2.000" fill="#efede2" stroke="#b9b6a8" stroke-width="0.2" stroke-linejoin="round"/>
+<rect x="3.420" y="4.000" width="0.54" height="12.0" rx="0.27" fill="#cbc8ba"/>
+<rect x="21.200" y="4.000" width="0.54" height="12.0" rx="0.27" fill="#cbc8ba"/>
+<g id="ALpin"><circle cx="2.420" cy="4.920" r="0.8" fill="#d3d0c3"/><circle cx="2.420" cy="4.920" r="0.45" fill="#3a3a36"/></g>
+<g id="BLpin"><circle cx="2.420" cy="7.460" r="0.8" fill="#d3d0c3"/><circle cx="2.420" cy="7.460" r="0.45" fill="#3a3a36"/></g>
+<g id="CLpin"><circle cx="2.420" cy="10.000" r="0.8" fill="#d3d0c3"/><circle cx="2.420" cy="10.000" r="0.45" fill="#3a3a36"/></g>
+<g id="DLpin"><circle cx="2.420" cy="12.540" r="0.8" fill="#d3d0c3"/><circle cx="2.420" cy="12.540" r="0.45" fill="#3a3a36"/></g>
+<g id="ELpin"><circle cx="2.420" cy="15.080" r="0.8" fill="#d3d0c3"/><circle cx="2.420" cy="15.080" r="0.45" fill="#3a3a36"/></g>
+<g id="A1pin"><circle cx="4.960" cy="4.920" r="0.8" fill="#d3d0c3"/><circle cx="4.960" cy="4.920" r="0.45" fill="#3a3a36"/></g>
+<g id="B1pin"><circle cx="4.960" cy="7.460" r="0.8" fill="#d3d0c3"/><circle cx="4.960" cy="7.460" r="0.45" fill="#3a3a36"/></g>
+<g id="C1pin"><circle cx="4.960" cy="10.000" r="0.8" fill="#d3d0c3"/><circle cx="4.960" cy="10.000" r="0.45" fill="#3a3a36"/></g>
+<g id="D1pin"><circle cx="4.960" cy="12.540" r="0.8" fill="#d3d0c3"/><circle cx="4.960" cy="12.540" r="0.45" fill="#3a3a36"/></g>
+<g id="E1pin"><circle cx="4.960" cy="15.080" r="0.8" fill="#d3d0c3"/><circle cx="4.960" cy="15.080" r="0.45" fill="#3a3a36"/></g>
+<g id="A2pin"><circle cx="7.500" cy="4.920" r="0.8" fill="#d3d0c3"/><circle cx="7.500" cy="4.920" r="0.45" fill="#3a3a36"/></g>
+<g id="B2pin"><circle cx="7.500" cy="7.460" r="0.8" fill="#d3d0c3"/><circle cx="7.500" cy="7.460" r="0.45" fill="#3a3a36"/></g>
+<g id="C2pin"><circle cx="7.500" cy="10.000" r="0.8" fill="#d3d0c3"/><circle cx="7.500" cy="10.000" r="0.45" fill="#3a3a36"/></g>
+<g id="D2pin"><circle cx="7.500" cy="12.540" r="0.8" fill="#d3d0c3"/><circle cx="7.500" cy="12.540" r="0.45" fill="#3a3a36"/></g>
+<g id="E2pin"><circle cx="7.500" cy="15.080" r="0.8" fill="#d3d0c3"/><circle cx="7.500" cy="15.080" r="0.45" fill="#3a3a36"/></g>
+<g id="A3pin"><circle cx="10.040" cy="4.920" r="0.8" fill="#d3d0c3"/><circle cx="10.040" cy="4.920" r="0.45" fill="#3a3a36"/></g>
+<g id="B3pin"><circle cx="10.040" cy="7.460" r="0.8" fill="#d3d0c3"/><circle cx="10.040" cy="7.460" r="0.45" fill="#3a3a36"/></g>
+<g id="C3pin"><circle cx="10.040" cy="10.000" r="0.8" fill="#d3d0c3"/><circle cx="10.040" cy="10.000" r="0.45" fill="#3a3a36"/></g>
+<g id="D3pin"><circle cx="10.040" cy="12.540" r="0.8" fill="#d3d0c3"/><circle cx="10.040" cy="12.540" r="0.45" fill="#3a3a36"/></g>
+<g id="E3pin"><circle cx="10.040" cy="15.080" r="0.8" fill="#d3d0c3"/><circle cx="10.040" cy="15.080" r="0.45" fill="#3a3a36"/></g>
+<g id="A4pin"><circle cx="12.580" cy="4.920" r="0.8" fill="#d3d0c3"/><circle cx="12.580" cy="4.920" r="0.45" fill="#3a3a36"/></g>
+<g id="B4pin"><circle cx="12.580" cy="7.460" r="0.8" fill="#d3d0c3"/><circle cx="12.580" cy="7.460" r="0.45" fill="#3a3a36"/></g>
+<g id="C4pin"><circle cx="12.580" cy="10.000" r="0.8" fill="#d3d0c3"/><circle cx="12.580" cy="10.000" r="0.45" fill="#3a3a36"/></g>
+<g id="D4pin"><circle cx="12.580" cy="12.540" r="0.8" fill="#d3d0c3"/><circle cx="12.580" cy="12.540" r="0.45" fill="#3a3a36"/></g>
+<g id="E4pin"><circle cx="12.580" cy="15.080" r="0.8" fill="#d3d0c3"/><circle cx="12.580" cy="15.080" r="0.45" fill="#3a3a36"/></g>
+<g id="A5pin"><circle cx="15.120" cy="4.920" r="0.8" fill="#d3d0c3"/><circle cx="15.120" cy="4.920" r="0.45" fill="#3a3a36"/></g>
+<g id="B5pin"><circle cx="15.120" cy="7.460" r="0.8" fill="#d3d0c3"/><circle cx="15.120" cy="7.460" r="0.45" fill="#3a3a36"/></g>
+<g id="C5pin"><circle cx="15.120" cy="10.000" r="0.8" fill="#d3d0c3"/><circle cx="15.120" cy="10.000" r="0.45" fill="#3a3a36"/></g>
+<g id="D5pin"><circle cx="15.120" cy="12.540" r="0.8" fill="#d3d0c3"/><circle cx="15.120" cy="12.540" r="0.45" fill="#3a3a36"/></g>
+<g id="E5pin"><circle cx="15.120" cy="15.080" r="0.8" fill="#d3d0c3"/><circle cx="15.120" cy="15.080" r="0.45" fill="#3a3a36"/></g>
+<g id="A6pin"><circle cx="17.660" cy="4.920" r="0.8" fill="#d3d0c3"/><circle cx="17.660" cy="4.920" r="0.45" fill="#3a3a36"/></g>
+<g id="B6pin"><circle cx="17.660" cy="7.460" r="0.8" fill="#d3d0c3"/><circle cx="17.660" cy="7.460" r="0.45" fill="#3a3a36"/></g>
+<g id="C6pin"><circle cx="17.660" cy="10.000" r="0.8" fill="#d3d0c3"/><circle cx="17.660" cy="10.000" r="0.45" fill="#3a3a36"/></g>
+<g id="D6pin"><circle cx="17.660" cy="12.540" r="0.8" fill="#d3d0c3"/><circle cx="17.660" cy="12.540" r="0.45" fill="#3a3a36"/></g>
+<g id="E6pin"><circle cx="17.660" cy="15.080" r="0.8" fill="#d3d0c3"/><circle cx="17.660" cy="15.080" r="0.45" fill="#3a3a36"/></g>
+<g id="A7pin"><circle cx="20.200" cy="4.920" r="0.8" fill="#d3d0c3"/><circle cx="20.200" cy="4.920" r="0.45" fill="#3a3a36"/></g>
+<g id="B7pin"><circle cx="20.200" cy="7.460" r="0.8" fill="#d3d0c3"/><circle cx="20.200" cy="7.460" r="0.45" fill="#3a3a36"/></g>
+<g id="C7pin"><circle cx="20.200" cy="10.000" r="0.8" fill="#d3d0c3"/><circle cx="20.200" cy="10.000" r="0.45" fill="#3a3a36"/></g>
+<g id="D7pin"><circle cx="20.200" cy="12.540" r="0.8" fill="#d3d0c3"/><circle cx="20.200" cy="12.540" r="0.45" fill="#3a3a36"/></g>
+<g id="E7pin"><circle cx="20.200" cy="15.080" r="0.8" fill="#d3d0c3"/><circle cx="20.200" cy="15.080" r="0.45" fill="#3a3a36"/></g>
+<g id="ARpin"><circle cx="22.740" cy="4.920" r="0.8" fill="#d3d0c3"/><circle cx="22.740" cy="4.920" r="0.45" fill="#3a3a36"/></g>
+<g id="BRpin"><circle cx="22.740" cy="7.460" r="0.8" fill="#d3d0c3"/><circle cx="22.740" cy="7.460" r="0.45" fill="#3a3a36"/></g>
+<g id="CRpin"><circle cx="22.740" cy="10.000" r="0.8" fill="#d3d0c3"/><circle cx="22.740" cy="10.000" r="0.45" fill="#3a3a36"/></g>
+<g id="DRpin"><circle cx="22.740" cy="12.540" r="0.8" fill="#d3d0c3"/><circle cx="22.740" cy="12.540" r="0.45" fill="#3a3a36"/></g>
+<g id="ERpin"><circle cx="22.740" cy="15.080" r="0.8" fill="#d3d0c3"/><circle cx="22.740" cy="15.080" r="0.45" fill="#3a3a36"/></g>
+<text x="4.960" y="19.100" font-family="Droid Sans, sans-serif" font-size="2.8" fill="#8f8c7e" text-anchor="middle">1</text>
+<text x="7.500" y="19.100" font-family="Droid Sans, sans-serif" font-size="2.8" fill="#8f8c7e" text-anchor="middle">2</text>
+<text x="10.040" y="19.100" font-family="Droid Sans, sans-serif" font-size="2.8" fill="#8f8c7e" text-anchor="middle">3</text>
+<text x="12.580" y="19.100" font-family="Droid Sans, sans-serif" font-size="2.8" fill="#8f8c7e" text-anchor="middle">4</text>
+<text x="15.120" y="19.100" font-family="Droid Sans, sans-serif" font-size="2.8" fill="#8f8c7e" text-anchor="middle">5</text>
+<text x="17.660" y="19.100" font-family="Droid Sans, sans-serif" font-size="2.8" fill="#8f8c7e" text-anchor="middle">6</text>
+<text x="20.200" y="19.100" font-family="Droid Sans, sans-serif" font-size="2.8" fill="#8f8c7e" text-anchor="middle">7</text>
+</g>
+</svg>

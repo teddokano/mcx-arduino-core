@@ -1,0 +1,398 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module fritzingVersion="0.9.6" moduleId="1a574857a1a1a087701bfe06542abb15">
+ <version>1</version>
+ <author>mcx-arduino-core</author>
+ <title>ZY-45 Mini Breadboard (45 holes)</title>
+ <label>Breadboard</label>
+ <date>2026-11-30</date>
+ <tags>
+  <tag>breadboard</tag>
+  <tag>ZY-45</tag>
+  <tag>Akizuki 113330</tag>
+ </tags>
+ <properties>
+  <property name="family">Breadboard</property>
+  <property name="size">ZY-45</property>
+  <property name="color">white</property>
+ </properties>
+ <description>ZY-45 mini breadboard, white (Akizuki Denshi 113330): 45 holes on a 2.54 mm grid, in 9 groups of 5 joined holes. No power rails. 25.16 x 20 mm.</description>
+ <views>
+  <iconView><layers image="icon/ZY-45_Breadboard_icon.svg"><layer layerId="icon"/></layers></iconView>
+  <breadboardView><layers image="breadboard/ZY-45_Breadboard_breadboard.svg"><layer layerId="breadboardbreadboard"/></layers></breadboardView>
+  <schematicView><layers image="breadboard/ZY-45_Breadboard_breadboard.svg"><layer layerId="breadboardbreadboard"/></layers></schematicView>
+  <pcbView><layers image="breadboard/ZY-45_Breadboard_breadboard.svg"><layer layerId="breadboardbreadboard"/></layers></pcbView>
+ </views>
+ <connectors ignoreTerminalPoints="true">
+  <connector id="AL" name="AL" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="ALpin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="ALpin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="ALpin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="BL" name="BL" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="BLpin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="BLpin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="BLpin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="CL" name="CL" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="CLpin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="CLpin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="CLpin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="DL" name="DL" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="DLpin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="DLpin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="DLpin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="EL" name="EL" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="ELpin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="ELpin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="ELpin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="A1" name="A1" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="A1pin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="A1pin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="A1pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="B1" name="B1" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="B1pin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="B1pin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="B1pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="C1" name="C1" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="C1pin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="C1pin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="C1pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="D1" name="D1" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="D1pin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="D1pin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="D1pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="E1" name="E1" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="E1pin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="E1pin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="E1pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="A2" name="A2" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="A2pin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="A2pin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="A2pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="B2" name="B2" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="B2pin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="B2pin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="B2pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="C2" name="C2" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="C2pin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="C2pin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="C2pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="D2" name="D2" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="D2pin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="D2pin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="D2pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="E2" name="E2" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="E2pin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="E2pin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="E2pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="A3" name="A3" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="A3pin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="A3pin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="A3pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="B3" name="B3" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="B3pin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="B3pin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="B3pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="C3" name="C3" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="C3pin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="C3pin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="C3pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="D3" name="D3" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="D3pin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="D3pin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="D3pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="E3" name="E3" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="E3pin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="E3pin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="E3pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="A4" name="A4" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="A4pin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="A4pin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="A4pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="B4" name="B4" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="B4pin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="B4pin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="B4pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="C4" name="C4" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="C4pin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="C4pin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="C4pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="D4" name="D4" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="D4pin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="D4pin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="D4pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="E4" name="E4" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="E4pin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="E4pin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="E4pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="A5" name="A5" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="A5pin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="A5pin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="A5pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="B5" name="B5" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="B5pin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="B5pin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="B5pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="C5" name="C5" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="C5pin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="C5pin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="C5pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="D5" name="D5" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="D5pin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="D5pin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="D5pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="E5" name="E5" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="E5pin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="E5pin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="E5pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="A6" name="A6" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="A6pin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="A6pin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="A6pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="B6" name="B6" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="B6pin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="B6pin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="B6pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="C6" name="C6" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="C6pin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="C6pin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="C6pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="D6" name="D6" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="D6pin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="D6pin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="D6pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="E6" name="E6" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="E6pin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="E6pin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="E6pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="A7" name="A7" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="A7pin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="A7pin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="A7pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="B7" name="B7" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="B7pin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="B7pin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="B7pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="C7" name="C7" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="C7pin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="C7pin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="C7pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="D7" name="D7" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="D7pin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="D7pin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="D7pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="E7" name="E7" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="E7pin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="E7pin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="E7pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="AR" name="AR" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="ARpin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="ARpin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="ARpin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="BR" name="BR" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="BRpin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="BRpin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="BRpin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="CR" name="CR" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="CRpin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="CRpin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="CRpin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="DR" name="DR" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="DRpin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="DRpin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="DRpin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="ER" name="ER" type="female">
+   <description>breadboard socket</description>
+   <views>
+    <breadboardView><p layer="breadboardbreadboard" svgId="ERpin"/></breadboardView>
+    <schematicView><p layer="breadboardbreadboard" svgId="ERpin"/></schematicView>
+    <pcbView><p layer="breadboardbreadboard" svgId="ERpin"/></pcbView>
+   </views>
+  </connector>
+ </connectors>
+ <buses>
+  <bus id="groupL"><nodeMember connectorId="AL"/><nodeMember connectorId="BL"/><nodeMember connectorId="CL"/><nodeMember connectorId="DL"/><nodeMember connectorId="EL"/></bus>
+  <bus id="group1"><nodeMember connectorId="A1"/><nodeMember connectorId="B1"/><nodeMember connectorId="C1"/><nodeMember connectorId="D1"/><nodeMember connectorId="E1"/></bus>
+  <bus id="group2"><nodeMember connectorId="A2"/><nodeMember connectorId="B2"/><nodeMember connectorId="C2"/><nodeMember connectorId="D2"/><nodeMember connectorId="E2"/></bus>
+  <bus id="group3"><nodeMember connectorId="A3"/><nodeMember connectorId="B3"/><nodeMember connectorId="C3"/><nodeMember connectorId="D3"/><nodeMember connectorId="E3"/></bus>
+  <bus id="group4"><nodeMember connectorId="A4"/><nodeMember connectorId="B4"/><nodeMember connectorId="C4"/><nodeMember connectorId="D4"/><nodeMember connectorId="E4"/></bus>
+  <bus id="group5"><nodeMember connectorId="A5"/><nodeMember connectorId="B5"/><nodeMember connectorId="C5"/><nodeMember connectorId="D5"/><nodeMember connectorId="E5"/></bus>
+  <bus id="group6"><nodeMember connectorId="A6"/><nodeMember connectorId="B6"/><nodeMember connectorId="C6"/><nodeMember connectorId="D6"/><nodeMember connectorId="E6"/></bus>
+  <bus id="group7"><nodeMember connectorId="A7"/><nodeMember connectorId="B7"/><nodeMember connectorId="C7"/><nodeMember connectorId="D7"/><nodeMember connectorId="E7"/></bus>
+  <bus id="groupR"><nodeMember connectorId="AR"/><nodeMember connectorId="BR"/><nodeMember connectorId="CR"/><nodeMember connectorId="DR"/><nodeMember connectorId="ER"/></bus>
+ </buses>
+</module>
