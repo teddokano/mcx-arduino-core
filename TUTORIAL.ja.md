@@ -149,7 +149,7 @@ sudo udevadm control --reload && sudo udevadm trigger
 第2章では、ボードによって次のスケッチに手直しが要ります（詳しくはそれぞれの節にあります）。
 
 - **FRDM-MCXA156**: [2.10](#210-i2c-wireとオンボードセンサーwire1)のセンサーは`Wire1`ではなく`Wire`にあります。`SPI`が`D10`〜`D13`に出るのは、R59・R60を2-3側に付け替えたときだけです（[2.11](#211-spi)、[2.16](#216-ethernet)）
-- **FRDM-MCXN947**: `A0`と`A1`にはADCが無く、`analogRead()`するとスケッチが止まります。[2.6](#26-アナログ入力-analogread)と[2.7](#27-pwm出力-analogwrite)では`A2`を使ってください。また、このボードには専用のEthernetがあります（[2.16](#216-ethernet)）
+- **FRDM-MCXN947**: `A0`と`A1`にはADCが無く、`analogRead()`するとスケッチが止まります。[2.6](#26-アナログ入力-analogread)と[2.7](#27-pwm出力-analogwrite)では`A2`を使ってください。`Serial1`は`D0`/`D1`ではなくMikroBusのピンにあります（[2.12](#212-2つ目のシリアルポート-serial1)）。また、このボードには専用のEthernetがあります（[2.16](#216-ethernet)）
 - **FRDM-MCXN236**: P3T1755温度センサーが載っていません（[2.10](#210-i2c-wireとオンボードセンサーwire1)）。`A3`は青のLEDで、`analogRead(A3)`は`-1`を返します
 - **FRDM-MCXC444**: `PWM0`がありません。[2.7](#27-pwm出力-analogwrite)では`D3`を使ってください。P3T1755温度センサー（[2.10](#210-i2c-wireとオンボードセンサーwire1)）と`Serial1`（[2.12](#212-2つ目のシリアルポート-serial1)）もありません
 
@@ -483,6 +483,8 @@ void loop() {
 ### 2.12. 2つ目のシリアルポート: `Serial1`
 
 `Serial1`は`D0`（RX）・`D1`（TX）にある2つ目のシリアルポートです。`Serial`をUSBに使ったまま、シリアルの機器とやり取りできます。
+
+> **FRDM-MCXN947では**: `Serial1`は`D0`/`D1`ではなく、MikroBusヘッダの`MB_TX`と`MB_RX`にあります。下のスケッチはそのまま使い、線は`MB_TX`と`MB_RX`の間につないでください。この2本は`Wire1`も使います。
 
 > **FRDM-MCXC444では**: `Serial1`がありません。UNO R3と同じく、`Serial`がUSBと`D0`/`D1`の両方に出ています。
 

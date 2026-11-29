@@ -167,7 +167,7 @@ analyzer.
 
 ## See also
 
-- [TUTORIAL.md](../TUTORIAL.md), §2.9 — `Wire1`, the Arduino-compatible
+- [TUTORIAL.md](../TUTORIAL.md#210-i2c-wire-and-the-on-board-sensor-wire1), §2.10 — `Wire1`, the Arduino-compatible
   I2C-mode wrapper around this same peripheral on FRDM-MCXA153 and
   FRDM-MCXN947, for the common case
 - [advanced_sdk_tuning.md](advanced_sdk_tuning.md) — the same

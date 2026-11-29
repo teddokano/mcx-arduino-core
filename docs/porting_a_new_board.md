@@ -22,9 +22,8 @@ Sibling boards are cheap; a different silicon family is a rewrite.
 | FRDM-MCXC444 | Not a sibling | Kinetis: Cortex-M0+, no FPU, ADC16/TPM instead of LPADC/FlexPWM, `fsl_i2c` instead of `fsl_lpi2c`, PIT instead of CTIMER, FTFA flash. `analogRead`/`analogWrite`/`tone`/`EEPROM` each needed a new backend. Done in 0.10.0 (a whole release). Its I2C needed its own controller transfer (the SDK's has no timeout) and target code, and a bus can't address its own target |
 
 Check this before promising a timeline. A board outside the MCX A/N
-family also finds every place the core assumes a Cortex-M33: the cycle
-counter behind `micros()`, the fault status registers and stack limit
-behind the HardFault report, Thumb-2 instructions in
+family also finds every place the core assumes a Cortex-M33: the fault
+status registers and stack limit behind the HardFault report, Thumb-2 instructions in
 `semihost_hardfault.c`. FRDM-MCXC444's port branches each of these on
 `__ARM_ARCH_6M__`.
 
@@ -107,6 +106,11 @@ Every property below is required. The ones that bite hardest are marked.
 <board>.debug.svd_file=…/variants/<board>/svd/<chip>.svd
 ```
 
+- For a chip probe-rs knows, add Tools > Upload method too, copying
+  another board's lines: `build.probe_rs_chip`, the
+  `menu.upload_method.probe_rs` and `menu.upload_method.linkserver` lines
+  (the first listed is the default) and `upload.tool.default`. FRDM-MCXC444,
+  whose chip probe-rs doesn't know, has none of them.
 - `build.linkserver_target` must be a string LinkServer actually knows.
   Check with LinkServer's own device list; do not guess it from the part
   number.
@@ -270,6 +274,9 @@ Then, on hardware:
   no chip, so such a board can be debugged alongside boards whose probes
   do name theirs, but not alongside a second one that names none. Check it
   with the new board and another one attached, `arduino-cli debug` on each.
+  A board with Upload method > probe-rs also needs
+  `<chip>-probe-rs.cfg` there, with `# gdb-bridge-probe-rs-chip:` and
+  `# gdb-bridge-board:` lines (see `n947-probe-rs.cfg`).
 - **LinkServer versions to pass over**: `tools/upload.sh`
   (`flash_size_bug()`), `tools/upload.bat` (`:consider`) and gdb-bridge
   (`flashSizeBug`) skip LinkServer versions known to misread a chip's

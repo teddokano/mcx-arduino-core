@@ -21,8 +21,10 @@ variants/frdm_mcxc444/
 ## Where the files come from
 
 The files in `include/`, `src/` and `svd/` are copied from
-`SDK_2_16_000_FRDM-MCXC444.zip`. Only the flash configuration in
-`src/startup_mcxc444.cpp` is changed (below).
+`SDK_2_16_000_FRDM-MCXC444.zip`. Only `src/startup_mcxc444.cpp` is changed,
+where marked `mcx-arduino-core:`: the flash configuration (below), and the
+watchdog (COP), which it turns off itself unless the sketch uses it, noting
+after a reset whether the watchdog made it.
 
 | File | Where in the zip |
 |---|---|

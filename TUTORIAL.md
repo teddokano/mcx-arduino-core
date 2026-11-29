@@ -191,8 +191,9 @@ the details):
   ([2.11](#211-spi), [2.16](#216-ethernet)) only with R59/R60 moved to 2-3
 - **FRDM-MCXN947**: `A0` and `A1` have no ADC, and `analogRead()` of them
   stops the sketch: use `A2` in [2.6](#26-analog-input-analogread) and
-  [2.7](#27-pwm-output-analogwrite). The board has Ethernet of its own
-  ([2.16](#216-ethernet))
+  [2.7](#27-pwm-output-analogwrite). `Serial1` is on the MikroBus pins, not
+  `D0`/`D1` ([2.12](#212-a-second-serial-port-serial1)). The board has
+  Ethernet of its own ([2.16](#216-ethernet))
 - **FRDM-MCXN236**: there's no P3T1755 temperature sensor
   ([2.10](#210-i2c-wire-and-the-on-board-sensor-wire1)). `A3` is the blue
   LED, and `analogRead(A3)` returns `-1`
@@ -584,6 +585,10 @@ to `D12` with a wire, and try
 
 `Serial1` is a second serial port on `D0` (RX) and `D1` (TX), for talking
 to a serial device while `Serial` stays on USB:
+
+> **On FRDM-MCXN947**: `Serial1` is on the MikroBus header's `MB_TX` and
+> `MB_RX`, not on `D0`/`D1`. Run the sketch below as it is, and put the wire
+> between `MB_TX` and `MB_RX`. `Wire1` uses the same two pins.
 
 > **On FRDM-MCXC444**: there's no `Serial1`. As on UNO R3, `Serial` itself
 > is on `D0`/`D1` as well as the USB.

@@ -132,7 +132,7 @@ r01lib's device drivers (MIT License, by the author of this package).
 
 `hardware/nxp/mcx/tools/gdb-bridge` (Go, original code, no dependencies
 beyond Go's standard library) relays Arduino IDE 2's built-in debugger to NXP
-LinkServer's own gdbserver. Its LinkServer-executable discovery logic
+LinkServer's own gdbserver, or to probe-rs's. Its LinkServer-executable discovery logic
 reuses the same adapted pattern as `tools/upload.sh`/`upload.bat`
 above (see the ArduinoCore-zephyr notice). Its protocol handling was
 also written by reading, but not copying code from, two other

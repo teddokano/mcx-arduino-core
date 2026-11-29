@@ -234,7 +234,7 @@ mcx-arduino-core/
 ## ライセンス
 
 MIT License — [LICENSE](LICENSE)を参照。ほかのプロジェクトから取り込んだコードと、インターフェースを合わせたプロジェクトは
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)にまとめてある。
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)にまとめてあります。
 
 ## ArduinoCore-zephyrとの関係
 

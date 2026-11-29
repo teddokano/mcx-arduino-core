@@ -9,7 +9,7 @@ has notes on how its peripherals are wired up (the I3C bus, and the pins
 three peripherals share).
 
 ![pins-FRDM-MCXN947](img/pins-FRDM-MCXN947.png)  
-*FRDM-MCXN947 Arduino shield and MicroBus socket pins*
+*FRDM-MCXN947 Arduino shield and MikroBus socket pins*
 
 | Arduino pin | MCU pin | Notes |
 |---|---|---|
