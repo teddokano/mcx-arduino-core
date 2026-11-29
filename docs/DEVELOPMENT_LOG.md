@@ -3697,7 +3697,7 @@ Toolsメニューに「Optimize」（`-O2`/`-Os`）・A153の「EEPROM」（1KB/
 
 **0.13.0のリリース（2026-11-22）**: `main`を`dbf4128`へfast-forwardし、タグ`0.13.0`とGitHub Release（zipとWindows用probe-rsのzip）を作った。Windowsで`upload_probe-rs.bat`がprobe-rsの太字のエスケープコード（`ESC[1mFinishedESC[0m`）をIDEのOutputにそのまま出したので、PowerShellで取り除くようにし（`f66e1e5`。Windowsで確かめた）、`main`とタグ（注釈なしのまま）を`f66e1e5`に移してzipを作り直した（SHA-256 `94bb6612a08dde503aee4487e630ee8d01697eb636a7869b13506cf57f931f27`、19022371 bytes。前の`9dd7a43e…`とは`.bat`だけが違う）。`staging-0.13.0`も`f66e1e5`の上に載せ直した（`8635995`）。`staging-0.13.0`に索引のエントリを入れ、**macOSは隔離した`ARDUINO_DIRECTORIES_DATA`でステージングの索引から`core install nxp:mcx@0.13.0`**（probe-rsも入る）して、5ボードの書き込みとデバッグ（`gdb-bridge`と`arm-none-eabi-gdb`で`setup()`のブレークポイント・`bt`・`next`）を確かめた。A153・A156・N947はprobe-rs、N236・C444はLinkServer（N236は`load`してからでないと`monitor reset halt`が「No image address available for soft reset」で失敗する）。ソースのパス（`__FILE__`を短くしたあとも、デバッグ情報のパスは実際の場所のまま）でブレークポイントからソースに飛べることも確かめた。作り直したzipで、WindowsとLinuxもステージングの索引から入れて書き込みとデバッグを確かめ、LinkServerを入れていない古いmacOSのマシンでもA153・N947の書き込みとデバッグ（probe-rs）を確かめた（2026-11-22、ユーザーが確認）。`main`を`staging-0.13.0`（`8635995`）へfast-forwardし、`update_package_index.yml`を`main`で流して索引を確定した（値は同じで、ワークフローのコミットは無し。タグのpushで起きた実行は、いつものdetached HEADで失敗）。Boards Managerに0.13.0が出ている。本番の索引（`main`）からも、macOS・Windows・Linuxでインストールから動作まで確かめた（2026-11-22、ユーザーが確認）。probe-rsでの書き込みとデバッグは、ステージングと本番の両方で、A153・A156・N947とも確かめた（ユーザーが確認）
 
-## v0.14.0（`0.14.0-dev` ブランチ、2026-11-22に`0.13.0-dev`から切った。2026-11-29からリリース作業）
+## v0.14.0（`0.14.0-dev` ブランチ、2026-11-22に`0.13.0-dev`から切った。2026-11-29にリリース）
 
 `CLAUDE.md`の「開発中」の節の記録は、リリース準備の項目8でここへ移した（2026-11-29）。変更の一覧と理由は[CHANGELOG.md](../CHANGELOG.md)の0.14.0の節にある。
 
@@ -3724,6 +3724,12 @@ Toolsメニューに「Optimize」（`-O2`/`-Os`）・A153の「EEPROM」（1KB/
 - **別に流す4本**: `test_Servo`・`test_avr_pgmspace`・`test_network_base_classes`・`test_micros_noInterrupts`は5ボードともALL OK/ALL PASS
 - **書き込みとデバッグ**: 5ボードをつないだままの書き込みと、IDEのDebugボタンは5ボードとも動いた（ユーザーが確認）。デバッグのあと、`test_Servo`の書き込みでA156のプローブだけをprobe-rsが開けなくなった（`Could not determine a suitable packet size for this probe`）。USBを抜き差しすると直った。LinkServerの`redlinkserv`が残っていたが、関係は確かめていない
 - Windows・Linuxは、ステージングで確かめる
+
+### リリース（2026-11-29）
+
+`main`を`0.14.0-dev`の`8dc410f`へfast-forwardした（CIはhygiene・全サンプル・サードパーティーの5ボードとも成功）。タグ`0.14.0`（注釈なし）を`8dc410f`に打ち、GitHub Releaseに`mcx-arduino-core-0.14.0.zip`（SHA-256 `07d3163649bc79fc07e8143c64ade7d2ee8b0ce6087690e87a63d475c54e871b`、19007122 bytes。`git archive --prefix=mcx/ 8dc410f:hardware/nxp/mcx`）を添付した。公開先からダウンロードしたものが手元と同じことを確かめた。probe-rsは0.32.0のままなので、Windows用のzipは作り直さず、索引は0.13.0のReleaseのものを指したままにした。タグのpushで起きる`update_package_index.yml`は、索引にエントリが無くて失敗する（想定どおり）。
+
+`staging-0.14.0`に索引のエントリ（`90b3989`）を入れ、macOS・Windows・Linuxでステージングの索引から確かめて、どれも問題が無かった（ユーザーが確認）。`main`を`90b3989`へfast-forwardし、`update_package_index.yml`を`main`で流した（成功、追加のコミットは無し）。公開の索引に0.14.0のエントリがあり、値が公開のzipと同じことと、Pagesの`llms.txt`とAPIリファレンス（0.14.0）が出ていることを確かめた。本番の索引（`main`）からも、macOS・Windows・Linuxでインストール・書き込み・デバッグに問題がなかった（ユーザーが確認）。
 
 ### 0.13.0から持ち越した確認
 
