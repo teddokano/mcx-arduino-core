@@ -12,7 +12,7 @@ CLAUDE.mdが大きくなったので、読むときだけ開くようにここ�
   Boards Managerで入れた`0.6.0`と`0.7.0-dev`のsymlinkが並ぶと、**IDEも既定のarduino-cliもインストール済みの`0.6.0`を選ぶ**。
   開発中の修正がIDEで一切効かず、「直したはずの不具合がIDEでは再現する」形で表に出る。
   実機確認の前に`arduino-cli compile -v`の`Using core ... from platform in folder:`が`-dev`を指しているか確かめること。
-  いまの`~/Library/Arduino15/packages/nxp/hardware/mcx/`には`0.15.0-dev`のsymlinkだけがある（2026-11-30。このとき`dev_env_restore.command`が避けたBoards Manager版の0.14.0は`Arduino15/nxp-boardsmanager-20261130-054429`にある）。
+  いまの`~/Library/Arduino15/packages/nxp/hardware/mcx/`には`0.15.0-dev`のsymlinkだけがある（2026-11-30）。2026-12-01に、`dev_env_restore.command`が避けたBoards Manager版（`nxp-boardsmanager-<日時>`の4つ、0.13.0と0.14.0）とダウンロードキャッシュ`Arduino15/staging/packages/`もゴミ箱に移した。
   Boards Manager検証のために退避した分は、すべてゴミ箱に移した: 0.6.0（`mcx-0.6.0-backup`）、本番の`main`のURLから入れた0.10.0（`nxp-0.10.0-release-installed`）、`dev_env_restore.command`が避けたBoards Manager版の0.10.0・0.11.0・0.12.0（`nxp-boardsmanager-<日時>`）、IDEのダウンロードキャッシュ`Arduino15/staging/`、ビルドのキャッシュ`~/Library/Caches/arduino`（2026-11-09、ユーザーが決定。どの版の確認も済んでいる）。
   それより前の分は、0.10.0のステージングから入れた分と0.9.0・0.9.1の本番の分をゴミ箱に移し（2026-10-19）、0.8.0までのステージングの分と0.8.0の分はユーザーが片付けた（2026-10-12）
 - **注意（Boards Manager経由の実インストール検証時のハマりどころ）**: 上記symlink環境を無効化する際、`~/Library/Arduino15/packages/nxp`を同じ`packages/`直下で別名（例: `nxp.dev-backup`）にリネームしただけでは不十分 — arduino-cliは`packages/*`配下の全ディレクトリ名をpackager IDとして解釈するため、リネーム後も`nxp.dev-backup:mcx`という別パッケージとして「0.1.9-dev installed」表示が残ってしまう（`arduino-cli core list --all`で再現・特定）。無効化する際は`packages/`の外（例: スクラッチパッド等）に完全に退避すること。v0.2.0リリース後、この手順でBoards Manager経由のGitHubからの実インストールを検証済み
