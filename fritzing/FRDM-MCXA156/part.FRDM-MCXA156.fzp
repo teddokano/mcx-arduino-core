@@ -132,7 +132,7 @@
       </views>
     </connector>
     <connector id="connector14" name="D3" type="female">
-      <description>D3  (P3_12)  analogWrite (FlexPWM1); on-board Red LED (RED)</description>
+      <description>D3  (P3_12)  analogWrite (FlexPWM1); on-board Red LED (LEDR)</description>
       <views>
         <breadboardView><p layer="breadboardbreadboard" svgId="connector14pin"/></breadboardView>
         <schematicView><p layer="schematic" svgId="connector14pin" terminalId="connector14terminal"/></schematicView>
@@ -260,7 +260,7 @@
       </views>
     </connector>
     <connector id="connector30" name="A4" type="female">
-      <description>A4  (P1_12)  analogRead (LPADC/ADC1), 10bit — remove R75/R76 first (see above)</description>
+      <description>A4  (P1_12)  analogRead (LPADC/ADC1), 10bit — remove R75/R76 first (see above). Also an I2C (LPI2C1), which Wire.setPins(A4, A5) (or Wire1's) moves a bus to (0.12.0); no pull-up resistors on the board</description>
       <views>
         <breadboardView><p layer="breadboardbreadboard" svgId="connector30pin"/></breadboardView>
         <schematicView><p layer="schematic" svgId="connector30pin" terminalId="connector30terminal"/></schematicView>
@@ -268,7 +268,7 @@
       </views>
     </connector>
     <connector id="connector31" name="A5" type="female">
-      <description>A5  (P1_13)  analogRead (LPADC/ADC1), 10bit — remove R75/R76 first (see above)</description>
+      <description>A5  (P1_13)  analogRead (LPADC/ADC1), 10bit — remove R75/R76 first (see above). Also an I2C (LPI2C1), which Wire.setPins(A4, A5) (or Wire1's) moves a bus to (0.12.0); no pull-up resistors on the board</description>
       <views>
         <breadboardView><p layer="breadboardbreadboard" svgId="connector31pin"/></breadboardView>
         <schematicView><p layer="schematic" svgId="connector31pin" terminalId="connector31terminal"/></schematicView>

@@ -52,7 +52,7 @@
       </views>
     </connector>
     <connector id="connector4" name="D13" type="female">
-      <description>D13  (PTD5)  SPI SCK; the green LED (GREEN) too; also MB_SCK</description>
+      <description>D13  (PTD5)  SPI SCK; the green LED (LEDG) too; also MB_SCK</description>
       <views>
         <breadboardView><p layer="breadboardbreadboard" svgId="connector4pin"/></breadboardView>
         <schematicView><p layer="schematic" svgId="connector4pin" terminalId="connector4terminal"/></schematicView>
@@ -108,7 +108,7 @@
       </views>
     </connector>
     <connector id="connector11" name="D6" type="female">
-      <description>D6  (PTE29)  analogWrite (TPM0 channel 2, shared with D5/D9); the blue LED (BLUE) too</description>
+      <description>D6  (PTE29)  analogWrite (TPM0 channel 2, shared with D5/D9); the blue LED (LEDB) too</description>
       <views>
         <breadboardView><p layer="breadboardbreadboard" svgId="connector11pin"/></breadboardView>
         <schematicView><p layer="schematic" svgId="connector11pin" terminalId="connector11terminal"/></schematicView>

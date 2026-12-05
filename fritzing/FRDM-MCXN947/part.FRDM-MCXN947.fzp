@@ -76,7 +76,7 @@
       </views>
     </connector>
     <connector id="connector7" name="D10" type="female">
-      <description>D10  (P0_27)  on-board Green LED (GREEN); also SPI CS</description>
+      <description>D10  (P0_27)  on-board Green LED (LEDG); also SPI CS</description>
       <views>
         <breadboardView><p layer="breadboardbreadboard" svgId="connector7pin"/></breadboardView>
         <schematicView><p layer="schematic" svgId="connector7pin" terminalId="connector7terminal"/></schematicView>
@@ -84,7 +84,7 @@
       </views>
     </connector>
     <connector id="connector8" name="D9" type="female">
-      <description>D9  (P0_10)  on-board Red LED (RED)</description>
+      <description>D9  (P0_10)  on-board Red LED (LEDR)</description>
       <views>
         <breadboardView><p layer="breadboardbreadboard" svgId="connector8pin"/></breadboardView>
         <schematicView><p layer="schematic" svgId="connector8pin" terminalId="connector8terminal"/></schematicView>
@@ -108,7 +108,7 @@
       </views>
     </connector>
     <connector id="connector11" name="D6" type="female">
-      <description>D6  (P1_2)  on-board Blue LED (BLUE)</description>
+      <description>D6  (P1_2)  on-board Blue LED (LEDB)</description>
       <views>
         <breadboardView><p layer="breadboardbreadboard" svgId="connector11pin"/></breadboardView>
         <schematicView><p layer="schematic" svgId="connector11pin" terminalId="connector11terminal"/></schematicView>
@@ -116,7 +116,7 @@
       </views>
     </connector>
     <connector id="connector12" name="D5" type="female">
-      <description>D5  (P1_21)</description>
+      <description>D5  (P1_21)  also wired to the Ethernet PHY's MDIO through R166 (see Ethernet below)</description>
       <views>
         <breadboardView><p layer="breadboardbreadboard" svgId="connector12pin"/></breadboardView>
         <schematicView><p layer="schematic" svgId="connector12pin" terminalId="connector12terminal"/></schematicView>
@@ -228,7 +228,7 @@
       </views>
     </connector>
     <connector id="connector26" name="A2" type="female">
-      <description>A2  (P0_14)  analogRead (LPADC/ADC0), 10bit</description>
+      <description>A2  (P0_14)  analogRead (LPADC/ADC0), 10bit; no I2C on A4/A5 (Wire.setPins(A4, A5) returns false)</description>
       <views>
         <breadboardView><p layer="breadboardbreadboard" svgId="connector26pin"/></breadboardView>
         <schematicView><p layer="schematic" svgId="connector26pin" terminalId="connector26terminal"/></schematicView>
@@ -236,7 +236,7 @@
       </views>
     </connector>
     <connector id="connector27" name="A3" type="female">
-      <description>A3  (P0_22)  analogRead (LPADC/ADC0), 10bit</description>
+      <description>A3  (P0_22)  analogRead (LPADC/ADC0), 10bit; no I2C on A4/A5 (Wire.setPins(A4, A5) returns false)</description>
       <views>
         <breadboardView><p layer="breadboardbreadboard" svgId="connector27pin"/></breadboardView>
         <schematicView><p layer="schematic" svgId="connector27pin" terminalId="connector27terminal"/></schematicView>
@@ -244,7 +244,7 @@
       </views>
     </connector>
     <connector id="connector28" name="A4" type="female">
-      <description>A4  (P0_15)  analogRead (LPADC/ADC0), 10bit</description>
+      <description>A4  (P0_15)  analogRead (LPADC/ADC0), 10bit; no I2C on A4/A5 (Wire.setPins(A4, A5) returns false)</description>
       <views>
         <breadboardView><p layer="breadboardbreadboard" svgId="connector28pin"/></breadboardView>
         <schematicView><p layer="schematic" svgId="connector28pin" terminalId="connector28terminal"/></schematicView>
@@ -252,7 +252,7 @@
       </views>
     </connector>
     <connector id="connector29" name="A5" type="female">
-      <description>A5  (P0_23)  analogRead (LPADC/ADC0), 10bit</description>
+      <description>A5  (P0_23)  analogRead (LPADC/ADC0), 10bit; no I2C on A4/A5 (Wire.setPins(A4, A5) returns false)</description>
       <views>
         <breadboardView><p layer="breadboardbreadboard" svgId="connector29pin"/></breadboardView>
         <schematicView><p layer="schematic" svgId="connector29pin" terminalId="connector29terminal"/></schematicView>

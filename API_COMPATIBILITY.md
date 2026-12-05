@@ -21,9 +21,9 @@ Covered:
 - The pin names: `D0`-`D19`, `A0`-`A5`, `PWM0`-`PWM5`, the MikroBus names
   (`MB_*`), and the on-board LEDs' and buttons' names (`LEDR`, `LEDG`,
   `LEDB`, `LED_BUILTIN`, `SW2`, `SW3`), on the pins each board's PIN_MAPPING file gives.
-  The LEDs' old names `RED`, `GREEN` and `BLUE` are deprecated since v0.14.0
-  and go in 1.0.0: as global names they kept a sketch from declaring its own
-  (`enum Light { RED, YELLOW, GREEN };` didn't build)
+  The LEDs' old names `RED`, `GREEN` and `BLUE` (deprecated in v0.14.0) went
+  in 1.0.0, so a sketch can declare its own
+  (`enum Light { RED, YELLOW, GREEN };`)
 - The board macros: `ARDUINO_FRDM_*` and `FRDM_*`
 - The instance names and what each is on, per board (below)
 - The bundled libraries' interfaces: `EEPROM`, `Servo`, `MsTimer2`, `TimerOne`, `mcxTicker`, `WDT`, `MCXEthernet`,
@@ -91,9 +91,9 @@ Each row below has the details.
 - **The pin names are global**: a sketch can't declare its own variable or
   enum value named like one (`const int SW2 = 7;` or `enum { PWM0, ... };`
   doesn't build; `#define SW2 7` does, and hides this core's). Choose
-  another name. Names inside a class or namespace are fine. `RED`, `GREEN`,
-  `BLUE`, `SPI_*` and `ARD_*`, which collided most, are deprecated and go in
-  1.0.0 (use `LEDR`, `LEDG`, `LEDB`, `SS`, `MOSI`, `MISO`, `SCK`).
+  another name. Names inside a class or namespace are fine. `RED`, `GREEN`
+  and `BLUE`, which collided most, went in 1.0.0 (use `LEDR`, `LEDG`, `LEDB`);
+  `SPI_*` and `ARD_*` are deprecated and go in 1.0.0 (use `SS`, `MOSI`, `MISO`, `SCK`).
 - **The watchdog can't be stopped** once started; `wdt_disable()` only stops it
   resetting the board ([Watchdog](#watchdog)).
 - **Third-party libraries that pick code by chip** may not know this core:

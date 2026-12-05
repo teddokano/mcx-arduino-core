@@ -383,12 +383,15 @@ enum ArduinoPinNum {
 	MB_TX,
 	MB_SCL,
 	MB_SDA,
-	//	The RGB LED's colors. Deprecated for LEDR/LEDG/LEDB (below), and
-	//	gone in 1.0.0: as global names they kept a sketch from declaring
-	//	its own RED or GREEN (enum Light { RED, YELLOW, GREEN };)
-	RED		[[deprecated( "use LEDR: RED goes in 1.0.0" )]],
-	GREEN	[[deprecated( "use LEDG: GREEN goes in 1.0.0" )]],
-	BLUE	[[deprecated( "use LEDB: BLUE goes in 1.0.0" )]],
+	//	The RGB LED, by the names Arduino's own boards with one use
+	//	(Nano 33 BLE, Nano RP2040 Connect, Portenta, GIGA). Lit on LOW.
+	//	The table above has them as r01lib's RED/GREEN/BLUE, which were
+	//	these names here until 1.0.0 (deprecated in 0.14.0): as global
+	//	names they kept a sketch from declaring its own RED or GREEN
+	//	(enum Light { RED, YELLOW, GREEN };)
+	LEDR,
+	LEDG,
+	LEDB,
 
 	//	The Arduino header's SPI pins, by two older sets of names. Deprecated
 	//	for SS/MOSI/MISO/SCK, and gone in 1.0.0: global names like SPI_CS
@@ -411,17 +414,10 @@ enum ArduinoPinNum {
 	PWM5,
 #endif
 
-	//	The RGB LED, by the names Arduino's own boards with one use
-	//	(Nano 33 BLE, Nano RP2040 Connect, Portenta, GIGA). Lit on LOW.
-	//	The same pins as RED/GREEN/BLUE, which still number them above
-	LEDR	= MB_SDA + 1,
-	LEDG	= MB_SDA + 2,
-	LEDB	= MB_SDA + 3,
-
 	//	The Arduino header's SPI pins for SS/MOSI/MISO/SCK and PIN_SPI_*
 	//	(below): the same as ARD_*, by names that aren't deprecated.
 	//	Internal: use SS, MOSI, MISO and SCK. arduino_io.cpp checks that
-	//	these and LEDR/LEDG/LEDB number the same pins as the old names
+	//	these number the same pins as the old names
 	MCX_SPI_SS		= MB_SDA + 8,
 	MCX_SPI_MOSI	= MB_SDA + 9,
 	MCX_SPI_MISO	= MB_SDA + 10,

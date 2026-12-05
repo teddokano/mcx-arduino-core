@@ -252,7 +252,7 @@
       </views>
     </connector>
     <connector id="connector29" name="A3" type="female">
-      <description>A3  (P4_17)  digital only, on-board blue LED (BLUE); analogRead returns -1</description>
+      <description>A3  (P4_17)  digital only, on-board blue LED (LEDB); analogRead returns -1</description>
       <views>
         <breadboardView><p layer="breadboardbreadboard" svgId="connector29pin"/></breadboardView>
         <schematicView><p layer="schematic" svgId="connector29pin" terminalId="connector29terminal"/></schematicView>
@@ -260,7 +260,7 @@
       </views>
     </connector>
     <connector id="connector30" name="A4" type="female">
-      <description>A4  (P4_12)  analogRead (LPADC/ADC0), 10bit</description>
+      <description>A4  (P4_12)  analogRead (LPADC/ADC0), 10bit. Also an I2C: Wire1's LPI2C2, which Wire.setPins(A4, A5) or Wire1.setPins(A4, A5) moves there (0.12.0; Wire on A4/A5 and Wire1 can't run at once). No pull-up resistors on the board (R298/R299 not fitted)</description>
       <views>
         <breadboardView><p layer="breadboardbreadboard" svgId="connector30pin"/></breadboardView>
         <schematicView><p layer="schematic" svgId="connector30pin" terminalId="connector30terminal"/></schematicView>
@@ -268,7 +268,7 @@
       </views>
     </connector>
     <connector id="connector31" name="A5" type="female">
-      <description>A5  (P4_13)  analogRead (LPADC/ADC0), 10bit</description>
+      <description>A5  (P4_13)  analogRead (LPADC/ADC0), 10bit. Also an I2C: Wire1's LPI2C2, which Wire.setPins(A4, A5) or Wire1.setPins(A4, A5) moves there (0.12.0; Wire on A4/A5 and Wire1 can't run at once). No pull-up resistors on the board (R298/R299 not fitted)</description>
       <views>
         <breadboardView><p layer="breadboardbreadboard" svgId="connector31pin"/></breadboardView>
         <schematicView><p layer="schematic" svgId="connector31pin" terminalId="connector31terminal"/></schematicView>
@@ -388,7 +388,7 @@
       </views>
     </connector>
     <connector id="connector46" name="MB_PWM" type="female">
-      <description>MB_PWM  (P4_18)  the same pin as RED</description>
+      <description>MB_PWM  (P4_18)  the same pin as LEDR</description>
       <views>
         <breadboardView><p layer="breadboardbreadboard" svgId="connector46pin"/></breadboardView>
         <schematicView><p layer="schematic" svgId="connector46pin" terminalId="connector46terminal"/></schematicView>

@@ -108,7 +108,7 @@
       </views>
     </connector>
     <connector id="connector11" name="D6" type="female">
-      <description>D6  (P3_13)  on-board Green LED (GREEN)</description>
+      <description>D6  (P3_13)  on-board Green LED (LEDG)</description>
       <views>
         <breadboardView><p layer="breadboardbreadboard" svgId="connector11pin"/></breadboardView>
         <schematicView><p layer="schematic" svgId="connector11pin" terminalId="connector11terminal"/></schematicView>
@@ -116,7 +116,7 @@
       </views>
     </connector>
     <connector id="connector12" name="D5" type="female">
-      <description>D5  (P3_12)  on-board Red LED (RED)</description>
+      <description>D5  (P3_12)  on-board Red LED (LEDR)</description>
       <views>
         <breadboardView><p layer="breadboardbreadboard" svgId="connector12pin"/></breadboardView>
         <schematicView><p layer="schematic" svgId="connector12pin" terminalId="connector12terminal"/></schematicView>
@@ -132,7 +132,7 @@
       </views>
     </connector>
     <connector id="connector14" name="D3" type="female">
-      <description>D3  (P3_0)  on-board Blue LED (BLUE)</description>
+      <description>D3  (P3_0)  on-board Blue LED (LEDB)</description>
       <views>
         <breadboardView><p layer="breadboardbreadboard" svgId="connector14pin"/></breadboardView>
         <schematicView><p layer="schematic" svgId="connector14pin" terminalId="connector14terminal"/></schematicView>
@@ -260,7 +260,7 @@
       </views>
     </connector>
     <connector id="connector30" name="A4" type="female">
-      <description>A4  (P3_31)  digital I/O only, not ADC-capable</description>
+      <description>A4  (P3_31)  digital I/O only, not ADC-capable; no I2C either (Wire.setPins(A4, A5) returns false)</description>
       <views>
         <breadboardView><p layer="breadboardbreadboard" svgId="connector30pin"/></breadboardView>
         <schematicView><p layer="schematic" svgId="connector30pin" terminalId="connector30terminal"/></schematicView>
@@ -268,7 +268,7 @@
       </views>
     </connector>
     <connector id="connector31" name="A5" type="female">
-      <description>A5  (P3_30)  digital I/O only, not ADC-capable</description>
+      <description>A5  (P3_30)  digital I/O only, not ADC-capable; no I2C either (Wire.setPins(A4, A5) returns false)</description>
       <views>
         <breadboardView><p layer="breadboardbreadboard" svgId="connector31pin"/></breadboardView>
         <schematicView><p layer="schematic" svgId="connector31pin" terminalId="connector31terminal"/></schematicView>
@@ -388,7 +388,7 @@
       </views>
     </connector>
     <connector id="connector46" name="MB_PWM" type="female">
-      <description>MB_PWM  (P3_12)  same pin as D5/RED</description>
+      <description>MB_PWM  (P3_12)  same pin as D5/LEDR</description>
       <views>
         <breadboardView><p layer="breadboardbreadboard" svgId="connector46pin"/></breadboardView>
         <schematicView><p layer="schematic" svgId="connector46pin" terminalId="connector46terminal"/></schematicView>
