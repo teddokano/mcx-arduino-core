@@ -111,7 +111,7 @@ MG996R::MG996R(int pwm_pin)
   : PositionServo(pwm_pin, pulse_high_min_ms, pulse_high_max_ms, frequency_hz) {}
 ```
 
-A servo whose pulse timing is not known can be driven through
+A servo whose pulse timing is known but has no class of its own can be driven through
 `PositionServo` / `RotationServo` directly, giving the timing to the
 constructor.
 

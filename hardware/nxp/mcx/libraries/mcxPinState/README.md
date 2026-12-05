@@ -86,7 +86,7 @@ added there) with any Arduino-level aliases that share it (e.g. "D18",
 "MB_SDA", or "D10, SS" when several names point at the same physical
 pin). From mcx-arduino-core 0.14.0 the RGB LED shows as LEDR/LEDG/LEDB
 and the Arduino header's SPI pins as SS/MOSI/MISO/SCK, not by the names
-that release deprecated (RED/GREEN/BLUE, SPI_\*, ARD_\*). The alias table lives entirely in this library, not
+that release deprecated and 1.0.0 removed (RED/GREEN/BLUE, SPI_\*, ARD_\*). The alias table lives entirely in this library, not
 mcx-arduino-core: its *values* come straight from mcx-arduino-core's own
 `arduino_pin_by_number[]` (via `<Arduino.h>`), so they can't drift, and a
 `static_assert` in `PinState.cpp` catches a length mismatch (an alias

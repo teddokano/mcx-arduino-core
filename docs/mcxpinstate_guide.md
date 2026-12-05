@@ -81,7 +81,8 @@ D19                        P4_1     4    ON   -    -     GPIO         OK
   comma-joined (`D10`, `LEDG` and `SS` are the same pin on
   FRDM-MCXN947, which this output is from). From
   mcx-arduino-core 0.14.0 the table shows `LEDR`/`LEDG`/`LEDB` and
-  `SS`/`MOSI`/`MISO`/`SCK`, not the names that release deprecated.
+  `SS`/`MOSI`/`MISO`/`SCK`, not the names that release deprecated
+  (and 1.0.0 removed).
 - **Pin** — the physical pin name (`P0_27`-style; `PTA1`-style on
   FRDM-MCXC444), synthesized directly
   from mcx-arduino-core's own data, not a separate lookup table.

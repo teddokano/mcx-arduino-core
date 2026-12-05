@@ -11,6 +11,9 @@ supports. They are not part of the board package: the Arduino IDE never sees thi
 | `FRDM-MCXN947.fzpz` | FRDM-MCXN947 | 52 (`A0`/`A1` are not usable on this board) |
 | `FRDM-MCXC444.fzpz` | FRDM-MCXC444 | 48 (no `PWM0`-`PWM5` pins) |
 
+Two more parts, each in its own directory with a README: the W5500 Lite Ethernet module
+([`W5500_Lite/`](W5500_Lite/)) and the ZY-45 mini breadboard with 45 holes ([`ZY-45_Breadboard/`](ZY-45_Breadboard/)).
+
 ## What a part has
 
 Connectors named as in this core (`D13/SCK`, `A0`, `PWM0`, `MB_SDA`, ...), each with the MCU pin and the notes
@@ -24,7 +27,7 @@ All `GND`, `3V3` and `5V` pins are joined as buses. So are the mikroBUS pins tha
 pin (for example `MB_SCK` and `D13` on the FRDM-MCXN236; see each board's PIN_MAPPING).
 
 The pin names, MCU pins and the bus joins come from the documentation and the board schematics. The board outline,
-socket positions, buttons and USB connectors were measured from the photos in `img/` (about 1 mm), so the parts are
+socket positions, buttons and USB connectors were measured from the photos in the repository's `img/` (about 1 mm), so the parts are
 for wiring up a breadboard, not for designing a shield PCB.
 
 ## Using a part

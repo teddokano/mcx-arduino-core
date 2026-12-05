@@ -208,7 +208,8 @@ pins on each board. Examples: `SG90_basic`, `SG90_moves`, `FS90R_rotate`.
 `update()`, `get()`, `put()`, `EEPROM[i]`), kept in the top of the on-chip flash
 across resets, power cycles and uploads. The tutorial's
 [2.14](../TUTORIAL.md#214-keeping-data-across-resets-eeprom) has a sketch that counts
-how many times the board has started, and what a write costs. Write when something
+how many times the board has started; what a write costs is in
+[API_COMPATIBILITY](../API_COMPATIBILITY.md#eeprom). Write when something
 changes, not on every pass through `loop()`. Example: `EEPROM_settings`.
 
 ## `MCXEthernet`: FRDM-MCXN947's on-board Ethernet

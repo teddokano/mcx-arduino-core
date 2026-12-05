@@ -152,8 +152,7 @@ kind of crash per upload), and `Wire_controller_demo`/`Wire_target_demo`
 (plain examples to watch, with no verdict; #24 checks the same two-board
 setup).
 
-Not folded in yet, from 0.10.0, and run on each board on their own
-alongside the release check: `test_Servo` (one jumper, listed in its
+Run on each board on their own alongside the release check (from 0.10.0): `test_Servo` (one jumper, listed in its
 header), and `test_avr_pgmspace`, `test_network_base_classes` and
 `test_micros_noInterrupts` (no wiring). Each prints its own verdict.
 `test_bringup_C444` is FRDM-MCXC444's first-steps sketch for a new

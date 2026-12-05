@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Highlights
+- The first stable release: from here on, a 1.x release doesn't break a sketch that uses only what API_COMPATIBILITY's
+  "What stays compatible" covers (the Arduino API it lists, the pin and instance names, the bundled libraries'
+  interfaces, the board names in the FQBN and the Tools menu options)
+- **`RED`, `GREEN`, `BLUE`, `SPI_*` and `ARD_*` are gone**, as 0.14.0 announced: use `LEDR`, `LEDG` and `LEDB` for
+  the RGB LED, and `SS`, `MOSI`, `MISO` and `SCK` for the Arduino header's SPI pins. A sketch can now use those old
+  names for its own variables and enums
+- Nothing else changes for a sketch: the same pins, the same behavior, and slightly smaller sketches that use
+  `mcxPinState` or the pin table
+
+### Added
+- A Fritzing part for the ZY-45 mini breadboard with 45 holes (`fritzing/ZY-45_Breadboard/`), as sold by Akizuki
+  Denshi (113330)
+
+### Changed
+- The Fritzing parts of the five boards are made again from the PIN_MAPPING documents: their pin descriptions name
+  the LEDs `LEDR`, `LEDG` and `LEDB`, and say what `Wire.setPins(A4, A5)` does on each board
+
 ### Removed
 - **`RED`, `GREEN` and `BLUE`** (deprecated in 0.14.0). Use `LEDR`, `LEDG` and `LEDB`, the same pins. A sketch can now
   declare its own `RED`, `GREEN` or `BLUE` (`enum Light { RED, YELLOW, GREEN };`)

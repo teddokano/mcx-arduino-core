@@ -727,7 +727,7 @@ open http://192.168.1.23
 - [`examples/Arduino_compatible_API/`](examples/Arduino_compatible_API) — 機能ごとの単体サンプル
 - [`examples/Arduino_compatible_API/test_combined_peripherals`](examples/Arduino_compatible_API/test_combined_peripherals) — 全機能同時動作の例
 - [CHANGELOG.md](CHANGELOG.md) — バージョン間の変更点
-- 標準Arduino APIの先にある上級者向けガイド:
+- 標準Arduino APIの先にある上級者向けガイド（英語のみ）:
   [MCUXpresso SDKを直接呼び出す](docs/advanced_sdk_tuning.md)、
   [r01libによるネイティブI3C](docs/advanced_r01lib_i3c.md)、
   [mcxPinStateによるピン所有状況のデバッグ](docs/mcxpinstate_guide.md)
