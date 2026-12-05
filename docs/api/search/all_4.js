@@ -19,7 +19,7 @@ var searchData=
   ['bitset_16',['bitSet',['../_arduino_8h.html#a6a8195c0e930f86c6af03ba6af8b41dd',1,'Arduino.h']]],
   ['bittoggle_17',['bitToggle',['../_arduino_8h.html#a8e2767cc4700e825fa3d276a39f1d0a7',1,'Arduino.h']]],
   ['bitwrite_18',['bitWrite',['../_arduino_8h.html#a42c17f59f3f9a3112d01246760067a8e',1,'Arduino.h']]],
-  ['blue_19',['BLUE',['../io_8h.html#a79d10e672abb49ad63eeaa8aaef57c38',1,'BLUE:&#160;io.h'],['../arduino__io_8h.html#a7f517ff2a7a6c1f234a98d161a2ca748a35d6719cb4d7577c031b3d79057a1b79',1,'BLUE:&#160;arduino_io.h']]],
+  ['blue_19',['BLUE',['../io_8h.html#a79d10e672abb49ad63eeaa8aaef57c38',1,'io.h']]],
   ['boolean_20',['boolean',['../_arduino_8h.html#af29b166bf5fea7f0bbc07f7014a8c6b5',1,'Arduino.h']]],
   ['borf_21',['BORF',['../cores_2arduino_2arduino__api_2avr_2wdt_8h.html#a0912c9a8a7c161ee16406cb92c9a2adf',1,'wdt.h']]],
   ['broadcast_5faddr_22',['BROADCAST_ADDR',['../class_i3_c.html#a2fe3725df0ba7782c7b1d9059c75ff17ae20dc44b3a55bd52b5786ce9015179fa',1,'I3C']]],

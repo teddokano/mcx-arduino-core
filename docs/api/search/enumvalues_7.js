@@ -1,9 +1,23 @@
 var searchData=
 [
-  ['ledb_0',['LEDB',['../arduino__io_8h.html#a7f517ff2a7a6c1f234a98d161a2ca748a6b84a5ce4060faf1567b08a007809c19',1,'arduino_io.h']]],
-  ['ledg_1',['LEDG',['../arduino__io_8h.html#a7f517ff2a7a6c1f234a98d161a2ca748a53a4dc618c6dcc752ba0e6f4e64fed22',1,'arduino_io.h']]],
-  ['ledr_2',['LEDR',['../arduino__io_8h.html#a7f517ff2a7a6c1f234a98d161a2ca748a1047404ead1e10ea23022540d74bfd85',1,'arduino_io.h']]],
-  ['linkoff_3',['LinkOFF',['../_m_c_x_ethernet_8h.html#ab44fc8966e09098f4134fdc0310dbf97af54a74ca8a666e823dabd47d5d16298e',1,'MCXEthernet.h']]],
-  ['linkon_4',['LinkON',['../_m_c_x_ethernet_8h.html#ab44fc8966e09098f4134fdc0310dbf97a518f2d17bc7dde5cc865dca9bbb5c958',1,'MCXEthernet.h']]],
-  ['lsbfirst_5',['LSBFIRST',['../arduino__spi_8h.html#a045d07d899642c93c7e9d9f2b23af156a11ddeab5ba3e6292b2371a2b25ef854b',1,'arduino_spi.h']]]
+  ['mb_5fan_0',['MB_AN',['../arduino__io_8h.html#a7f517ff2a7a6c1f234a98d161a2ca748a957f84f09ccf2e494c44f98f4b28e353',1,'arduino_io.h']]],
+  ['mb_5fcs_1',['MB_CS',['../arduino__io_8h.html#a7f517ff2a7a6c1f234a98d161a2ca748a341a8a9961fe2d2a2e7ea80c3b070c42',1,'arduino_io.h']]],
+  ['mb_5fint_2',['MB_INT',['../arduino__io_8h.html#a7f517ff2a7a6c1f234a98d161a2ca748ae7f7db9a8a8e3e208096b2c26283ffeb',1,'arduino_io.h']]],
+  ['mb_5fmiso_3',['MB_MISO',['../arduino__io_8h.html#a7f517ff2a7a6c1f234a98d161a2ca748ac3a40ec3cf2f06e8d71ccf33c7499fbd',1,'arduino_io.h']]],
+  ['mb_5fmosi_4',['MB_MOSI',['../arduino__io_8h.html#a7f517ff2a7a6c1f234a98d161a2ca748a3dc64b42992774ecaf9a3944998ea6a3',1,'arduino_io.h']]],
+  ['mb_5fpwm_5',['MB_PWM',['../arduino__io_8h.html#a7f517ff2a7a6c1f234a98d161a2ca748a5ddec39f7bcfc063feb8c7814513575b',1,'arduino_io.h']]],
+  ['mb_5frst_6',['MB_RST',['../arduino__io_8h.html#a7f517ff2a7a6c1f234a98d161a2ca748a8e6d37e584748222c3342a5aec86f49b',1,'arduino_io.h']]],
+  ['mb_5frx_7',['MB_RX',['../arduino__io_8h.html#a7f517ff2a7a6c1f234a98d161a2ca748aeed3b56d605878836459a8d606b29053',1,'arduino_io.h']]],
+  ['mb_5fsck_8',['MB_SCK',['../arduino__io_8h.html#a7f517ff2a7a6c1f234a98d161a2ca748a28d915fea2e5d0f89edbdc3e2725606f',1,'arduino_io.h']]],
+  ['mb_5fscl_9',['MB_SCL',['../arduino__io_8h.html#a7f517ff2a7a6c1f234a98d161a2ca748a2b03f01fc543184f2e27f78915b9a90d',1,'arduino_io.h']]],
+  ['mb_5fsda_10',['MB_SDA',['../arduino__io_8h.html#a7f517ff2a7a6c1f234a98d161a2ca748abef920eadac379ae3fd7aae6c1a935a8',1,'arduino_io.h']]],
+  ['mb_5ftx_11',['MB_TX',['../arduino__io_8h.html#a7f517ff2a7a6c1f234a98d161a2ca748a69b5cee70dca174bd5636d4d3fab96d2',1,'arduino_io.h']]],
+  ['mcx_5fspi_5fmiso_12',['MCX_SPI_MISO',['../arduino__io_8h.html#a7f517ff2a7a6c1f234a98d161a2ca748ac6a719c00d436aa7663091f608403794',1,'arduino_io.h']]],
+  ['mcx_5fspi_5fmosi_13',['MCX_SPI_MOSI',['../arduino__io_8h.html#a7f517ff2a7a6c1f234a98d161a2ca748a48e8dd293c5295eab625c121e6cdfbfd',1,'arduino_io.h']]],
+  ['mcx_5fspi_5fsck_14',['MCX_SPI_SCK',['../arduino__io_8h.html#a7f517ff2a7a6c1f234a98d161a2ca748ac5b849def003d99c62843c6462703c03',1,'arduino_io.h']]],
+  ['mcx_5fspi_5fss_15',['MCX_SPI_SS',['../arduino__io_8h.html#a7f517ff2a7a6c1f234a98d161a2ca748ad9838c8d29c561bd4b818a3cbd8194c5',1,'arduino_io.h']]],
+  ['mcx_5fwdt_5fpanic_5fenter_16',['MCX_WDT_PANIC_ENTER',['../mcx__watchdog_8h.html#a293c5c76434c146e5762f675e6b5e541a4b254b59bc25ceb2b13481177d3b5cc0',1,'mcx_watchdog.h']]],
+  ['mcx_5fwdt_5fpanic_5floop_17',['MCX_WDT_PANIC_LOOP',['../mcx__watchdog_8h.html#a293c5c76434c146e5762f675e6b5e541aaa234f2ed551c16958645d23dbc40da1',1,'mcx_watchdog.h']]],
+  ['mcx_5fwdt_5ftick_18',['MCX_WDT_TICK',['../mcx__watchdog_8h.html#a293c5c76434c146e5762f675e6b5e541a60b42f0d117061b72554d4b3dd3808c4',1,'mcx_watchdog.h']]],
+  ['msbfirst_19',['MSBFIRST',['../arduino__spi_8h.html#a045d07d899642c93c7e9d9f2b23af156aa26e82a37f5fad5934c3fdfa6dbc5ffc',1,'arduino_spi.h']]]
 ];

@@ -31,6 +31,6 @@ var searchData=
   ['gpio_5fpin_28',['gpio_pin',['../class_digital_in_out.html#a44740bc823e3945773f1423ec63803fa',1,'DigitalInOut::gpio_pin'],['../io_8cpp.html#afeb5c3f13f07451d42b30b0e13645c26',1,'gpio_pin:&#160;io.cpp']]],
   ['gpio_5fptr_29',['gpio_ptr',['../_interrupt_in_8cpp.html#a4e4e0b4b93017e4fed3ce6a8d6c9f492',1,'InterruptIn.cpp']]],
   ['gpio_5ftype_30',['gpio_type',['../io_8cpp.html#a6cc2c704233b052dd6bb1df6298a4e4b',1,'io.cpp']]],
-  ['green_31',['GREEN',['../io_8h.html#acfbc006ea433ad708fdee3e82996e721',1,'GREEN:&#160;io.h'],['../arduino__io_8h.html#a7f517ff2a7a6c1f234a98d161a2ca748aa60bd322f93178d68184e30e162571ca',1,'GREEN:&#160;arduino_io.h']]],
+  ['green_31',['GREEN',['../io_8h.html#acfbc006ea433ad708fdee3e82996e721',1,'io.h']]],
   ['group_32',['group',['../struct_udp_slot.html#ad6c60bc68616f337c8fe4c04bbbdfe6b',1,'UdpSlot']]]
 ];

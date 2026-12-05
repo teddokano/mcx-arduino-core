@@ -28,7 +28,7 @@ var searchData=
   ['readstring_25',['readString',['../class_stream.html#ab2aeb0c9d3f03fb45e5dcef9ccb76d62',1,'Stream']]],
   ['readstringuntil_26',['readStringUntil',['../class_stream.html#a6a409da87c552909260d8cc428c5ca70',1,'Stream']]],
   ['received_27',['received',['../struct_wire_target.html#a763e6a97e18826762b686b747ebc6520',1,'WireTarget']]],
-  ['red_28',['RED',['../io_8h.html#a8d23feea868a983c8c2b661e1e16972f',1,'RED:&#160;io.h'],['../arduino__io_8h.html#a7f517ff2a7a6c1f234a98d161a2ca748af80f9a890089d211842d59625e561f88',1,'RED:&#160;arduino_io.h']]],
+  ['red_28',['RED',['../io_8h.html#a8d23feea868a983c8c2b661e1e16972f',1,'io.h']]],
   ['refresh_29',['refresh',['../class_w_d_timer.html#acd22c5a6226556f34c7e9ad8466d8cef',1,'WDTimer']]],
   ['refresh_5finterval_30',['REFRESH_INTERVAL',['../_servo_8h.html#adfe85923c58edb0cfa15a0d026d7ee74',1,'Servo.h']]],
   ['reg_5fread_31',['reg_read',['../class_i2_c.html#ae6133095729f78d8324209280c2995a7',1,'I2C::reg_read(uint8_t targ, uint8_t reg, uint8_t *dp, int length)'],['../class_i2_c.html#a2097a245b17f8940c98643da8244c5f2',1,'I2C::reg_read(uint8_t targ, uint8_t reg)'],['../class_i3_c.html#a31d9c6d3f66418b28cc32df9a99f15b3',1,'I3C::reg_read(uint8_t targ, uint8_t reg, uint8_t *dp, int length, bool stop=STOP)'],['../class_i3_c.html#ae6133095729f78d8324209280c2995a7',1,'I3C::reg_read(uint8_t targ, uint8_t reg, uint8_t *dp, int length)'],['../class_i3_c.html#a2097a245b17f8940c98643da8244c5f2',1,'I3C::reg_read(uint8_t targ, uint8_t reg)']]],

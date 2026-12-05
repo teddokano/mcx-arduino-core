@@ -210,7 +210,8 @@ def check_claude_md_versions():
       and on the tag still lacks it);
     - the version in development is newer than the current release, and
       platform.txt names either of the two (it is bumped some time after
-      the -dev branch is cut);
+      the -dev branch is cut), or the version the line says the branch
+      will be released as ("出す版は`X.Y.Z`": 0.15.0-dev became 1.0.0);
     - or "in development" says none (from the release until the next
       -dev branch is cut).
 
@@ -240,6 +241,8 @@ def check_claude_md_versions():
         )
         return
     developing = m.group(1)
+    line = text[m.start():text.find("\n", m.start())]
+    release_as = re.search(r"出す版は`(\d+\.\d+\.\d+)`", line)
     if developing is None:
         notes.append("claude-md-versions: current release v%s, nothing in development" % current)
         return
@@ -249,7 +252,14 @@ def check_claude_md_versions():
             "CLAUDE.md's version in development (%s) is not newer than its current release (v%s)"
             % (developing, current),
         )
-    if version not in (developing, current):
+    if release_as and version_key(release_as.group(1)) <= version_key(current):
+        fail(
+            "claude-md-versions",
+            "CLAUDE.md says %s-dev will be released as %s, which is not newer than v%s"
+            % (developing, release_as.group(1), current),
+        )
+    allowed = (developing, current) + ((release_as.group(1),) if release_as else ())
+    if version not in allowed:
         fail(
             "claude-md-versions",
             "platform.txt says %s, but CLAUDE.md's current release is v%s and %s is in development"

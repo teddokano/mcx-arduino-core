@@ -5,7 +5,7 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.0.0] - 2026-12-06
 
 ### Highlights
 - The first stable release: from here on, a 1.x release doesn't break a sketch that uses only what API_COMPATIBILITY's
