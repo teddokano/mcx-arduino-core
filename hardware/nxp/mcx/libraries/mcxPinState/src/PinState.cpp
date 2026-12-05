@@ -65,7 +65,6 @@ constexpr const char *ALIAS_NAMES[]	=
 	"MB_AN", "MB_RST", "MB_CS", "MB_SCK", "MB_MISO", "MB_MOSI",
 	"MB_PWM", "MB_INT", "MB_RX", "MB_TX", "MB_SCL", "MB_SDA",
 	"RED", "GREEN", "BLUE",
-	"SPI_CS", "SPI_MOSI", "SPI_MISO", "SPI_SCLK",
 	"ARD_CS", "ARD_MOSI", "ARD_MISO", "ARD_SCK",
 #if !defined( FRDM_MCXC444 )
 	// FRDM-MCXC444 has no PWM0-PWM5 pins
@@ -82,11 +81,10 @@ static_assert(
 constexpr uint8_t	ALIAS_COUNT	= sizeof( arduino_pin_by_number ) / sizeof( arduino_pin_by_number[ 0 ] );
 
 // The names the table shows for those that mcx-arduino-core 0.14.0
-// deprecated and 1.0.0 removes: the ones a sketch should use instead, so
-// that the table doesn't teach the old ones. SPI_* and ARD_* name the same
-// pins, so only SPI_* shows (as SS/MOSI/MISO/SCK), and ARD_* not at all.
-// ALIAS_NAMES itself keeps arduino_io.h's names, which the repository's
-// hygiene check compares it with.
+// deprecated and 1.0.0 removed: the ones a sketch uses instead.
+// arduino_pin_by_number[] still lists these pins by r01lib's names, so
+// ALIAS_NAMES keeps them, which the repository's hygiene check compares
+// with arduino_io.h.
 struct ShownAs
 {
 	const char	*name;
@@ -96,8 +94,7 @@ struct ShownAs
 constexpr ShownAs	SHOWN_AS[]	=
 {
 	{ "RED", "LEDR" }, { "GREEN", "LEDG" }, { "BLUE", "LEDB" },
-	{ "SPI_CS", "SS" }, { "SPI_MOSI", "MOSI" }, { "SPI_MISO", "MISO" }, { "SPI_SCLK", "SCK" },
-	{ "ARD_CS", nullptr }, { "ARD_MOSI", nullptr }, { "ARD_MISO", nullptr }, { "ARD_SCK", nullptr },
+	{ "ARD_CS", "SS" }, { "ARD_MOSI", "MOSI" }, { "ARD_MISO", "MISO" }, { "ARD_SCK", "SCK" },
 };
 
 const char *shown_name( const char *name )

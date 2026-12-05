@@ -10,8 +10,9 @@
 #include	<stdint.h>
 
 /** When defined (always, in this build), the pin macros pulled in from
- *  r01lib's io.h (D0..D19, A0..A5, MB_*, SPI_*, ARD_*, PWM0..PWM5) are
- *  renumbered below into a small consecutive ArduinoPinNum enum, and
+ *  r01lib's io.h (D0..D19, A0..A5, MB_*, RED/GREEN/BLUE, ARD_*,
+ *  PWM0..PWM5) are renumbered below (the LEDs as LEDR/LEDG/LEDB, ARD_* as
+ *  MCX_SPI_*) into a small consecutive ArduinoPinNum enum, and
  *  arduino_pin_by_number[] is built to map back from that enum to the
  *  original raw r01lib pin value pinMode()/digitalWrite()/etc. actually
  *  operate on.
@@ -237,10 +238,6 @@ const int	arduino_pin_by_number[]	=
 	GREEN,
 	BLUE,
 
-	SPI_CS,
-	SPI_MOSI,
-	SPI_MISO,
-	SPI_SCLK,
 	ARD_CS,
 	ARD_MOSI,
 	ARD_MISO,
@@ -308,7 +305,7 @@ const int	arduino_pin_by_number[]	=
 /*
  *  I3C_SDA/I3C_SCL/I2C_SDA/I2C_SCL are redefined here to the raw values
  *  frozen above, NOT given a fresh sequential enum slot like the names
- *  above -- unlike D0-D19, MB_*, SPI_*, ARD_* (all genuinely usable as
+ *  above -- unlike D0-D19, MB_*, MCX_SPI_* (all genuinely usable as
  *  ordinary pinMode()/digitalWrite() pins, or required for third-party
  *  compatibility like MOSI/MISO/SCK below), these four are only ever used
  *  as raw r01lib pin values: constructor arguments to I2C/I3C (internal
@@ -393,17 +390,15 @@ enum ArduinoPinNum {
 	LEDG,
 	LEDB,
 
-	//	The Arduino header's SPI pins, by two older sets of names. Deprecated
-	//	for SS/MOSI/MISO/SCK, and gone in 1.0.0: global names like SPI_CS
-	//	kept a sketch from declaring its own (const int SPI_CS = 10;)
-	SPI_CS		[[deprecated( "use SS: SPI_CS goes in 1.0.0" )]],
-	SPI_MOSI	[[deprecated( "use MOSI: SPI_MOSI goes in 1.0.0" )]],
-	SPI_MISO	[[deprecated( "use MISO: SPI_MISO goes in 1.0.0" )]],
-	SPI_SCLK	[[deprecated( "use SCK: SPI_SCLK goes in 1.0.0" )]],
-	ARD_CS		[[deprecated( "use SS: ARD_CS goes in 1.0.0" )]],
-	ARD_MOSI	[[deprecated( "use MOSI: ARD_MOSI goes in 1.0.0" )]],
-	ARD_MISO	[[deprecated( "use MISO: ARD_MISO goes in 1.0.0" )]],
-	ARD_SCK		[[deprecated( "use SCK: ARD_SCK goes in 1.0.0" )]],
+	//	The Arduino header's SPI pins for SS/MOSI/MISO/SCK and PIN_SPI_*
+	//	(below). Internal: use SS, MOSI, MISO and SCK. The table above has
+	//	them as r01lib's ARD_*, which (with SPI_*) were names here until
+	//	1.0.0 (deprecated in 0.14.0): global names like SPI_CS kept a
+	//	sketch from declaring its own (const int SPI_CS = 10;)
+	MCX_SPI_SS,
+	MCX_SPI_MOSI,
+	MCX_SPI_MISO,
+	MCX_SPI_SCK,
 
 #if	!defined( FRDM_MCXC444 )	//	FRDM-MCXC444 has no I3C and no PWM0-PWM5 header
 	PWM0,
@@ -413,19 +408,10 @@ enum ArduinoPinNum {
 	PWM4,
 	PWM5,
 #endif
-
-	//	The Arduino header's SPI pins for SS/MOSI/MISO/SCK and PIN_SPI_*
-	//	(below): the same as ARD_*, by names that aren't deprecated.
-	//	Internal: use SS, MOSI, MISO and SCK. arduino_io.cpp checks that
-	//	these number the same pins as the old names
-	MCX_SPI_SS		= MB_SDA + 8,
-	MCX_SPI_MOSI	= MB_SDA + 9,
-	MCX_SPI_MISO	= MB_SDA + 10,
-	MCX_SPI_SCK		= MB_SDA + 11,
 };
 
-// Bare MOSI/MISO/SCK, aliased to this board's default SPI pins (ARD_MOSI/
-// ARD_MISO/ARD_SCK, the same ones the global `SPI` instance uses). Every
+// Bare MOSI/MISO/SCK, aliased to this board's default SPI pins (the same
+// ones the global `SPI` instance uses). Every
 // other Arduino core (AVR, SAMD, ESP32, Renesas UNO R4, ...) provides these
 // as standard board-pin identifiers; without them, any third-party library
 // that references MOSI/MISO/SCK directly (e.g. the official SD library)
@@ -437,10 +423,10 @@ enum ArduinoPinNum {
 /** Standard SPI/Wire pin identifiers, same convention as
  *  ArduinoCore-avr's/ArduinoCore-samd's pins_arduino.h/variant.h --
  *  aliases for this board's own I2C_SDA/I2C_SCL and default-SPI pins
- *  (ARD_CS/ARD_MOSI/ARD_MISO/ARD_SCK), for third-party code that
+ *  (MCX_SPI_*), for third-party code that
  *  references the PIN_* names directly instead of going through the
- *  Wire/SPI objects. Same values on both boards (I2C_SDA/I2C_SCL and
- *  ARD_*, unlike A0-A5, are uniform ArduinoPinNum entries -- see their
+ *  Wire/SPI objects. Same values on every board (I2C_SDA/I2C_SCL and
+ *  MCX_SPI_*, unlike A0-A5, are uniform ArduinoPinNum entries -- see their
  *  own definitions above).
  */
 #define	PIN_WIRE_SDA	I2C_SDA

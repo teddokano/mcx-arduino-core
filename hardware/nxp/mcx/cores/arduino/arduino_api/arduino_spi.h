@@ -46,8 +46,8 @@ enum spi_mode {
 //	The Arduino header's SPI pins, in whichever numbering this file is read
 //	with: Arduino's (PIN_SPI_*, arduino_io.h) in a sketch, which reads
 //	Arduino.h first, or r01lib's raw pin values (ARD_*, io.h) in
-//	arduino_spi.cpp and wherever SPI.h comes before Arduino.h. Not ARD_*
-//	in a sketch: those are deprecated there (they go in 1.0.0)
+//	arduino_spi.cpp and wherever SPI.h comes before Arduino.h. Arduino.h
+//	takes ARD_* away from a sketch (they went in 1.0.0)
 #if defined( PIN_SPI_SS )
 #define	MCX_SPI_DEFAULT_CS		PIN_SPI_SS
 #define	MCX_SPI_DEFAULT_MOSI	PIN_SPI_MOSI
@@ -179,7 +179,7 @@ private:
 	int			_last_order	= -1;
 };
 
-/** Global SPI instance on this board's Arduino-header SPI pins (ARD_MOSI/ARD_MISO/ARD_SCK/ARD_CS). */
+/** Global SPI instance on this board's Arduino-header SPI pins (MOSI/MISO/SCK/SS). */
 extern SPIClass	SPI;
 
 #if !defined( CPU_MCXN236VDF ) && !defined( CPU_MCXC444VLH )

@@ -91,9 +91,9 @@ Each row below has the details.
 - **The pin names are global**: a sketch can't declare its own variable or
   enum value named like one (`const int SW2 = 7;` or `enum { PWM0, ... };`
   doesn't build; `#define SW2 7` does, and hides this core's). Choose
-  another name. Names inside a class or namespace are fine. `RED`, `GREEN`
-  and `BLUE`, which collided most, went in 1.0.0 (use `LEDR`, `LEDG`, `LEDB`);
-  `SPI_*` and `ARD_*` are deprecated and go in 1.0.0 (use `SS`, `MOSI`, `MISO`, `SCK`).
+  another name. Names inside a class or namespace are fine. `RED`, `GREEN`,
+  `BLUE`, `SPI_*` and `ARD_*`, which collided most, went in 1.0.0 (use `LEDR`,
+  `LEDG`, `LEDB`, `SS`, `MOSI`, `MISO`, `SCK`).
 - **The watchdog can't be stopped** once started; `wdt_disable()` only stops it
   resetting the board ([Watchdog](#watchdog)).
 - **Third-party libraries that pick code by chip** may not know this core:

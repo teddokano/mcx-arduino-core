@@ -10,6 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Removed
 - **`RED`, `GREEN` and `BLUE`** (deprecated in 0.14.0). Use `LEDR`, `LEDG` and `LEDB`, the same pins. A sketch can now
   declare its own `RED`, `GREEN` or `BLUE` (`enum Light { RED, YELLOW, GREEN };`)
+- **`SPI_CS`, `SPI_MOSI`, `SPI_MISO`, `SPI_SCLK` and `ARD_CS`, `ARD_MOSI`, `ARD_MISO`, `ARD_SCK`** (deprecated in
+  0.14.0). Use `SS`, `MOSI`, `MISO` and `SCK` (or `PIN_SPI_*`), the same pins. A sketch can now declare its own
+  (`const int SPI_CS = 10;`). The pin numbers of `PWM0`-`PWM5` move down by 4; nothing else's changes
 
 ## [0.14.0] - 2026-11-29
 
