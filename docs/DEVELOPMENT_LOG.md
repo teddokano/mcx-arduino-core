@@ -3965,6 +3965,12 @@ CLAUDE.mdが大きくなったので、今は効かない経緯・確認の記�
 - 書き込みの前に、狙ったボードのポートが一覧にあるかを確かめる。無いまま流すと、つながっている別のボードに書いてしまう（`26`のN236で、N947にN236用のバイナリが書かれた。N947は書き直して戻った）
 - シリアルを読む自作のスクリプトを複数動かすと、同じポートを取り合って出力が崩れる。ボードの不具合と取り違えない
 
+### リリース（2026-12-06）
+
+`main`を`0.15.0-dev`の`61f0783`へfast-forwardした（CIは成功）。タグ`1.0.0`（注釈なし）を`61f0783`に打ち、GitHub Releaseに`mcx-arduino-core-1.0.0.zip`（SHA-256 `4bef2f28aa49b2bca341331a1f0c2ba727ba1557cbeb5501fcabb26b134038df`、19006582 bytes。`git archive --prefix=mcx/ 61f0783:hardware/nxp/mcx`）を添付した。公開先からダウンロードしたものが手元と同じことを確かめた。probe-rsは0.32.0のままなので、Windows用のzipは作り直さなかった。
+
+`staging-1.0.0`に索引のエントリと、`CLAUDE.md`の現在のリリースの更新（`5ea2e4a`）を入れ、macOS・Windows・Linuxでステージングの索引から確かめて、どれも問題が無かった（ユーザーが確認）。`main`を`5ea2e4a`へfast-forwardし、`update_package_index.yml`を`main`で流した（成功、追加のコミットは無し）。公開の索引に1.0.0のエントリがあり、値が公開のzipと同じことと、Pagesの`llms.txt`とAPIリファレンスが出ていることを確かめた。 本番の索引（`main`）からも、macOS・Windows・Linuxでインストール・書き込み・デバッグに問題がなかった（ユーザーが確認）。
+
 ## variants/*/README.mdから移した記録（2026-11-29）
 
 各ボードの`hardware/nxp/mcx/variants/<board>/README.md`は、移植の作業記録（実機での確認、実機で見つけた不具合と直し方）を日本語で持っていた。

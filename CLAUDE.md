@@ -10,7 +10,7 @@
 - **同梱ライブラリ**: `mcxPinState`（ピン所有状況のデバッグ表示）、`mcxRCServo`（RCサーボ）、`EEPROM`（0.7.0で追加）、`Servo`（0.10.0で追加、公式のServoライブラリと同じAPI。0.12.0からPWMの無いピンもタイマーの割り込みで）、`MsTimer2`と`TimerOne`（0.12.0で追加、AVR向けの同じ名前のライブラリと同じAPI。TimerOneのPWMの関数は無い）、`mcxTicker`（0.12.0で追加、ESP32・ESP8266のコアの`Ticker`と同じAPI）、`WDT`（0.13.0で追加、UNO R4の同じ名前のライブラリと同じAPI。コアの`<avr/wdt.h>`と同じウォッチドッグ`mcx_watchdog.*`の上にある）。
   前の2つは別リポジトリが開発の本拠地で、`hardware/nxp/mcx/libraries/`配下はリリース時に同期する取り込みコピー。
   `EEPROM`はこのリポジトリが本体（フラッシュの配置がリンカスクリプトと一体なので）。`Servo`もこのリポジトリが本体で、コアの`analog_pwm_out()`（`arduino_analog.h`）でピンの`PwmOut`を受け取り、マイクロ秒でパルス幅を設定する（`analogWriteResolution()`に触らない）。PWMの無いピンはタイマーの割り込みでGPIOを上げ下げする（下の`Servo`の項目）
-- **現在のリリース**: **v1.0.0**（リリース作業中。リリースzipはSHA-256 `4bef2f28aa49b2bca341331a1f0c2ba727ba1557cbeb5501fcabb26b134038df`、19006582 bytes。タグ`1.0.0`は`61f0783`。ステージングと本番の索引の確認の結果は、出したあとにここに書く）。前の版は0.14.0（2026-11-29）。
+- **現在のリリース**: **v1.0.0**（2026-12-06）。リリースzipはSHA-256 `4bef2f28aa49b2bca341331a1f0c2ba727ba1557cbeb5501fcabb26b134038df`、19006582 bytes。タグ`1.0.0`は`61f0783`、`main`の索引のエントリは`5ea2e4a`。ステージングと本番（`main`）の索引から、macOS・Windows・Linuxで確かめた（インストール・書き込み・デバッグ）。`update_package_index.yml`は成功し、追加のコミットは無かった。前の版は0.14.0（2026-11-29）。
 - **開発中**: なし（`0.15.0-dev`は1.0.0として出した。次の`-dev`ブランチを切るときに書く）。
 - **リリースごとの変更点**: [CHANGELOG.md](CHANGELOG.md)
 - **各リリースで何をやり、どこで詰まったかの詳細**: [docs/DEVELOPMENT_LOG.md](docs/DEVELOPMENT_LOG.md)
