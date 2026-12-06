@@ -717,6 +717,10 @@ open http://192.168.1.23
 - 選んでいるボードが、別のコアのボードに変わっています。FRDMボードのMCU-LinkはどれもUSBのIDが同じなので、NXPのボード向けの別のコア（Zephyr Community Boardsなど）が入っていると、同じポートにそのボードも当てはまり、ウィンドウ上部のボードの選択欄からポートを選ぶと、そちらのボードに切り替わることがあります
 - **Tools → Board**でボード（名前が「(mcx-arduino-core)」で終わるもの）を、**Tools → Port**でポートを選び直してください。別のコアを使わないなら、ボードマネージャーで削除すると起きなくなります
 
+**前の版向けに書いたスケッチが「'RED' was not declared in this scope」で失敗する場合**（`GREEN`・`BLUE`・`SPI_CS`・`SPI_MOSI`・`ARD_SCK`なども同じ）:
+- これらの名前は1.0.0でなくなりました（0.14.0で予告していました）。RGBのLEDには`LEDR`・`LEDG`・`LEDB`を、ArduinoヘッダーのSPIのピンには`SS`・`MOSI`・`MISO`・`SCK`を使ってください。ピンは同じで、ほかのArduinoのコアと同じ名前です
+- `PWM0`〜`PWM5`を番号で書いている（`analogWrite()`の引数などで）場合は、名前で書いてください。1.0.0で番号が変わったので、番号のままではビルドは通っても別のピンが動きます
+
 これでも解決しない場合は[README.ja.md](README.ja.md)により詳しい情報があるほか、[GitHubリポジトリ](https://github.com/teddokano/mcx-arduino-core/issues)でIssueを立てていただいても構いません。
 
 ## 次に見るべきもの

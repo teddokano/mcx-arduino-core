@@ -891,6 +891,16 @@ are. HTTPS, IPv6 and Wi-Fi aren't available (see
   use the other core, removing it in the Boards Manager stops this from
   happening
 
+**A sketch written for an older version fails with "'RED' was not declared in this scope"
+(or the same for `GREEN`, `BLUE`, `SPI_CS`, `SPI_MOSI`, `ARD_SCK` and the like):**
+- These names went in 1.0.0 (0.14.0 warned that they would). Use `LEDR`,
+  `LEDG` and `LEDB` for the RGB LED, and `SS`, `MOSI`, `MISO` and `SCK`
+  for the Arduino header's SPI pins: the same pins under the names other
+  Arduino cores use
+- If the sketch gives `PWM0`-`PWM5` as numbers (in `analogWrite()`, say),
+  write the names instead: their numbers changed in 1.0.0, and a number
+  still builds but drives another pin
+
 If none of this helps, the [README.md](README.md) has more detail, or open
 an issue on the
 [GitHub repo](https://github.com/teddokano/mcx-arduino-core/issues).
