@@ -3988,7 +3988,7 @@ CLAUDE.mdが大きくなったので、今は効かない経緯・確認の記�
 - ユーザーが「読みにくい」と言い、6点を直した（英日とも）。README: 対応ボードの表に「Before you start」の列を足し、A156・N236・C444の注意の引用ブロックを外した（詳細はピン配置の文書にあることを確かめた）。「Uploading and debugging」を表1つと、「On Linux」「Installing LinkServer」の小節にした。Architectureのツリーと、ArduinoCore-zephyrが収まらない理由を`<details>`で畳んだ。`examples/`の案内はDocumentationへ移した
 - 書き込み・デバッグの失敗時の案内が指していたREADMEのアンカー`#nxp-linkserver-required-for-uploading-and-debugging`は、もう無い見出しだった。新しい`#installing-linkserver`に変え、`gdb-bridge`を作り直した
 - TUTORIAL: 1.7のボードごとの箇条書きを外し、各節のスケッチの直前の注意書きにまとめた（2.6のN947・N236、2.7のN947、2.11のA156は1.7にしか無かったので足した。2.7と2.16の注意書きはコードの後ろから前へ移した）。トラブルシューティングを3.1〜3.7の見出しにし、目次に載せた
-- 英日の見出しの数（README 14、TUTORIAL 55）と、ボードごとの注意書きの数（11）がそろっていること、README・TUTORIALへのアンカーのリンクがすべて実在する見出しを指していることを確かめた（GitHubの見出しのIDの規則をまねたスクリプトで。GitHubの表示では見ていない）
+- 英日の見出しの数（README 14、TUTORIAL 55）と、ボードごとの注意書きの数（11）がそろっていること、README・TUTORIALへのアンカーのリンクがすべて実在する見出しを指していることを確かめた（GitHubの見出しのIDの規則をまねたスクリプトで）。pushしたあと、ユーザーがGitHubの`1.0.1-dev`で表示を確かめた（`0d0ee2b`）
 
 ## variants/*/README.mdから移した記録（2026-11-29）
 
