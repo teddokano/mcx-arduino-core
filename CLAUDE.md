@@ -11,7 +11,7 @@
   前の2つは別リポジトリが開発の本拠地で、`hardware/nxp/mcx/libraries/`配下はリリース時に同期する取り込みコピー。
   `EEPROM`はこのリポジトリが本体（フラッシュの配置がリンカスクリプトと一体なので）。`Servo`もこのリポジトリが本体で、コアの`analog_pwm_out()`（`arduino_analog.h`）でピンの`PwmOut`を受け取り、マイクロ秒でパルス幅を設定する（`analogWriteResolution()`に触らない）。PWMの無いピンはタイマーの割り込みでGPIOを上げ下げする（下の`Servo`の項目）
 - **現在のリリース**: **v1.0.0**（2026-12-06）。リリースzipはSHA-256 `4bef2f28aa49b2bca341331a1f0c2ba727ba1557cbeb5501fcabb26b134038df`、19006582 bytes。タグ`1.0.0`は`61f0783`、`main`の索引のエントリは`5ea2e4a`。ステージングと本番（`main`）の索引から、macOS・Windows・Linuxで確かめた（インストール・書き込み・デバッグ）。`update_package_index.yml`は成功し、追加のコミットは無かった。前の版は0.14.0（2026-11-29）。
-- **開発中**: なし（`0.15.0-dev`は1.0.0として出した。次の`-dev`ブランチを切るときに書く）。
+- **開発中**: `1.0.1-dev`（2026-12-14に`main`の`9dcab8b`から切った）。LinkServer 26.12.162がA153のフラッシュを正しく読むので、READMEと書き込み・デバッグの案内を26.6.137から26.12.162以降に変えた（Pending 9）。IDEのsymlinkはまだ付けていない（Boards Managerの1.0.0が入っている）。
 - **リリースごとの変更点**: [CHANGELOG.md](CHANGELOG.md)
 - **各リリースで何をやり、どこで詰まったかの詳細**: [docs/DEVELOPMENT_LOG.md](docs/DEVELOPMENT_LOG.md)
   （v0.1.5〜v1.0.0の全作業記録と、CLAUDE.mdから移した記述。自動では読み込まれないので、経緯が必要なときだけ開く）
@@ -172,6 +172,6 @@
 ## Pendingタスク（番号は変えない。全文は`docs/dev_notes/pending_tasks.md`）
 - **6**: **コアの`cores/arduino/r01lib/`と上流`r01lib`（`~/dev/mcuxpresso/r01lib`）の`r01lib/`は1つの実体**（2026-11-26から。違ってよいのはSPIのファイル名`r01lib_spi.*`/`spi.*`だけ）。コアのr01libを直したら、上流にも同じファイルを入れる（Arduinoだけのことは`ARDUINO_ARCH_MCX`かweakのフックで分ける）。**完了**（2026-12-06）: 上流r01libの`main`は`d59ebed`（タグ`v0.42.0`）、`r01lib_prj_generator`の`main`は`cbc7810`で、どちらも`sync-mcx-arduino-core`をマージしてpush済み。以後はコアのr01libを直したら上流にも同じファイルを入れる、という運用だけが残る。全文は`pending_tasks.md`
 - **7**: GPIO治具は作らない。
-- **9**: LinkServer 26.9.130はA153のフラッシュを32KBと読む。避ける版の一覧は`upload.sh`の`flash_size_bug()`、`upload.bat`の`:consider`、`gdb-bridge`の`flashSizeBug`の3か所。公開リポジトリには症状だけを書く。0.13.0からは、Upload method → probe-rsならこの件に当たらない。
+- **9**: LinkServer 26.9.130はA153のフラッシュを32KBと読む。**26.12.162で直った**（2026-12-14にA153で確かめ、5ボードの書き込みとA153のIDEのDebugも26.12.162で確かめた。案内は`1.0.1-dev`で26.12.162に変えた。26.9を避ける仕組みは残す）。避ける版の一覧は`upload.sh`の`flash_size_bug()`、`upload.bat`の`:consider`、`gdb-bridge`の`flashSizeBug`の3か所。公開リポジトリには症状だけを書く。0.13.0からは、Upload method → probe-rsならこの件に当たらない。
 - **10**: A4/A5の`Wire.setPins()`は0.12.0で入れた（解消）。
 - **11**: PWMの無いピンへの`analogWrite()`をソフトウェアのPWMにするのは1.0のあと（2026-11-29、ユーザーが決定）。`Servo`とCTIMERを分け合う必要がある。

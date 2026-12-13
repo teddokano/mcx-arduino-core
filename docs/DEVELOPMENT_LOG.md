@@ -3971,6 +3971,18 @@ CLAUDE.mdが大きくなったので、今は効かない経緯・確認の記�
 
 `staging-1.0.0`に索引のエントリと、`CLAUDE.md`の現在のリリースの更新（`5ea2e4a`）を入れ、macOS・Windows・Linuxでステージングの索引から確かめて、どれも問題が無かった（ユーザーが確認）。`main`を`5ea2e4a`へfast-forwardし、`update_package_index.yml`を`main`で流した（成功、追加のコミットは無し）。公開の索引に1.0.0のエントリがあり、値が公開のzipと同じことと、Pagesの`llms.txt`とAPIリファレンスが出ていることを確かめた。 本番の索引（`main`）からも、macOS・Windows・Linuxでインストール・書き込み・デバッグに問題がなかった（ユーザーが確認）。
 
+## v1.0.1（`1.0.1-dev` ブランチ、2026-12-14に`main`の`9dcab8b`から切った）
+
+### LinkServer 26.12.162（2026-12-14）
+- ユーザーが26.12.162を入れた。最初はIntel版（x86-64）を入れていたので、Apple silicon版（arm64）に入れ直してから確かめ直した（Intel版でも結果は同じだった）
+- A153（リリース確認用の`PZU5XXMWG442Y`）: 39,820バイトの`hello_world`は、26.9.130では「Attempt to load into missing flash area」で書けず（比較のため）、26.12.162では書けた（`Loaded 0x9B94 bytes`、`flash verify`も一致）
+- 5ボード（A153・N947・A156・N236・C444を同時につないだ状態）: `arduino-cli upload`（A153・N947・A156・N236はUpload method → LinkServer、C444は既定）で、`upload.sh`が26.12.162を選び、どれも書けて`Hello, world!`が出た。26.9を避けたという表示は出なかった。スケッチは38〜43KB
+- デバッグ: ユーザーがArduino IDEのDebug（Upload method → LinkServer）でA153を確かめた（Boards Managerの1.0.0の`gdb-bridge`。版を選ぶ処理はこのブランチと同じで、変えたのは26.9しか無いときの案内だけ）
+- 26.12は、自分より古い版の`redlinkserv`が残っていると止めてから動く（`Killed redlinkserv v26.6, assumed incompatible`）
+- 26.12から、MCU-LINKのファームウェア（このA153は3.128）が同梱の3.178より古いという`INFO`が出る。書き込みには関係しない
+- 直したもの: READMEの注意書き（26.6.137の直接のURLの表を外し、26.12.162以降を勧める）、`upload.sh`・`upload.bat`・`gdb-bridge`の、26.9しか無いときの案内とコメント、API_COMPATIBILITY・`porting_a_new_board.md`の一言。26.9を避ける仕組みは残す
+- `gdb-bridge`の5つのバイナリを作り直した（`CGO_ENABLED=0 go build -trimpath -ldflags="-s -w"`、go1.27.3）。`main`のソースを同じ手順で作ると、コミットしてあるバイナリとの違いはgitの情報（`vcs.*`）だけだった
+
 ## variants/*/README.mdから移した記録（2026-11-29）
 
 各ボードの`hardware/nxp/mcx/variants/<board>/README.md`は、移植の作業記録（実機での確認、実機で見つけた不具合と直し方）を日本語で持っていた。

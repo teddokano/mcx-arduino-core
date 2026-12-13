@@ -30,6 +30,7 @@ CLAUDE.mdが大きくなったので、読むときだけ開くようにここ�
    NXPが直した版を出したら、その版で46KBの`hello_world`を書けることを確かめてから3か所を揃えて更新する。
    原因の詳細はLinkServerのライセンス（使用結果の報告の公開制限）に配慮して、公開リポジトリには症状だけを書く
    **0.12.0で調べた**（2026-10-31）: NXPの最新は26.9.130のまま。26.9だけで回避する方法は無かった。26.9を避ける仕組みと失敗したときの案内（READMEの26.6.137の直接のURL）は今のままにする（ユーザーが決定）。経緯はDEVELOPMENT_LOG
+   **26.12.162で直った**（2026-12-14、macOSのarm64版で確かめた）: A153で39,820バイトの`hello_world`を、26.9.130は従来どおり「Attempt to load into missing flash area」で書けず、26.12.162は書けて`flash verify`も一致した。5ボードとも`arduino-cli upload`（LinkServer）が26.12.162を選び、書けて`Hello, world!`が出た。IDEのDebug（LinkServer）もA153でOK。26.12は自分より古い`redlinkserv`を止めてから動く（`--kill-redlinkserv-versions`の既定が`older`）。`1.0.1-dev`で、READMEと`upload.sh`・`upload.bat`・`gdb-bridge`の失敗時の案内を26.12.162以降に変え、READMEの26.6.137の直接のURLを外した。26.9を避ける仕組みはそのまま残す（26.9と古い版だけの人のため）
 10. **A4/A5でI²Cを使えるようにする**（2026-10-08、ユーザー判断）: 0.10.0から外した（2026-10-18）あと、**0.12.0で入れた**（2026-10-30、作りはユーザーが決定。**`release_check/16`とmcxPinStateの一覧が実機の5ボードでOK**（2026-10-30））。
    入口は`bool TwoWire::setPins( int sda, int scl )`（ESP32と同じ形）。引数はスケッチのピン名で、`arduino_io.cpp`の`arduino_pin_raw()`で生の値にする。
    受け付けるのは**そのバスの元のピンの組とA4/A5だけ**（A153の`Wire`をMikroBusへ、のような組は足せるが、足していない）。`begin()`のあと（`end()`まで）、A4/A5にI²Cの無いボード（A153・N947）、そのペリフェラルを別の`TwoWire`が動かしているときは`false`でピンを変えない。

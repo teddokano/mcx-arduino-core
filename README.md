@@ -155,22 +155,11 @@ After installation, the upload script finds LinkServer by itself — no path
 configuration needed.
 
 > **FRDM-MCXA153 and LinkServer 26.9:** LinkServer 26.9.130 reads the FRDM-MCXA153's flash as 32KB, so a sketch
-> larger than that fails to upload ("Attempt to load into missing flash area"). Also install an earlier version
-> (26.6 or before); having both installed is fine. Uploading and debugging then pass over 26.9 by themselves, for every board
-> (FRDM-MCXN947, FRDM-MCXA156 and FRDM-MCXN236 work with 26.9, but all boards have to use the same LinkServer version, or the second one to upload fails;
-> FRDM-MCXC444 has been checked with 26.6.137 only). probe-rs writes sketches of any size on FRDM-MCXA153.
->
-> NXP's LinkServer page lists only the newest version. 26.6.137 can be downloaded directly:
->
-> | OS | LinkServer 26.6.137 |
-> |----|---------------------|
-> | Windows | [LinkServer_26.6.137.exe](https://www.nxp.com/lgfiles/updates/mcuxpresso/LinkServer_26.6.137.exe) |
-> | macOS (Apple silicon) | [LinkServer_26.6.137.aarch64.pkg](https://www.nxp.com/lgfiles/updates/mcuxpresso/LinkServer_26.6.137.aarch64.pkg) |
-> | macOS (Intel) | [LinkServer_26.6.137.x86-64.pkg](https://www.nxp.com/lgfiles/updates/mcuxpresso/LinkServer_26.6.137.x86-64.pkg) |
-> | Linux (x86_64) | [LinkServer_26.6.137.x86_64.deb.bin](https://www.nxp.com/lgfiles/updates/mcuxpresso/LinkServer_26.6.137.x86_64.deb.bin) |
-> | Linux (arm64) | [LinkServer_26.6.137.aarch64.deb.bin](https://www.nxp.com/lgfiles/updates/mcuxpresso/LinkServer_26.6.137.aarch64.deb.bin) |
->
-> As with the download page, downloading LinkServer means accepting NXP's software license agreement.
+> larger than that fails to upload ("Attempt to load into missing flash area"). LinkServer 26.12.162 mends this:
+> install it (or a later version) from the page above. Uploading and debugging use the newest LinkServer installed,
+> so 26.9.130 can stay installed alongside it; with only earlier versions besides 26.9.130, they pass over 26.9 by
+> themselves, for every board, since all boards have to use the same LinkServer version. probe-rs writes sketches of
+> any size on FRDM-MCXA153.
 
 ### Debugging
 

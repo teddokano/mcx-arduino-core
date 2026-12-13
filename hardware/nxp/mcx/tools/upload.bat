@@ -101,8 +101,8 @@ if not "%BOARD_DEVICE:~0,8%"=="MCXA153:" goto :bug_message_done
 echo ============================================
 echo If the error above is "Attempt to load into missing flash area":
 echo LinkServer %BUGGY_VERSION% reads the FRDM-MCXA153's flash as 32KB, so a
-echo sketch larger than that fails to upload. Install LinkServer 26.6.137
-echo alongside it; uploads then use that one automatically. Download links:
+echo sketch larger than that fails to upload. Install LinkServer 26.12.162
+echo or later, which mends this; uploads then use it automatically. Download:
 echo https://github.com/teddokano/mcx-arduino-core#nxp-linkserver-required-for-uploading-and-debugging
 echo ============================================
 :bug_message_done
@@ -126,7 +126,7 @@ rem LinkServer's installer makes LinkServer_<version>). Makes it LINKSERVER
 rem if its version is the highest so far, unless it is a version whose
 rem flash driver takes the FRDM-MCXA153's 128KB of flash for 32KB, so a
 rem larger sketch fails to load ("Attempt to load into missing flash
-rem area"): those go to BUGGY instead. That is for every board, not just
+rem area"; mended in 26.12.162): those go to BUGGY instead. That is for every board, not just
 rem the FRDM-MCXA153: LinkServer leaves its redlinkserv running after a
 rem flash, and 26.9 fails ("Redlink interface error 240") when the one it
 rem finds was started by 26.6, so all boards have to use the same version.

@@ -5,6 +5,13 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- FRDM-MCXA153: LinkServer 26.12.162 reads the flash as 128KB, so sketches larger than 32KB upload and debug
+  with it. The README, and the message an upload or debug session gives when only LinkServer 26.9.130 is there, now
+  point to 26.12.162 or later instead of 26.6.137; the README's direct links to 26.6.137 are gone
+
 ## [1.0.0] - 2026-12-06
 
 ### Highlights

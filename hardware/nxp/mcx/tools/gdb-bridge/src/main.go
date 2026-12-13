@@ -579,7 +579,7 @@ func reserveFreePort() (int, net.Listener, error) {
 // started by 26.6, so all boards have to use the same version. Keep in
 // step with the same list in tools/upload.sh and tools/upload.bat.
 var flashSizeBug = []struct{ versionPrefix, chip string }{
-	{"26.9.", "MCXA153"}, // reads its 128KB as 32KB
+	{"26.9.", "MCXA153"}, // reads its 128KB as 32KB; mended in 26.12.162
 }
 
 // findLinkServer mirrors the discovery logic in tools/upload.sh and
@@ -643,7 +643,7 @@ func pickLinkServer(installs []string, device string) string {
 	}
 	if skippedFor == chip {
 		fmt.Fprintf(os.Stderr, "gdb-bridge: LinkServer %s reads the %s's flash as 32KB, so a sketch larger than that "+
-			"will fail to load. Install LinkServer 26.6.137 alongside it; it is then used automatically. Download links: "+
+			"will fail to load. Install LinkServer 26.12.162 or later, which mends this; it is then used automatically. Download: "+
 			"https://github.com/teddokano/mcx-arduino-core#nxp-linkserver-required-for-uploading-and-debugging\n",
 			skipped[0], chip)
 	}

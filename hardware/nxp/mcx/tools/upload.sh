@@ -40,12 +40,12 @@ linkserver_installs() {
 
 # LinkServer versions whose flash driver takes the FRDM-MCXA153's 128KB of
 # flash for 32KB, so a larger sketch fails to load ("Attempt to load into
-# missing flash area"). They are passed over while another install is
-# present -- for every board, not just the FRDM-MCXA153: LinkServer leaves
-# its redlinkserv running after a flash, and 26.9 fails ("Redlink
-# interface error 240") when the one it finds was started by 26.6, so all
-# boards have to use the same version. Keep in step with upload.bat and
-# gdb-bridge's flashSizeBug.
+# missing flash area"; mended in 26.12.162). They are passed over while
+# another install is present -- for every board, not just the FRDM-MCXA153:
+# LinkServer leaves its redlinkserv running after a flash, and 26.9 fails
+# ("Redlink interface error 240") when the one it finds was started by
+# 26.6, so all boards have to use the same version. Keep in step with
+# upload.bat and gdb-bridge's flashSizeBug.
 flash_size_bug() {
     case "$1" in
         26.9.*) return 0 ;;
@@ -147,8 +147,8 @@ if [ $STATUS -ne 0 ] && [ -n "$BUGGY_VERSION" ]; then
     echo "============================================"
     echo "If the error above is \"Attempt to load into missing flash area\":"
     echo "LinkServer $BUGGY_VERSION reads the FRDM-MCXA153's flash as 32KB, so a"
-    echo "sketch larger than that fails to upload. Install LinkServer 26.6.137"
-    echo "alongside it; uploads then use that one automatically. Download links:"
+    echo "sketch larger than that fails to upload. Install LinkServer 26.12.162"
+    echo "or later, which mends this; uploads then use it automatically. Download:"
     echo "https://github.com/teddokano/mcx-arduino-core#nxp-linkserver-required-for-uploading-and-debugging"
     echo "============================================"
 fi

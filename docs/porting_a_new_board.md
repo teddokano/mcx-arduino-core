@@ -280,9 +280,9 @@ Then, on hardware:
 - **LinkServer versions to pass over**: `tools/upload.sh`
   (`flash_size_bug()`), `tools/upload.bat` (`:consider`) and gdb-bridge
   (`flashSizeBug`) skip LinkServer versions known to misread a chip's
-  flash size (0.7.1: 26.9.x reads the MCXA153's 128KB as 32KB). They are
-  skipped for every board, since all boards must use the same LinkServer
-  version. For a new chip, upload a sketch larger than 32KB with the
+  flash size (0.7.1: 26.9.x reads the MCXA153's 128KB as 32KB; 26.12.162
+  mends it). They are skipped for every board, since all boards must use
+  the same LinkServer version. For a new chip, upload a sketch larger than 32KB with the
   newest LinkServer and check the size in its `Flash variant ... detected`
   line; if it is misread too, add that version to all three (the
   "only this version is installed" message in the upload scripts is
