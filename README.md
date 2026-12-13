@@ -13,45 +13,26 @@ sketches for them in the Arduino IDE, with the Arduino API you already know.
 **New here?** Start with the [tutorial](TUTORIAL.md) ([日本語版](TUTORIAL.ja.md)),
 or watch the [![youtube](img/youtube.png) setup guide video](https://youtu.be/g_rDAxnVnro).
 
-> **Note**: mcx-arduino-core is an independent, community project and is not
-> part of or affiliated with Arduino's official
-> [ArduinoCore-zephyr](https://github.com/arduino/ArduinoCore-zephyr). See
-> [Relationship to ArduinoCore-zephyr](#relationship-to-arduinocore-zephyr)
-> at the end of this document for why this project exists alongside it.
+> **Note**: mcx-arduino-core is an independent, community project, not part
+> of Arduino's official
+> [ArduinoCore-zephyr](https://github.com/arduino/ArduinoCore-zephyr): see
+> [Relationship to ArduinoCore-zephyr](#relationship-to-arduinocore-zephyr).
 
 ## Supported Boards
 
-| Board | MCU | Pin mapping |
-|-------|-----|-------------|
-| FRDM-MCXA153 | MCXA153 (Cortex-M33) | [PIN_MAPPING_A153.md](PIN_MAPPING_A153.md) |
-| FRDM-MCXA156 | MCXA156 (Cortex-M33) | [PIN_MAPPING_A156.md](PIN_MAPPING_A156.md) |
-| FRDM-MCXN947 | MCXN947 (Cortex-M33) | [PIN_MAPPING_N947.md](PIN_MAPPING_N947.md) |
-| FRDM-MCXN236 | MCXN236 (Cortex-M33) | [PIN_MAPPING_N236.md](PIN_MAPPING_N236.md) |
-| FRDM-MCXC444 | MCXC444 (Cortex-M0+) | [PIN_MAPPING_C444.md](PIN_MAPPING_C444.md) |
+| Board | MCU | Before you start | Pin mapping |
+|-------|-----|------------------|-------------|
+| FRDM-MCXA153 | MCXA153 (Cortex-M33) | — | [PIN_MAPPING_A153.md](PIN_MAPPING_A153.md) |
+| FRDM-MCXA156 | MCXA156 (Cortex-M33) | Move R59 and R60 to 2-3, and remove R75 and R76 | [PIN_MAPPING_A156.md](PIN_MAPPING_A156.md) |
+| FRDM-MCXN947 | MCXN947 (Cortex-M33) | — | [PIN_MAPPING_N947.md](PIN_MAPPING_N947.md) |
+| FRDM-MCXN236 | MCXN236 (Cortex-M33) | Remove R25 and R67 | [PIN_MAPPING_N236.md](PIN_MAPPING_N236.md) |
+| FRDM-MCXC444 | MCXC444 (Cortex-M0+) | Install NXP LinkServer | [PIN_MAPPING_C444.md](PIN_MAPPING_C444.md) |
 
 Each pin mapping has a picture of the board's pins and the full
 Arduino-pin-to-MCU-pin table, with the on-board LEDs, buttons and
-peripheral pins. For [Fritzing](https://fritzing.org/), parts for the five
-boards are in [fritzing/](fritzing/).
-
-> **FRDM-MCXA156 needs two small board changes** for the Arduino header to
-> work fully: move R59 and R60 to their 2-3 position, or `SPI`'s CS and
-> MOSI never reach `D10`/`D11`; and remove R75 and R76, or the on-board
-> CAN transceiver drives `A4`. See
-> [PIN_MAPPING_A156.md](PIN_MAPPING_A156.md).
-
-> **FRDM-MCXN236 needs R25 and R67 removed** for `A1`/`A2` to work as
-> analog inputs, or the on-board CAN transceiver drives them. `A3` is the
-> blue LED's pin, so `analogRead(A3)` returns `-1`. See
-> [PIN_MAPPING_N236.md](PIN_MAPPING_N236.md).
-
-> **FRDM-MCXC444 is laid out like UNO R3**: `Serial` is `D0`/`D1` (the USB
-> serial port too) and there is no `Serial1`, and `analogWrite` works on
-> `D3`, `D5`, `D6`, `D9` and `D10` (there are no `PWM0`-`PWM5` pins; `D5`,
-> `D6` and `D9` share one PWM channel). It is a Cortex-M0+ with no FPU. Its
-> I2C buses can't address their own target, and `Wire.setWireTimeout`
-> watches SCL only. See [PIN_MAPPING_C444.md](PIN_MAPPING_C444.md) and
-> [API_COMPATIBILITY.md](API_COMPATIBILITY.md).
+peripheral pins. It also says why a board needs the changes above, and what
+works differently on it. For [Fritzing](https://fritzing.org/), parts for
+the five boards are in [fritzing/](fritzing/).
 
 ## Installation
 
@@ -63,12 +44,12 @@ boards are in [fritzing/](fritzing/).
    ```
 4. Go to **Tools → Board → Boards Manager**
 5. Search for `NXP MCX` and click **Install**
-6. Choose the board under **Tools → Board**
+6. Choose the board under **Tools → Board** (the one ending in
+   "(mcx-arduino-core)")
 
-Every board but FRDM-MCXC444 is then ready to upload to. FRDM-MCXC444 also
-needs NXP LinkServer (as does debugging FRDM-MCXN236), and on Linux every
-board needs a one-time step: see
-[Uploading and debugging](#uploading-and-debugging).
+Every board but FRDM-MCXC444 is then ready to upload to. On Linux, first
+do the [one-time step](#on-linux). FRDM-MCXC444 needs
+[NXP LinkServer](#installing-linkserver) as well.
 
 The install → build → upload flow has been checked on **macOS, Windows 11
 and Linux**.
@@ -85,47 +66,38 @@ void setup() {
 }
 
 void loop() {
-    digitalWrite(LEDR, LOW);
+    digitalWrite(LEDR, LOW);    // on: the LED is active-low
     delay(500);
-    digitalWrite(LEDR, HIGH);
+    digitalWrite(LEDR, HIGH);   // off
     delay(500);
 }
 ```
 
 ## Uploading and debugging
 
-Two tools can upload sketches and run Arduino IDE 2's built-in debugger
-(breakpoints, stepping, variable inspection). Each board picks one under
-**Tools → Upload method**:
+Two tools upload sketches and run Arduino IDE 2's debugger (breakpoints,
+stepping, variable inspection). **Tools → Upload method** picks one:
 
-- **[probe-rs](https://probe.rs)** comes with the board package: there is
-  nothing else to install. It is the menu's default on every board but
-  FRDM-MCXC444
-- **NXP LinkServer** is installed separately. It is the only choice on
-  FRDM-MCXC444
+| Board | probe-rs (comes with the package) | NXP LinkServer (installed separately) |
+|-------|-----------------------------------|----------------------------------------|
+| FRDM-MCXA153 | Uploads and debugs (the default) | Optional |
+| FRDM-MCXA156 | Uploads and debugs (the default) | Optional |
+| FRDM-MCXN947 | Uploads and debugs (the default) | Optional |
+| FRDM-MCXN236 | Uploads (the default); can't debug | **Needed for debugging** |
+| FRDM-MCXC444 | — (doesn't know this chip) | **Needed** (the only choice) |
 
-| Board | probe-rs | NXP LinkServer |
-|-------|----------|----------------|
-| FRDM-MCXA153 | Uploads and debugs | Optional |
-| FRDM-MCXA156 | Uploads and debugs | Optional |
-| FRDM-MCXN947 | Uploads and debugs | Optional |
-| FRDM-MCXN236 | Uploads only: the bundled probe-rs 0.32.0 can't debug it | Optional for uploading, **required for debugging** |
-| FRDM-MCXC444 | — (probe-rs doesn't know this chip) | **Required** |
+So on every board but FRDM-MCXC444, the Upload and Debug buttons work as
+soon as the package is installed. Debugging FRDM-MCXN236 is the exception:
+the bundled probe-rs 0.32.0 can't, and the Debug button stops with a
+message saying to choose LinkServer. If an upload says "LinkServer not
+found", the menu is set to LinkServer.
 
-probe-rs and LinkServer have both been checked on macOS, Windows and
-Linux.
+Both tools have been checked on macOS, Windows and Linux.
 
-### With probe-rs
+### On Linux
 
-On every board but FRDM-MCXC444, **Tools → Upload method** starts at
-**probe-rs**, so the Upload button works as soon as the package is
-installed, and so does the Debug button but on FRDM-MCXN236: there it stops
-with a message saying to choose LinkServer. If an upload says "LinkServer
-not found", the menu is set to LinkServer.
-
-On Linux, probe-rs needs permission to open the board's MCU-Link. Install
-probe-rs's udev rules once, then unplug and replug the board (LinkServer's
-installer sets up its own rules, so this is only for going without it):
+probe-rs needs permission to open the board's MCU-Link. Install probe-rs's
+udev rules once, then unplug and replug the board:
 
 ```bash
 curl -fsSL https://probe.rs/files/69-probe-rs.rules | sudo tee /etc/udev/rules.d/69-probe-rs.rules > /dev/null
@@ -135,13 +107,15 @@ curl -fsSL https://probe.rs/files/69-probe-rs.rules | sudo tee /etc/udev/rules.d
 sudo udevadm control --reload && sudo udevadm trigger
 ```
 
-### With LinkServer (FRDM-MCXC444, and debugging FRDM-MCXN236)
+LinkServer's installer sets up rules of its own, so with LinkServer
+installed this step isn't needed.
 
-LinkServer uploads sketches, and its own gdbserver runs the debugger, since
-upstream OpenOCD has no support for the MCX chip family yet. Install it
-before using the Upload or Debug buttons with **Tools → Upload method →
-LinkServer** (on FRDM-MCXC444 the only choice; on the other boards, choose
-it in the menu, or add `:upload_method=linkserver` to arduino-cli's `-b`).
+### Installing LinkServer
+
+LinkServer is needed only for FRDM-MCXC444, and for debugging
+FRDM-MCXN236. probe-rs does everything else, uploading to FRDM-MCXN236
+included, so otherwise you don't have to install it; it is there as an
+alternative.
 
 👉 Download: https://www.nxp.com/linkserver
 
@@ -151,15 +125,15 @@ it in the menu, or add `:upload_method=linkserver` to arduino-cli's `-b`).
 | Windows | `.exe` installer |
 | Linux | `.deb.bin` file |
 
-After installation, the upload script finds LinkServer by itself — no path
-configuration needed.
+The upload script finds LinkServer by itself: there is no path to set. Then
+choose **Tools → Upload method → LinkServer** (with arduino-cli, add
+`:upload_method=linkserver` to `-b`). FRDM-MCXC444 has no such menu: it
+always uses LinkServer. LinkServer runs the debugger with its
+own gdbserver, since upstream OpenOCD doesn't support the MCX chips yet.
 
 > **FRDM-MCXA153 and LinkServer 26.9:** LinkServer 26.9.130 reads the FRDM-MCXA153's flash as 32KB, so a sketch
-> larger than that fails to upload ("Attempt to load into missing flash area"). LinkServer 26.12.162 mends this:
-> install it (or a later version) from the page above. Uploading and debugging use the newest LinkServer installed,
-> so 26.9.130 can stay installed alongside it; with only earlier versions besides 26.9.130, they pass over 26.9 by
-> themselves, for every board, since all boards have to use the same LinkServer version. probe-rs writes sketches of
-> any size on FRDM-MCXA153.
+> larger than that fails to upload ("Attempt to load into missing flash area"). Install 26.12.162 or later: uploading
+> and debugging use the newest LinkServer installed. probe-rs, the default, writes sketches of any size.
 
 ### Debugging
 
@@ -172,7 +146,9 @@ rearranges them.
 
 - **Pins**: `pinMode`/`digitalWrite`/`digitalRead`, `attachInterrupt`,
   `analogRead`, `analogWrite` (PWM), `shiftOut`/`shiftIn`/`pulseIn`
-- **Serial ports**: `Serial` over USB, and hardware UARTs (`Serial1`, ...)
+- **Serial ports**: `Serial` through the MCU-Link's USB serial port, and
+  hardware UARTs (`Serial1`, ...). The MCU's own USB isn't used, so there
+  is no `Keyboard`, `Mouse` or other USB device
 - **I2C and SPI**: `Wire` (controller and target), `SPI`, and the on-board
   sensors on `Wire1`
 - **Time and sound**: `millis`/`micros`/`delay`, `tone`/`noTone`
@@ -214,11 +190,22 @@ in [API_COMPATIBILITY.md](API_COMPATIBILITY.md).
   [debugging pin ownership with mcxPinState](docs/mcxpinstate_guide.md)
 - [Porting a new board](docs/porting_a_new_board.md) — adding another
   FRDM-MCX board to this core
+- [`examples/Arduino_compatible_API/`](examples/Arduino_compatible_API) —
+  one focused sketch per feature (what the tutorial walks through), and
+  [`examples/release_check/`](examples/release_check) for a quick pass over
+  most of them in a handful of uploads
 
 ## Architecture
 
-This package ships full source, built the same way as any other Arduino
-core (AVR, SAMD, renesas_uno, ...) — no prebuilt library:
+The package ships full source, built the same way as any other Arduino
+core (AVR, SAMD, renesas_uno, ...), with no prebuilt library. So Arduino
+IDE's "Go to Definition" works normally: jumping into `pinMode()`,
+`Serial` or any other function lands in the `.cpp` that implements it,
+not just its header.
+
+<details>
+<summary>The source tree</summary>
+
 ```
 mcx-arduino-core/
 ├── hardware/nxp/mcx/
@@ -259,14 +246,7 @@ mcx-arduino-core/
 └── package_nxp_mcx_index.json
 ```
 
-Since it's all source, Arduino IDE's "Go to Definition" works normally —
-jumping into `pinMode()`, `Serial`, or any other function lands you in the
-actual implementing `.cpp`, not just its header declaration.
-
-`examples/Arduino_compatible_API/` has one focused sketch per feature
-(what [TUTORIAL.md](TUTORIAL.md) walks through); for a quick pass over
-most of it in a handful of flashes instead, see
-[`examples/release_check/`](examples/release_check).
+</details>
 
 ## License
 
@@ -275,7 +255,14 @@ written to match, are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 
 ## Relationship to ArduinoCore-zephyr
 
-Arduino's own [ArduinoCore-zephyr](https://github.com/arduino/ArduinoCore-zephyr) project already brings official Arduino support to some NXP MCX boards, including FRDM-MCXN947 — but not FRDM-MCXA153, and not by oversight. This project (mcx-arduino-core) is independent and unaffiliated with Arduino; it exists to cover FRDM-MCXA153, which ArduinoCore-zephyr's architecture can't fit on.
+Arduino's own [ArduinoCore-zephyr](https://github.com/arduino/ArduinoCore-zephyr) supports some NXP MCX boards,
+FRDM-MCXN947 among them, but not FRDM-MCXA153: its design needs far more RAM than the FRDM-MCXA153's 24KB.
+mcx-arduino-core is independent of Arduino, and exists to cover boards such as FRDM-MCXA153.
+
+Both cores can be installed in one Arduino IDE, but the boards of ArduinoCore-zephyr's Zephyr Community Boards match every MCU-Link port by its USB ID alone, so with it installed the IDE doesn't select the board by itself. See [TUTORIAL.md's troubleshooting](TUTORIAL.md#3-troubleshooting).
+
+<details>
+<summary>Why ArduinoCore-zephyr doesn't fit on FRDM-MCXA153</summary>
 
 ArduinoCore-zephyr flashes a Zephyr-based "loader" once, then loads each sketch on top of it at runtime as a Zephyr **LLEXT** (Loadable Extension), rather than building one self-contained binary. That architecture keeps a Zephyr kernel, an LLEXT runtime, and symbol tables resident in RAM, plus a buffer to hold the incoming sketch during upload — the loader's source defines that buffer as `SKETCH_RAM_BUFFER_LEN 131072` (128KB). FRDM-MCXA153 has only **24KB of total RAM**, so that single buffer alone is over 5x the chip's entire RAM. FRDM-MCXN947, with far more RAM to spare, fits this architecture comfortably.
 
@@ -283,4 +270,4 @@ mcx-arduino-core takes the opposite approach: each sketch is compiled and static
 
 (Zephyr RTOS itself runs fine on FRDM-MCXA153 — LinkServer is even its default flash runner in mainline Zephyr. It's specifically the LLEXT-based Arduino layer that doesn't fit, not Zephyr as a whole.)
 
-Both cores can be installed in one Arduino IDE, but the boards of ArduinoCore-zephyr's Zephyr Community Boards match every MCU-Link port by its USB ID alone, so with it installed the IDE doesn't select the board by itself. See [TUTORIAL.md's troubleshooting](TUTORIAL.md#3-troubleshooting).
+</details>

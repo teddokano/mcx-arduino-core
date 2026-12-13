@@ -644,7 +644,7 @@ func pickLinkServer(installs []string, device string) string {
 	if skippedFor == chip {
 		fmt.Fprintf(os.Stderr, "gdb-bridge: LinkServer %s reads the %s's flash as 32KB, so a sketch larger than that "+
 			"will fail to load. Install LinkServer 26.12.162 or later, which mends this; it is then used automatically. Download: "+
-			"https://github.com/teddokano/mcx-arduino-core#nxp-linkserver-required-for-uploading-and-debugging\n",
+			"https://github.com/teddokano/mcx-arduino-core#installing-linkserver\n",
 			skipped[0], chip)
 	}
 	return installs[0]

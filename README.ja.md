@@ -11,36 +11,22 @@ English version → [README.md](README.md)
 
 **初めての方は**[チュートリアル日本語版](TUTORIAL.ja.md)（[英語版もあります](TUTORIAL.md)）から始めてください。[![youtube](img/youtube.png) セットアップガイド動画](https://youtu.be/g_rDAxnVnro)もあります。
 
-> **注**: mcx-arduino-coreは独立したコミュニティプロジェクトであり、Arduino公式の
-> [ArduinoCore-zephyr](https://github.com/arduino/ArduinoCore-zephyr)の一部でも
-> 関連プロジェクトでもありません。このプロジェクトが（ArduinoCore-zephyrと並行して）
-> 存在する理由は、本ドキュメント末尾の
+> **注**: mcx-arduino-coreは独立したコミュニティプロジェクトで、Arduino公式の
+> [ArduinoCore-zephyr](https://github.com/arduino/ArduinoCore-zephyr)の一部ではありません。
 > [ArduinoCore-zephyrとの関係](#arduinocore-zephyrとの関係)を参照してください。
 
 ## 対応ボード
 
-| ボード | MCU | ピン配置 |
-|-------|-----|---------|
-| FRDM-MCXA153 | MCXA153 (Cortex-M33) | [PIN_MAPPING_A153.md](PIN_MAPPING_A153.md) |
-| FRDM-MCXA156 | MCXA156 (Cortex-M33) | [PIN_MAPPING_A156.md](PIN_MAPPING_A156.md) |
-| FRDM-MCXN947 | MCXN947 (Cortex-M33) | [PIN_MAPPING_N947.md](PIN_MAPPING_N947.md) |
-| FRDM-MCXN236 | MCXN236 (Cortex-M33) | [PIN_MAPPING_N236.md](PIN_MAPPING_N236.md) |
-| FRDM-MCXC444 | MCXC444 (Cortex-M0+) | [PIN_MAPPING_C444.md](PIN_MAPPING_C444.md) |
+| ボード | MCU | 始める前に | ピン配置 |
+|-------|-----|-----------|---------|
+| FRDM-MCXA153 | MCXA153 (Cortex-M33) | — | [PIN_MAPPING_A153.md](PIN_MAPPING_A153.md) |
+| FRDM-MCXA156 | MCXA156 (Cortex-M33) | R59とR60を2-3側へ付け替え、R75とR76を外す | [PIN_MAPPING_A156.md](PIN_MAPPING_A156.md) |
+| FRDM-MCXN947 | MCXN947 (Cortex-M33) | — | [PIN_MAPPING_N947.md](PIN_MAPPING_N947.md) |
+| FRDM-MCXN236 | MCXN236 (Cortex-M33) | R25とR67を外す | [PIN_MAPPING_N236.md](PIN_MAPPING_N236.md) |
+| FRDM-MCXC444 | MCXC444 (Cortex-M0+) | NXP LinkServerを入れる | [PIN_MAPPING_C444.md](PIN_MAPPING_C444.md) |
 
-ピン配置の文書には、ボードのピンの図と、Arduinoのピン↔MCUのピンの対応表（オンボードのLED・ボタン・ペリフェラルのピンを含む）があります（英語のみ）。[Fritzing](https://fritzing.org/)用の5つのボードのパーツは[fritzing/](fritzing/)にあります。
-
-> **FRDM-MCXA156はボードの抵抗を2か所変える前提です**。R59とR60を2-3側へ付け替えないと、
-> `SPI`のCSとMOSIが`D10`/`D11`に出ません。R75とR76を外さないと、オンボードのCANトランシーバが`A4`を駆動します。
-> 詳しくは[PIN_MAPPING_A156.md](PIN_MAPPING_A156.md)を参照してください。
-
-> **FRDM-MCXN236はR25とR67を外す前提です**。外さないと、オンボードのCANトランシーバが`A1`/`A2`を駆動し、
-> アナログ入力として使えません。`A3`は青色LEDと共用なので、`analogRead(A3)`は`-1`を返します。
-> 詳しくは[PIN_MAPPING_N236.md](PIN_MAPPING_N236.md)を参照してください。
-
-> **FRDM-MCXC444はUNO R3と同じ並びです**。`Serial`は`D0`/`D1`（USBのシリアルポートも同じ）で、`Serial1`はありません。
-> `analogWrite`は`D3`・`D5`・`D6`・`D9`・`D10`で使えます（`PWM0`〜`PWM5`のピンはありません。`D5`・`D6`・`D9`は1つのPWMのチャネルを共有します）。
-> FPUの無いCortex-M0+です。I2Cは自分のターゲットを呼べず、`Wire.setWireTimeout`はSCLだけを見ます。
-> 詳しくは[PIN_MAPPING_C444.md](PIN_MAPPING_C444.md)と[API_COMPATIBILITY.md](API_COMPATIBILITY.md)を参照してください。
+ピン配置の文書には、ボードのピンの図と、Arduinoのピン↔MCUのピンの対応表（オンボードのLED・ボタン・ペリフェラルのピンを含む）があります（英語のみ）。
+上の改造が要る理由と、そのボードで動きが違うところも書いてあります。[Fritzing](https://fritzing.org/)用の5つのボードのパーツは[fritzing/](fritzing/)にあります。
 
 ## インストール
 
@@ -52,9 +38,9 @@ English version → [README.md](README.md)
    ```
 4. **Tools → Board → Boards Manager**を開く
 5. `NXP MCX`を検索して**Install**をクリック
-6. **Tools → Board**でボードを選ぶ
+6. **Tools → Board**でボード（名前が「(mcx-arduino-core)」で終わるもの）を選ぶ
 
-これで、FRDM-MCXC444以外のボードには書き込めます。FRDM-MCXC444（とFRDM-MCXN236のデバッグ）ではNXP LinkServerも要ります。また、Linuxではどのボードでも、最初に一度だけの手順があります。[書き込みとデバッグ](#書き込みとデバッグ)を参照してください。
+これで、FRDM-MCXC444以外のボードには書き込めます。Linuxでは、先に[一度だけの手順](#linuxでは)を済ませてください。FRDM-MCXC444では[NXP LinkServer](#linkserverのインストール)も要ります。
 
 インストール→ビルド→書き込みの流れは、**macOS・Windows 11・Linux**で確かめてあります。
 
@@ -70,39 +56,34 @@ void setup() {
 }
 
 void loop() {
-    digitalWrite(LEDR, LOW);
+    digitalWrite(LEDR, LOW);    // 点灯（LOWで点くLED）
     delay(500);
-    digitalWrite(LEDR, HIGH);
+    digitalWrite(LEDR, HIGH);   // 消灯
     delay(500);
 }
 ```
 
 ## 書き込みとデバッグ
 
-スケッチの書き込みと、Arduino IDE 2の内蔵デバッガ（ブレークポイント、ステップ実行、変数参照）には、
-2つの道具が使えます。ボードごとに**Tools → Upload method**でどちらかを選びます。
+スケッチの書き込みと、Arduino IDE 2のデバッガ（ブレークポイント、ステップ実行、変数参照）には、2つの道具が使えます。**Tools → Upload method**でどちらかを選びます。
 
-- **[probe-rs](https://probe.rs)**はボードパッケージに同梱されています。ほかに入れるものはありません。FRDM-MCXC444以外のボードではメニューの既定です
-- **NXP LinkServer**は別にインストールします。FRDM-MCXC444ではこれしか選べません
+| ボード | probe-rs（パッケージに同梱） | NXP LinkServer（別にインストール） |
+|-------|----------------------------|----------------------------------|
+| FRDM-MCXA153 | 書き込み・デバッグ（既定） | なくてもよい |
+| FRDM-MCXA156 | 書き込み・デバッグ（既定） | なくてもよい |
+| FRDM-MCXN947 | 書き込み・デバッグ（既定） | なくてもよい |
+| FRDM-MCXN236 | 書き込み（既定）。デバッグはできない | **デバッグに必要** |
+| FRDM-MCXC444 | —（このチップを知らない） | **必要**（これしか選べない） |
 
-| ボード | probe-rs | NXP LinkServer |
-|-------|----------|----------------|
-| FRDM-MCXA153 | 書き込み・デバッグ | なくてもよい |
-| FRDM-MCXA156 | 書き込み・デバッグ | なくてもよい |
-| FRDM-MCXN947 | 書き込み・デバッグ | なくてもよい |
-| FRDM-MCXN236 | 書き込みだけ（同梱のprobe-rs 0.32.0ではデバッグできない） | 書き込みにはなくてもよい。**デバッグには必要** |
-| FRDM-MCXC444 | —（probe-rsがこのチップを知らない） | **必要** |
+つまりFRDM-MCXC444以外のボードでは、パッケージを入れればすぐUploadボタンとDebugボタンが使えます。
+例外はFRDM-MCXN236のデバッグです。同梱のprobe-rs 0.32.0ではデバッグできず、DebugボタンはLinkServerを選ぶようにというメッセージを出して止まります。
+書き込みで「LinkServer not found」と出たら、このメニューがLinkServerになっています。
 
 probe-rsもLinkServerも、macOS・Windows・Linuxで確かめてあります。
 
-### probe-rsで
+### Linuxでは
 
-FRDM-MCXC444以外のボードでは、**Tools → Upload method**は最初から**probe-rs**になっています。
-パッケージを入れればすぐ、Uploadボタンが使えます。Debugボタンも使えますが、FRDM-MCXN236だけは、LinkServerを選ぶようにというメッセージを出して止まります。
-書き込みで「LinkServer not found」と出たら、このメニューがLinkServerになっています。
-
-Linuxでは、probe-rsがボードのMCU-Linkを開けるようにする必要があります。probe-rsのudevのルールを一度入れ、
-ボードを挿し直してください（LinkServerのインストーラーは自分のルールを入れるので、LinkServerを使わないときだけ要ります）。
+probe-rsがボードのMCU-Linkを開けるようにする必要があります。probe-rsのudevのルールを一度入れ、ボードを挿し直してください。
 
 ```bash
 curl -fsSL https://probe.rs/files/69-probe-rs.rules | sudo tee /etc/udev/rules.d/69-probe-rs.rules > /dev/null
@@ -112,11 +93,11 @@ curl -fsSL https://probe.rs/files/69-probe-rs.rules | sudo tee /etc/udev/rules.d
 sudo udevadm control --reload && sudo udevadm trigger
 ```
 
-### LinkServerで（FRDM-MCXC444と、FRDM-MCXN236のデバッグ）
+LinkServerのインストーラーは自分のルールを入れるので、LinkServerを入れてあればこの手順は要りません。
 
-LinkServerはスケッチを書き込み、デバッガにはLinkServer自身のgdbserverを使います——本家OpenOCDはMCXチップファミリにまだ対応していないためです。
-**Tools → Upload method → LinkServer**でUpload/Debugボタンを使う前に、インストールしておいてください
-（FRDM-MCXC444ではこれしか選べません。ほかのボードでは、メニューで選ぶか、arduino-cliの`-b`に`:upload_method=linkserver`を付けます）。
+### LinkServerのインストール
+
+LinkServerが要るのは、FRDM-MCXC444と、FRDM-MCXN236のデバッグだけです。それ以外（FRDM-MCXN236への書き込みも含めて）はprobe-rsでできるので、LinkServerは入れなくてもかまいません（代わりに使うこともできます）。
 
 👉 ダウンロード: https://www.nxp.com/linkserver
 
@@ -126,25 +107,13 @@ LinkServerはスケッチを書き込み、デバッガにはLinkServer自身の
 | Windows | `.exe`インストーラー |
 | Linux | `.deb.bin`ファイル |
 
-インストール後、アップロードスクリプトが自動的にLinkServerを見つけます——パス設定は不要です。
+アップロードスクリプトがLinkServerを自分で見つけるので、パスの設定は要りません。
+入れたら、**Tools → Upload method → LinkServer**を選びます（arduino-cliでは`-b`に`:upload_method=linkserver`を付けます）。FRDM-MCXC444にはこのメニューが無く、いつもLinkServerを使います。
+本家のOpenOCDはまだMCXのチップに対応していないので、デバッガにはLinkServer自身のgdbserverを使います。
 
 > **FRDM-MCXA153とLinkServer 26.9について:** LinkServer 26.9.130はFRDM-MCXA153のフラッシュを32KBと読むため、
-> それより大きいスケッチは書き込めません（「Attempt to load into missing flash area」）。
-> 以前の版（26.6以前）もインストールしておいてください。両方がインストールされていても問題ありません。書き込みとデバッグは、どのボードでも自動で26.9を避けてそちらを使います
-> （FRDM-MCXN947・FRDM-MCXA156・FRDM-MCXN236は26.9でも動きますが、ボードごとに違う版を使うと、後から書き込んだほうが失敗します。
-> FRDM-MCXC444は26.6.137でだけ確かめています）。probe-rsなら、FRDM-MCXA153でも大きさにかかわらず書き込めます。
->
-> NXPのLinkServerのページには最新版しか載っていません。26.6.137は次のURLから直接ダウンロードできます。
->
-> | OS | LinkServer 26.6.137 |
-> |----|---------------------|
-> | Windows | [LinkServer_26.6.137.exe](https://www.nxp.com/lgfiles/updates/mcuxpresso/LinkServer_26.6.137.exe) |
-> | macOS（Apple silicon） | [LinkServer_26.6.137.aarch64.pkg](https://www.nxp.com/lgfiles/updates/mcuxpresso/LinkServer_26.6.137.aarch64.pkg) |
-> | macOS（Intel） | [LinkServer_26.6.137.x86-64.pkg](https://www.nxp.com/lgfiles/updates/mcuxpresso/LinkServer_26.6.137.x86-64.pkg) |
-> | Linux（x86_64） | [LinkServer_26.6.137.x86_64.deb.bin](https://www.nxp.com/lgfiles/updates/mcuxpresso/LinkServer_26.6.137.x86_64.deb.bin) |
-> | Linux（arm64） | [LinkServer_26.6.137.aarch64.deb.bin](https://www.nxp.com/lgfiles/updates/mcuxpresso/LinkServer_26.6.137.aarch64.deb.bin) |
->
-> ダウンロードページから入手する場合と同じく、ダウンロードするとNXPのソフトウェア使用許諾に同意したことになります。
+> それより大きいスケッチは書き込めません（「Attempt to load into missing flash area」）。26.12.162以降をインストールしてください。
+> 書き込みとデバッグには、インストールされている中で一番新しいLinkServerが使われます。既定のprobe-rsなら、大きさにかかわらず書き込めます。
 
 ### デバッグ
 
@@ -154,7 +123,7 @@ LinkServerはスケッチを書き込み、デバッガにはLinkServer自身の
 ## 対応Arduino API
 
 - **ピン**: `pinMode`/`digitalWrite`/`digitalRead`、`attachInterrupt`、`analogRead`、`analogWrite`（PWM）、`shiftOut`/`shiftIn`/`pulseIn`
-- **シリアル**: USB経由の`Serial`と、ハードウェアのUART（`Serial1`など）
+- **シリアル**: MCU-LinkのUSBシリアル経由の`Serial`と、ハードウェアのUART（`Serial1`など）。MCU自身のUSBは使わないので、`Keyboard`・`Mouse`などのUSBデバイスはありません
 - **I2CとSPI**: `Wire`（コントローラとターゲット）、`SPI`、`Wire1`のオンボードのセンサー
 - **時間と音**: `millis`/`micros`/`delay`、`tone`/`noTone`
 - **文字列と出力**: `String`、`Print`/`Stream`/`Printable`の基底クラス、`F()`/`PROGMEM`、UNO R3/R4の関数とマクロ
@@ -178,11 +147,16 @@ LinkServerはスケッチを書き込み、デバッガにはLinkServer自身の
   [r01libによるネイティブI3C](docs/advanced_r01lib_i3c.md)、
   [mcxPinStateによるピン所有状況のデバッグ](docs/mcxpinstate_guide.md)
 - [新しいボードの移植](docs/porting_a_new_board.md) — このコアにFRDM-MCXボードを追加する手順（英語のみ）
+- [`examples/Arduino_compatible_API/`](examples/Arduino_compatible_API) — 機能ごとの単体のサンプル（チュートリアルで辿るもの）。少ない書き込み回数でひと通り確かめるなら[`examples/release_check/`](examples/release_check)
 
 ## アーキテクチャ
 
-このパッケージはプリビルドライブラリを使わず、他のArduinoコア（AVR、SAMD、renesas_uno等）と
-同じ方式で完全なソースを配布しています:
+このパッケージはプリビルドのライブラリを使わず、ほかのArduinoコア（AVR、SAMD、renesas_unoなど）と同じ方式で、ソースをすべて配布しています。
+そのため、Arduino IDEの「Go to Definition」もふつうに使えます。`pinMode()`や`Serial`などの関数へジャンプすると、ヘッダの宣言ではなく、実装している`.cpp`に飛びます。
+
+<details>
+<summary>ソースの構成</summary>
+
 ```
 mcx-arduino-core/
 ├── hardware/nxp/mcx/
@@ -223,13 +197,7 @@ mcx-arduino-core/
 └── package_nxp_mcx_index.json
 ```
 
-全てソース含まれているので、Arduino IDEの「Go to Definition」も通常通り機能します——
-`pinMode()`や`Serial`など任意の関数にジャンプすると、ヘッダの宣言だけでなく
-実装している実際の`.cpp`に飛びます。
-
-`examples/Arduino_compatible_API/`には機能ごとの単体サンプル（[TUTORIAL.ja.md](TUTORIAL.ja.md)で
-辿るもの）が揃っています。少ない書き込み回数でひと通り確認したい場合は
-[`examples/release_check/`](examples/release_check)を参照してください。
+</details>
 
 ## ライセンス
 
@@ -238,11 +206,13 @@ MIT License — [LICENSE](LICENSE)を参照。ほかのプロジェクトから�
 
 ## ArduinoCore-zephyrとの関係
 
-Arduino公式の[ArduinoCore-zephyr](https://github.com/arduino/ArduinoCore-zephyr)は、
-FRDM-MCXN947を含む一部のNXP MCXボードに、すでに公式のArduino対応を提供しています。
-ただしFRDM-MCXA153だけは対象外で、これは見落としではなく意図的なものです。
-mcx-arduino-coreはArduinoとは無関係の独立プロジェクトで、ArduinoCore-zephyrの
-アーキテクチャではどうしても収まらないFRDM-MCXA153をカバーする目的で作られました。
+Arduino公式の[ArduinoCore-zephyr](https://github.com/arduino/ArduinoCore-zephyr)は、FRDM-MCXN947を含む一部のNXP MCXボードに対応していますが、FRDM-MCXA153には対応していません。
+その作りには、FRDM-MCXA153の24KBよりずっと多くのRAMが要るためです。mcx-arduino-coreはArduinoとは無関係の独立プロジェクトで、FRDM-MCXA153のようなボードをカバーするためにあります。
+
+2つのコアは1つのArduino IDEに一緒に入れられます。ただし、ArduinoCore-zephyrのZephyr Community BoardsのボードはUSBのIDだけでどのMCU-Linkのポートにも当てはまるので、入っているとIDEがボードを自動で選びません。[TUTORIAL.ja.mdのトラブルシューティング](TUTORIAL.ja.md#3-トラブルシューティング)を参照してください。
+
+<details>
+<summary>ArduinoCore-zephyrがFRDM-MCXA153に収まらない理由</summary>
 
 ArduinoCore-zephyrは、Zephyrベースの「ローダー」をあらかじめ一度だけ書き込んでおき、
 各スケッチは実行時にその上へZephyrの**LLEXT**（Loadable Extension、動的にロードできる
@@ -266,4 +236,4 @@ mcx-arduino-coreはこれとは逆のアプローチを取っています。各�
 Zephyrのデフォルトのフラッシュランナーとしても使われています。収まらないのは
 LLEXTベースのArduinoレイヤーに固有の制約であって、Zephyr自体の限界ではありません。）
 
-2つのコアは1つのArduino IDEに一緒に入れられます。ただし、ArduinoCore-zephyrのZephyr Community BoardsのボードはUSBのIDだけでどのMCU-Linkのポートにも当てはまるので、入っているとIDEがボードを自動で選びません。[TUTORIAL.ja.mdのトラブルシューティング](TUTORIAL.ja.md#3-トラブルシューティング)を参照してください。
+</details>

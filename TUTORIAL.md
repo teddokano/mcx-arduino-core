@@ -38,6 +38,13 @@ runnable sketch. See [API_COMPATIBILITY.md](API_COMPATIBILITY.md) for the full A
   - [2.15. Two boards on one I2C bus: target mode](#215-two-boards-on-one-i2c-bus-target-mode)
   - [2.16. Ethernet](#216-ethernet)
 - [3. Troubleshooting](#3-troubleshooting)
+  - [3.1. Nothing shows up under Tools → Port](#31-nothing-shows-up-under-tools--port)
+  - [3.2. Upload fails](#32-upload-fails)
+  - [3.3. Serial Monitor shows garbled text or nothing](#33-serial-monitor-shows-garbled-text-or-nothing)
+  - [3.4. The red LED blinks SOS](#34-the-red-led-blinks-sos)
+  - [3.5. The port shows no board name](#35-the-port-shows-no-board-name)
+  - [3.6. A sketch that built before fails with Zephyr errors](#36-a-sketch-that-built-before-fails-with-zephyr-errors)
+  - [3.7. An older sketch fails with "'RED' was not declared in this scope"](#37-an-older-sketch-fails-with-red-was-not-declared-in-this-scope)
 - [Where to go next](#where-to-go-next)
 
 ## 1. Installation
@@ -181,28 +188,11 @@ it as it is, with these changes:
 On every board, the MCU-Link USB connector is the one marked **Serial** in
 the picture at the top of the board's pin mapping. NXP LinkServer, for
 FRDM-MCXC444, is installed separately, as
-[README.md](README.md#uploading-and-debugging) describes.
+[README.md](README.md#installing-linkserver) describes.
 
-In chapter 2, these sketches need a change on some boards (each section has
-the details):
-
-- **FRDM-MCXA156**: in [2.10](#210-i2c-wire-and-the-on-board-sensor-wire1)
-  the sensor is on `Wire`, not `Wire1`. `SPI` reaches `D10`-`D13`
-  ([2.11](#211-spi), [2.16](#216-ethernet)) only with R59/R60 moved to 2-3
-- **FRDM-MCXN947**: `A0` and `A1` have no ADC, and `analogRead()` of them
-  stops the sketch: use `A2` in [2.6](#26-analog-input-analogread) and
-  [2.7](#27-pwm-output-analogwrite). `Serial1` is on the MikroBus pins, not
-  `D0`/`D1` ([2.12](#212-a-second-serial-port-serial1)). The board has
-  Ethernet of its own ([2.16](#216-ethernet))
-- **FRDM-MCXN236**: there's no P3T1755 temperature sensor
-  ([2.10](#210-i2c-wire-and-the-on-board-sensor-wire1)). `A3` is the blue
-  LED, and `analogRead(A3)` returns `-1`
-- **FRDM-MCXC444**: there's no `PWM0`: use `D3` in
-  [2.7](#27-pwm-output-analogwrite). There's no P3T1755 temperature sensor
-  ([2.10](#210-i2c-wire-and-the-on-board-sensor-wire1)), and no `Serial1`
-  ([2.12](#212-a-second-serial-port-serial1))
-
-The rest of chapter 2 runs as it is on every board.
+Where a sketch in chapter 2 needs a change on another board, the section
+says so in a note just before the sketch. The rest of chapter 2 runs as it
+is on every board.
 
 ## 2. Try It Out
 
@@ -380,6 +370,13 @@ and its middle pin to `A0`. (Without it, `A0` just reads noise.)
 (3.3V), as on classic Arduino boards. (`A4`/`A5` can't read analog values on
 this board.) `analogRead(0)` means `A0` too, as on UNO.
 
+> **On FRDM-MCXN947**: `A0` and `A1` have no ADC, and `analogRead()` of them
+> stops the sketch. Connect the potentiometer to `A2`, and use `A2` in place
+> of `A0` below.
+>
+> **On FRDM-MCXN236**: `A3` is the blue LED's pin, and `analogRead(A3)`
+> returns `-1`. `A0` works as below.
+
 ```cpp
 #include <Arduino.h>
 
@@ -412,6 +409,12 @@ series between `PWM0` and `GND` (the LED's longer leg toward `PWM0`).
 on every digital pin. This example sets the LED's brightness from the
 potentiometer:
 
+> **On FRDM-MCXN947**: use `A2` in place of `A0`, as in 2.6.
+>
+> **On FRDM-MCXC444**: there's no `PWM0`-`PWM5`. Use `D3` in place of
+> `PWM0`. See [PIN_MAPPING_C444.md](PIN_MAPPING_C444.md) for its other PWM
+> pins.
+
 ```cpp
 #include <Arduino.h>
 
@@ -426,10 +429,6 @@ void loop() {
 ```
 
 **What you'll see**: turning the knob dims and brightens the LED.
-
-> **On FRDM-MCXC444**: there's no `PWM0`-`PWM5`. Use `D3` in place of
-> `PWM0`. See [PIN_MAPPING_C444.md](PIN_MAPPING_C444.md) for its other PWM
-> pins.
 
 The PWM runs at 1kHz; `analogWriteFrequency()` changes it.
 
@@ -554,6 +553,9 @@ pull-ups to 3.3V as well. For a time limit on a stuck bus,
 
 `SPI` is on `D10` (CS), `D11` (MOSI), `D12` (MISO) and `D13` (SCK), with
 the standard `SPISettings`-based API:
+
+> **On FRDM-MCXA156**: `SPI` reaches `D10`/`D11` only with R59/R60 moved to
+> 2-3 (see [PIN_MAPPING_A156.md](PIN_MAPPING_A156.md)).
 
 ```cpp
 #include <Arduino.h>
@@ -740,6 +742,17 @@ Plug the module into a network with a DHCP server (a home router has one),
 or straight into a PC that shares its connection to its wired port (macOS:
 Internet Sharing). This sketch takes an address and serves a small page:
 
+> **On FRDM-MCXA156**: `SPI` reaches `D10`/`D11` only with R59/R60 moved to
+> 2-3 (see [PIN_MAPPING_A156.md](PIN_MAPPING_A156.md)).
+>
+> **On FRDM-MCXN947**: the board has Ethernet of its own, on its RJ45
+> connector (J16), with the bundled `MCXEthernet` library. No W5500 module
+> is needed. The sketch below works with a few changes: include
+> `<MCXEthernet.h>` in place of `<SPI.h>` and `<Ethernet.h>`, call
+> `Ethernet.begin()` with no MAC address, and leave out the RST pulse,
+> `Ethernet.init()` and the `delay(5)`. See
+> [its README](hardware/nxp/mcx/libraries/MCXEthernet/README.md).
+
 ```cpp
 #include <Arduino.h>
 #include <SPI.h>
@@ -816,19 +829,10 @@ The library's own examples (**File → Examples → Ethernet**) work as they
 are. HTTPS, IPv6 and Wi-Fi aren't available (see
 [API_COMPATIBILITY.md](API_COMPATIBILITY.md#ethernet)).
 
-> **On FRDM-MCXA156**: `SPI` reaches `D10`/`D11` only with R59/R60 moved to
-> 2-3 (see [PIN_MAPPING_A156.md](PIN_MAPPING_A156.md)).
->
-> **On FRDM-MCXN947**: the board has Ethernet of its own, on its RJ45
-> connector (J16), with the bundled `MCXEthernet` library. The sketch above
-> works with a few changes: include `<MCXEthernet.h>` in place of `<SPI.h>`
-> and `<Ethernet.h>`, call `Ethernet.begin()` with no MAC address, and
-> leave out the RST pulse, `Ethernet.init()` and the `delay(5)`. See
-> [its README](hardware/nxp/mcx/libraries/MCXEthernet/README.md).
-
 ## 3. Troubleshooting
 
-**Nothing shows up under Tools → Port:**
+### 3.1. Nothing shows up under Tools → Port
+
 - Try a different USB-C cable — make sure it's a data cable, not
   charge-only (see [1.1](#11-what-you-need))
 - Make sure you're plugged into **MCU-Link USB (J15)**, not **MCU USB
@@ -836,9 +840,14 @@ are. HTTPS, IPv6 and Wi-Fi aren't available (see
 - Unplug and replug the board, or try a different USB port on your
   computer
 
-**Upload fails:**
+### 3.2. Upload fails
+
 - On Linux, run the two commands in [1.3](#13-on-linux-let-the-ide-reach-the-board)
   once, then unplug and replug the board
+- "LinkServer not found" means **Tools → Upload method** is set to
+  LinkServer, which isn't installed. Set the menu back to **probe-rs**, or
+  install LinkServer as [README.md](README.md#installing-linkserver)
+  describes. FRDM-MCXC444 has no such menu: it always needs LinkServer
 - With more than one board connected, select this board's port under
   **Tools → Port**: the sketch is written to the board on that port
 - On Windows, check **Device Manager** for a driver problem (a yellow
@@ -848,14 +857,18 @@ are. HTTPS, IPv6 and Wi-Fi aren't available (see
 - A line such as "Written on try 2 of 3" is not an error: the first try
   failed and the next one wrote the sketch (this happens on some boards)
 
-**Serial Monitor shows garbled text or nothing at all:**
+### 3.3. Serial Monitor shows garbled text or nothing
+
 - Set its baud rate to the sketch's `Serial.begin()` value (see
   [1.6](#16-a-quick-tour-of-the-arduino-ide-toolbar))
 - Make sure the upload finished ("Done uploading" in the output pane)
 - A line printed in `setup()` comes out once, right after the sketch
   starts: press the RESET button to see it again
 
-**The sketch stops and the red LED blinks SOS (`... --- ...`):**
+### 3.4. The red LED blinks SOS
+
+The sketch stops, and the red LED blinks SOS (`... --- ...`):
+
 - The core stopped the sketch on purpose. The Serial Monitor shows why, in
   a line starting with `error:`, repeated every few seconds (at the
   sketch's baud rate, or 115200 if it never called `Serial.begin()`)
@@ -866,7 +879,11 @@ are. HTTPS, IPv6 and Wi-Fi aren't available (see
   0x...` on the `.elf` from the build (**Sketch → Export Compiled Binary**
   puts one under `build/` in the sketch folder)
 
-**Tools → Port shows the port without the board's name, or the board isn't selected by itself:**
+### 3.5. The port shows no board name
+
+Tools → Port shows the port without the board's name, or the board isn't
+selected by itself:
+
 - The board package reads the board's name from the MCU-Link and shows it
   next to the port. If another installed core for NXP boards, such as
   Zephyr Community Boards, matches every MCU-Link port by its USB ID alone,
@@ -879,8 +896,12 @@ are. HTTPS, IPv6 and Wi-Fi aren't available (see
 - An MCU-Link that stores no board name shows no name either, and is chosen
   the same way
 
-**A sketch that built before fails with `zephyr_contrib` or `arm-zephyr-eabi` in the output pane
-(for example "'A2' was not declared in this scope", or `PWM0` being a `PWM_Type *`):**
+### 3.6. A sketch that built before fails with Zephyr errors
+
+The output pane shows `zephyr_contrib` or `arm-zephyr-eabi`, with an error
+such as "'A2' was not declared in this scope", or `PWM0` being a
+`PWM_Type *`:
+
 - The selected board has changed to another core's board. Every FRDM
   board's MCU-Link has the same USB ID, so another installed core for NXP
   boards, such as Zephyr Community Boards, matches the same port, and
@@ -891,8 +912,11 @@ are. HTTPS, IPv6 and Wi-Fi aren't available (see
   use the other core, removing it in the Boards Manager stops this from
   happening
 
-**A sketch written for an older version fails with "'RED' was not declared in this scope"
-(or the same for `GREEN`, `BLUE`, `SPI_CS`, `SPI_MOSI`, `ARD_SCK` and the like):**
+### 3.7. An older sketch fails with "'RED' was not declared in this scope"
+
+The same can happen for `GREEN`, `BLUE`, `SPI_CS`, `SPI_MOSI`, `ARD_SCK`
+and the like:
+
 - These names went in 1.0.0 (0.14.0 warned that they would). Use `LEDR`,
   `LEDG` and `LEDB` for the RGB LED, and `SS`, `MOSI`, `MISO` and `SCK`
   for the Arduino header's SPI pins: the same pins under the names other
@@ -912,6 +936,7 @@ an issue on the
 - Pin mapping: [FRDM-MCXA153](PIN_MAPPING_A153.md), [FRDM-MCXA156](PIN_MAPPING_A156.md), [FRDM-MCXN947](PIN_MAPPING_N947.md), [FRDM-MCXN236](PIN_MAPPING_N236.md), [FRDM-MCXC444](PIN_MAPPING_C444.md)
 - [`examples/Arduino_compatible_API/`](examples/Arduino_compatible_API) — one focused sketch per feature
 - [`examples/Arduino_compatible_API/test_combined_peripherals`](examples/Arduino_compatible_API/test_combined_peripherals) — everything running at once
+- [Debugging](README.md#debugging) — breakpoints, stepping and variables in the IDE, with its Debug button
 - [CHANGELOG.md](CHANGELOG.md) — what changed between versions
 - Advanced guides, past the standard Arduino API:
   [calling the MCUXpresso SDK directly](docs/advanced_sdk_tuning.md),

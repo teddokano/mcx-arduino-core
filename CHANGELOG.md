@@ -11,6 +11,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - FRDM-MCXA153: LinkServer 26.12.162 reads the flash as 128KB, so sketches larger than 32KB upload and debug
   with it. The README, and the message an upload or debug session gives when only LinkServer 26.9.130 is there, now
   point to 26.12.162 or later instead of 26.6.137; the README's direct links to 26.6.137 are gone
+- README (English and Japanese) is easier to follow: the board changes FRDM-MCXA156 and FRDM-MCXN236 need are a column
+  of the boards table (the details stay in the pin mappings), "Uploading and debugging" is one table with short
+  sections for Linux and for installing LinkServer, and the source tree and the ArduinoCore-zephyr background fold
+  away. The upload and debug messages link to the new "Installing LinkServer" section
+- TUTORIAL (English and Japanese): each note on what changes for another board sits just before its sketch, and 1.7
+  no longer repeats them (2.6, 2.7 and 2.11 gain the notes only 1.7 had). The troubleshooting items are numbered
+  sections (3.1-3.7), listed in the contents
+- README and TUTORIAL (English and Japanese) fill gaps a reader could trip on: "Installing LinkServer" says LinkServer
+  is needed only for FRDM-MCXC444 and for debugging FRDM-MCXN236, and that FRDM-MCXC444 has no Upload method menu;
+  `Serial` is the MCU-Link's USB serial port, with no `Keyboard` or `Mouse`; the board to choose is the one ending in
+  "(mcx-arduino-core)"; the example sketch says the LED is active-low; TUTORIAL's troubleshooting explains
+  "LinkServer not found", and "Where to go next" points to debugging
 
 ## [1.0.0] - 2026-12-06
 

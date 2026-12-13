@@ -34,6 +34,13 @@ English version → [TUTORIAL.md](TUTORIAL.md)
   - [2.15. 2枚のボードを1本のI2Cバスで: ターゲットモード](#215-2枚のボードを1本のi2cバスで-ターゲットモード)
   - [2.16. Ethernet](#216-ethernet)
 - [3. トラブルシューティング](#3-トラブルシューティング)
+  - [3.1. Tools → Portに何も表示されない](#31-tools--portに何も表示されない)
+  - [3.2. アップロードに失敗する](#32-アップロードに失敗する)
+  - [3.3. シリアルモニタの表示がおかしい](#33-シリアルモニタの表示がおかしい)
+  - [3.4. 赤LEDがSOSで点滅する](#34-赤ledがsosで点滅する)
+  - [3.5. ポートにボード名が出ない](#35-ポートにボード名が出ない)
+  - [3.6. 前はビルドできたスケッチがZephyrのエラーで失敗する](#36-前はビルドできたスケッチがzephyrのエラーで失敗する)
+  - [3.7. 前の版向けのスケッチで`RED`などが見つからない](#37-前の版向けのスケッチでredなどが見つからない)
 - [次に見るべきもの](#次に見るべきもの)
 
 ## 1. インストール
@@ -144,16 +151,9 @@ sudo udevadm control --reload && sudo udevadm trigger
 | FRDM-MCXN236 | FRDM-MCXN236 (mcx-arduino-core) | J10 | — | [PIN_MAPPING_N236.md](PIN_MAPPING_N236.md) |
 | FRDM-MCXC444 | FRDM-MCXC444 (mcx-arduino-core) | J13 | NXP LinkServer | [PIN_MAPPING_C444.md](PIN_MAPPING_C444.md) |
 
-どのボードでも、MCU-LinkのUSBコネクタは、ピン配置の冒頭の図で**Serial**と書いてあるものです。FRDM-MCXC444で使うNXP LinkServerは、[README.ja.md](README.ja.md#書き込みとデバッグ)の説明に従って別にインストールします。
+どのボードでも、MCU-LinkのUSBコネクタは、ピン配置の冒頭の図で**Serial**と書いてあるものです。FRDM-MCXC444で使うNXP LinkServerは、[README.ja.md](README.ja.md#linkserverのインストール)の説明に従って別にインストールします。
 
-第2章では、ボードによって次のスケッチに手直しが要ります（詳しくはそれぞれの節にあります）。
-
-- **FRDM-MCXA156**: [2.10](#210-i2c-wireとオンボードセンサーwire1)のセンサーは`Wire1`ではなく`Wire`にあります。`SPI`が`D10`〜`D13`に出るのは、R59・R60を2-3側に付け替えたときだけです（[2.11](#211-spi)、[2.16](#216-ethernet)）
-- **FRDM-MCXN947**: `A0`と`A1`にはADCが無く、`analogRead()`するとスケッチが止まります。[2.6](#26-アナログ入力-analogread)と[2.7](#27-pwm出力-analogwrite)では`A2`を使ってください。`Serial1`は`D0`/`D1`ではなくMikroBusのピンにあります（[2.12](#212-2つ目のシリアルポート-serial1)）。また、このボードには専用のEthernetがあります（[2.16](#216-ethernet)）
-- **FRDM-MCXN236**: P3T1755温度センサーが載っていません（[2.10](#210-i2c-wireとオンボードセンサーwire1)）。`A3`は青のLEDで、`analogRead(A3)`は`-1`を返します
-- **FRDM-MCXC444**: `PWM0`がありません。[2.7](#27-pwm出力-analogwrite)では`D3`を使ってください。P3T1755温度センサー（[2.10](#210-i2c-wireとオンボードセンサーwire1)）と`Serial1`（[2.12](#212-2つ目のシリアルポート-serial1)）もありません
-
-第2章のそれ以外のスケッチは、どのボードでもそのまま動きます。
+第2章のスケッチにボードによって手直しが要るときは、その節のスケッチの直前に注意書きがあります。それ以外のスケッチは、どのボードでもそのまま動きます。
 
 ## 2. 動作確認
 
@@ -308,6 +308,10 @@ void loop() {
 
 `analogRead`は`A0`〜`A3`のピンを読み、0（0V）から1023（3.3V）の値を返します。従来のArduinoボードと同じ範囲です（このボードの`A4`/`A5`はアナログ値を読めません）。UNOと同じく、`analogRead(0)`も`A0`を読みます。
 
+> **FRDM-MCXN947では**: `A0`と`A1`にはADCが無く、`analogRead()`するとスケッチが止まります。可変抵抗を`A2`につなぎ、下の例の`A0`を`A2`に変えてください。
+>
+> **FRDM-MCXN236では**: `A3`は青のLEDのピンで、`analogRead(A3)`は`-1`を返します。`A0`は下の例のとおりに使えます。
+
 ```cpp
 #include <Arduino.h>
 
@@ -336,6 +340,10 @@ A0 = 517
 
 `analogWrite`は、ピンがHighになっている時間の割合を、0（ずっとLow）から255（ずっとHigh）で決めます。従来のArduinoと同じです。使えるのは`PWM0`〜`PWM5`のピンで、すべてのデジタルピンではありません。この例では、可変抵抗でLEDの明るさを変えます。
 
+> **FRDM-MCXN947では**: 2.6と同じく、`A0`の代わりに`A2`を使ってください。
+>
+> **FRDM-MCXC444では**: `PWM0`〜`PWM5`がありません。`PWM0`の代わりに`D3`を使ってください。ほかのPWMのピンは[PIN_MAPPING_C444.md](PIN_MAPPING_C444.md)を参照してください。
+
 ```cpp
 #include <Arduino.h>
 
@@ -350,8 +358,6 @@ void loop() {
 ```
 
 **結果**: つまみを回すと、LEDが暗くなったり明るくなったりします。
-
-> **FRDM-MCXC444では**: `PWM0`〜`PWM5`がありません。`PWM0`の代わりに`D3`を使ってください。ほかのPWMのピンは[PIN_MAPPING_C444.md](PIN_MAPPING_C444.md)を参照してください。
 
 PWMの周波数は1kHzです。`analogWriteFrequency()`で変えられます。
 
@@ -456,6 +462,8 @@ void loop() {
 ### 2.11. SPI
 
 `SPI`は`D10`（CS）・`D11`（MOSI）・`D12`（MISO）・`D13`（SCK）にあり、標準の`SPISettings`を使うAPIで動きます。
+
+> **FRDM-MCXA156では**: `SPI`が`D10`/`D11`に出るのは、R59・R60を2-3側に付け替えたときだけです（[PIN_MAPPING_A156.md](PIN_MAPPING_A156.md)を参照）。
 
 ```cpp
 #include <Arduino.h>
@@ -609,6 +617,10 @@ void loop() {
 
 モジュールは、DHCPサーバーのあるネットワーク（家庭のルーターにはあります）か、有線のポートに接続を共有しているPC（macOSでは「インターネット共有」）につなぎます。このスケッチは、アドレスを受け取って小さなページを返します。
 
+> **FRDM-MCXA156では**: `SPI`が`D10`/`D11`に出るのは、R59・R60を2-3側に付け替えたときだけです（[PIN_MAPPING_A156.md](PIN_MAPPING_A156.md)を参照）。
+>
+> **FRDM-MCXN947では**: ボードにEthernetがあり、RJ45コネクタ（J16）と同梱の`MCXEthernet`ライブラリで使えます。W5500のモジュールは要りません。下のスケッチは少し変えるだけで動きます。`<SPI.h>`と`<Ethernet.h>`の代わりに`<MCXEthernet.h>`を読み込み、`Ethernet.begin()`はMACアドレスなしで呼び、RSTのパルス・`Ethernet.init()`・`delay(5)`を外します。[そのREADME](hardware/nxp/mcx/libraries/MCXEthernet/README.md)を参照してください。
+
 ```cpp
 #include <Arduino.h>
 #include <SPI.h>
@@ -681,43 +693,57 @@ open http://192.168.1.23
 
 ライブラリ自身の例（**File → Examples → Ethernet**）も、そのまま動きます。HTTPS、IPv6、Wi-Fiは使えません（[API_COMPATIBILITY.md](API_COMPATIBILITY.md#ethernet)を参照）。
 
-> **FRDM-MCXA156では**: `SPI`が`D10`/`D11`に出るのは、R59・R60を2-3側に付け替えたときだけです（[PIN_MAPPING_A156.md](PIN_MAPPING_A156.md)を参照）。
->
-> **FRDM-MCXN947では**: ボードにEthernetがあり、RJ45コネクタ（J16）と同梱の`MCXEthernet`ライブラリで使えます。上のスケッチは少し変えるだけで動きます。`<SPI.h>`と`<Ethernet.h>`の代わりに`<MCXEthernet.h>`を読み込み、`Ethernet.begin()`はMACアドレスなしで呼び、RSTのパルス・`Ethernet.init()`・`delay(5)`を外します。[そのREADME](hardware/nxp/mcx/libraries/MCXEthernet/README.md)を参照してください。
-
 ## 3. トラブルシューティング
 
-**Tools → Portに何も表示されない場合:**
+### 3.1. Tools → Portに何も表示されない
+
 - 別のUSB-Cケーブルを試す — データ通信対応のケーブルであることを確認（[1.1](#11-用意するもの)参照）
 - **MCU-Link USB（J15）**に接続しているか確認、**MCU USB（J8）**ではない（[1.4](#14-どちらのusbコネクタを使うか)参照）
 - ボードを抜き差しする、またはPC側の別のUSBポートを試す
 
-**アップロードに失敗する場合:**
+### 3.2. アップロードに失敗する
+
 - Linuxでは、[1.3](#13-linuxでは-ボードに書き込めるようにする)の2つのコマンドを一度実行し、ボードを挿し直す
+- 「LinkServer not found」と出るのは、**Tools → Upload method**がLinkServerになっていて、LinkServerが入っていないときです。メニューを**probe-rs**に戻すか、[README.ja.md](README.ja.md#linkserverのインストール)に従ってLinkServerを入れてください。FRDM-MCXC444にはこのメニューが無く、いつもLinkServerが要ります
 - ボードを2枚以上つないでいるときは、**Tools → Port**でこのボードのポートを選ぶ。スケッチはそのポートのボードに書き込まれます
 - Windowsでは**デバイスマネージャー**でボードのエントリに黄色い警告アイコン（ドライバの問題）が出ていないか確認
 - ポートを掴んだままの他のプログラム（別のシリアルモニタ、ターミナルソフト等）を閉じる
 - 「Written on try 2 of 3」のような行はエラーではありません。最初の試みが失敗し、次の試みで書き込めたという意味です（ボードによって起きます）
 
-**シリアルモニタが文字化けする、または何も表示されない場合:**
+### 3.3. シリアルモニタの表示がおかしい
+
+文字化けする、または何も表示されない場合です。
+
 - ボーレートを、スケッチの`Serial.begin()`の値に合わせる（[1.6](#16-arduino-ideツールバーの基本)参照）
 - 書き込みが終わっているか確認（出力ペインに"Done uploading"が表示される）
 - `setup()`で表示する行は、スケッチが起動した直後に1回だけ出ます。RESETボタンを押すと、もう一度見られます
 
-**スケッチが止まり、赤LEDがSOS（`・・・ ─── ・・・`）で点滅する場合:**
+### 3.4. 赤LEDがSOSで点滅する
+
+スケッチが止まり、赤LEDがSOS（`・・・ ─── ・・・`）で点滅する場合です。
+
 - コアが意図的にスケッチを止めています。理由は、シリアルモニタに`error:`で始まる行として数秒ごとに繰り返し表示されます（ボーレートはスケッチの`Serial.begin()`の値、`Serial.begin()`を呼んでいなければ115200）
 - `error: HardFault: ...`は、プログラム自体がクラッシュしたことを示します。不正なポインタや、スタックあふれ（ローカル変数の使いすぎや、終わらない再帰）などです。その行の`PC 0x...`が発生箇所です。ソースの行に直すには、ビルドで作られた`.elf`（**Sketch → Export Compiled Binary**でスケッチのフォルダ内の`build/`に出力されます）に対して`arm-none-eabi-addr2line -e <スケッチ>.elf 0x...`を実行します
 
-**Tools → Portにボード名が出ない、またはボードが自動で選ばれない場合:**
+### 3.5. ポートにボード名が出ない
+
+Tools → Portにボード名が出ない、またはボードが自動で選ばれない場合です。
+
 - ボードパッケージは、MCU-Linkからボード名を読んでポートの横に出します。NXPのボード向けの別のコア（Zephyr Community Boardsなど）が入っていて、そのボードがUSBのIDだけでどのMCU-Linkのポートにも当てはまると、ポートに当てはまるボードが複数になり、IDEはボードを決めません。ポートだけが出るか、前にそのポートで使ったボードが出ます
 - **Tools → Board**でボード（名前が「(mcx-arduino-core)」で終わるもの）を選んでください。書き込みはいつもどおりできます。別のコアを使わないなら、ボードマネージャーで削除すると、IDEがまた自動で選ぶようになります
 - ボード名が書かれていないMCU-Linkも、ボード名が出ません。同じように選んでください
 
-**前はビルドできたスケッチが、出力ペインに`zephyr_contrib`や`arm-zephyr-eabi`が出て失敗する場合**（「'A2' was not declared in this scope」や、`PWM0`が`PWM_Type *`だというエラーなど）:
+### 3.6. 前はビルドできたスケッチがZephyrのエラーで失敗する
+
+出力ペインに`zephyr_contrib`や`arm-zephyr-eabi`が出て、「'A2' was not declared in this scope」や、`PWM0`が`PWM_Type *`だというエラーになる場合です。
+
 - 選んでいるボードが、別のコアのボードに変わっています。FRDMボードのMCU-LinkはどれもUSBのIDが同じなので、NXPのボード向けの別のコア（Zephyr Community Boardsなど）が入っていると、同じポートにそのボードも当てはまり、ウィンドウ上部のボードの選択欄からポートを選ぶと、そちらのボードに切り替わることがあります
 - **Tools → Board**でボード（名前が「(mcx-arduino-core)」で終わるもの）を、**Tools → Port**でポートを選び直してください。別のコアを使わないなら、ボードマネージャーで削除すると起きなくなります
 
-**前の版向けに書いたスケッチが「'RED' was not declared in this scope」で失敗する場合**（`GREEN`・`BLUE`・`SPI_CS`・`SPI_MOSI`・`ARD_SCK`なども同じ）:
+### 3.7. 前の版向けのスケッチで`RED`などが見つからない
+
+前の版向けに書いたスケッチが「'RED' was not declared in this scope」で失敗する場合です（`GREEN`・`BLUE`・`SPI_CS`・`SPI_MOSI`・`ARD_SCK`なども同じ）。
+
 - これらの名前は1.0.0でなくなりました（0.14.0で予告していました）。RGBのLEDには`LEDR`・`LEDG`・`LEDB`を、ArduinoヘッダーのSPIのピンには`SS`・`MOSI`・`MISO`・`SCK`を使ってください。ピンは同じで、ほかのArduinoのコアと同じ名前です
 - `PWM0`〜`PWM5`を番号で書いている（`analogWrite()`の引数などで）場合は、名前で書いてください。1.0.0で番号が変わったので、番号のままではビルドは通っても別のピンが動きます
 
@@ -730,6 +756,7 @@ open http://192.168.1.23
 - ピン配置: [FRDM-MCXA153](PIN_MAPPING_A153.md)、[FRDM-MCXA156](PIN_MAPPING_A156.md)、[FRDM-MCXN947](PIN_MAPPING_N947.md)、[FRDM-MCXN236](PIN_MAPPING_N236.md)、[FRDM-MCXC444](PIN_MAPPING_C444.md)
 - [`examples/Arduino_compatible_API/`](examples/Arduino_compatible_API) — 機能ごとの単体サンプル
 - [`examples/Arduino_compatible_API/test_combined_peripherals`](examples/Arduino_compatible_API/test_combined_peripherals) — 全機能同時動作の例
+- [デバッグ](README.ja.md#デバッグ) — IDEのDebugボタンで、ブレークポイント・ステップ実行・変数の表示
 - [CHANGELOG.md](CHANGELOG.md) — バージョン間の変更点
 - 標準Arduino APIの先にある上級者向けガイド（英語のみ）:
   [MCUXpresso SDKを直接呼び出す](docs/advanced_sdk_tuning.md)、

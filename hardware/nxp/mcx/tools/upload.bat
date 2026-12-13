@@ -103,7 +103,7 @@ echo If the error above is "Attempt to load into missing flash area":
 echo LinkServer %BUGGY_VERSION% reads the FRDM-MCXA153's flash as 32KB, so a
 echo sketch larger than that fails to upload. Install LinkServer 26.12.162
 echo or later, which mends this; uploads then use it automatically. Download:
-echo https://github.com/teddokano/mcx-arduino-core#nxp-linkserver-required-for-uploading-and-debugging
+echo https://github.com/teddokano/mcx-arduino-core#installing-linkserver
 echo ============================================
 :bug_message_done
 

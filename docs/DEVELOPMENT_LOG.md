@@ -3982,6 +3982,13 @@ CLAUDE.mdが大きくなったので、今は効かない経緯・確認の記�
 - 26.12から、MCU-LINKのファームウェア（このA153は3.128）が同梱の3.178より古いという`INFO`が出る。書き込みには関係しない
 - 直したもの: READMEの注意書き（26.6.137の直接のURLの表を外し、26.12.162以降を勧める）、`upload.sh`・`upload.bat`・`gdb-bridge`の、26.9しか無いときの案内とコメント、API_COMPATIBILITY・`porting_a_new_board.md`の一言。26.9を避ける仕組みは残す
 - `gdb-bridge`の5つのバイナリを作り直した（`CGO_ENABLED=0 go build -trimpath -ldflags="-s -w"`、go1.27.3）。`main`のソースを同じ手順で作ると、コミットしてあるバイナリとの違いはgitの情報（`vcs.*`）だけだった
+- `edd2b81`では英語のREADMEだけを直し、`README.ja.md`は26.6.137を勧めたままだった。次の項目で直した（対策: README・TUTORIALを直したら、英日の両方を`grep`で突き合わせる）
+
+### README・TUTORIALの読みやすさ（2026-12-14）
+- ユーザーが「読みにくい」と言い、6点を直した（英日とも）。README: 対応ボードの表に「Before you start」の列を足し、A156・N236・C444の注意の引用ブロックを外した（詳細はピン配置の文書にあることを確かめた）。「Uploading and debugging」を表1つと、「On Linux」「Installing LinkServer」の小節にした。Architectureのツリーと、ArduinoCore-zephyrが収まらない理由を`<details>`で畳んだ。`examples/`の案内はDocumentationへ移した
+- 書き込み・デバッグの失敗時の案内が指していたREADMEのアンカー`#nxp-linkserver-required-for-uploading-and-debugging`は、もう無い見出しだった。新しい`#installing-linkserver`に変え、`gdb-bridge`を作り直した
+- TUTORIAL: 1.7のボードごとの箇条書きを外し、各節のスケッチの直前の注意書きにまとめた（2.6のN947・N236、2.7のN947、2.11のA156は1.7にしか無かったので足した。2.7と2.16の注意書きはコードの後ろから前へ移した）。トラブルシューティングを3.1〜3.7の見出しにし、目次に載せた
+- 英日の見出しの数（README 14、TUTORIAL 55）と、ボードごとの注意書きの数（11）がそろっていること、README・TUTORIALへのアンカーのリンクがすべて実在する見出しを指していることを確かめた（GitHubの見出しのIDの規則をまねたスクリプトで。GitHubの表示では見ていない）
 
 ## variants/*/README.mdから移した記録（2026-11-29）
 
