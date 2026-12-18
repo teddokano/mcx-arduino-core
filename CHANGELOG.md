@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   `Serial` is the MCU-Link's USB serial port, with no `Keyboard` or `Mouse`; the board to choose is the one ending in
   "(mcx-arduino-core)"; the example sketch says the LED is active-low; TUTORIAL's troubleshooting explains
   "LinkServer not found", and "Where to go next" points to debugging
+- PIN_MAPPING (FRDM-MCXA153 and FRDM-MCXA156): `D13` reads HIGH while a cable is in the MCU USB connector, which the
+  board wires to it through a divider
 
 ## [1.0.0] - 2026-12-06
 
