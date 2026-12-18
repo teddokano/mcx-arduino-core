@@ -176,8 +176,10 @@ Claudeの提案は**TinyUSB**（段3・4の`Keyboard`・`Mouse`・MIDIが目的�
 
 **途中で見つけて直したバグ**: リングバッファの`get()`で、コンパイラが「読む」を「`tail`を進める」の後ろへ動かし、その隙間に割り込みが次のデータを書いて、まれに1バイト化けた（32KBのエコー40回中16回）。`buf`も`volatile`にして直した。`host_test.py`は見逃していた（たまたま別の確認で出た）ので`block_test.py`を足した。
 
-**まだ**: Windows・Linux、ケーブルの抜き差し、`release_check`の項目、VID/PID（いまはSDKの例の`0x1FC9`/`0x0094`）。USBのシリアル番号は付けていない。利用者向けの文書は書いた（README・TUTORIAL 2.17・API_COMPATIBILITY・PIN_MAPPING・`docs/llms.txt`・CHANGELOG）。API_COMPATIBILITYの`SerialUSB`の行にある「New after v1.0.0」と「Tested with macOS」は、版とOSの確認が決まったら直す。
+**まだ**: Windows・Linux、ケーブルの抜き差し（どちらも`release_check/27`で確かめる）、VID/PID（いまはSDKの例の`0x1FC9`/`0x0094`）。USBのシリアル番号は付けていない。利用者向けの文書は書いた（README・TUTORIAL 2.17・API_COMPATIBILITY・PIN_MAPPING・`docs/llms.txt`・CHANGELOG）。API_COMPATIBILITYの`SerialUSB`の行にある「New after v1.0.0」と「Tested with macOS」は、版とOSの確認が決まったら直す。
 `tinyusb/`がインクルードパスに入るので、TinyUSBを自分で持つライブラリとは名前がぶつかる。
+
+**`release_check/27_usb_serial_pc`**（2026-12-19）: 試しの確認を、ボードのスケッチとPC側の`pc_check.py`（pyserial、3OS対応のつもり）にまとめた。A153とmacOSで、ケーブルの抜き差しを除いて2回とも「ALL OK」（約31秒）。リングバッファのバグを戻したコアでは、3回とも失敗と判定した（32KBのまとめ書きのエコー100回中7〜9回が不一致）。N947・N236ではSKIPを表示する。
 
 ## 6. 未確認・試して確かめること
 
