@@ -1,0 +1,197 @@
+# MCUのUSB（ネイティブUSB）を使う調査（2026-12-15）
+
+MCU-LINKのUSBシリアルではなく、**MCUそのもののUSB**をArduinoから使えるようにする調査。
+実装は専用のブランチで行う（ユーザーの指示）。**ブランチは`usb-study`、`1.0.1-dev`（`ee225d7`）から切り、別のworktree（`.claude/worktrees/usb-study`）で作業する**（2026-12-19、ユーザーが決定）。
+**2026-12-19、ユーザーが決定: スタックはTinyUSB**（段0でSDKと両方を試したうえで）。段1の実装を`usb-study`で始めた（§5-2）。
+
+前の調査: 0.5.0のときに「A153のネイティブUSBでSDカードをPCにストレージとして見せる」案を調べた
+（[DEVELOPMENT_LOG.md](../DEVELOPMENT_LOG.md)の「将来構想として調査した『A153ネイティブUSBで…』」）。
+1.0へ向けた整理（`memo/notes_toward_1.0.0.md`の§4-1・§9）で「USBデバイス（キーボード・マウス・MIDI）は1.xの追加機能」と決めてある。
+0.12.0の範囲でもやらなかった（`releases_and_decisions.md`）。
+
+## 1. 調べ方
+
+- 回路図: `ref/`の5枚を`Read`で画像として開き、コネクタとVBUS検出のまわりを拡大して読んだ（`pdftotext`はページを探すためだけに使った）
+- チップ: リポジトリにあるデバイスヘッダー（`variants/*/include/*.h`）と`*_features.h`、`fsl_clock.*`
+- SDK: A153は`ref/SDK_2_16_100_FRDM-MCXA153_usb.zip`（USB込み。12-15の調査と大きさの測定に使った。12-19には`ref/`に無く、代わりに`SDK_2_16_000_FRDM-MCXA153_USB.zip`がある。USBの例の顔ぶれは同じ）と`ref/SDK_2_16_000_FRDM-MCXN947_network.zip`（USB込み）。ほかのボードのSDKのzipにはUSBが入っていない（下の表）
+- TinyUSB・Arduinoの公式のコアとライブラリ: GitHubの今のソース（`gh api`）
+- **ChipDocsはこのセッションでつながらなかった**。さらに`ref/MCXA1x2-1x3-RM.pdf`はPDFではなくmacOSのエイリアスで読めない。RMで確かめるべき点は§6の「未確認」に残した
+
+## 2. ボードとチップ（確かめた事実）
+
+| ボード | MCUのUSBコネクタ | 使うコントローラ | 速度 | SDKのドライバ | クロック |
+|---|---|---|---|---|---|
+| FRDM-MCXA153 | **J8**（USB Type-C、「USB FULL SPEED」、回路図p4） | `USB0`（Kinetisの流れのFSコントローラ。SDKでは`khci`） | FS 12Mbps | `usb_device_khci.c` | 内蔵のFIRCの48MHz（`kCLK_48M_to_USB0`）。水晶は要らない |
+| FRDM-MCXA156 | **J23**（USB Type-C、「MCU FS USB」、回路図p9） | `USB0`（A153と同じ。ベースアドレスも同じ） | FS | `khci` | A153と同じ |
+| FRDM-MCXN947 | **J11**（USB Type-C、「HS-USB」、回路図p6） | `USBHS1`（ChipIdeaのHS、オンチップのHS PHY） | HS 480Mbps | `usb_device_ehci.c` | 24MHzの水晶（SOSC）からPHYのPLLで480MHz |
+| FRDM-MCXN236 | **J11**（USB Type-C、「USB1_OTG High Speed」、回路図p6） | `USBHS1`（N947と同じ形。`USBFS0`はヘッダーに無い） | HS | `ehci` | N947と同じ（24MHzの水晶） |
+| FRDM-MCXC444 | **J12**（USB Type-C、「MCU USB」、回路図p5） | `USB0`（KL27の流れのFS。`khci`） | FS | `khci` | IRC48M。RMの13.4.3.1に「crystal-less USB」、`USB_CLK_RECOVER_*`がある |
+
+- 5枚ともMCUのUSBは**MCU-LINKのUSBとは別のコネクタ**。どのボードも2本のケーブルをつなげば、MCU-LINK（書き込み・`Serial`）とMCUのUSBを同時に使える
+- **N947の`USB0`（FS）はコネクタに出ていない**: `USB0_DM`/`USB0_DP`はテストポイントTP2/TP3だけ（回路図p5）。N947はHSの`USBHS1`を使うことになる
+- A153・A156・C444はCCが5.1kΩのプルダウンだけ＝デバイス（UFP）専用。N947・N236はCCのコントローラ（PTN5150A）とVBUSのスイッチ（NX5P3090UK）があり、ホスト（OTG）にもなれる配線
+- USB DP/DMは5ボードとも専用の端子で、Arduinoのピンとはぶつからない
+
+### 2-1. ピンがぶつかるところ（重要）
+
+- **A153・A156: VBUS検出の`P2_12`は`D13`（`SPI`のSCK）と同じ端子**。回路図ではJ8/J23のVBUS（`P5V_USB_FS`）から10kΩ（A153はR9、A156はR8）と20kΩ（R10）の分圧で`P2_12/USB0_VBUS_DET`に常につながっている（DNPではない）。
+  - USBの実装はVBUS検出（`P2_12`）を**使わない**ようにする（SDKのCDCの例の`pin_mux.c`も`P2_12`を設定していない）。そうすれば`SPI`とはぶつからない
+  - ただし、**MCUのUSBにケーブルを挿すと、`D13`に10kΩで約3.3Vが掛かる**（今のリリースでも同じで、USBを実装するかどうかに関係ない）。`SPI`のSCKを駆動している間は問題にならないが、`D13`を入力で読むスケッチは挿したときにHIGHを読む。PIN_MAPPINGに書く候補（§7の判断4）
+- **N236: OTGの`P4_16`（`USB1_OTG_PWR`）は`A2`、`P4_17`（`USB1_OTG_OC`）は`A3`/`LEDB`**だが、VBUSスイッチとの間のR92・R88は**DNP**（回路図p6）。スイッチのENはUSB1_IDからQ1で作る。出荷状態ではぶつからない。N947も同じ形でR34・R28がDNP
+- C444: VBUS検出の端子は無い（`PTA5/USB_CLKIN`はD5だが使わない）
+
+### 2-2. クロックと電源で気をつけること
+
+- **A153・A156**: SDKのCDCの例は、このコアと同じ`BOARD_BootClockFRO96M()`のまま`CLOCK_EnableUsbfsClock()`（`kCLOCK_GateUSB0`を入れ、`FIRC_SCLK_PERIPH_EN`で48MHzを出し、`kCLK_48M_to_USB0`）だけで動かしている。**コアのクロックの構成を変えずに済む見込み**。
+  ただし例はUSBのSOFでFIRCを合わせる設定（`USB0->CLK_RECOVER_CTRL`、`SCG`の`kSCG_FircTrimSrcUsb0`）をしていない。TinyUSBのMCXの`board_init()`も`CLOCK_EnableUsbfsClock()`だけで、`dcd_ci_fs.c`は、先に入れてあるクロックリカバリの設定をUSBのリセットの前後で保存して戻すだけ。実測ではFSの±0.25%を満たさず、補正が要る（§5-1）
+- **C444**: コアは今もIRC48M（HIRC）で48MHzで動いている。ROMのUSBブートはHIRCとクロックリカバリ（`CLOCK_RECOVER_EN`・`IRC_EN`）で水晶なしで動く（RMの13.4.3.1）。同じ設定でよいはず
+- **N947・N236**: SDKのN947のCDCの例（`USB_DeviceClockInit()`）は、SOSC（24MHzの水晶）を入れ、`CLOCK_EnableUsbhsPhyPllClock(kCLOCK_Usbphy480M, 24000000U)`でPHYのPLLを立て、さらに**`SPC0->ACTIVE_CFG`でDCDCとコアのLDOの電圧を上げている**。コアの`mcu.cpp`は`BOARD_BootClockPLL150M()`で、電圧の設定がこれと合うかは試すときに確かめる（§6）。ボードには24MHzの水晶がある（`clock_config.c`の`SCG.SOSC.outFreq = 24 MHz`）
+
+## 3. USBのスタックの候補
+
+| | MCUXpresso SDKのUSBスタック | TinyUSB | Arduinoの公式のコアのスタック（SAMDのUSBCore・PluggableUSB）を移植 |
+|---|---|---|---|
+| ライセンス | BSD-3-Clause（`usb_device_khci.c`などのSPDX）。今のコアのSDKのファイルと同じ | MIT | LGPL-2.1（ArduinoCore-API・SAMDのコア） |
+| 5ボードの対応 | `khci`（A153・A156・C444）と`ehci`（N947・N236）がある。A153はCDC・HID・複合（マウス＋キーボード）・オーディオなど22の例、N947も46の例（どちらも`_lite`版を含む。N947はホストの例も含む） | 上流の`hw/bsp/mcx/`に`frdm_mcxa153`・`frdm_mcxa156`・`frdm_mcxn947`がある（`ci_fs`＝FS、`ci_hs`＝HS）。N236とC444のBSPは無いが、IPは同じ`ci_hs`・`ci_fs` | コントローラのドライバを自分で書く。いちばん重い |
+| 大きさ（A153、リンク前の見積もり。リンク後の実測は§5-1） | CDCで**text約10.2KB、data 0.3KB、bss約1.0KB**（512バイトのBDTを含む）。HIDのマウス＋キーボードの複合で約9.7KB・0.5KB・1.0KB。`-Os`で`.o`を足しただけで、`--gc-sections`の前の上限。ほかにArduino側の受け口・リングバッファが要る | §5-1 | — |
+| Arduinoのビルドへの載せやすさ | `cores/`の下に置けば今の「全部コンパイル」の形にそのまま載る。BDTの512バイトの境界合わせは`USB_RAM_ADDRESS_ALIGNMENT`で、リンカスクリプトに`m_usb_bdt`・`m_usb_global`を足すか`.bss`へ寄せる | ファイル数は少なく載せやすい。`tusb_config.h`をコアが持つ | — |
+| Arduinoの`Keyboard`・`Mouse`との関係 | どちらでも、`HID.h`（`HID().AppendDescriptor()`・`SendReport()`）の形の受け口をコアが書く必要がある | UNO R4（renesas）はTinyUSBの上に`HID`ライブラリを置いている | `PluggableUSB`ごとそのまま |
+
+- **Adafruit_TinyUSB_Arduino**（MIT、3.8.3）は対応するコアを`src/arduino/ports/`に持つ（ch32・esp32・nrf・rp2040・samd・stm32）。MCXのポートは無い。使うならこのコアのポートをそこへ出すか、コアにTinyUSBを入れることになる
+- 今のA153の`hello_world`は約39KB（フラッシュ112KB、`.github/sizes/frdm_mcxa153.tsv`）。CDCで10KB余り足しても入る。0.5.0の見積もり（SDBitmapViewerで70KB/128KB）とも合う
+- 0.13.0の方針（I3Cを使うスケッチにだけリンクする）と同じく、**USBを使わないスケッチの大きさは変えない**作りにする（`SerialUSB`などを参照したときだけリンクされる形）
+
+## 4. Arduinoの利用者が期待するもの
+
+### 4-1. `Serial`とネイティブUSBの関係（公式のコアの例）
+
+- **Arduino Zero（SAMD）**: `Serial`はEDBG（デバッガのUSBシリアル、このボードのMCU-LINKと同じ立場）、ネイティブUSBは**`SerialUSB`**。`SERIAL_PORT_MONITOR`は`Serial`、`SERIAL_PORT_USBVIRTUAL`は`SerialUSB`（`variants/arduino_zero/variant.h`）。ボードのメニューは「Programming Port」と「Native USB Port」の2つ
+- **UNO R4 Minima（renesas）**: ネイティブUSBしか無いので`#define Serial SerialUSB`
+- **UNO R4 WiFi**: `-DNO_USB`で、`Serial`はESP32-S3を通るUART（このボードと同じ立場）
+- このコアは**Zeroと同じ形**になる: `Serial`はMCU-LINKのまま、ネイティブUSBは`SerialUSB`。
+  1.xの約束（API_COMPATIBILITYの「Instance names by board」の`Serial`はUSBのシリアルポート＝MCU-LINK）から、**`Serial`をネイティブUSBへ付け替えることはできない**。`SerialUSB`と`SERIAL_PORT_USBVIRTUAL`を足すのは「足すだけ」なので壊さない（API_COMPATIBILITYの`SERIAL_PORT_USBVIRTUAL`の行の「deliberately not defined」は書き換える）
+
+### 4-2. `Keyboard`・`Mouse`・`MIDIUSB`
+
+| ライブラリ | 版 | `architectures` | コアに求めるもの |
+|---|---|---|---|
+| `Keyboard` | 1.0.7 | `avr, samd, sam, renesas_uno` | コアの`HID.h`（`_USING_HID`、`HID().AppendDescriptor()`・`SendReport()`） |
+| `Mouse` | 1.0.1 | `avr,sam,samd` | 同じ |
+| `MIDIUSB` | 1.0.5 | `avr,sam,samd` | コアの`PluggableUSB.h`と`USB_Send()`・`USB_Recv()`など（AVR・SAMDのUSBCoreのAPI） |
+
+- `architectures`に`mcx`が無いので、IDEは「互換でないかもしれない」と警告を出すが、APIがあればビルドはできる（UNO R4も`Mouse`・`MIDIUSB`では同じ状態）
+- `Keyboard`・`Mouse`は`HID.h`の受け口だけでよい（UNO R4の`libraries/HID`と同じやり方）。キーボードの配列（`KeyboardLayout_*`）はライブラリ側にある
+- `MIDIUSB`は`PluggableUSB`のAPIを真似る必要があり、`Keyboard`・`Mouse`より重い。代わりに同じAPIのライブラリを同梱する手もある（`mcxTicker`と同じやり方）
+
+### 4-3. IDEとの関係
+
+- ネイティブUSBのポートは、MCU-LINKとは別のシリアルポートとしてIDEに出る。**書き込みは今までどおりMCU-LINKから**（1200bpsのタッチやブートローダーは要らない）
+- 利用者がネイティブUSBのポートを選んで書き込んだ場合: `upload.sh`・`upload_probe-rs.sh`は、ポートのシリアル番号がプローブの一覧に無ければ`--probe`なしで書き込む。**1枚ならそのまま書き込め、2枚以上つないでいるとどのボードか決められずに止まる**（スクリプトを読んだだけで、試してはいない。Windowsの`.bat`は未確認）。分かりやすいメッセージを出すかは段1で決める。`mcx-discovery`が`board`を返すのはMCU-LINKのポートだけなので、ネイティブUSBのポートではボードが自動で選ばれない
+- **USBのVID/PIDが要る**。SDKの例はNXPのVID `0x1FC9`に例ごとのPID（CDC=`0x0094`など）。製品として配るPIDをどうするかはユーザーが決めること（§7の判断5）
+
+## 5. 段階に分けた計画
+
+USBはコアの構造（`platform.txt`・`mcu.cpp`のクロック・リンカスクリプト・割り込み）に触るので、0.5.0のときの判断と同じく**ほかの作業と混ぜない**。
+専用のブランチで、不確実なところから順に潰す。どの段でも、USBを使わないスケッチのバイナリが変わらないことを`.github/sizes/`で確かめる。
+
+| 段 | 中身 | 終わりの条件 |
+|---|---|---|
+| **0. スパイク**（A153だけ。両方を試すと決定） | SDKのCDC（`khci`）を`cores/`の下へ置き、`SerialUSB`の最小の形（`begin()`・`write()`・`available()`・`read()`・`operator bool`）でPCに仮想シリアルとして見えるところまで。TinyUSBでも同じところまで作って、大きさ・手間・取り込み方を比べる | macOSでつながる。FIRCの精度（クロックリカバリの要否）が分かる。2つのスタックのフラッシュ・RAMの実測。**スタックを決める**（§7の判断1） |
+| **1. `SerialUSB`**（FSの3枚: A153・A156・C444） | Arduinoの`Stream`として仕上げる（DTRを見た`while (!SerialUSB)`、つながっていないときに`write()`で止まらない、リングバッファ、割り込みの優先度）。`SERIAL_PORT_USBVIRTUAL` | 3OSで認識（WindowsはCDCの標準ドライバ）。`release_check`に項目を足す |
+| **2. HSの2枚**（N947・N236） | `ehci`（またはTinyUSBの`ci_hs`）、24MHzの水晶とPHYのPLL、電圧の設定 | 2枚で段1と同じ確かめ |
+| **3. `Keyboard`・`Mouse`** | コアの`HID.h`（UNO R4の形）。CDCとHIDの複合デバイス | 公式の`Keyboard`・`Mouse`の例が5枚で動く |
+| **4. MIDI** | `MIDIUSB`のAPI（`PluggableUSB`を真似るか、同じAPIのライブラリを同梱するか） | `MIDIUSB`の例がDAWで動く |
+| 後で（範囲外） | MSC（SDカードのブリッジ、0.5.0の案）、ホスト（N947・N236のOTG） | — |
+
+段0〜1で1つの版（1.1.0など、足すだけなのでマイナー）、段3〜4で次の版、という分け方が目安。
+
+### 5-1. 段0の結果（2026-12-19、A153、macOS）
+
+コアには手を入れず、`spike/usb/`（`usb-study`ブランチ）に、同じAPIの2つのライブラリと共通のスケッチ（`usb_echo`）、PC側の確認（`host_test.py`）を作った。
+SDK版・TinyUSB版とも、J8からmacOSに仮想シリアルとして見え、確認は全項目PASS（1〜65,536バイトのエコー、ボードからPCへ64KB、ポートの開け直し5回、バスから3秒離れて戻る）。実機は1枚、Windows・Linuxは未確認。
+
+大きさは、同じスケッチをUSB無しでビルドしたものとの差（リンク後。バッファは受信・送信とも256バイト、クロックリカバリとグルーを含む）。
+
+| | SDK（`khci`） | TinyUSB 0.21.0（`ci_fs`） |
+|---|---|---|
+| フラッシュ（`-O2`、既定） | +11,044バイト | +9,456バイト |
+| フラッシュ（`-Os`） | +9,400バイト | +8,540バイト |
+| RAM（`-O2`） | +1,972バイト | +2,472バイト |
+| ボードからPC（256バイトずつ） | 754〜807 KB/s | 682〜754 KB/s |
+| エコー（まとめて書く） | 456〜492 KB/s | 220〜226 KB/s |
+| エコー（1バイトずつ） | 270〜303 KB/s | 74 KB/s |
+| `write()`1バイト | 2.4µs | 8.9µs（書くたびに送信を促すと23.6µs） |
+| 自分で書いたコード | グルー227行とOSAの代わり24行。ディスクリプタ（約490行）も例を元に自分で持つ | グルー102行と設定12行。上流のソースは無変更 |
+| 次の段のクラス | HID・MSCはある。**MIDIは無い** | HID・MIDI・MSCがある |
+
+**クロック（いちばん大事な発見。スタックによらない）**
+- そのままだとFIRCが**約8,000ppm（0.8%）速く、USB FSの規格（±2,500ppm）から外れる**。このMacでは通信できたが、ほかのPCやハブで動く保証が無い。SDKの例もTinyUSBのBSPも、この補正をしていない
+- PCの1msのフレームにFIRCを合わせると**±130ppm以内**になる。**USB側の`CLK_RECOVER_CTRL`とSCG側の自動トリム（`FIRCCSR`の`FIRCTREN`・`FIRCTRUP`、`FIRCTCFG`のTRIMSRC=USB0）の両方**が要る。USB側だけでは何も変わらず、SCG側だけだとトリムが中央の値で止まって約1.7%遅くなる。入れる順番は問わない
+- 合うまで約4ms。3秒バスから離れても値を保った（離れたのはプルアップを切って作った。ケーブルを抜く確認はしていない）。PCがデバイスを構成したあとに入れる
+- コアのクロックも同じFIRCなので、`millis()`・`micros()`・ボーレートも一緒に正確になる（つながる前と後で約0.8%変わる）
+- `CLOCK_FROHFTrimConfig()`は`FIRCCSR`を丸ごと書き換えるので使わない（読んで分かったこと。動かしてはいない）
+
+**SDKの注意点**
+- OSA（`fsl_os_abstraction_bm.c`）が`SysTick_Handler()`を定義していて、コアの`millis()`とぶつかる。USBのスタックが使うのはミューテックスの作成と破棄だけなので、小さな代わりを置いた
+
+**TinyUSBの注意点**（どちらもグルーで避けられた）
+- クロックリカバリのあふれ割り込み（`CLK_RECOVER_INT_STATUS`）を`dcd_ci_fs.c`が消さない。USB側だけを入れたとき、このビットが立ったままスケッチが止まった（割り込みが鳴り続けたと推測。割り込み元は直接は確かめていない）。`CLK_RECOVER_INT_EN`を0にする
+- `dcd_sof_enable()`が未実装（0.21.0と、12-19の上流の最新）。書いた端数を1msごとに送り出すには`USB0->INTEN`のSOFを自分で入れる
+- 1バイトずつの読み書きが遅い。製品にするなら、グルーにまとめるバッファを足すことを考える
+
+**まとめ**: どちらでも作れる。速さとRAMはSDK、自分で持つコードの少なさ、HID・MIDIへの広げやすさ、フラッシュはTinyUSB。
+Claudeの提案は**TinyUSB**（段3・4の`Keyboard`・`Mouse`・MIDIが目的なら、クラスがそろっていて複合デバイスも組みやすい。UNO R4も同じ）。決めるのはユーザー。
+
+### 5-2. 段1の途中経過（2026-12-19、`usb-study`のworktree）
+
+コアに`SerialUSB`を入れた（A153・A156・C444）。N947・N236には無い（`SERIAL_PORT_USBVIRTUAL`も定義されない）。
+
+**作り**
+- TinyUSB 0.21.0の`src/`を無変更で`cores/arduino/usb/tinyusb/`へ（使わない部分は除いた）。設定は`cores/arduino/usb/tusb_config.h`、`SerialUSB`は`arduino_api/arduino_usb_serial.*`。`platform.txt`のインクルードに2つ足した
+- 送受信とも256バイトのリングバッファを`SerialUSB`が持ち、TinyUSBのFIFOは1パケット分にした。TinyUSBの仕事は全部USBの割り込みの中でするので、`loop()`に戻らないスケッチでも通信は続く
+- `write()`は、PCがポートを開いていなければ何も送らず0を返す。開いているのに読まなければ、100ms進まないところで打ち切る
+- **使わないスケッチにはリンクされない**: ベクタから直接呼ぶと、`--whole-archive`のため全スケッチにTinyUSBが入った（C444では512バイト境界の隙間もあってリンクに失敗した）。起動コードの`USB0_DriverIRQHandler()`（弱い定義）を、`begin()`が登録した関数を呼ぶものに替えた。スケッチが自分で`USB0_IRQHandler()`を持つことは今までどおりできる。`SerialUSB`は`constinit`
+- C444のリンカスクリプト: TinyUSBの`_dcd`（512バイト境界）を、RAMの上端の`.usb_ram`に置く。`recipe.size.regex.data`にも足した
+
+**大きさ**（受けた文字を返すだけのスケッチ）
+
+| | 使わない（1.0.0から） | `Serial`の代わりに`SerialUSB`を使う |
+|---|---|---|
+| A153 | フラッシュ+16、RAM+4バイト | フラッシュ+9,336、RAM+2,608バイト |
+| C444 | フラッシュ+24、RAM+8バイト | フラッシュ+9,260、RAM+2,840バイト |
+
+**実機（macOS、A153・A156・C444を1枚ずつ）**: 3枚とも、`host_test.py`（エコー、64KB、クロック、開け直し5回）、`stall_test.py`（閉じたポート、読まないPC、2秒遅れて読む20,000バイト、`flush()`→`end()`→`begin()`）、`block_test.py`（32KBのエコー。A153は160回、A156・C444は80回）が全部通った。バスから離れて戻る確認は、ボード側で接続を切って作った。
+
+| | A153 | A156 | C444 |
+|---|---|---|---|
+| ボードからPC | 726 KB/s | 720 KB/s | 401 KB/s |
+| エコー（まとめて書く） | 310〜312 KB/s | 303 KB/s | 144 KB/s |
+| エコー（1バイトずつ） | 113〜115 KB/s | 114〜115 KB/s | 43〜44 KB/s |
+| `write()`1バイト | 8.9µs | 8.3µs | 9.1µs |
+| 補正後のクロックの誤差 | ±111ppm以内 | ±39ppm以内 | ±68ppm以内 |
+
+速度は、ほかのビルドを動かさずに測った値。A153の`write()`1バイトは、同じ日の前の測定では3.3〜4.8µsで、ばらつきの理由は調べていない。段0の1バイトずつのエコーは74 KB/s（A153）。A156・C444で、補正しないときのクロックのずれは測っていない。
+
+**回帰ビルド**: `full`（5ボード、578件）が全部成功。大きさが64バイトを超えて動いたスケッチは無い。`third_party`は流していない。
+
+**途中で見つけて直したバグ**: リングバッファの`get()`で、コンパイラが「読む」を「`tail`を進める」の後ろへ動かし、その隙間に割り込みが次のデータを書いて、まれに1バイト化けた（32KBのエコー40回中16回）。`buf`も`volatile`にして直した。`host_test.py`は見逃していた（たまたま別の確認で出た）ので`block_test.py`を足した。
+
+**まだ**: Windows・Linux、ケーブルの抜き差し、`release_check`の項目、利用者向けの文書（API_COMPATIBILITYなど）、TinyUSBのライセンスの表記、VID/PID（いまはSDKの例の`0x1FC9`/`0x0094`）。USBのシリアル番号は付けていない。
+`tinyusb/`がインクルードパスに入るので、TinyUSBを自分で持つライブラリとは名前がぶつかる。
+
+## 6. 未確認・試して確かめること
+
+- FIRCの精度: A153は実測した（§5-1。補正が要る）。A156でも同じ補正で±39ppm以内になった（§5-2）。FIRCの精度の規格値と補正の手順は、RM・データシートでまだ確かめていない（ChipDocsの`MCXAP64M96FS3RM`・`MCXAP100M96FS6RM`）
+- N947・N236のHSで、SDKの例（TinyUSBの`board_init()`も同じ）の`SPC0->ACTIVE_CFG`の電圧の設定が、コアの`BOARD_BootClockPLL150M()`の設定とぶつからないか
+- N236はTinyUSB・SDKのどちらにもボードの例が手元に無い（SDKのN236のzipにUSBが入っていない）。必要ならSDK BuilderでUSB込みで作り直す（A153のときと同じ。USBを選ばないと何も入らない）。A156・C444のzipも同じ
+- ネイティブUSBのポートを、IDEのポートの一覧でどう見せるか・書き込みで選ばれたときにどうするか
+- `HardFault`のときの表示はMCU-LINKの`Serial`に出す今のままでよいか（ネイティブUSBは止まると消える）
+
+## 7. ユーザーが決めること
+
+1. ~~**スタック**~~ → TinyUSB（2026-12-19、ユーザーが決定）
+2. **ネイティブUSBの名前**: `SerialUSB`（Zeroと同じ。`Serial`はMCU-LINKのまま）でよいか（段1は仮にこの名前で作ってある）。`Serial`を付け替える選択は1.xの約束で取れない
+3. **範囲と順番**: 段0〜4のどこまでを、どの版で。FSの3枚を先にしてHSの2枚を後にするか、5枚そろえて出すか
+4. **A153・A156の`D13`と`P2_12`**: MCUのUSBに挿すと`D13`に10kΩで約3.3Vが掛かること（今のリリースでも同じ）を、PIN_MAPPINGに書くか
+5. **USBのVID/PID**: NXPのVID `0x1FC9`でSDKの例のPIDを使うか、NXPにPIDを頼むか、ほかの方法か。手元の試しはSDKの例のPIDで足りるが、公開する配布物に入れる前に決める
+6. ~~**試しのブランチ**~~ → `usb-study`を`1.0.1-dev`から、別のworktreeで（2026-12-19、ユーザーが決定）
