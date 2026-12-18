@@ -60,8 +60,9 @@ each board has. They stay as they are from 1.0.0.
 | `Serial1` | `D0`/`D1` | the MikroBus UART | `D0`/`D1` | `D0`/`D1` | — (`Serial` is on `D0`/`D1`) |
 | `Serial2` | — | — | the MikroBus UART | — | — |
 | `SPI1` | the MikroBus SPI | the MikroBus SPI | the MikroBus SPI | — | — |
+| `SerialUSB` | the MCU USB connector (J8) | — | the MCU USB connector (J23) | — | the MCU USB connector (J12) |
 
-`Serial` is the USB serial port and `SPI` is on `D10`-`D13` on every board.
+`Serial` is the MCU-Link's USB serial port and `SPI` is on `D10`-`D13` on every board.
 
 ## Known limitations
 
@@ -72,7 +73,7 @@ Each row below has the details.
   USB device classes (keyboard, mouse, MIDI), and AVR's registers (`PORTB`,
   `DDRD`, `TCCR1A`, ...) and libraries written only for AVR. `portOutputRegister()`
   and the other pin-register macros work, on this chip's GPIO.
-- **Not on every board**: `Serial1`, `Serial2`, `Wire1`, `Wire2` and `SPI1` mean
+- **Not on every board**: `Serial1`, `Serial2`, `SerialUSB`, `Wire1`, `Wire2` and `SPI1` mean
   different buses per board, and some boards lack them (the table above).
   Which pins do `analogRead()` and `analogWrite()` differs by board (each
   board's PIN_MAPPING file); `analogRead()` on a pin with no ADC stops the
@@ -139,7 +140,7 @@ On FRDM-MCXC444 (see [PIN_MAPPING_C444.md](PIN_MAPPING_C444.md)):
 | `digitalPinHasPWM(pin)` | ✅ | True for `PWM0`-`PWM5` on every board, and for `D3`/`D5`/`D6`/`D9` on FRDM-MCXA156 and FRDM-MCXN236 (since 0.9.0). On FRDM-MCXA153 and FRDM-MCXN947 PWM lives only on the dedicated pins, not on the D-pins the way it does on AVR boards. FRDM-MCXC444 has no `PWM0`-`PWM5`: true for `D3`/`D5`/`D6`/`D9`/`D10`, as on UNO R3 |
 | `PIN_WIRE_SDA` / `PIN_WIRE_SCL` / `PIN_SPI_SS` / `PIN_SPI_MOSI` / `PIN_SPI_MISO` / `PIN_SPI_SCK` | ✅ | Standard `pins_arduino.h`-style aliases (AVR/SAMD convention) for this board's `I2C_SDA`/`I2C_SCL` and the Arduino header's SPI pins, `SS`/`MOSI`/`MISO`/`SCK` (`D10`-`D13`) |
 | `SDA` / `SCL` / `SS` / `MOSI` / `MISO` / `SCK` | ✅ | The bare names, as in AVR's and UNO R4's `pins_arduino.h`. `SDA`/`SCL` were added in v0.7.0: before, a library that called `pinMode(SDA, ...)` failed to build |
-| `SERIAL_PORT_MONITOR` / `SERIAL_PORT_HARDWARE` / `SERIAL_PORT_HARDWARE_OPEN` | ✅ | Standard AVR/SAMD-convention aliases — `Serial` / `Serial1` / `Serial1`. On FRDM-MCXC444, as on UNO R3, `SERIAL_PORT_HARDWARE` is `Serial` (it is also `D0`/`D1`) and `SERIAL_PORT_HARDWARE_OPEN` isn't defined. `SERIAL_PORT_USBVIRTUAL` is deliberately not defined: this board's `Serial` is a hardware UART routed through an external USB-CDC bridge chip, not a native-USB virtual port |
+| `SERIAL_PORT_MONITOR` / `SERIAL_PORT_HARDWARE` / `SERIAL_PORT_HARDWARE_OPEN` | ✅ | Standard AVR/SAMD-convention aliases — `Serial` / `Serial1` / `Serial1`. On FRDM-MCXC444, as on UNO R3, `SERIAL_PORT_HARDWARE` is `Serial` (it is also `D0`/`D1`) and `SERIAL_PORT_HARDWARE_OPEN` isn't defined. `SERIAL_PORT_USBVIRTUAL` is `SerialUSB` on the boards that have it, and isn't defined on the others, so `#ifdef SERIAL_PORT_USBVIRTUAL` tells them apart (`Serial` is a hardware UART that the MCU-Link carries over USB, not a virtual port) |
 
 ## Serial
 
@@ -160,6 +161,7 @@ On FRDM-MCXC444 (see [PIN_MAPPING_C444.md](PIN_MAPPING_C444.md)):
 | `HardwareSerial` type name | ✅ | Added in v0.7.0. Another name for `SerialClass`, the class of `Serial`/`Serial1`/`Serial2`, for libraries that take a `HardwareSerial&`. It is a `typedef`, so a library that forward-declares `class HardwareSerial;` itself still won't compile |
 | `Serial1` | ✅ | Hardware UART, separate from USB-bridged `Serial`. On `D0`/`D1` on FRDM-MCXA153 and FRDM-MCXA156, but on the MikroBus header (`MB_TX`/`MB_RX`) on FRDM-MCXN947: there `D0`/`D1`'s only UART-capable peripheral is the same FlexComm instance `Wire` uses for I2C, and a FlexComm can only be one peripheral mode at a time. The MikroBus pins are also `Wire1`'s, so on that board `Serial1` and `Wire1` take turns rather than run together. On FRDM-MCXN236 `Serial1` is on `D0`/`D1`, which are also the MikroBus UART; its FlexComm also runs `Wire1`'s I2C, in a mode that has both at once, so `Serial1` and `Wire1` work together there (since 0.9.0) |
 | `Serial2` | ✅ FRDM-MCXA156 only | Added in 0.8.0. A third hardware UART, on the MikroBus header (`MB_TX`/`MB_RX`, `LPUART1`), with `serialEvent2()`. `Serial`, `Serial1` and `Serial2` each have a UART of their own there and work together. The other boards have no `Serial2` |
+| `SerialUSB` | ✅ FRDM-MCXA153, FRDM-MCXA156 and FRDM-MCXC444 | New after v1.0.0. A serial port (USB CDC) on the MCU's own USB connector, as on Arduino Zero; `Serial` stays on the MCU-Link USB. Tested with macOS; not yet with Windows or Linux. It has everything `Print` and `Stream` have (`print()`, `readBytes()`, ...). `begin()`'s baud rate is ignored, and `end()` drops off the bus. `if (SerialUSB)` is true while a program on the PC has the port open (DTR), so `while (!SerialUSB);` waits for it, forever with no PC. `write()` returns 0 at once while the port is closed, and gives up after 100ms without progress when the PC has it open but doesn't read, returning the bytes it took; `flush()` waits 100ms at most. Receiving holds the PC back when the 256-byte buffer is full, so nothing is lost. There is no `serialEvent()` for it. Uploading still goes through the MCU-Link. On FRDM-MCXA153 and FRDM-MCXA156 the core clock follows the PC's USB timing once connected, so `millis()` and the baud rates may shift by up to about 1%, towards the true value. A sketch that uses it takes about 9.3KB more flash and 2.6–2.8KB more RAM; one that doesn't links none of it |
 
 ## Wire (I2C / I3C)
 

@@ -78,6 +78,7 @@ notice:
 | Name | MCU pin(s) | Used by |
 |---|---|---|
 | `USBTX` / `USBRX` | `PTA2` / `PTA1` | `Serial`; the same pins as `D1`/`D0` |
+| — | `USB0_DP` / `USB0_DM` | `SerialUSB`, on the MCU USB connector (J12); no Arduino pin |
 | `LEDR` / `LEDG` / `LEDB` | `PTE31` / `PTD5` / `PTE29` | on-board RGB LED (on when LOW). `LEDG` is also `D13`, `LEDB` is also `D6` |
 | `SW2` / `SW3` | `PTC3` / `PTA4` | on-board push buttons. `SW3` is also `D4` |
 

@@ -62,6 +62,7 @@ Other named pins/peripherals:
 | Name | MCU pin(s) | Used by |
 |---|---|---|
 | `USBTX` / `USBRX` | `P0_3` / `P0_2` | `Serial` (USB-bridged UART) |
+| — | `USB0_DP` / `USB0_DM` | `SerialUSB`, on the MCU USB connector (J8); no Arduino pin |
 | `I3C_SDA` / `I3C_SCL` | `P0_16` / `P0_17` | `Wire1` (I3C, I2C mode) — on-board P3T1755 temperature sensor |
 | `SW2` / `SW3` | `P3_29` / `P1_7` | on-board push buttons (they sit the other way round from the other FRDM boards: go by the marking on the board) |
 

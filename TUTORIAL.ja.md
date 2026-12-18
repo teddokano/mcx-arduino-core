@@ -33,6 +33,7 @@ English version → [TUTORIAL.md](TUTORIAL.md)
   - [2.14. リセットしても消えないデータ: `EEPROM`](#214-リセットしても消えないデータ-eeprom)
   - [2.15. 2枚のボードを1本のI2Cバスで: ターゲットモード](#215-2枚のボードを1本のi2cバスで-ターゲットモード)
   - [2.16. Ethernet](#216-ethernet)
+  - [2.17. MCU自身のUSBのシリアルポート: `SerialUSB`](#217-mcu自身のusbのシリアルポート-serialusb)
 - [3. トラブルシューティング](#3-トラブルシューティング)
   - [3.1. Tools → Portに何も表示されない](#31-tools--portに何も表示されない)
   - [3.2. アップロードに失敗する](#32-アップロードに失敗する)
@@ -89,7 +90,7 @@ sudo udevadm control --reload && sudo udevadm trigger
 
 ![tutorial_usb](img/tutorial_usb.png)
 
-もう一方の**"MCU USB"**（**J8**）というコネクタは使わないでください。こちらはMCXA153自体のUSBペリフェラルに直結されており、このチュートリアルではこのボードパッケージ側で使用しません。
+もう一方の**"MCU USB"**（**J8**）というコネクタは、MCXA153自体のUSBペリフェラルに直結されています。ここからは書き込めません。使うのは[2.17](#217-mcu自身のusbのシリアルポート-serialusb)だけなので、それまでは何も挿さないでください。
 
 ### 1.5. ボードパッケージのインストール
 
@@ -693,6 +694,47 @@ open http://192.168.1.23
 
 ライブラリ自身の例（**File → Examples → Ethernet**）も、そのまま動きます。HTTPS、IPv6、Wi-Fiは使えません（[API_COMPATIBILITY.md](API_COMPATIBILITY.md#ethernet)を参照）。
 
+### 2.17. MCU自身のUSBのシリアルポート: `SerialUSB`
+
+**用意するもの**: データ通信対応のUSB-Cケーブルをもう1本。**"MCU USB"**のコネクタ（**J8**）とパソコンをつなぎます。書き込みはこれまでどおりMCU-Link USBから行うので、そちらのケーブルも挿したままにします。
+
+`SerialUSB`は、Arduino Zeroと同じく、MCU自身のUSBに出るもう1つのシリアルポートです。関数は`Serial`と同じです。`Serial`はMCU-Link USBのままなので、データとメッセージを別々のポートに分けられます。
+
+> **FRDM-MCXA156とFRDM-MCXC444では**: MCU USBのコネクタは、FRDM-MCXA156が**J23**、FRDM-MCXC444が**J12**です。スケッチはそのまま動きます。
+
+> **FRDM-MCXN947とFRDM-MCXN236では**: `SerialUSB`がなく、このスケッチはビルドできません。
+
+```cpp
+#include <Arduino.h>
+
+void setup() {
+  Serial.begin(115200);
+  SerialUSB.begin();
+}
+
+void loop() {
+  Serial.println(SerialUSB ? "SerialUSB: open" : "SerialUSB: closed");
+
+  SerialUSB.print("seconds: ");
+  SerialUSB.println(millis() / 1000);
+  delay(1000);
+}
+```
+
+**結果**: 書き込むと、**Tools → Port**にポートが1つ増えます。書き込みに使うポートでシリアルモニタを開くと、1秒ごとに`SerialUSB: closed`と表示されます。増えたほうのポートに切り替えると、そちらへ送った内容が表示されます。
+
+```
+seconds: 12
+seconds: 13
+```
+
+次に書き込む前に、**Tools → Port**をMCU-Linkのポートに戻してください。
+
+- このポートは、`SerialUSB.begin()`を呼んだスケッチが動いている間だけ現れます。書き込みやリセットのたびに一度消えるので、シリアルモニタを開き直すことがあります。
+- `SerialUSB`が真になるのは、パソコン側のプログラムがポートを開いている間だけです。閉じている間に送ったものは失われます。シリアルモニタを待つには`begin()`のあとに`while (!SerialUSB);`と書きますが、パソコンがないとスケッチが先へ進まなくなります。
+- USBにはボーレートがないので、`begin()`に数値は要りません。
+- FRDM-MCXA153とFRDM-MCXA156では、MCU USBのコネクタにケーブルを挿している間、`D13`がHIGHに読めます（各ボードのピン配置を参照）。
+
 ## 3. トラブルシューティング
 
 ### 3.1. Tools → Portに何も表示されない
@@ -700,6 +742,7 @@ open http://192.168.1.23
 - 別のUSB-Cケーブルを試す — データ通信対応のケーブルであることを確認（[1.1](#11-用意するもの)参照）
 - **MCU-Link USB（J15）**に接続しているか確認、**MCU USB（J8）**ではない（[1.4](#14-どちらのusbコネクタを使うか)参照）
 - ボードを抜き差しする、またはPC側の別のUSBポートを試す
+- 見つからないのが`SerialUSB`のポートなら、[2.17](#217-mcu自身のusbのシリアルポート-serialusb)を参照
 
 ### 3.2. アップロードに失敗する
 

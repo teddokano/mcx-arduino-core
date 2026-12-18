@@ -124,6 +124,7 @@ the board has ten:
 | Name | MCU pin(s) | Used by |
 |---|---|---|
 | `USBTX` / `USBRX` | `P0_3` / `P0_2` | `Serial` (USB-bridged UART) |
+| — | `USB0_DP` / `USB0_DM` | `SerialUSB`, on the MCU USB connector (J23); no Arduino pin |
 | `LEDR` / `LEDG` / `LEDB` | `P3_12` / `P3_13` / `P3_0` | on-board RGB LED (on when LOW). `LEDR` is also `D3`; `LEDG` reaches the header only on an unmodified board (as `D10`) |
 | `SW2` / `SW3` | `P1_7` / `P0_6` | on-board push buttons (`SW2` is WAKEUP, `SW3` is ISP) |
 

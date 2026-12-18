@@ -37,6 +37,7 @@ runnable sketch. See [API_COMPATIBILITY.md](API_COMPATIBILITY.md) for the full A
   - [2.14. Keeping data across resets: `EEPROM`](#214-keeping-data-across-resets-eeprom)
   - [2.15. Two boards on one I2C bus: target mode](#215-two-boards-on-one-i2c-bus-target-mode)
   - [2.16. Ethernet](#216-ethernet)
+  - [2.17. A serial port on the MCU's own USB: `SerialUSB`](#217-a-serial-port-on-the-mcus-own-usb-serialusb)
 - [3. Troubleshooting](#3-troubleshooting)
   - [3.1. Nothing shows up under Tools → Port](#31-nothing-shows-up-under-tools--port)
   - [3.2. Upload fails](#32-upload-fails)
@@ -110,9 +111,10 @@ sketches are uploaded through, it powers the board, and it's what `Serial`
 
 ![tutorial_usb](img/tutorial_usb.png)
 
-Don't use the other connector, silkscreened **"MCU USB"** (**J8**) — that one
-wires directly to the MCXA153's own USB peripheral, which this board
-package doesn't use for anything in this tutorial.
+The other connector, silkscreened **"MCU USB"** (**J8**), wires directly to
+the MCXA153's own USB peripheral. You can't upload through it, and only
+[2.17](#217-a-serial-port-on-the-mcus-own-usb-serialusb) uses it: leave it
+empty until then.
 
 ### 1.5. Install the board package
 
@@ -829,6 +831,62 @@ The library's own examples (**File → Examples → Ethernet**) work as they
 are. HTTPS, IPv6 and Wi-Fi aren't available (see
 [API_COMPATIBILITY.md](API_COMPATIBILITY.md#ethernet)).
 
+### 2.17. A serial port on the MCU's own USB: `SerialUSB`
+
+**You need**: a second USB-C data cable, from the **"MCU USB"** connector
+(**J8**) to the computer. Keep the MCU-Link USB cable in too: sketches are
+still uploaded through it.
+
+`SerialUSB` is one more serial port, on the MCU's own USB, as on Arduino
+Zero. It has the same functions as `Serial`, which stays on the MCU-Link
+USB, so a sketch can use one port for its data and the other for messages.
+
+> **On FRDM-MCXA156 and FRDM-MCXC444**: the MCU USB connector is **J23** on
+> FRDM-MCXA156 and **J12** on FRDM-MCXC444. The sketch runs as it is.
+
+> **On FRDM-MCXN947 and FRDM-MCXN236**: there's no `SerialUSB`, and the
+> sketch doesn't build.
+
+```cpp
+#include <Arduino.h>
+
+void setup() {
+  Serial.begin(115200);
+  SerialUSB.begin();
+}
+
+void loop() {
+  Serial.println(SerialUSB ? "SerialUSB: open" : "SerialUSB: closed");
+
+  SerialUSB.print("seconds: ");
+  SerialUSB.println(millis() / 1000);
+  delay(1000);
+}
+```
+
+**What you'll see**: after the upload, one more port is in **Tools → Port**.
+Open the Serial Monitor on the port you upload to, and it says
+`SerialUSB: closed` each second. Choose the new port instead, and the Serial
+Monitor shows what was sent there:
+
+```
+seconds: 12
+seconds: 13
+```
+
+Before the next upload, set **Tools → Port** back to the MCU-Link's port.
+
+- The port is there only while a sketch that called `SerialUSB.begin()`
+  runs. It goes away for a moment at each upload or reset, and the Serial
+  Monitor may have to be opened again.
+- `SerialUSB` is true only while a program on the computer has the port
+  open, and what is sent while it is closed is lost. To wait for the Serial
+  Monitor, put `while (!SerialUSB);` after `begin()`, but the sketch then
+  doesn't start without a computer.
+- USB has no baud rate, so `begin()` needs no number.
+- On FRDM-MCXA153 and FRDM-MCXA156, `D13` reads HIGH while a cable is in the
+  MCU USB connector (see the board's pin mapping).
+
 ## 3. Troubleshooting
 
 ### 3.1. Nothing shows up under Tools → Port
@@ -839,6 +897,8 @@ are. HTTPS, IPv6 and Wi-Fi aren't available (see
   (J8)** (see [1.4](#14-which-usb-connector-to-use))
 - Unplug and replug the board, or try a different USB port on your
   computer
+- If it's `SerialUSB`'s port that is missing, see
+  [2.17](#217-a-serial-port-on-the-mcus-own-usb-serialusb)
 
 ### 3.2. Upload fails
 

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- `SerialUSB`, a serial port on the MCU's own USB connector, on FRDM-MCXA153 (J8), FRDM-MCXA156 (J23) and FRDM-MCXC444
+  (J12), as on Arduino Zero. `Serial` stays on the MCU-Link USB, and sketches are still uploaded through it.
+  `SERIAL_PORT_USBVIRTUAL` is now defined on these boards. It runs on TinyUSB 0.21.0 (MIT License), which is linked only
+  into sketches that use it. TUTORIAL 2.17 shows how to use it
+
 ### Changed
 - FRDM-MCXA153: LinkServer 26.12.162 reads the flash as 128KB, so sketches larger than 32KB upload and debug
   with it. The README, and the message an upload or debug session gives when only LinkServer 26.9.130 is there, now
