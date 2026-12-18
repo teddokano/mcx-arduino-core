@@ -85,6 +85,16 @@ header.
 
 - NXP MCUXpresso SDK — https://github.com/nxp-mcuxpresso/mcux-sdk (BSD-3-Clause)
 
+`SerialUSB`, the serial port on the MCU's own USB connector, runs on TinyUSB 0.21.0, the parts of
+its `src/` that the port needs being in `hardware/nxp/mcx/cores/arduino/usb/tinyusb/`, unmodified.
+TinyUSB's license is in `LICENSE` there, and each file retains its own original copyright header.
+`hardware/nxp/mcx/cores/arduino/usb/tusb_config.h`, TinyUSB's settings, and `arduino_usb_serial.h`/
+`.cpp` in `hardware/nxp/mcx/cores/arduino/arduino_api/` are this project's own. The names `SerialUSB`
+and `SERIAL_PORT_USBVIRTUAL` are those of the SAMD core (Arduino Zero); no source code was copied from it.
+
+- TinyUSB — https://github.com/hathach/tinyusb (MIT License, Copyright (c) 2012-2026, hathach (tinyusb.org))
+- ArduinoCore-samd — https://github.com/arduino/ArduinoCore-samd (LGPL 2.1)
+
 The bundled `hardware/nxp/mcx/libraries/MCXEthernet/` has two parts. Its
 own code (`src/MCXEthernet.h`, `src/MCXEthernet.cpp`, `src/Ethernet*.cpp`
 and `src/mcx_eth_internal.h`) is written from scratch to

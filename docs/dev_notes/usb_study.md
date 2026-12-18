@@ -176,7 +176,7 @@ Claudeの提案は**TinyUSB**（段3・4の`Keyboard`・`Mouse`・MIDIが目的�
 
 **途中で見つけて直したバグ**: リングバッファの`get()`で、コンパイラが「読む」を「`tail`を進める」の後ろへ動かし、その隙間に割り込みが次のデータを書いて、まれに1バイト化けた（32KBのエコー40回中16回）。`buf`も`volatile`にして直した。`host_test.py`は見逃していた（たまたま別の確認で出た）ので`block_test.py`を足した。
 
-**まだ**: Windows・Linux、ケーブルの抜き差し、`release_check`の項目、利用者向けの文書（API_COMPATIBILITYなど）、TinyUSBのライセンスの表記、VID/PID（いまはSDKの例の`0x1FC9`/`0x0094`）。USBのシリアル番号は付けていない。
+**まだ**: Windows・Linux、ケーブルの抜き差し、`release_check`の項目、利用者向けの文書（API_COMPATIBILITYなど）、VID/PID（いまはSDKの例の`0x1FC9`/`0x0094`）。USBのシリアル番号は付けていない。
 `tinyusb/`がインクルードパスに入るので、TinyUSBを自分で持つライブラリとは名前がぶつかる。
 
 ## 6. 未確認・試して確かめること
