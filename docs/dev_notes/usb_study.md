@@ -2,7 +2,7 @@
 
 MCU-LINKのUSBシリアルではなく、**MCUそのもののUSB**をArduinoから使えるようにする調査。
 実装は専用のブランチで行う（ユーザーの指示）。**ブランチは`usb-study`、`1.0.1-dev`（`ee225d7`）から切り、別のworktree（`.claude/worktrees/usb-study`）で作業する**（2026-12-19、ユーザーが決定）。
-**2026-12-19、ユーザーが決定: スタックはTinyUSB**（段0でSDKと両方を試したうえで）。段1の実装を`usb-study`で始めた（§5-2）。
+**2026-12-19、ユーザーが決定: スタックはTinyUSB**（段0でSDKと両方を試したうえで）。段1の実装を`usb-study`で始めた（§5-2）。**ネイティブUSBの名前は`SerialUSB`**（同じ日、ユーザーが決定）。
 
 前の調査: 0.5.0のときに「A153のネイティブUSBでSDカードをPCにストレージとして見せる」案を調べた
 （[DEVELOPMENT_LOG.md](../DEVELOPMENT_LOG.md)の「将来構想として調査した『A153ネイティブUSBで…』」）。
@@ -190,7 +190,7 @@ Claudeの提案は**TinyUSB**（段3・4の`Keyboard`・`Mouse`・MIDIが目的�
 ## 7. ユーザーが決めること
 
 1. ~~**スタック**~~ → TinyUSB（2026-12-19、ユーザーが決定）
-2. **ネイティブUSBの名前**: `SerialUSB`（Zeroと同じ。`Serial`はMCU-LINKのまま）でよいか（段1は仮にこの名前で作ってある）。`Serial`を付け替える選択は1.xの約束で取れない
+2. ~~**ネイティブUSBの名前**~~ → `SerialUSB`（2026-12-19、ユーザーが決定）。Arduino Zeroと同じで、`Serial`はMCU-LINKのまま。別名は足さない。共通の名前`SERIAL_PORT_USBVIRTUAL`も`SerialUSB`を指す
 3. **範囲と順番**: 段0〜4のどこまでを、どの版で。FSの3枚を先にしてHSの2枚を後にするか、5枚そろえて出すか
 4. **A153・A156の`D13`と`P2_12`**: MCUのUSBに挿すと`D13`に10kΩで約3.3Vが掛かること（今のリリースでも同じ）を、PIN_MAPPINGに書くか
 5. **USBのVID/PID**: NXPのVID `0x1FC9`でSDKの例のPIDを使うか、NXPにPIDを頼むか、ほかの方法か。手元の試しはSDKの例のPIDで足りるが、公開する配布物に入れる前に決める
