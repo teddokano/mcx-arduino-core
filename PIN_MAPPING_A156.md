@@ -61,11 +61,21 @@ physical MCU port pin.
 | `D10` | `P2_6` | `SPI` CS — **needs R59 at 2-3** (see above) |
 | `D11` | `P2_13` | `SPI` MOSI — **needs R60 at 2-3** (see above) |
 | `D12` | `P2_16` | `SPI` MISO |
-| `D13` | `P2_12` | `SPI` SCLK |
+| `D13` | `P2_12` | `SPI` SCLK; reads HIGH while the MCU USB connector is plugged in, see below |
 | `D18` | `P0_16` | `Wire` (I2C) SDA — the on-board P3T1755 is on this bus too, see below |
 | `D19` | `P0_17` | `Wire` (I2C) SCL |
 | `A0`-`A3` | `P1_10`, `P2_5`, `P2_3`, `P2_4` | `analogRead` (LPADC/ADC1), 10bit |
 | `A4`, `A5` | `P1_12`, `P1_13` | `analogRead` (LPADC/ADC1), 10bit — **remove R75/R76 first** (see above). Also an I2C (LPI2C1), which `Wire.setPins(A4, A5)` (or `Wire1`'s) moves a bus to (0.12.0); no pull-up resistors on the board |
+
+> **`D13` reads HIGH while a cable is in the MCU USB connector (J23).**
+> `P2_12` is also the MCU's USB power detect input, and the board wires it to
+> J23's 5V through a divider (10kΩ R8 from the 5V, 20kΩ R10 to GND), which
+> puts about 3.3V on `D13`. `digitalRead()` then gives HIGH, with
+> `INPUT_PULLDOWN` too (measured on FRDM-MCXA153, wired the same).
+> `OUTPUT` and `SPI` drive the pin as usual. To read a signal on `D13`, leave
+> J23 unplugged or use another pin. The MCU-Link USB connector has no such
+> effect. With J23 unplugged, R10 still pulls `D13` down, so
+> `INPUT_PULLUP` may not bring it HIGH.
 
 All six analog inputs are on one converter (ADC1), unlike FRDM-MCXA153, where
 `A4`/`A5` are digital only.

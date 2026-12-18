@@ -26,12 +26,22 @@ physical MCU port pin.
 | `D10` | `P2_6` | `SPI` CS |
 | `D11` | `P2_13` | `SPI` MOSI |
 | `D12` | `P2_16` | `SPI` MISO |
-| `D13` | `P2_12` | `SPI` SCLK |
+| `D13` | `P2_12` | `SPI` SCLK; reads HIGH while the MCU USB connector is plugged in, see below |
 | `D18` | `P1_8` | `Wire` (I2C) SDA |
 | `D19` | `P1_9` | `Wire` (I2C) SCL |
 | `A0`-`A3` | `P1_10`, `P1_12`, `P1_13`, `P2_0` | `analogRead` (LPADC), 10bit |
 | `A4`, `A5` | `P3_31`, `P3_30` | digital I/O only, not ADC-capable; no I2C either (`Wire.setPins(A4, A5)` returns `false`) |
 | `PWM0`-`PWM5` | `P3_11`...`P3_6` | `analogWrite` (FlexPWM0), see [`test_PWM_pin_identify`](examples/Arduino_compatible_API/test_PWM_pin_identify) |
+
+> **`D13` reads HIGH while a cable is in the MCU USB connector (J8).**
+> `P2_12` is also the MCU's USB power detect input, and the board wires it to
+> J8's 5V through a divider (10kΩ R9 from the 5V, 20kΩ R10 to GND), which
+> puts about 3.3V on `D13`. Measured on the board, `digitalRead()` gives HIGH
+> with `INPUT_PULLDOWN` too.
+> `OUTPUT` and `SPI` drive the pin as usual. To read a signal on `D13`, leave
+> J8 unplugged or use another pin. The MCU-Link USB connector has no such
+> effect. With J8 unplugged, R10 still pulls `D13` down, so
+> `INPUT_PULLUP` may not bring it HIGH.
 
 > **PWM frequency**: `analogWriteFrequency(pin, hz)` sets a pin's PWM
 > frequency (non-standard extension, not part of the official Arduino API —
