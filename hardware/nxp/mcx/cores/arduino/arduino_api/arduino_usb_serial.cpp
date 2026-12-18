@@ -1,0 +1,342 @@
+/*
+ *  @author Tedd OKANO
+ *
+ *  Released under the MIT license
+ */
+
+#include	"Arduino.h"
+
+#if defined( SERIAL_PORT_USBVIRTUAL )
+
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wvolatile"	// in TinyUSB's osal_none.h
+#include	"tusb.h"
+#pragma GCC diagnostic pop
+#include	"fsl_clock.h"
+#if !defined( CPU_MCXC444VLH )
+#include	"fsl_reset.h"
+#endif
+
+#if defined( CPU_MCXA153VLH )
+#define	USB_PRODUCT	"FRDM-MCXA153 SerialUSB"
+#elif defined( CPU_MCXA156VLL )
+#define	USB_PRODUCT	"FRDM-MCXA156 SerialUSB"
+#elif defined( CPU_MCXC444VLH )
+#define	USB_PRODUCT	"FRDM-MCXC444 SerialUSB"
+#else
+#error "arduino_usb_serial.cpp: unsupported board"
+#endif
+
+// The MCUXpresso SDK's CDC example's: for trials, to be settled before a release
+#define	USB_VID		0x1FC9
+#define	USB_PID		0x0094
+
+#define	PACKET		64
+#define	WRITE_GIVE_UP	100	// ms with no progress
+
+namespace
+{
+template<unsigned N>
+struct Ring
+{
+	//	volatile too: the compiler would else move get()'s read of it past
+	//	the store to tail, and the interrupt could write there in between
+	volatile uint8_t	buf[ N ];
+	volatile uint32_t	head;
+	volatile uint32_t	tail;
+
+	uint32_t	used( void ) const	{ return head - tail; }
+	uint32_t	room( void ) const	{ return N - used(); }
+	void		put( uint8_t c )	{ uint32_t h = head; buf[ h % N ] = c; head = h + 1; }
+	uint8_t		get( void )		{ uint32_t t = tail; uint8_t c = buf[ t % N ]; tail = t + 1; return c; }
+	void		clear( void )		{ tail = head; }
+};
+
+Ring<256>	rx;
+Ring<256>	tx;
+bool		started;
+
+//	Set by begin(), so that the vector table doesn't link TinyUSB into every sketch
+void		(*usb_isr)( void );
+
+struct InterruptLock
+{
+	uint32_t	primask;
+	InterruptLock( void ) : primask( DisableGlobalIRQ() )	{}
+	~InterruptLock( void )					{ EnableGlobalIRQ( primask ); }
+};
+
+//	Each of these runs in the USB interrupt or with interrupts off
+
+void pull( void )
+{
+	uint8_t	packet[ PACKET ];
+
+	//	What has no room stays in TinyUSB's buffer, and the PC waits
+	while ( rx.room() >= PACKET && tud_cdc_available() )
+	{
+		uint32_t	n = tud_cdc_read( packet, sizeof( packet ) );
+
+		for ( uint32_t i = 0; i < n; i++ )
+			rx.put( packet[ i ] );
+	}
+}
+
+void push( void )
+{
+	uint8_t		packet[ PACKET ];
+	uint32_t	room	= tud_cdc_write_available();
+	uint32_t	n	= 0;
+
+	while ( n < room && n < sizeof( packet ) && tx.used() )
+		packet[ n++ ]	= tx.get();
+
+	if ( n )
+		tud_cdc_write( packet, n );
+	tud_cdc_write_flush();
+}
+
+/*	The FIRC, which the USB block's 48MHz comes from, was 0.8% fast on the
+ *	FRDM-MCXA153 measured, and full-speed USB allows 0.25%. It can follow the
+ *	PC's 1ms frames, with the USB block's clock recovery and the SCG's
+ *	auto-trim both on: the first alone changes nothing, and the second alone
+ *	(or with no frames coming) sits 1.7% slow. So it starts when the PC
+ *	has configured the device, and settles within 5ms. The core clock is the
+ *	same FIRC: millis() and the baud rates come closer to the truth too.
+ *
+ *	FRDM-MCXC444's needs the USB block's only, which
+ *	CLOCK_EnableUsbfs0Clock() starts.
+ */
+void follow_host_clock( void )
+{
+#if !defined( CPU_MCXC444VLH )
+	if ( USB0->CLK_RECOVER_CTRL & USB_CLK_RECOVER_CTRL_CLOCK_RECOVER_EN_MASK )
+		return;
+
+	USB0->CLK_RECOVER_IRC_EN	|= USB_CLK_RECOVER_IRC_EN_IRC_EN_MASK;
+	USB0->CLK_RECOVER_CTRL		|= USB_CLK_RECOVER_CTRL_CLOCK_RECOVER_EN_MASK;
+
+	//	Not CLOCK_FROHFTrimConfig(): it writes FIRCCSR whole
+	SCG0->FIRCCSR	&= ~SCG_FIRCCSR_LK_MASK;
+	SCG0->FIRCTCFG	 = SCG_FIRCTCFG_TRIMSRC( 0 );	// USB0's start of frame
+	SCG0->FIRCCSR	|= SCG_FIRCCSR_FIRCTREN_MASK | SCG_FIRCCSR_FIRCTRUP_MASK;
+#endif
+}
+
+//	TinyUSB's work is all done here, so a sketch that doesn't come back to
+//	loop() keeps its port
+void interrupt( void )
+{
+	tud_int_handler( 0 );
+	tud_task();
+}
+
+const tusb_desc_device_t	device_descriptor	= {
+	.bLength		= sizeof( tusb_desc_device_t ),
+	.bDescriptorType	= TUSB_DESC_DEVICE,
+	.bcdUSB			= 0x0200,
+	.bDeviceClass		= TUSB_CLASS_MISC,
+	.bDeviceSubClass	= MISC_SUBCLASS_COMMON,
+	.bDeviceProtocol	= MISC_PROTOCOL_IAD,
+	.bMaxPacketSize0	= CFG_TUD_ENDPOINT0_SIZE,
+	.idVendor		= USB_VID,
+	.idProduct		= USB_PID,
+	.bcdDevice		= 0x0100,
+	.iManufacturer		= 1,
+	.iProduct		= 2,
+	.iSerialNumber		= 0,
+	.bNumConfigurations	= 1,
+};
+
+const uint8_t	configuration_descriptor[]	= {
+	TUD_CONFIG_DESCRIPTOR( 1, 2, 0, TUD_CONFIG_DESC_LEN + TUD_CDC_DESC_LEN, TUSB_DESC_CONFIG_ATT_SELF_POWERED, 100 ),
+	TUD_CDC_DESCRIPTOR( 0, 0, 0x81, 8, 0x02, 0x83, PACKET ),
+};
+}
+
+extern "C"
+{
+//	The startup code's USB0_IRQHandler(), weak so a sketch can have its own, calls this
+void USB0_DriverIRQHandler( void )
+{
+	if ( usb_isr )
+		usb_isr();
+}
+
+uint8_t const *tud_descriptor_device_cb( void )
+{
+	return (const uint8_t *)&device_descriptor;
+}
+
+uint8_t const *tud_descriptor_configuration_cb( uint8_t index )
+{
+	return configuration_descriptor;
+}
+
+uint16_t const *tud_descriptor_string_cb( uint8_t index, uint16_t langid )
+{
+	static const char *const	text[]	= { "", "mcx-arduino-core", USB_PRODUCT };
+	static uint16_t			desc[ 1 + sizeof( USB_PRODUCT ) ];
+	uint32_t			n	= 0;
+
+	if ( index >= sizeof( text ) / sizeof( text[ 0 ] ) )
+		return NULL;
+
+	if ( !index )
+		desc[ ++n ]	= 0x0409;	// English (US)
+
+	for ( const char *s = text[ index ]; *s; s++ )
+		desc[ ++n ]	= *s;
+
+	desc[ 0 ]	= ( TUSB_DESC_STRING << 8 ) | ( 2 * n + 2 );
+	return desc;
+}
+
+void tud_mount_cb( void )
+{
+	follow_host_clock();
+
+	//	What write() leaves short of a packet goes out at the next frame.
+	//	dcd_sof_enable() is still to be written for this controller in
+	//	TinyUSB 0.21.0, so its interrupt is turned on here
+	tud_sof_cb_enable( true );
+	USB0->INTEN	|= USB_INTEN_SOFTOKEN_MASK;
+}
+
+void tud_umount_cb( void )
+{
+	tx.clear();
+}
+
+void tud_cdc_line_state_cb( uint8_t itf, bool dtr, bool rts )
+{
+	if ( !dtr )	// closed: what it didn't read is not for the next program
+		tx.clear();
+}
+
+void tud_sof_cb( uint32_t frame_count )		{ push(); }
+void tud_cdc_tx_complete_cb( uint8_t itf )	{ push(); }
+void tud_cdc_rx_cb( uint8_t itf )		{ pull(); }
+}
+
+void USBSerialClass::begin( unsigned long baud )
+{
+	if ( started )
+	{
+		tud_connect();
+		return;
+	}
+	started	= true;
+	usb_isr	= interrupt;
+
+#if defined( CPU_MCXC444VLH )
+	CLOCK_EnableUsbfs0Clock( kCLOCK_UsbSrcIrc48M, 48000000U );
+#else
+	RESET_PeripheralReset( kUSB0_RST_SHIFT_RSTn );
+	CLOCK_EnableUsbfsClock();
+#endif
+
+	NVIC_SetPriority( USB0_IRQn, 3 );
+
+	const tusb_rhport_init_t	init	= { TUSB_ROLE_DEVICE, TUSB_SPEED_FULL };
+
+	InterruptLock	lock;
+	tusb_init( 0, &init );
+
+	//	The clock recovery's overflow interrupt is on after a reset and comes
+	//	in through interrupt(), where TinyUSB doesn't clear it
+	USB0->CLK_RECOVER_INT_EN	= 0;
+}
+
+void USBSerialClass::end( void )
+{
+	if ( !started )
+		return;
+
+	flush();
+	InterruptLock	lock;
+	tud_disconnect();
+	tx.clear();
+	rx.clear();
+}
+
+USBSerialClass::operator bool( void )
+{
+	return started && tud_cdc_connected();
+}
+
+int USBSerialClass::available( void )
+{
+	return rx.used();
+}
+
+int USBSerialClass::read( void )
+{
+	if ( !rx.used() )
+		return -1;
+
+	uint8_t	c	= rx.get();
+
+	//	Only once there is room again for what the PC may be held up with
+	if ( rx.room() == PACKET )
+	{
+		InterruptLock	lock;
+		pull();
+	}
+	return c;
+}
+
+int USBSerialClass::peek( void )
+{
+	return rx.used() ? rx.buf[ rx.tail % sizeof( rx.buf ) ] : -1;
+}
+
+int USBSerialClass::availableForWrite( void )
+{
+	return *this ? tx.room() : 0;
+}
+
+size_t USBSerialClass::write( const uint8_t *buffer, size_t size )
+{
+	size_t		done		= 0;
+	uint32_t	last		= millis();
+	//	With interrupts off, or in one, neither USB nor millis() may move
+	bool		can_wait	= !__get_PRIMASK() && !__get_IPSR();
+
+	while ( done < size && *this )
+	{
+		size_t	before	= done;
+
+		{
+			InterruptLock	lock;
+
+			while ( done < size && tx.room() )
+				tx.put( buffer[ done++ ] );
+
+			if ( tx.used() >= PACKET && tud_cdc_write_available() == PACKET )
+				push();
+		}
+
+		if ( done != before )
+			last	= millis();
+		else if ( !can_wait || millis() - last > WRITE_GIVE_UP )
+			break;
+	}
+	return done;
+}
+
+void USBSerialClass::flush( void )
+{
+	if ( __get_PRIMASK() || __get_IPSR() )
+		return;
+
+	uint32_t	start	= millis();
+
+	while ( *this && ( tx.used() || tud_cdc_write_available() < PACKET ) && millis() - start < WRITE_GIVE_UP )
+		;
+}
+
+//	No constructor to run at startup, which would link it into every sketch
+constinit USBSerialClass	SerialUSB;
+
+#endif

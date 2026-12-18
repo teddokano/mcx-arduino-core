@@ -46,6 +46,7 @@ class __FlashStringHelper;
 #include	"Print.h"
 #include	"Stream.h"
 #include	"arduino_serial.h"
+#include	"arduino_usb_serial.h"
 #include	"arduino_io.h"
 #include	"arduino_analog.h"
 #include	"arduino_tone.h"

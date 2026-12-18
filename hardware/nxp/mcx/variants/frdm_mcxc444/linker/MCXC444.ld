@@ -105,7 +105,7 @@ SECTIONS
     /* Each section starts and ends on 8 bytes, so the sizes add up with no
        gaps, and the IDE's "for local variables" is the stack's size. */
     _ram_block_size = SIZEOF(.uninit_RESERVED) + SIZEOF(.data) + SIZEOF(.bss)
-                    + SIZEOF(.noinit) + _HeapSize;
+                    + SIZEOF(.noinit) + _HeapSize + SIZEOF(.usb_ram);
 
     .stack ORIGIN(SRAM) (NOLOAD) :
     {
@@ -146,7 +146,7 @@ SECTIONS
         _bss = .;
         PROVIDE(__start_bss_RAM = .);
         PROVIDE(__start_bss_SRAM = .);
-        *(.bss*)
+        *(EXCLUDE_FILE(*dcd_ci_fs.c.o) .bss*)
         *(COMMON)
         . = ALIGN(8);
         _ebss = .;
@@ -173,7 +173,18 @@ SECTIONS
         . += _HeapSize;
         _pvHeapLimit = .;
     } > SRAM
-    ASSERT(_pvHeapLimit == ORIGIN(SRAM) + LENGTH(SRAM), "the RAM sections don't end at the top of the SRAM")
+
+    /* SerialUSB's buffer descriptor table (TinyUSB's _dcd) has to start on
+       512 bytes. Here it does with no gap in front, which the stack's size
+       above couldn't count. Empty in a sketch without SerialUSB. */
+    .usb_ram (NOLOAD) :
+    {
+        _usb_ram = .;
+        *dcd_ci_fs.c.o(.bss*)
+        . = (. > _usb_ram) ? ALIGN(512) : .;
+        _end_usb_ram = .;
+    } > SRAM
+    ASSERT(_end_usb_ram == ORIGIN(SRAM) + LENGTH(SRAM), "the RAM sections don't end at the top of the SRAM")
 
     _image_start = LOADADDR(.text);
     _image_end = LOADADDR(.data) + SIZEOF(.data);

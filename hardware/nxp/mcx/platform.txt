@@ -47,7 +47,7 @@ compiler.warning_flags.none=
 compiler.warning_flags.default=-Wall
 compiler.warning_flags.more=-Wall
 compiler.warning_flags.all=-Wall -Wextra
-compiler.includes=-I{build.core.path} -I{build.core.path}/sdk -I{build.core.path}/r01lib -I{build.core.path}/arduino_api -I{build.variant.path}/include
+compiler.includes=-I{build.core.path} -I{build.core.path}/sdk -I{build.core.path}/r01lib -I{build.core.path}/arduino_api -I{build.core.path}/usb -I{build.core.path}/usb/tinyusb -I{build.variant.path}/include
 
 compiler.c.cmd=arm-none-eabi-gcc
 compiler.c.flags={compiler.cpu_flags} {compiler.defines} {compiler.opt_flags} {compiler.warning_flags} -Wno-unused-parameter -Wno-missing-field-initializers -Wno-old-style-declaration -c -D__NEWLIB__ -fstack-usage
@@ -96,7 +96,7 @@ recipe.size.regex=^(?:\.text|\.data|\.rodata)\s+([0-9]+).*
 # RAM "used by global variables": everything in SRAM below the stack, the heap
 # included, so what the IDE reports left for local variables is the stack's
 # room before its hardware limit (MSPLIM, set at the end of the heap)
-recipe.size.regex.data=^(?:\.data|\.bss|\.noinit|\.uninit_RESERVED|\.heap)\s+([0-9]+).*
+recipe.size.regex.data=^(?:\.data|\.bss|\.noinit|\.uninit_RESERVED|\.heap|\.usb_ram)\s+([0-9]+).*
 
 # Port discovery
 # The builtin serial-discovery finds every serial port, but an MCU-LINK port
