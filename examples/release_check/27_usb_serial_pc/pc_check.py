@@ -32,6 +32,9 @@ USB_ID = (0x1FC9, 0x0094)
 # Full-speed USB allows 2500ppm; uncorrected, an FRDM-MCXA153 was at 8000
 CLOCK_PPM = 500
 
+# How many times the port may come back before the cable check gives up
+CABLE_TRIES = 4
+
 PATTERN = bytes((i * 7 + (i >> 8)) & 0xFF for i in range(65536))
 
 fail_count = 0
@@ -106,7 +109,15 @@ def read_bytes(s, count, idle=3.0):
 def echo(s, data, blocks):
     """Send data while a thread reads the echo; return what came back, and the KB/s."""
     back = []
-    reader = threading.Thread(target=lambda: back.append(read_bytes(s, len(data))))
+    lost = []
+
+    def read():
+        try:
+            back.append(read_bytes(s, len(data)))
+        except (OSError, serial.SerialException) as e:
+            lost.append(e)  # the port went away
+
+    reader = threading.Thread(target=read)
     request(s, "%s%d" % ("B" if blocks else "E", len(data)))
     start = time.monotonic()
     reader.start()
@@ -115,6 +126,8 @@ def echo(s, data, blocks):
     except serial.SerialTimeoutException:
         pass
     reader.join()
+    if lost:
+        raise lost[0]
     return (back or [b""])[0], len(data) / (time.monotonic() - start) / 1024
 
 
@@ -256,21 +269,44 @@ def check_end_begin(s, name):
 
 
 def check_cable(s, name):
+    others = set(ports()) - {name}
     request(s, "U")
     s.flush()
     print("\nThe blue LED blinks: unplug the cable from the MCU USB connector, not the MCU-Link's."
           "\nThe blue LED stays on: plug it in again. (60s for each)", flush=True)
-    name = gone_and_back(s, name, 60)
-    if not check("the port after the cable was unplugged", name is not None, "" if name else "it didn't go and come back"):
+
+    gone = wait_until(lambda: name not in ports(), 60)
+    close(s)
+    if not gone:
+        check("the port after the cable was unplugged", False, "it didn't go")
         return None
-    s = open_port(name)
-    request(s, "R")
-    r = answer(s, rb"result (\d+) (\d+)\r\n")
-    check("SerialUSB is false while the cable is out", bool(r) and r[0] == 0, "" if r else "no answer")
-    back, _ = echo(s, PATTERN[:32768], True)
-    check("echo after the cable", back == PATTERN[:32768], difference(back, PATTERN[:32768]))
-    check_clock(s, "the clock after the cable")
-    return s
+
+    # A contact can bounce while the cable is moved: the port then comes
+    # back, and goes away once more during the checks
+    for _ in range(CABLE_TRIES):
+        if not wait_until(lambda: set(ports()) - others, 60):
+            check("the port after the cable was unplugged", False, "it didn't come back")
+            return None
+        name = (set(ports()) - others).pop()
+        try:
+            s = open_port(name)
+            request(s, "R")
+            r = answer(s, rb"result (\d+) (\d+)\r\n")
+            check("the port after the cable was unplugged", True)
+            check("SerialUSB is false while the cable is out", bool(r) and r[0] == 0, "" if r else "no answer")
+            back, _ = echo(s, PATTERN[:32768], True)
+            check("echo after the cable", back == PATTERN[:32768], difference(back, PATTERN[:32768]))
+            check_clock(s, "the clock after the cable")
+            return s
+        except serial.SerialTimeoutException:
+            raise           # the port is there, and the board doesn't read
+        except (OSError, serial.SerialException):
+            print("(the port went away again: did the contact bounce? Plug the cable in, and the checks start over)", flush=True)
+            close(s)
+            time.sleep(0.5)
+
+    check("the port stays after the cable is plugged in", False, "it came and went %d times" % CABLE_TRIES)
+    return None
 
 
 def main():

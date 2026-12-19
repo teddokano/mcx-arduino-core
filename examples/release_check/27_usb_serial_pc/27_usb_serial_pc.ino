@@ -166,9 +166,10 @@ void led(int pin) {  // this one on, the others off; -1 for none
   digitalWrite(LEDB, pin == LEDB ? LOW : HIGH);
 }
 
-enum { NOTHING, UNPLUG, PLUG_IN } cable = NOTHING;
+enum { NOTHING, UNPLUG, PLUG_IN, BACK } cable = NOTHING;
 
-// Shows what to do with the cable. The PC's frames stop when it is out
+// Shows what to do with the cable. The PC's frames stop when it is out. If
+// the contact only bounced, the cable goes out once more after it was back
 void showCable() {
   static uint8_t frame;
   static uint32_t seen;
@@ -183,8 +184,9 @@ void showCable() {
   }
   bool out = millis() - seen > 100;
 
-  if (cable == UNPLUG) {
-    led(millis() / 250 % 2 ? LEDB : -1);
+  if (cable != PLUG_IN) {
+    if (cable == UNPLUG)
+      led(millis() / 250 % 2 ? LEDB : -1);
     if (out) {
       cable = PLUG_IN;
       result[0] = SerialUSB ? 1 : 0;  // the PC had the port open
@@ -194,7 +196,7 @@ void showCable() {
     led(LEDB);
   } else {
     led(-1);
-    cable = NOTHING;
+    cable = BACK;
   }
 }
 
@@ -237,8 +239,10 @@ void request(char *line) {
       break;
     case 'U':
       cable = UNPLUG;
+      result[0] = 0xFFFFFFFF;  // not out yet
       break;
     case 'D':
+      cable = NOTHING;
       led(n ? LEDR : LEDG);
       break;
     case 'F':
