@@ -12,6 +12,7 @@
 #pragma GCC diagnostic ignored "-Wvolatile"	// in TinyUSB's osal_none.h
 #include	"tusb.h"
 #include	"device/dcd.h"
+#include	"device/usbd_pvt.h"
 #pragma GCC diagnostic pop
 #include	"fsl_clock.h"
 #if !defined( CPU_MCXC444VLH )
@@ -33,6 +34,7 @@
 #define	USB_PID		0x0094
 
 #define	PACKET		64
+#define	DATA_IN		0x83	// endpoint
 #define	WRITE_GIVE_UP	100	// ms with no progress
 
 namespace
@@ -169,7 +171,7 @@ const tusb_desc_device_t	device_descriptor	= {
 
 const uint8_t	configuration_descriptor[]	= {
 	TUD_CONFIG_DESCRIPTOR( 1, 2, 0, TUD_CONFIG_DESC_LEN + TUD_CDC_DESC_LEN, TUSB_DESC_CONFIG_ATT_SELF_POWERED, 100 ),
-	TUD_CDC_DESCRIPTOR( 0, 0, 0x81, 8, 0x02, 0x83, PACKET ),
+	TUD_CDC_DESCRIPTOR( 0, 0, 0x81, 8, 0x02, DATA_IN, PACKET ),
 };
 }
 
@@ -273,6 +275,12 @@ void USBSerialClass::end( void )
 		return;
 
 	flush();
+
+	//	The PC has the last bytes now, but macOS drops them when the port
+	//	goes away within 1ms, before a program could read them
+	if ( *this && !__get_PRIMASK() && !__get_IPSR() )
+		delay( 5 );
+
 	InterruptLock	lock;
 	tud_disconnect();
 	tx.clear();
@@ -351,7 +359,9 @@ void USBSerialClass::flush( void )
 
 	uint32_t	start	= millis();
 
-	while ( *this && ( tx.used() || tud_cdc_write_available() < PACKET ) && millis() - start < WRITE_GIVE_UP )
+	//	In the order the bytes go. The last packet has left TinyUSB's buffer
+	//	before the PC takes it, and end() would then take it back
+	while ( *this && ( tx.used() || tud_cdc_write_available() < PACKET || usbd_edpt_busy( 0, DATA_IN ) ) && millis() - start < WRITE_GIVE_UP )
 		;
 }
 
