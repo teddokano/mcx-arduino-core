@@ -194,7 +194,21 @@ Claudeの提案は**TinyUSB**（段3・4の`Keyboard`・`Mouse`・MIDIが目的�
 - A156は、その前に1回、確認が途中で止まった。システムのログでは、ポートが消えて0.02秒で戻り、2.4秒後にまた消えて、約6秒後に戻っていた。抜く途中の瞬断を`pc_check.py`が「挿し直し」と数えたと見ている（ボード側で切れた可能性は、この1回だけでは否定できない）。やり直しの5回では起きなかった。
 - **`pc_check.py`を瞬断で失敗しないようにした**: 挿し直したあとの確認中にポートが消えたら、戻るのを待って確認を最初からやり直す。4回で打ち切って失敗にする（ボード側が切れ続ける不具合を隠さないため）。やり直しは表示する。スケッチは、戻ったあとにもう一度抜けたときも青を点灯する。`tud_disconnect()`で瞬断を作るスケッチで、A153・A156・C444とも、1回・2回の瞬断は通り、切れ続けるものは失敗になることを確かめた（ケーブルの実際の瞬断では試していない）。
 
-**まだ**: Windows・Linux、VID/PID（いまはSDKの例の`0x1FC9`/`0x0094`）。USBのシリアル番号は付けていない。利用者向けの文書は書いた（README・TUTORIAL 2.17・API_COMPATIBILITY・PIN_MAPPING・`docs/llms.txt`・CHANGELOG）。API_COMPATIBILITYの`SerialUSB`の行にある「New after v1.0.0」と「Tested with macOS」は、版とOSの確認が決まったら直す。
+**Windowsでの`release_check/27`**（2026-12-20、Python 3.12、pyserial 3.5、ユーザーが実施）: A153・A156・C444とも、抜き差し1回を含めて「ALL OK」。3枚同時につないで、別々のCOMポートになった。VID/PIDは仮の`0x1FC9`/`0x0094`のまま。
+
+| | A153 | A156 | C444 |
+|---|---|---|---|
+| ボードからPC | 547 KB/s | 550 KB/s | 361 KB/s |
+| エコー（まとめて書く） | 331 KB/s | 339 KB/s | 151 KB/s |
+| エコー（1バイトずつ） | 139 KB/s | 146 KB/s | 52 KB/s |
+| 時計の誤差（抜き差しの前 / 後） | -118 / -46ppm | -55 / -69ppm | -59 / -70ppm |
+
+- 読まないPCへの`write()`は、16,832バイトで打ち切った（macOSは1,048,960バイトまで受け取る）。
+- 最初は`pc_check.py`が0で割って止まった。Windowsの`time.monotonic()`は約16ms刻みで、1バイトのエコーの経過時間が0になるため。`time.perf_counter()`に替えた。
+- 書き込み中にポートが消えると、Windowsのpyserialは`SerialTimeoutException`を出すことがある（ソースで確認）。ポートが無ければ瞬断として扱うようにした（Windowsの実機では、この場合を試していない）。
+- Windowsからの書き込み（`.bat`）で、`SerialUSB`のポートを選んだときの動きは確かめていない。
+
+**まだ**: Linux、Windowsの`.bat`での書き込み、VID/PID（いまはSDKの例の`0x1FC9`/`0x0094`）。USBのシリアル番号は付けていない。利用者向けの文書は書いた（README・TUTORIAL 2.17・API_COMPATIBILITY・PIN_MAPPING・`docs/llms.txt`・CHANGELOG）。API_COMPATIBILITYの`SerialUSB`の行にある「New after v1.0.0」と「Tested with macOS」は、版とOSの確認が決まったら直す。
 `tinyusb/`がインクルードパスに入るので、TinyUSBを自分で持つライブラリとは名前がぶつかる。
 
 **`release_check/27_usb_serial_pc`**（2026-12-19）: 試しの確認を、ボードのスケッチとPC側の`pc_check.py`（pyserial、3OS対応のつもり）にまとめた。抜き差しの案内はRGBのLEDに出す（青の点滅=抜く、青の点灯=挿す、緑=全部OK、赤=失敗あり）。抜けている間の`SerialUSB`も見る。A153とmacOSで「ALL OK」（抜き差しの前まで約31秒）。リングバッファのバグを戻したコアでは、3回とも失敗と判定した（32KBのまとめ書きのエコー100回中7〜9回が不一致）。N947・N236ではSKIPを表示する。

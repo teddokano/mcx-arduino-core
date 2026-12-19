@@ -35,6 +35,8 @@ CLOCK_PPM = 500
 # How many times the port may come back before the cable check gives up
 CABLE_TRIES = 4
 
+# Time here is perf_counter()'s: monotonic() moves in 16ms steps on Windows
+
 PATTERN = bytes((i * 7 + (i >> 8)) & 0xFF for i in range(65536))
 
 fail_count = 0
@@ -53,8 +55,8 @@ def ports():
 
 
 def wait_until(condition, seconds):
-    end = time.monotonic() + seconds
-    while time.monotonic() < end:
+    end = time.perf_counter() + seconds
+    while time.perf_counter() < end:
         if condition():
             return True
         time.sleep(0.05)
@@ -63,13 +65,13 @@ def wait_until(condition, seconds):
 
 def open_port(name, seconds=10):
     """Open the port; after it comes back, the OS may refuse it for a moment."""
-    end = time.monotonic() + seconds
+    end = time.perf_counter() + seconds
     while True:
         try:
             s = serial.Serial(name, 115200, timeout=0.1, write_timeout=10)
             break
         except (OSError, serial.SerialException):
-            if time.monotonic() > end:
+            if time.perf_counter() > end:
                 raise
             time.sleep(0.2)
     time.sleep(0.2)
@@ -84,8 +86,8 @@ def request(s, line):
 def answer(s, pattern, seconds=8):
     """Read until the text matches; return the numbers in it, or None."""
     got = b""
-    end = time.monotonic() + seconds
-    while time.monotonic() < end:
+    end = time.perf_counter() + seconds
+    while time.perf_counter() < end:
         got += s.read(s.in_waiting or 1)
         m = re.search(pattern, got)
         if m:
@@ -97,12 +99,12 @@ def answer(s, pattern, seconds=8):
 def read_bytes(s, count, idle=3.0):
     """Read count bytes, or as many as come before a pause."""
     got = bytearray()
-    last = time.monotonic()
-    while len(got) < count and time.monotonic() - last < idle:
+    last = time.perf_counter()
+    while len(got) < count and time.perf_counter() - last < idle:
         data = s.read(min(s.in_waiting or 1, count - len(got)))
         if data:
             got += data
-            last = time.monotonic()
+            last = time.perf_counter()
     return bytes(got)
 
 
@@ -119,7 +121,7 @@ def echo(s, data, blocks):
 
     reader = threading.Thread(target=read)
     request(s, "%s%d" % ("B" if blocks else "E", len(data)))
-    start = time.monotonic()
+    start = time.perf_counter()
     reader.start()
     try:
         s.write(data)
@@ -128,7 +130,7 @@ def echo(s, data, blocks):
     reader.join()
     if lost:
         raise lost[0]
-    return (back or [b""])[0], len(data) / (time.monotonic() - start) / 1024
+    return (back or [b""])[0], len(data) / (time.perf_counter() - start) / 1024
 
 
 def difference(got, sent):
@@ -164,9 +166,9 @@ def check_echo_repeated(s):
 
 def check_board_to_pc(s):
     request(s, "T65536")
-    start = time.monotonic()
+    start = time.perf_counter()
     got = read_bytes(s, 65536)
-    rate = len(got) / (time.monotonic() - start) / 1024
+    rate = len(got) / (time.perf_counter() - start) / 1024
     check("64KB from the board", got == PATTERN, difference(got, PATTERN) or "%.0f KB/s" % rate)
 
 
@@ -298,9 +300,10 @@ def check_cable(s, name):
             check("echo after the cable", back == PATTERN[:32768], difference(back, PATTERN[:32768]))
             check_clock(s, "the clock after the cable")
             return s
-        except serial.SerialTimeoutException:
-            raise           # the port is there, and the board doesn't read
-        except (OSError, serial.SerialException):
+        except (OSError, serial.SerialException) as e:
+            # pyserial on Windows gives a timeout for a port that went away too
+            if isinstance(e, serial.SerialTimeoutException) and name in ports():
+                raise       # the port is there, and the board doesn't read
             print("(the port went away again: did the contact bounce? Plug the cable in, and the checks start over)", flush=True)
             close(s)
             time.sleep(0.5)
@@ -327,9 +330,9 @@ def main():
     s = open_port(name)
     request(s, "")      # ends whatever was sent before
     request(s, "I")
-    end = time.monotonic() + 3
+    end = time.perf_counter() + 3
     hello = b""
-    while b"\n" not in hello and time.monotonic() < end:
+    while b"\n" not in hello and time.perf_counter() < end:
         hello += s.read(s.in_waiting or 1)
     if not hello.startswith(b"27_usb_serial_pc "):
         sys.exit("%s: no answer from 27_usb_serial_pc (got %r)" % (name, hello))
