@@ -11,6 +11,7 @@
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wvolatile"	// in TinyUSB's osal_none.h
 #include	"tusb.h"
+#include	"device/dcd.h"
 #pragma GCC diagnostic pop
 #include	"fsl_clock.h"
 #if !defined( CPU_MCXC444VLH )
@@ -127,6 +128,24 @@ void follow_host_clock( void )
 //	loop() keeps its port
 void interrupt( void )
 {
+	uint8_t	status	= USB0->ISTAT & USB0->INTEN;
+
+	//	The bus has been quiet for 3ms: the cable is out, or the PC asleep.
+	//	TinyUSB would turn the transceiver off here and wait for its resume
+	//	interrupt, which can come at once with the cable out: the suspension
+	//	was then over, and SerialUSB stayed true. So this is kept from TinyUSB,
+	//	the transceiver stays on, and the PC's next frame ends the suspension
+	if ( status & USB_ISTAT_SLEEP_MASK )
+	{
+		USB0->INTEN	 = ( USB0->INTEN & ~USB_INTEN_SLEEPEN_MASK ) | USB_INTEN_SOFTOKEN_MASK;
+		USB0->ISTAT	 = USB_ISTAT_SLEEP_MASK;
+		dcd_event_bus_signal( 0, DCD_EVENT_SUSPEND, true );
+	}
+	else if ( status & USB_ISTAT_SOFTOK_MASK )
+	{
+		USB0->INTEN	|= USB_INTEN_SLEEPEN_MASK;
+	}
+
 	tud_int_handler( 0 );
 	tud_task();
 }
