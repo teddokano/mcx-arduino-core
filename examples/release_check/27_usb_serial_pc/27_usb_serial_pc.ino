@@ -9,6 +9,10 @@
  *  Automatic, on the PC: run pc_check.py, in this folder, which prints
  *  "ALL OK" or "N FAILED". This side only does what that script asks, one
  *  line a request; Serial says what to run.
+ *
+ *  The RGB LED says what to do at the end: blinking blue, unplug the cable
+ *  from the MCU USB connector; steady blue, plug it in again. Then steady
+ *  green is "ALL OK", and steady red is "N FAILED".
  */
 
 #include <Arduino.h>
@@ -37,6 +41,9 @@ void loop() {
 #endif
 
 uint8_t buf[256];
+
+// The results the PC can't be told at once: its port is closed or unread
+uint32_t result[2];
 
 // The bytes both sides send and expect: never the same 256 bytes later, so
 // a byte from another place in a buffer shows
@@ -105,9 +112,6 @@ void clockError() {
   SerialUSB.println(us);
 }
 
-// The results the PC can't be told at once, as its port is closed or unread
-uint32_t result[2];
-
 void writeWhileClosed() {
   uint32_t start = millis();
 
@@ -156,12 +160,52 @@ void readLate(uint32_t n) {
   SerialUSB.println(wrong);
 }
 
+void led(int pin) {  // this one on, the others off; -1 for none
+  digitalWrite(LEDR, pin == LEDR ? LOW : HIGH);
+  digitalWrite(LEDG, pin == LEDG ? LOW : HIGH);
+  digitalWrite(LEDB, pin == LEDB ? LOW : HIGH);
+}
+
+enum { NOTHING, UNPLUG, PLUG_IN } cable = NOTHING;
+
+// Shows what to do with the cable. The PC's frames stop when it is out
+void showCable() {
+  static uint8_t frame;
+  static uint32_t seen;
+
+  if (cable == NOTHING)
+    return;
+
+  uint8_t now = USB0->FRMNUML;
+  if (now != frame) {
+    frame = now;
+    seen = millis();
+  }
+  bool out = millis() - seen > 100;
+
+  if (cable == UNPLUG) {
+    led(millis() / 250 % 2 ? LEDB : -1);
+    if (out) {
+      cable = PLUG_IN;
+      result[0] = SerialUSB ? 1 : 0;  // the PC had the port open
+      result[1] = 0;
+    }
+  } else if (out) {
+    led(LEDB);
+  } else {
+    led(-1);
+    cable = NOTHING;
+  }
+}
+
 void request(char *line) {
   char *end;
   uint32_t n = strtoul(line + 1, &end, 10);
 
   switch (line[0]) {
     case 'I':
+      led(-1);
+      cable = NOTHING;
       SerialUSB.println("27_usb_serial_pc " BOARD);
       break;
     case 'E':
@@ -191,6 +235,12 @@ void request(char *line) {
     case 'L':
       readLate(n);
       break;
+    case 'U':
+      cable = UNPLUG;
+      break;
+    case 'D':
+      led(n ? LEDR : LEDG);
+      break;
     case 'F':
       SerialUSB.print("tail");
       SerialUSB.flush();
@@ -202,6 +252,10 @@ void request(char *line) {
 }
 
 void setup() {
+  pinMode(LEDR, OUTPUT);
+  pinMode(LEDG, OUTPUT);
+  pinMode(LEDB, OUTPUT);
+  led(-1);
   Serial.begin(115200);
   SerialUSB.begin();
 }
@@ -215,6 +269,8 @@ void loop() {
     told = millis();
     Serial.println("27_usb_serial_pc on " BOARD ": on the PC, run pc_check.py (in this sketch's folder)");
   }
+
+  showCable();
 
   while (SerialUSB.available()) {
     char c = SerialUSB.read();

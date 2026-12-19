@@ -176,10 +176,16 @@ Claudeの提案は**TinyUSB**（段3・4の`Keyboard`・`Mouse`・MIDIが目的�
 
 **途中で見つけて直したバグ**: リングバッファの`get()`で、コンパイラが「読む」を「`tail`を進める」の後ろへ動かし、その隙間に割り込みが次のデータを書いて、まれに1バイト化けた（32KBのエコー40回中16回）。`buf`も`volatile`にして直した。`host_test.py`は見逃していた（たまたま別の確認で出た）ので`block_test.py`を足した。
 
-**まだ**: Windows・Linux、ケーブルの抜き差し（どちらも`release_check/27`で確かめる）、VID/PID（いまはSDKの例の`0x1FC9`/`0x0094`）。USBのシリアル番号は付けていない。利用者向けの文書は書いた（README・TUTORIAL 2.17・API_COMPATIBILITY・PIN_MAPPING・`docs/llms.txt`・CHANGELOG）。API_COMPATIBILITYの`SerialUSB`の行にある「New after v1.0.0」と「Tested with macOS」は、版とOSの確認が決まったら直す。
+**ケーブルの抜き差し**（2026-12-19、macOS）: A153の2枚目（MCU-Linkのシリアル`PZU5XXMWG442Y`）で、下の修正のあと5回とも、再認識・抜けている間の`SerialUSB`が`false`・エコー・時計がすべてOK。
+- **直したこと**: 抜けている間も`SerialUSB`が`true`のままになることがあった。TinyUSBの`process_bus_sleep()`は、3ms静かになると受信回路を止めて（`USBCTRL.SUSP`）再開の割り込みを待つ。割り込みの記録では、3回のうち1回、SLEEPの割り込み1回の処理が終わった時点で休止が取り消されていた（止めた直後に`USBTRC0.USB_RESUME_INT`が立ったと見ている。そのビットそのものは記録していない）。`arduino_usb_serial.cpp`の`interrupt()`がSLEEPを先に受けてTinyUSBには休止だけを伝え、受信回路は止めず、次のSOFで再開とみなすようにした。TinyUSB本体は変えていない。
+- **1枚目（`HHAZ3XLWRJBCL3`）が認識されなくなった件は、D-の接触不良と見ている**。抜き差しのあと、Macの`setAddress`が失敗し続けた（`persistent enumeration failures`）。修正前・修正後のコアのどちらを書いても、続けて9回とも認識されなかった。FIRCの補正値を振って時計を+96ppmに合わせても同じだった（補正前は約+7,900ppm）。`USB0->CTL`を約630万回ずつ読んだ9回とも、K（D-だけがHigh）が一度も無く、SOFも届いていなかった。J8のコネクタを裏返すと認識され、元の向きに戻しても認識された。認識されている間はKが毎回見えた。ケーブルとJ8のどちらの接点かは分けていない。
+- **同じ症状のときの見分け方**: `USB0->CTL`の`SE0`（bit 6）とJ（bit 7）を読み、どちらでもない状態（K）と`FRMNUML`の変化が無ければ、コードより先に挿し直し・裏返し・別のケーブルを試す。
+- A4/A5とD18/D19のショート（1枚目）は、USBの線とは別のピンで、上の件とは関係が無さそう。
+
+**まだ**: A156・C444の`release_check/27`と抜き差し、Windows・Linux、VID/PID（いまはSDKの例の`0x1FC9`/`0x0094`）。USBのシリアル番号は付けていない。利用者向けの文書は書いた（README・TUTORIAL 2.17・API_COMPATIBILITY・PIN_MAPPING・`docs/llms.txt`・CHANGELOG）。API_COMPATIBILITYの`SerialUSB`の行にある「New after v1.0.0」と「Tested with macOS」は、版とOSの確認が決まったら直す。
 `tinyusb/`がインクルードパスに入るので、TinyUSBを自分で持つライブラリとは名前がぶつかる。
 
-**`release_check/27_usb_serial_pc`**（2026-12-19）: 試しの確認を、ボードのスケッチとPC側の`pc_check.py`（pyserial、3OS対応のつもり）にまとめた。A153とmacOSで、ケーブルの抜き差しを除いて2回とも「ALL OK」（約31秒）。リングバッファのバグを戻したコアでは、3回とも失敗と判定した（32KBのまとめ書きのエコー100回中7〜9回が不一致）。N947・N236ではSKIPを表示する。
+**`release_check/27_usb_serial_pc`**（2026-12-19）: 試しの確認を、ボードのスケッチとPC側の`pc_check.py`（pyserial、3OS対応のつもり）にまとめた。抜き差しの案内はRGBのLEDに出す（青の点滅=抜く、青の点灯=挿す、緑=全部OK、赤=失敗あり）。抜けている間の`SerialUSB`も見る。A153とmacOSで「ALL OK」（抜き差しの前まで約31秒）。リングバッファのバグを戻したコアでは、3回とも失敗と判定した（32KBのまとめ書きのエコー100回中7〜9回が不一致）。N947・N236ではSKIPを表示する。
 
 ## 6. 未確認・試して確かめること
 

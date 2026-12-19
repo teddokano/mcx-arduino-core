@@ -6,8 +6,9 @@ MCU-Link's, which powers it). macOS, Linux and Windows.
     python3 pc_check.py [port] [--no-cable]
 
 Finds the port by itself, unless more than one such board is connected. At
-the end it asks for the cable to be unplugged and plugged in again;
---no-cable leaves that out.
+the end it asks for the cable to be unplugged and plugged in again, and the
+board's RGB LED shows when: blinking blue, unplug; steady blue, plug in.
+--no-cable leaves that out. The LED then shows the result, green or red.
 
 Needs pyserial (python3 -m pip install pyserial). Prints each check and
 "ALL OK" or "N FAILED"; the exit status is the number of failures.
@@ -218,10 +219,19 @@ def check_reopen(s, name):
     return s
 
 
-def gone_and_back(name, seconds):
-    """Wait for the port to go away and to come back; return its name, or None."""
+def close(s):
+    try:
+        s.close()
+    except (OSError, serial.SerialException):
+        pass            # its port went away
+
+
+def gone_and_back(s, name, seconds):
+    """Wait for the port, still open, to go away and to come back; return its name, or None."""
     others = set(ports()) - {name}
-    if not wait_until(lambda: name not in ports(), seconds):
+    gone = wait_until(lambda: name not in ports(), seconds)
+    close(s)
+    if not gone:
         return None
     if not wait_until(lambda: set(ports()) - others, seconds):
         return None
@@ -236,8 +246,7 @@ def check_end_begin(s, name):
     except (OSError, serial.SerialException):
         pass            # the port went away while it was being read
     check("flush() before end()", got == b"tail", "" if got == b"tail" else repr(got))
-    s.close()
-    name = gone_and_back(name, 10)
+    name = gone_and_back(s, name, 10)
     if not check("end() takes the port away, begin() brings it back", name is not None):
         return None, None
     s = open_port(name)
@@ -247,12 +256,17 @@ def check_end_begin(s, name):
 
 
 def check_cable(s, name):
-    s.close()
-    print("\nUnplug the cable from the MCU USB connector, not the MCU-Link's, and plug it in again (60s) ...", flush=True)
-    name = gone_and_back(name, 60)
+    request(s, "U")
+    s.flush()
+    print("\nThe blue LED blinks: unplug the cable from the MCU USB connector, not the MCU-Link's."
+          "\nThe blue LED stays on: plug it in again. (60s for each)", flush=True)
+    name = gone_and_back(s, name, 60)
     if not check("the port after the cable was unplugged", name is not None, "" if name else "it didn't go and come back"):
         return None
     s = open_port(name)
+    request(s, "R")
+    r = answer(s, rb"result (\d+) (\d+)\r\n")
+    check("SerialUSB is false while the cable is out", bool(r) and r[0] == 0, "" if r else "no answer")
     back, _ = echo(s, PATTERN[:32768], True)
     check("echo after the cable", back == PATTERN[:32768], difference(back, PATTERN[:32768]))
     check_clock(s, "the clock after the cable")
@@ -298,6 +312,9 @@ def main():
         if s and not args.no_cable:
             s = check_cable(s, name)
         if s:
+            request(s, "D%d" % fail_count)
+            s.flush()
+            time.sleep(0.2)
             s.close()
     except (OSError, serial.SerialException) as e:
         check("the port", False, str(e))
