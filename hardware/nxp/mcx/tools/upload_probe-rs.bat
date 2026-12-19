@@ -96,8 +96,8 @@ del "%TRY_LOG%" "%FAILED_LOG%" 2>nul
 echo ERROR: probe-rs could not write the board in 3 tries ^(above: what it said each time^) 1>&2
 if not defined PROBE_ARGS (
     echo ============================================
-    echo If more than one board is connected, select the port of the board
-    echo to upload to ^(Arduino IDE: Tools ^> Port; arduino-cli: -p^).
+    echo If more than one board is connected, select the MCU-Link port of
+    echo the board to upload to, not its SerialUSB port ^(Arduino IDE: Tools ^> Port; arduino-cli: -p^).
     echo ============================================
 )
 exit /b 1

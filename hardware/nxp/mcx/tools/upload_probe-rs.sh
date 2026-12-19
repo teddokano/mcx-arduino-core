@@ -144,8 +144,8 @@ if [ $STATUS -ne 0 ]; then
 fi
 if [ $STATUS -ne 0 ] && [ -z "$PROBE_ARGS" ]; then
     echo "============================================"
-    echo "If more than one board is connected, select the port of the board"
-    echo "to upload to (Arduino IDE: Tools > Port; arduino-cli: -p)."
+    echo "If more than one board is connected, select the MCU-Link port of"
+    echo "the board to upload to, not its SerialUSB port (Arduino IDE: Tools > Port; arduino-cli: -p)."
     echo "============================================"
 fi
 exit $STATUS

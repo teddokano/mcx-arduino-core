@@ -86,7 +86,7 @@ MCU-LINKのUSBシリアルではなく、**MCUそのもののUSB**をArduinoか�
 ### 4-3. IDEとの関係
 
 - ネイティブUSBのポートは、MCU-LINKとは別のシリアルポートとしてIDEに出る。**書き込みは今までどおりMCU-LINKから**（1200bpsのタッチやブートローダーは要らない）
-- 利用者がネイティブUSBのポートを選んで書き込んだ場合: `upload.sh`・`upload_probe-rs.sh`は、ポートのシリアル番号がプローブの一覧に無ければ`--probe`なしで書き込む。**1枚ならそのまま書き込め、2枚以上つないでいるとどのボードか決められずに止まる**（スクリプトを読んだだけで、試してはいない。Windowsの`.bat`は未確認）。分かりやすいメッセージを出すかは段1で決める。`mcx-discovery`が`board`を返すのはMCU-LINKのポートだけなので、ネイティブUSBのポートではボードが自動で選ばれない
+- 利用者がネイティブUSBのポートを選んで書き込んだ場合: `upload.sh`・`upload_probe-rs.sh`は、ポートのシリアル番号がプローブの一覧に無ければ`--probe`なしで書き込む。**1枚ならそのまま書き込め、2枚以上つないでいるとどのボードか決められずに止まる**（2026-12-20にmacOSで、A153の2枚とA156をつないで確かめた。3つの`SerialUSB`のポートのどれを選んでも、probe-rs・LinkServerの両方で止まり、どのボードも書き換わらなかった。1枚のときは、確かめていない）。Windowsの`.bat`は、スクリプトとポート検出ライブラリ（`go.bug.st/serial`）のソースを読んで、同じ動きになると判断した: `SerialUSB`のようにシリアル番号の無い機器は、番号が空で渡る（Windowsの付ける`&`入りのIDは番号として扱われない）。止まったときの案内は、「`SerialUSB`ではなくMCU-Linkのポートを選ぶ」と分かる文に直した（4つのスクリプト）。`mcx-discovery`が`board`を返すのはMCU-LINKのポートだけなので、ネイティブUSBのポートではボードが自動で選ばれない
 - **USBのVID/PIDが要る**。SDKの例はNXPのVID `0x1FC9`に例ごとのPID（CDC=`0x0094`など）。製品として配るPIDをどうするかはユーザーが決めること（§7の判断5）
 
 ## 5. 段階に分けた計画
@@ -206,7 +206,7 @@ Claudeの提案は**TinyUSB**（段3・4の`Keyboard`・`Mouse`・MIDIが目的�
 - 読まないPCへの`write()`は、16,832バイトで打ち切った（macOSは1,048,960バイトまで受け取る）。
 - 最初は`pc_check.py`が0で割って止まった。Windowsの`time.monotonic()`は約16ms刻みで、1バイトのエコーの経過時間が0になるため。`time.perf_counter()`に替えた。
 - 書き込み中にポートが消えると、Windowsのpyserialは`SerialTimeoutException`を出すことがある（ソースで確認）。ポートが無ければ瞬断として扱うようにした（Windowsの実機では、この場合を試していない）。
-- Windowsからの書き込み（`.bat`）で、`SerialUSB`のポートを選んだときの動きは確かめていない。
+- Windowsからの書き込み（`.bat`）で、`SerialUSB`のポートを選んだときの動きは、実機では確かめていない（§4-3）。
 
 **Linuxでの`release_check/27`**（2026-12-20、Python 3.10、pyserial 3.5、ユーザーが実施）: A153・A156・C444とも、抜き差し1回を含めて「ALL OK」。これで3OSがそろった。
 
@@ -220,7 +220,7 @@ Claudeの提案は**TinyUSB**（段3・4の`Keyboard`・`Mouse`・MIDIが目的�
 - 読まないPCへの`write()`は、6,528バイトで打ち切った。
 - 最初は`/dev/ttyACM0`が「Permission denied」で開けなかった。probe-rsのudevのルール（READMEで案内しているもの）は、製品名に`CMSIS-DAP`を含むものだけを開けるので、MCU-Linkのポートには効き、`SerialUSB`には効かない。TUTORIAL 2.17（日英）に`dialout`グループの案内を足した。
 
-**まだ**: Windowsの`.bat`での書き込み、VID/PID（いまはSDKの例の`0x1FC9`/`0x0094`）。USBのシリアル番号は付けていない。利用者向けの文書は書いた（README・TUTORIAL 2.17・API_COMPATIBILITY・PIN_MAPPING・`docs/llms.txt`・CHANGELOG）。API_COMPATIBILITYの`SerialUSB`の行にある「New after v1.0.0」は、版が決まったら直す（「Tested with」は3OSに直した）。
+**まだ**: VID/PID（いまはSDKの例の`0x1FC9`/`0x0094`）。USBのシリアル番号は付けていない。利用者向けの文書は書いた（README・TUTORIAL 2.17・API_COMPATIBILITY・PIN_MAPPING・`docs/llms.txt`・CHANGELOG）。API_COMPATIBILITYの`SerialUSB`の行にある「New after v1.0.0」は、版が決まったら直す（「Tested with」は3OSに直した）。
 `tinyusb/`がインクルードパスに入るので、TinyUSBを自分で持つライブラリとは名前がぶつかる。
 
 **`release_check/27_usb_serial_pc`**（2026-12-19）: 試しの確認を、ボードのスケッチとPC側の`pc_check.py`（pyserial、3OS対応のつもり）にまとめた。抜き差しの案内はRGBのLEDに出す（青の点滅=抜く、青の点灯=挿す、緑=全部OK、赤=失敗あり）。抜けている間の`SerialUSB`も見る。A153とmacOSで「ALL OK」（抜き差しの前まで約31秒）。リングバッファのバグを戻したコアでは、3回とも失敗と判定した（32KBのまとめ書きのエコー100回中7〜9回が不一致）。N947・N236ではSKIPを表示する。

@@ -111,8 +111,8 @@ rem LinkServer's own message asks for --probe, which an IDE user can't pass.
 if defined PROBE_ARGS exit /b %STATUS%
 echo ============================================
 if defined UNLISTED goto :unlisted_message
-echo If more than one board is connected, select the port of the board
-echo to upload to ^(Arduino IDE: Tools ^> Port; arduino-cli: -p^).
+echo If more than one board is connected, select the MCU-Link port of
+echo the board to upload to, not its SerialUSB port ^(Arduino IDE: Tools ^> Port; arduino-cli: -p^).
 goto :message_done
 :unlisted_message
 echo The selected port could not be matched to a debug probe, so with

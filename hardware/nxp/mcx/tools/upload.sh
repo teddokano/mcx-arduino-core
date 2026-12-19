@@ -160,8 +160,8 @@ if [ $STATUS -ne 0 ] && [ -z "$PROBE_ARGS" ]; then
         echo "The selected port could not be matched to a debug probe, so with"
         echo "more than one board connected, leave only the one to upload to."
     else
-        echo "If more than one board is connected, select the port of the board"
-        echo "to upload to (Arduino IDE: Tools > Port; arduino-cli: -p)."
+        echo "If more than one board is connected, select the MCU-Link port of"
+        echo "the board to upload to, not its SerialUSB port (Arduino IDE: Tools > Port; arduino-cli: -p)."
     fi
     echo "============================================"
 fi
