@@ -884,6 +884,10 @@ Before the next upload, set **Tools → Port** back to the MCU-Link's port.
   Monitor, put `while (!SerialUSB);` after `begin()`, but the sketch then
   doesn't start without a computer.
 - USB has no baud rate, so `begin()` needs no number.
+- On Linux, "Permission denied" when this port is opened means your user may
+  not use serial ports (probe-rs's udev rules open only the MCU-Link's).
+  Run `sudo usermod -aG dialout $USER` once (the group is `uucp` on Arch
+  Linux), then log out and in again.
 - On FRDM-MCXA153 and FRDM-MCXA156, `D13` reads HIGH while a cable is in the
   MCU USB connector (see the board's pin mapping).
 
