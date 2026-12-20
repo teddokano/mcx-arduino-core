@@ -39,7 +39,7 @@ int main( void )
 	//	(the core started them at their first call before v0.11.0)
 	millis_init();
 
-	if ( usb_start_hook )	// the HID library's
+	if ( usb_start_hook )	// with a USB library, such as HID
 		usb_start_hook();
 
 	setup();

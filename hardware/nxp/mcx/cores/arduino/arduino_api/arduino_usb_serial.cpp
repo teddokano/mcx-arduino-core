@@ -306,30 +306,16 @@ const tusb_desc_device_qualifier_t	device_qualifier	= {
 };
 #endif
 
-//	SerialUSB's configuration, with the HID library's interface after it
-uint8_t *configuration_at( bool high_speed )
+//	In flash for SerialUSB alone, in RAM with a library's function after it
+const uint8_t *configuration_at( bool high_speed )
 {
-	static uint8_t	desc[ sizeof( Configuration ) + USB_CONFIGURATION_HOOK_ROOM ];
-	size_t		length	= sizeof( Configuration );
+	const uint8_t	*desc	= configuration_full_speed.bytes;
 
 #if TUD_OPT_HIGH_SPEED
-	memcpy( desc, high_speed ? configuration_high_speed.bytes : configuration_full_speed.bytes, length );
-#else
-	memcpy( desc, configuration_full_speed.bytes, length );
+	if ( high_speed )
+		desc	= configuration_high_speed.bytes;
 #endif
-
-	if ( usb_configuration_hook )
-	{
-		size_t	added	= usb_configuration_hook( desc + length, USB_CONFIGURATION_HOOK_ROOM, high_speed );
-
-		if ( added )
-		{
-			length		+= added;
-			desc[ 2 ]	 = length;	// wTotalLength, under 256
-			desc[ 4 ]++;			// bNumInterfaces
-		}
-	}
-	return desc;
+	return usb_configuration_hook ? usb_configuration_hook( desc, high_speed ) : desc;
 }
 }
 
@@ -344,6 +330,11 @@ void USB0_DriverIRQHandler( void )
 {
 	if ( usb_isr )
 		usb_isr();
+}
+
+usbd_class_driver_t const *usbd_app_driver_get_cb( uint8_t *count )
+{
+	return usb_driver_hook ? (usbd_class_driver_t const *)usb_driver_hook( count ) : NULL;
 }
 
 uint8_t const *tud_descriptor_device_cb( void )
@@ -365,8 +356,11 @@ uint8_t const *tud_descriptor_device_qualifier_cb( void )
 //	How the device would be at the speed it isn't at now
 uint8_t const *tud_descriptor_other_speed_configuration_cb( uint8_t index )
 {
-	uint8_t	*desc	= configuration_at( tud_speed_get() != TUSB_SPEED_HIGH );
+	static uint8_t	serial[ sizeof( Configuration ) ];
+	uint8_t		*desc	= (uint8_t *)configuration_at( tud_speed_get() != TUSB_SPEED_HIGH );
 
+	if ( !usb_configuration_hook )	// that one can't be written to
+		desc	= (uint8_t *)memcpy( serial, desc, sizeof( serial ) );
 	desc[ 1 ]	= TUSB_DESC_OTHER_SPEED_CONFIG;
 	return desc;
 }

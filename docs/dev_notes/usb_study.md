@@ -267,7 +267,7 @@ Claudeの提案は**TinyUSB**（段3・4の`Keyboard`・`Mouse`・MIDIが目的�
 公式の`Keyboard` 1.0.7と`Mouse` 1.0.1を変えずに使い、コアには受け口の`HID`ライブラリを足した（`hardware/nxp/mcx/libraries/HID/`、UNO R4と同じ分け方）。
 
 - TinyUSBのHIDクラス（`class/hid/`、0.21.0のまま）は、コアではなく`HID`ライブラリに置いた。`tusb_config.h`ではHIDを有効にせず、`tinyusb_hid.c`で`CFG_TUD_HID`を定義して取り込み、`usbd_app_driver_get_cb()`でTinyUSBに渡す。使わないスケッチには入らない
-- コアの接続口は`arduino_usb_hooks.h`のweakな関数2つ: `usb_start_hook()`（`setup()`の前にUSBを始める。公式の`Keyboard.begin()`は始めない）と、`usb_configuration_hook()`（`SerialUSB`の2つのインターフェースの後に、HIDの1つを足す）
+- コアの接続口は`arduino_usb_hooks.h`の`usb_add_function()`（2026-12-20に§5-5で作り直した。はじめはweakな関数2つで、1つのライブラリしか足せなかった）。`setup()`の前にUSBを始める（公式の`Keyboard.begin()`は始めない）
 - エンドポイントは`0x84`、4msごと（1文字は押すと離すの2回なので、計算では1秒に125文字）
 - `SendReport()`は、PCがつながっていなければすぐに、応答が無ければ100msで、`-1`を返す（UNO R4は無制限に待つ）
 - 大きさ: 空のスケッチはtextが+8〜16バイト、RAMは変わらない。確認27はtextが+88〜112バイト、RAMが+32〜108バイト（C444は変わらない）
@@ -290,6 +290,25 @@ Claudeの提案は**TinyUSB**（段3・4の`Keyboard`・`Mouse`・MIDIが目的�
 **まだ**: Windows・Linuxでの`SerialUSB`との同時使用と、同じPIDで構成が変わることの影響（分けて見ていない）、ケーブルの抜き差し、PCのスリープからの復帰（リモートウェイクアップは付けていない）、Openmokoの申請への追記。
 
 **足したもの**（2026-12-20）: 確認28（`28_usb_keyboard_mouse`。SW2で試したスケッチ）、利用者向けの文書（TUTORIAL 2.18・API_COMPATIBILITY・README・同梱ライブラリの案内・`docs/llms.txt`・CHANGELOG）、`THIRD_PARTY_NOTICES.md`。CIのthird_partyに公式の`Keyboard` 1.0.7・`Mouse` 1.0.1を足し、「ビルドできないはず」にしていたIDEの`09.USB`の7つのサンプルを外した。
+
+### 5-5. MIDIの試作（2026-12-20、5ボード・macOSで動いた。入れる版は未決定）
+**公式の`MIDIUSB`と同じAPIのライブラリ**`MIDIUSB`（`hardware/nxp/mcx/libraries/MIDIUSB/`）を同梱する形。公式のもの（1.0.5）は`PluggableUSB`とAVR・SAMDのUSBの関数を直接使うので、そのままでは使えない。公式のコードは写していない。
+- TinyUSBのMIDIのクラス（`class/midi/`・`class/audio/audio.h`、無変更）はライブラリの側に置いた。HIDと同じく、使わないスケッチには入らない
+- **接続口を作り直した**: ライブラリは`UsbFunction`（インターフェースの数、ディスクリプタの長さと書き出す関数、TinyUSBのドライバー）を`usb_add_function()`で登録する。`SerialUSB`の後ろに、HID、MIDIの順で並ぶ（どのライブラリのコンストラクタが先でも同じ）。`Keyboard`・`Mouse`・MIDI・`SerialUSB`を1つのスケッチで同時に使える。ストレージ（MSC）も同じ口に足せるはず
+- ディスクリプタはUSBの割り込みの中で作られるので、そこで`malloc()`をしないよう、`setup()`の前に一度呼んで用意を済ませる
+- エンドポイントは`0x05`・`0x85`。バルクなので、HIDと違ってPCの帯域の予約は要らない。TinyUSBのMIDIのディスクリプタにはIAD（2つのインターフェースをまとめる印）が無いので、前に足した（公式の`MIDIUSB`も付けている）
+- 公式と違うところ: `flush()`は何もしない（1件ごとにすぐ送る）。`available()`は待っている件数を返す。PCが読まないときは100ms待って捨て、その後は読み始めるまで待たずに捨てる。PCが無い・スリープ中はすぐ捨てる
+- `pitchToNote.h`・`pitchToFrequency.h`・`frequencyToNote.h`は、名前を公式とそろえて作り直した（88音の名前と値を突き合わせた）
+
+**確かめたこと**:
+- 公式の例5つと、`Keyboard`・`Mouse`の試験のスケッチ、確認27が、5ボードともビルドできた。確認27は前より16〜48バイト小さい
+- 5ボード・macOS: 3バイトのメッセージ2万件の往復で抜け・入れ替わりなし（1.2〜2.0秒）。`SerialUSB`のエコー（0.8〜4.2MB、化け0）と同時でも同じ。どちらも`Keyboard`を足したスケッチで
+- `SerialUSB.end()`で切って`begin()`で戻すのを、5ボードとも5回: 2,000件の往復が毎回OK。A153では0.2〜0.35秒で戻り、切れている間の送信は100回で約0.18ms
+- 確認27（抜き差しを除く）は5ボードとも全部OK
+- A153のSW2で送った音階が、Macのソフトウェア音源で正しく鳴った（ユーザーが確認）
+- **5枚を同時につなぐと、Macで不安定になった**: N236・A156・C444で「MIDIのポートが無い」が計5回、A156とC444で`SerialUSB`のポートが10秒たっても現れないことがあった。Macの`addEndpoint`の拒否（結果コード8）が9回。確認する1枚のほかのUSBをスケッチで止めると、3枚とも全部OKで、拒否は0回。確認は2組（A153・A156・C444と、N947・N236）に分けてつなぐ
+
+**まだ**: Windows・Linux（`spike/usb/midi_check.html`をChromeかEdgeで開いて確かめる。偽の機器でページの判定だけ試した）、DAWなどのアプリ、新しい接続口での`Keyboard`・`Mouse`の実際の入力、PCが読まないときの動き（macOSは常に読むので、試せていない）、ケーブルの抜き差し。MIDIの名前は「FRDM-MCXA153 SerialUSB」（USBの製品名がそのまま出る）。
 
 ## 6. 未確認・試して確かめること
 

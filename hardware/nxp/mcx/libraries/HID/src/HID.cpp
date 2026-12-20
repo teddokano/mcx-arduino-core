@@ -5,8 +5,7 @@
  */
 
 //	TinyUSB's HID class is in this library, not in the core, so the core is
-//	built without it and only a sketch with this library has it. It is handed
-//	to TinyUSB by usbd_app_driver_get_cb().
+//	built without it and only a sketch with this library has it.
 #define	CFG_TUD_HID	1
 
 #include	"HID.h"
@@ -25,7 +24,7 @@ constexpr uint32_t	GIVE_UP		= 100;		// ms
 
 HIDSubDescriptor	*first	= nullptr;
 uint16_t		total	= 0;
-uint8_t			*report	= nullptr;	// all the parts, end to end
+uint8_t			*report	= nullptr;	// all the parts, end to end, from the first time it is asked for
 uint8_t			packet	= 64;		// the endpoint's packet size
 
 constinit HID_		hid;
@@ -78,6 +77,47 @@ uint8_t packet_size( const uint8_t *d, size_t length )
 		p	*= 2;
 	return p;
 }
+
+void make_report( void )
+{
+	report	= (uint8_t *)malloc( total );
+	if ( !report )
+		panic( "HID: no memory for the report descriptor\r\n" );
+
+	uint8_t	*p	= report;
+	for ( HIDSubDescriptor *n = first; n; n = n->next )
+	{
+		memcpy( p, n->data, n->length );
+		p	+= n->length;
+	}
+	packet	= packet_size( report, total );
+}
+
+void descriptors( uint8_t *desc, uint8_t interface, bool high_speed )
+{
+	if ( !report )
+		make_report();
+
+	//	Every 4ms: 125 characters a second, a press and a release each
+	const uint8_t	d[]	= {
+		TUD_HID_DESCRIPTOR( interface, 0, HID_ITF_PROTOCOL_NONE, total, ENDPOINT, packet, (uint8_t)( high_speed ? 6 : 4 ) ),
+	};
+	memcpy( desc, d, sizeof( d ) );
+}
+
+const usbd_class_driver_t	driver	= {
+	.name			= "HID",
+	.init			= hidd_init,
+	.deinit			= hidd_deinit,
+	.reset			= hidd_reset,
+	.open			= hidd_open,
+	.control_xfer_cb	= hidd_control_xfer_cb,
+	.xfer_cb		= hidd_xfer_cb,
+	.xfer_isr		= NULL,
+	.sof			= NULL,
+};
+
+UsbFunction	function	= { 1, 1, TUD_HID_DESC_LEN, &driver, descriptors, nullptr };
 }
 
 HID_ &HID( void )
@@ -88,6 +128,9 @@ HID_ &HID( void )
 void HID_::AppendDescriptor( HIDSubDescriptor *node )
 {
 	HIDSubDescriptor	**p	= &first;
+
+	if ( !first )
+		usb_add_function( &function );
 
 	while ( *p )
 	{
@@ -119,59 +162,8 @@ int HID_::SendReport( uint8_t id, const void *data, int len )
 	return -1;
 }
 
-void usb_start_hook( void )
-{
-	if ( !total )
-		return;
-
-	report	= (uint8_t *)malloc( total );
-	if ( !report )
-		panic( "HID: no memory for the report descriptor\r\n" );
-
-	uint8_t	*p	= report;
-	for ( HIDSubDescriptor *n = first; n; n = n->next )
-	{
-		memcpy( p, n->data, n->length );
-		p	+= n->length;
-	}
-	packet	= packet_size( report, total );
-	SerialUSB.begin();
-}
-
-size_t usb_configuration_hook( uint8_t *desc, size_t room, bool high_speed )
-{
-	if ( !report )
-		return 0;
-
-	//	Every 4ms: 125 characters a second, a press and a release each
-	const uint8_t	interface[]	= {
-		TUD_HID_DESCRIPTOR( 2, 0, HID_ITF_PROTOCOL_NONE, total, ENDPOINT, packet, (uint8_t)( high_speed ? 6 : 4 ) ),
-	};
-	static_assert( sizeof( interface ) <= USB_CONFIGURATION_HOOK_ROOM, "" );
-
-	memcpy( desc, interface, sizeof( interface ) );
-	return sizeof( interface );
-}
-
 extern "C"
 {
-usbd_class_driver_t const *usbd_app_driver_get_cb( uint8_t *driver_count )
-{
-	static const usbd_class_driver_t	driver	= {
-		.name			= "HID",
-		.init			= hidd_init,
-		.deinit			= hidd_deinit,
-		.reset			= hidd_reset,
-		.open			= hidd_open,
-		.control_xfer_cb	= hidd_control_xfer_cb,
-		.xfer_cb		= hidd_xfer_cb,
-		.xfer_isr		= NULL,
-		.sof			= NULL,
-	};
-	*driver_count	= 1;
-	return &driver;
-}
-
 uint8_t const *tud_hid_descriptor_report_cb( uint8_t instance )
 {
 	return report;
