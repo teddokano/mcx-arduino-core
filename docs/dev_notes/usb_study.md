@@ -262,6 +262,24 @@ Claudeの提案は**TinyUSB**（段3・4の`Keyboard`・`Mouse`・MIDIが目的�
   - 使うスケッチのフラッシュは約160〜360バイト、RAMは約40バイト増える
 - **まだ**: 16msの通知とシリアル番号を入れたコアでのWindows・Linuxと、ケーブルの抜き差し。HSの交渉からFSに落ちるとき（USB 1.1のハブなど）
 
+### 5-4. `Keyboard`・`Mouse`の試作（2026-12-20、途中）
+
+公式の`Keyboard` 1.0.7と`Mouse` 1.0.1を変えずに使い、コアには受け口の`HID`ライブラリを足した（`hardware/nxp/mcx/libraries/HID/`、UNO R4と同じ分け方）。
+
+- TinyUSBのHIDクラス（`class/hid/`、0.21.0のまま）は、コアではなく`HID`ライブラリに置いた。`tusb_config.h`ではHIDを有効にせず、`tinyusb_hid.c`で`CFG_TUD_HID`を定義して取り込み、`usbd_app_driver_get_cb()`でTinyUSBに渡す。使わないスケッチには入らない
+- コアの接続口は`arduino_usb_hooks.h`のweakな関数2つ: `usb_start_hook()`（`setup()`の前にUSBを始める。公式の`Keyboard.begin()`は始めない）と、`usb_configuration_hook()`（`SerialUSB`の2つのインターフェースの後に、HIDの1つを足す）
+- エンドポイントは`0x84`、4msごと（1文字は押すと離すの2回なので、計算では1秒に125文字）
+- `SendReport()`は、PCがつながっていなければすぐに、応答が無ければ100msで、`-1`を返す（UNO R4は無制限に待つ）
+- 大きさ: 空のスケッチはtextが+8〜16バイト、RAMは変わらない。確認27はtextが+88〜112バイト、RAMが+32〜108バイト（C444は変わらない）
+- 5ボードとも、`Keyboard`だけのスケッチと、`Keyboard`・`Mouse`・`SerialUSB`を使うスケッチがビルドできた
+- A153（`PZU5XXMWG442Y`）とmacOSで動いた。
+  - `Keyboard.println()`の53文字が3回とも正しく入った（ユーザーが画面で確認）。1回0.42秒、1秒に約127文字
+  - `Mouse`の200個の移動（四角く1周、0.79秒）、ダブルクリック、続けて`Keyboard`の入力が3回とも正しい（ユーザーが画面で確認）。その間に流した`SerialUSB`の折り返しは約300万バイトで誤りなし
+  - `HID`を使わない確認27は、ケーブルの抜き差しを除いてALL OK、`end()`→`begin()`は10回中10回戻った
+- 初めてつないだとき、macOSが「キーボード設定アシスタント」を出した。「終了」を押せばそのまま使えた（続けてもShiftの隣のキーを押せないので進めない）。利用者向けの文書に書く
+
+**まだ**: ほかの4ボードの実機、Windows・Linux（同じPIDで構成が変わることの影響を含む）、A153以外での確認27の流し直し、ケーブルの抜き差し、PCのスリープからの復帰（リモートウェイクアップは付けていない）、`THIRD_PARTY_NOTICES.md`・利用者向けの文書、Openmokoの申請への追記。
+
 ## 6. 未確認・試して確かめること
 
 - FIRCの精度: A153は実測した（§5-1。補正が要る）。A156でも同じ補正で±39ppm以内になった（§5-2）。FIRCの精度の規格値と補正の手順は、RM・データシートでまだ確かめていない（ChipDocsの`MCXAP64M96FS3RM`・`MCXAP100M96FS6RM`）

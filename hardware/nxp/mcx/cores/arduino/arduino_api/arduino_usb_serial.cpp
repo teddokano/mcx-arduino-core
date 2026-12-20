@@ -5,6 +5,7 @@
  */
 
 #include	"Arduino.h"
+#include	"arduino_usb_hooks.h"
 
 #if defined( SERIAL_PORT_USBVIRTUAL )
 
@@ -304,6 +305,32 @@ const tusb_desc_device_qualifier_t	device_qualifier	= {
 	.bReserved		= 0,
 };
 #endif
+
+//	SerialUSB's configuration, with the HID library's interface after it
+uint8_t *configuration_at( bool high_speed )
+{
+	static uint8_t	desc[ sizeof( Configuration ) + USB_CONFIGURATION_HOOK_ROOM ];
+	size_t		length	= sizeof( Configuration );
+
+#if TUD_OPT_HIGH_SPEED
+	memcpy( desc, high_speed ? configuration_high_speed.bytes : configuration_full_speed.bytes, length );
+#else
+	memcpy( desc, configuration_full_speed.bytes, length );
+#endif
+
+	if ( usb_configuration_hook )
+	{
+		size_t	added	= usb_configuration_hook( desc + length, USB_CONFIGURATION_HOOK_ROOM, high_speed );
+
+		if ( added )
+		{
+			length		+= added;
+			desc[ 2 ]	 = length;	// wTotalLength, under 256
+			desc[ 4 ]++;			// bNumInterfaces
+		}
+	}
+	return desc;
+}
 }
 
 extern "C"
@@ -326,11 +353,7 @@ uint8_t const *tud_descriptor_device_cb( void )
 
 uint8_t const *tud_descriptor_configuration_cb( uint8_t index )
 {
-#if TUD_OPT_HIGH_SPEED
-	if ( tud_speed_get() == TUSB_SPEED_HIGH )
-		return configuration_high_speed.bytes;
-#endif
-	return configuration_full_speed.bytes;
+	return configuration_at( tud_speed_get() == TUSB_SPEED_HIGH );
 }
 
 #if TUD_OPT_HIGH_SPEED
@@ -342,9 +365,8 @@ uint8_t const *tud_descriptor_device_qualifier_cb( void )
 //	How the device would be at the speed it isn't at now
 uint8_t const *tud_descriptor_other_speed_configuration_cb( uint8_t index )
 {
-	static uint8_t	desc[ sizeof( Configuration ) ];
+	uint8_t	*desc	= configuration_at( tud_speed_get() != TUSB_SPEED_HIGH );
 
-	memcpy( desc, tud_speed_get() == TUSB_SPEED_HIGH ? configuration_full_speed.bytes : configuration_high_speed.bytes, sizeof( desc ) );
 	desc[ 1 ]	= TUSB_DESC_OTHER_SPEED_CONFIG;
 	return desc;
 }

@@ -7,6 +7,7 @@
 #include	"r01lib.h"
 #include	"Arduino.h"
 #include	"arduino_timer_hooks.h"
+#include	"arduino_usb_hooks.h"
 #include	"mcx_watchdog.h"
 
 extern "C" {
@@ -37,6 +38,9 @@ int main( void )
 	//	millis() and micros() count from here, before setup(), as on AVR
 	//	(the core started them at their first call before v0.11.0)
 	millis_init();
+
+	if ( usb_start_hook )	// the HID library's
+		usb_start_hook();
 
 	setup();
 
