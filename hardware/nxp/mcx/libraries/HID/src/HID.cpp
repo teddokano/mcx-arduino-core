@@ -26,6 +26,7 @@ constexpr uint32_t	GIVE_UP		= 100;		// ms
 HIDSubDescriptor	*first	= nullptr;
 uint16_t		total	= 0;
 uint8_t			*report	= nullptr;	// all the parts, end to end
+uint8_t			packet	= 64;		// the endpoint's packet size
 
 constinit HID_		hid;
 
@@ -34,6 +35,49 @@ struct InterruptLock
 	uint32_t	primask	= DisableGlobalIRQ();
 	~InterruptLock()	{ EnableGlobalIRQ( primask ); }
 };
+
+/*	The smallest packet the longest report the board sends fits in: 16 bytes
+ *	for Keyboard and Mouse. The PC sets aside the bus time for a full packet
+ *	each time, and refuses the endpoint when there is none left.
+ */
+uint8_t packet_size( const uint8_t *d, size_t length )
+{
+	uint32_t	size	= 0;
+	uint32_t	count	= 0;
+	uint32_t	bits	= 0;
+	uint32_t	longest	= 0;
+
+	for ( size_t i = 0; i < length; )
+	{
+		uint8_t		item	= d[ i++ ];
+		size_t		n	= ( item & 3 ) == 3 ? 4 : item & 3;
+		uint32_t	value	= 0;
+
+		if ( item == 0xFE || i + n > length )	// a long item: not followed
+			return 64;
+
+		for ( size_t k = 0; k < n; k++ )
+			value	|= (uint32_t)d[ i++ ] << ( 8 * k );
+
+		switch ( item & 0xFC )
+		{
+			case 0x74:	size	= value;	break;	// Report Size
+			case 0x94:	count	= value;	break;	// Report Count
+			case 0x84:	bits	= 8;		break;	// Report ID, itself a byte
+			case 0xA4:	return 64;			// Push: not followed
+			case 0x80:					// Input
+				bits	+= size * count;
+				if ( longest < bits )
+					longest	= bits;
+				break;
+		}
+	}
+
+	uint8_t	p	= 8;
+	while ( p < 64 && p * 8u < longest )
+		p	*= 2;
+	return p;
+}
 }
 
 HID_ &HID( void )
@@ -90,6 +134,7 @@ void usb_start_hook( void )
 		memcpy( p, n->data, n->length );
 		p	+= n->length;
 	}
+	packet	= packet_size( report, total );
 	SerialUSB.begin();
 }
 
@@ -100,7 +145,7 @@ size_t usb_configuration_hook( uint8_t *desc, size_t room, bool high_speed )
 
 	//	Every 4ms: 125 characters a second, a press and a release each
 	const uint8_t	interface[]	= {
-		TUD_HID_DESCRIPTOR( 2, 0, HID_ITF_PROTOCOL_NONE, total, ENDPOINT, CFG_TUD_HID_EP_BUFSIZE, (uint8_t)( high_speed ? 6 : 4 ) ),
+		TUD_HID_DESCRIPTOR( 2, 0, HID_ITF_PROTOCOL_NONE, total, ENDPOINT, packet, (uint8_t)( high_speed ? 6 : 4 ) ),
 	};
 	static_assert( sizeof( interface ) <= USB_CONFIGURATION_HOOK_ROOM, "" );
 
