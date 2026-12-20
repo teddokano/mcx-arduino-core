@@ -217,14 +217,32 @@ const tusb_desc_device_t	device_descriptor	= {
 	.bNumConfigurations	= 1,
 };
 
-#define	CONFIGURATION( bulk )	{	\
-	TUD_CONFIG_DESCRIPTOR( 1, 2, 0, TUD_CONFIG_DESC_LEN + TUD_CDC_DESC_LEN, TUSB_DESC_CONFIG_ATT_SELF_POWERED, 100 ),	\
-	TUD_CDC_DESCRIPTOR( 0, 0, 0x81, 8, 0x02, DATA_IN, bulk ),	\
+//	TUD_CDC_DESCRIPTOR() has the PC ask for notifications every 1ms (every 125us
+//	at high speed), and none are ever sent. The PC sets that time aside: with
+//	five full-speed boards on one Mac, some got no port for want of it
+constexpr size_t	INTERVAL	= TUD_CONFIG_DESC_LEN + 8 + 9 + 5 + 5 + 4 + 5 + 6;
+
+struct Configuration
+{
+	uint8_t	bytes[ TUD_CONFIG_DESC_LEN + TUD_CDC_DESC_LEN ];
+};
+
+constexpr Configuration configuration( uint16_t bulk, uint8_t interval )
+{
+	Configuration	c	= { {
+		TUD_CONFIG_DESCRIPTOR( 1, 2, 0, sizeof( Configuration ), TUSB_DESC_CONFIG_ATT_SELF_POWERED, 100 ),
+		TUD_CDC_DESCRIPTOR( 0, 0, 0x81, 8, 0x02, DATA_IN, bulk ),
+	} };
+
+	c.bytes[ INTERVAL ]	= interval;
+	return c;
 }
-const uint8_t	configuration_full_speed[]	= CONFIGURATION( 64 );
+
+constexpr Configuration	configuration_full_speed	= configuration( 64, 16 );	// 16ms
+static_assert( configuration_full_speed.bytes[ INTERVAL - 4 ] == 0x81, "INTERVAL isn't the notification endpoint's" );
 
 #if TUD_OPT_HIGH_SPEED
-const uint8_t	configuration_high_speed[]	= CONFIGURATION( 512 );
+constexpr Configuration	configuration_high_speed	= configuration( 512, 8 );	// 2^(8-1) x 125us = 16ms
 
 const tusb_desc_device_qualifier_t	device_qualifier	= {
 	.bLength		= sizeof( tusb_desc_device_qualifier_t ),
@@ -262,9 +280,9 @@ uint8_t const *tud_descriptor_configuration_cb( uint8_t index )
 {
 #if TUD_OPT_HIGH_SPEED
 	if ( tud_speed_get() == TUSB_SPEED_HIGH )
-		return configuration_high_speed;
+		return configuration_high_speed.bytes;
 #endif
-	return configuration_full_speed;
+	return configuration_full_speed.bytes;
 }
 
 #if TUD_OPT_HIGH_SPEED
@@ -276,9 +294,9 @@ uint8_t const *tud_descriptor_device_qualifier_cb( void )
 //	How the device would be at the speed it isn't at now
 uint8_t const *tud_descriptor_other_speed_configuration_cb( uint8_t index )
 {
-	static uint8_t	desc[ sizeof( configuration_full_speed ) ];
+	static uint8_t	desc[ sizeof( Configuration ) ];
 
-	memcpy( desc, tud_speed_get() == TUSB_SPEED_HIGH ? configuration_full_speed : configuration_high_speed, sizeof( desc ) );
+	memcpy( desc, tud_speed_get() == TUSB_SPEED_HIGH ? configuration_full_speed.bytes : configuration_high_speed.bytes, sizeof( desc ) );
 	desc[ 1 ]	= TUSB_DESC_OTHER_SPEED_CONFIG;
 	return desc;
 }
