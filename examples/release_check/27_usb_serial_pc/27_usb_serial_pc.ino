@@ -1,10 +1,9 @@
 /** Release check 27: SerialUSB, the serial port on the MCU's own USB
- *  connector, against a PC (FRDM-MCXA153, FRDM-MCXA156 and FRDM-MCXC444;
- *  the other boards have no SerialUSB, and print SKIP).
+ *  connector, against a PC.
  *
  *  Wiring: none. Two cables to the PC: the MCU-Link USB, as always, and the
  *  MCU USB connector (J8 on FRDM-MCXA153, J23 on FRDM-MCXA156, J12 on
- *  FRDM-MCXC444).
+ *  FRDM-MCXC444, J11 on FRDM-MCXN947 and FRDM-MCXN236).
  *
  *  Automatic, on the PC: run pc_check.py, in this folder, which prints
  *  "ALL OK" or "N FAILED". This side only does what that script asks, one
@@ -17,23 +16,14 @@
 
 #include <Arduino.h>
 
-#ifndef SERIAL_PORT_USBVIRTUAL
-
-void setup() {
-  Serial.begin(115200);
-}
-
-void loop() {
-  Serial.println("SKIP: this board has no SerialUSB");
-  delay(2000);
-}
-
-#else
-
 #if defined(FRDM_MCXA153)
 #define BOARD "FRDM-MCXA153"
 #elif defined(FRDM_MCXA156)
 #define BOARD "FRDM-MCXA156"
+#elif defined(FRDM_MCXN947)
+#define BOARD "FRDM-MCXN947"
+#elif defined(FRDM_MCXN236)
+#define BOARD "FRDM-MCXN236"
 #elif defined(FRDM_MCXC444)
 #define BOARD "FRDM-MCXC444"
 #else
@@ -41,6 +31,24 @@ void loop() {
 #endif
 
 uint8_t buf[256];
+
+// The number of the PC's latest 1ms frame, its low 8 bits
+uint8_t frameNumber() {
+#if defined(FRDM_MCXN947) || defined(FRDM_MCXN236)
+  // In 125us, and it changes on another clock than the core's: a read can
+  // catch it half changed, but not twice the same
+  uint32_t a, b = USBHS1__USBC->FRINDEX >> 3;
+  do {
+    a = b;
+    b = USBHS1__USBC->FRINDEX >> 3;
+  } while (a != b);
+  return b;
+#elif defined(FRDM_MCXA153) || defined(FRDM_MCXA156) || defined(FRDM_MCXC444)
+  return USB0->FRMNUML;
+#else
+#error "27_usb_serial_pc: which board is this?"
+#endif
+}
 
 // The results the PC can't be told at once: its port is closed or unread
 uint32_t result[2];
@@ -90,11 +98,11 @@ void clockError() {
   uint32_t frames = 0;
   uint32_t start = 0;
   uint32_t timeout = millis();
-  uint8_t last = USB0->FRMNUML;
+  uint8_t last = frameNumber();
   bool started = false;
 
   while (frames < FRAMES && millis() - timeout < 4000) {
-    uint8_t now = USB0->FRMNUML;
+    uint8_t now = frameNumber();
     if (now == last)
       continue;
     if (!started) {
@@ -177,7 +185,7 @@ void showCable() {
   if (cable == NOTHING)
     return;
 
-  uint8_t now = USB0->FRMNUML;
+  uint8_t now = frameNumber();
   if (now != frame) {
     frame = now;
     seen = millis();
@@ -289,5 +297,3 @@ void loop() {
     request(line);
   }
 }
-
-#endif

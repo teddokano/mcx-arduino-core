@@ -25,6 +25,10 @@
 #define	USB_PRODUCT	"FRDM-MCXA156 SerialUSB"
 #elif defined( CPU_MCXC444VLH )
 #define	USB_PRODUCT	"FRDM-MCXC444 SerialUSB"
+#elif defined( CPU_MCXN947VDF )
+#define	USB_PRODUCT	"FRDM-MCXN947 SerialUSB"
+#elif defined( CPU_MCXN236VDF )
+#define	USB_PRODUCT	"FRDM-MCXN236 SerialUSB"
 #else
 #error "arduino_usb_serial.cpp: unsupported board"
 #endif
@@ -33,7 +37,8 @@
 #define	USB_VID		0x1FC9
 #define	USB_PID		0x0094
 
-#define	PACKET		64
+#define	PACKET		64	// bytes moved at a time, whatever the USB packet size
+#define	BUFFER		CFG_TUD_CDC_TX_BUFSIZE	// TinyUSB's, one USB packet each way
 #define	DATA_IN		0x83	// endpoint
 #define	WRITE_GIVE_UP	100	// ms with no progress
 
@@ -88,17 +93,23 @@ void pull( void )
 void push( void )
 {
 	uint8_t		packet[ PACKET ];
-	uint32_t	room	= tud_cdc_write_available();
-	uint32_t	n	= 0;
+	uint32_t	n;
 
-	while ( n < room && n < sizeof( packet ) && tx.used() )
-		packet[ n++ ]	= tx.get();
+	do
+	{
+		uint32_t	room	= tud_cdc_write_available();
 
-	if ( n )
-		tud_cdc_write( packet, n );
+		for ( n = 0; n < room && n < sizeof( packet ) && tx.used(); )
+			packet[ n++ ]	= tx.get();
+
+		if ( n )
+			tud_cdc_write( packet, n );
+	} while ( n == sizeof( packet ) );
+
 	tud_cdc_write_flush();
 }
 
+#if !TUD_OPT_HIGH_SPEED
 /*	The FIRC, which the USB block's 48MHz comes from, was 0.8% fast on the
  *	FRDM-MCXA153 measured, and full-speed USB allows 0.25%. It can follow the
  *	PC's 1ms frames, with the USB block's clock recovery and the SCG's
@@ -151,6 +162,43 @@ void interrupt( void )
 	tud_int_handler( 0 );
 	tud_task();
 }
+#else
+/*	The USB block's clock is the PHY's own PLL, on the 24MHz crystal, so
+ *	nothing has to follow the PC. The core's voltage is already the 1.2V that
+ *	the MCUXpresso SDK's USB examples set (BOARD_BootClockPLL150M()).
+ */
+void start_phy( void )
+{
+	CLOCK_SetupExtClocking( 24000000U );
+	SYSCON->CLOCK_CTRL	|= SYSCON_CLOCK_CTRL_CLKIN_ENA_MASK | SYSCON_CLOCK_CTRL_CLKIN_ENA_FM_USBH_LPT_MASK;
+
+	CLOCK_EnableClock( kCLOCK_UsbHs );
+	CLOCK_EnableClock( kCLOCK_UsbHsPhy );
+	CLOCK_EnableUsbhsPhyPllClock( kCLOCK_Usbphy480M, 24000000U );
+
+	//	As the SDK's and TinyUSB's examples for FRDM-MCXN947
+	USBPHY->TRIM_OVERRIDE_EN	= 0x1F;
+	USBPHY->CTRL	|= USBPHY_CTRL_SET_ENUTMILEVEL2_MASK | USBPHY_CTRL_SET_ENUTMILEVEL3_MASK;
+	USBPHY->PWD	 = 0;
+	USBPHY->TX	 = ( USBPHY->TX & ~( USBPHY_TX_D_CAL_MASK | USBPHY_TX_TXCAL45DM_MASK | USBPHY_TX_TXCAL45DP_MASK ) )
+			 | USBPHY_TX_D_CAL( 4 ) | USBPHY_TX_TXCAL45DP( 7 ) | USBPHY_TX_TXCAL45DM( 7 );
+}
+
+void interrupt( void )
+{
+	uint32_t	status	= USBHS1__USBC->USBSTS & USBHS1__USBC->USBINTR;
+	uint32_t	address	= USBHS1__USBC->DEVICEADDR >> 25;
+
+	//	The bus has been quiet for 3ms: the cable is out, or the PC asleep.
+	//	TinyUSB 0.21.0 looks at the address's low 4 bits only to tell that the
+	//	PC has given one, and would miss this at 16, 32 and so on
+	if ( ( status & USBHS_USBSTS_SLI_MASK ) && ( USBHS1__USBC->PORTSC1 & USBHS_PORTSC1_SUSP_MASK ) && address && !( address & 0x0F ) )
+		dcd_event_bus_signal( 0, DCD_EVENT_SUSPEND, true );
+
+	tud_int_handler( 0 );
+	tud_task();
+}
+#endif
 
 const tusb_desc_device_t	device_descriptor	= {
 	.bLength		= sizeof( tusb_desc_device_t ),
@@ -169,16 +217,37 @@ const tusb_desc_device_t	device_descriptor	= {
 	.bNumConfigurations	= 1,
 };
 
-const uint8_t	configuration_descriptor[]	= {
-	TUD_CONFIG_DESCRIPTOR( 1, 2, 0, TUD_CONFIG_DESC_LEN + TUD_CDC_DESC_LEN, TUSB_DESC_CONFIG_ATT_SELF_POWERED, 100 ),
-	TUD_CDC_DESCRIPTOR( 0, 0, 0x81, 8, 0x02, DATA_IN, PACKET ),
+#define	CONFIGURATION( bulk )	{	\
+	TUD_CONFIG_DESCRIPTOR( 1, 2, 0, TUD_CONFIG_DESC_LEN + TUD_CDC_DESC_LEN, TUSB_DESC_CONFIG_ATT_SELF_POWERED, 100 ),	\
+	TUD_CDC_DESCRIPTOR( 0, 0, 0x81, 8, 0x02, DATA_IN, bulk ),	\
+}
+const uint8_t	configuration_full_speed[]	= CONFIGURATION( 64 );
+
+#if TUD_OPT_HIGH_SPEED
+const uint8_t	configuration_high_speed[]	= CONFIGURATION( 512 );
+
+const tusb_desc_device_qualifier_t	device_qualifier	= {
+	.bLength		= sizeof( tusb_desc_device_qualifier_t ),
+	.bDescriptorType	= TUSB_DESC_DEVICE_QUALIFIER,
+	.bcdUSB			= 0x0200,
+	.bDeviceClass		= TUSB_CLASS_MISC,
+	.bDeviceSubClass	= MISC_SUBCLASS_COMMON,
+	.bDeviceProtocol	= MISC_PROTOCOL_IAD,
+	.bMaxPacketSize0	= CFG_TUD_ENDPOINT0_SIZE,
+	.bNumConfigurations	= 1,
+	.bReserved		= 0,
 };
+#endif
 }
 
 extern "C"
 {
-//	The startup code's USB0_IRQHandler(), weak so a sketch can have its own, calls this
+//	The startup code's handler, weak so a sketch can have its own, calls this
+#if TUD_OPT_HIGH_SPEED
+void USB1_HS_DriverIRQHandler( void )
+#else
 void USB0_DriverIRQHandler( void )
+#endif
 {
 	if ( usb_isr )
 		usb_isr();
@@ -191,8 +260,29 @@ uint8_t const *tud_descriptor_device_cb( void )
 
 uint8_t const *tud_descriptor_configuration_cb( uint8_t index )
 {
-	return configuration_descriptor;
+#if TUD_OPT_HIGH_SPEED
+	if ( tud_speed_get() == TUSB_SPEED_HIGH )
+		return configuration_high_speed;
+#endif
+	return configuration_full_speed;
 }
+
+#if TUD_OPT_HIGH_SPEED
+uint8_t const *tud_descriptor_device_qualifier_cb( void )
+{
+	return (const uint8_t *)&device_qualifier;
+}
+
+//	How the device would be at the speed it isn't at now
+uint8_t const *tud_descriptor_other_speed_configuration_cb( uint8_t index )
+{
+	static uint8_t	desc[ sizeof( configuration_full_speed ) ];
+
+	memcpy( desc, tud_speed_get() == TUSB_SPEED_HIGH ? configuration_full_speed : configuration_high_speed, sizeof( desc ) );
+	desc[ 1 ]	= TUSB_DESC_OTHER_SPEED_CONFIG;
+	return desc;
+}
+#endif
 
 uint16_t const *tud_descriptor_string_cb( uint8_t index, uint16_t langid )
 {
@@ -215,13 +305,16 @@ uint16_t const *tud_descriptor_string_cb( uint8_t index, uint16_t langid )
 
 void tud_mount_cb( void )
 {
+	//	What write() leaves short of a packet goes out at the next frame
+	tud_sof_cb_enable( true );
+
+#if !TUD_OPT_HIGH_SPEED
 	follow_host_clock();
 
-	//	What write() leaves short of a packet goes out at the next frame.
 	//	dcd_sof_enable() is still to be written for this controller in
 	//	TinyUSB 0.21.0, so its interrupt is turned on here
-	tud_sof_cb_enable( true );
 	USB0->INTEN	|= USB_INTEN_SOFTOKEN_MASK;
+#endif
 }
 
 void tud_umount_cb( void )
@@ -235,7 +328,18 @@ void tud_cdc_line_state_cb( uint8_t itf, bool dtr, bool rts )
 		tx.clear();
 }
 
-void tud_sof_cb( uint32_t frame_count )		{ push(); }
+void tud_sof_cb( uint32_t frame_count )
+{
+	push();
+
+#if TUD_OPT_HIGH_SPEED
+	//	A high-speed frame is 125us: no interrupt for each with nothing to
+	//	send. write() turns it on again
+	if ( !tx.used() )
+		dcd_sof_enable( 0, false );
+#endif
+}
+
 void tud_cdc_tx_complete_cb( uint8_t itf )	{ push(); }
 void tud_cdc_rx_cb( uint8_t itf )		{ pull(); }
 }
@@ -252,21 +356,31 @@ void USBSerialClass::begin( unsigned long baud )
 
 #if defined( CPU_MCXC444VLH )
 	CLOCK_EnableUsbfs0Clock( kCLOCK_UsbSrcIrc48M, 48000000U );
+#elif TUD_OPT_HIGH_SPEED
+	start_phy();
 #else
 	RESET_PeripheralReset( kUSB0_RST_SHIFT_RSTn );
 	CLOCK_EnableUsbfsClock();
 #endif
 
+#if TUD_OPT_HIGH_SPEED
+	NVIC_SetPriority( USB1_HS_IRQn, 3 );
+
+	const tusb_rhport_init_t	init	= { TUSB_ROLE_DEVICE, TUSB_SPEED_HIGH };
+#else
 	NVIC_SetPriority( USB0_IRQn, 3 );
 
 	const tusb_rhport_init_t	init	= { TUSB_ROLE_DEVICE, TUSB_SPEED_FULL };
+#endif
 
 	InterruptLock	lock;
 	tusb_init( 0, &init );
 
+#if !TUD_OPT_HIGH_SPEED
 	//	The clock recovery's overflow interrupt is on after a reset and comes
 	//	in through interrupt(), where TinyUSB doesn't clear it
 	USB0->CLK_RECOVER_INT_EN	= 0;
+#endif
 }
 
 void USBSerialClass::end( void )
@@ -277,9 +391,10 @@ void USBSerialClass::end( void )
 	flush();
 
 	//	The PC has the last bytes now, but macOS drops them when the port
-	//	goes away within 1ms, before a program could read them
+	//	goes away before the program there reads them: 1ms usually, up to
+	//	37ms seen on a busy Mac
 	if ( *this && !__get_PRIMASK() && !__get_IPSR() )
-		delay( 5 );
+		delay( 50 );
 
 	InterruptLock	lock;
 	tud_disconnect();
@@ -340,8 +455,12 @@ size_t USBSerialClass::write( const uint8_t *buffer, size_t size )
 			while ( done < size && tx.room() )
 				tx.put( buffer[ done++ ] );
 
-			if ( tx.used() >= PACKET && tud_cdc_write_available() == PACKET )
+			if ( tx.used() >= PACKET && tud_cdc_write_available() == BUFFER )
 				push();
+#if TUD_OPT_HIGH_SPEED
+			if ( tx.used() )
+				dcd_sof_enable( 0, true );
+#endif
 		}
 
 		if ( done != before )
@@ -361,7 +480,7 @@ void USBSerialClass::flush( void )
 
 	//	In the order the bytes go. The last packet has left TinyUSB's buffer
 	//	before the PC takes it, and end() would then take it back
-	while ( *this && ( tx.used() || tud_cdc_write_available() < PACKET || usbd_edpt_busy( 0, DATA_IN ) ) && millis() - start < WRITE_GIVE_UP )
+	while ( *this && ( tx.used() || tud_cdc_write_available() < BUFFER || usbd_edpt_busy( 0, DATA_IN ) ) && millis() - start < WRITE_GIVE_UP )
 		;
 }
 

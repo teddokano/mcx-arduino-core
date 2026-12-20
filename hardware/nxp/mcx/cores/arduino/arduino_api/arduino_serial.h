@@ -174,9 +174,9 @@ extern SerialClass	Serial2;
  *  ArduinoCore-avr's/ArduinoCore-samd's pins_arduino.h/variant.h -- for
  *  generic sketches/libraries (GPS modules, Bridge-style examples, ...)
  *  written against these names instead of Serial/Serial1 directly.
- *  SERIAL_PORT_USBVIRTUAL is SerialUSB, on the boards that have it
- *  (arduino_usb_serial.h), and undefined on the others: Serial is a
- *  hardware UART that the MCU-Link carries over USB, not a virtual port.
+ *  SERIAL_PORT_USBVIRTUAL is SerialUSB, the MCU's own USB connector
+ *  (arduino_usb_serial.h). Serial is a hardware UART that the MCU-Link
+ *  carries over USB, not a virtual port.
  */
 #define	SERIAL_PORT_MONITOR			Serial
 #if defined( CPU_MCXC444VLH )

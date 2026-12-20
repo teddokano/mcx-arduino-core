@@ -91,7 +91,9 @@ Among the SDK's files are Arm's CMSIS-Core headers (`core_cm33.h`, `core_cm0plus
 - CMSIS — https://github.com/ARM-software/CMSIS_5 (Apache License 2.0; full text in `hardware/nxp/mcx/LICENSE.Apache-2.0`)
 
 `SerialUSB`, the serial port on the MCU's own USB connector, runs on TinyUSB 0.21.0, the parts of
-its `src/` that the port needs being in `hardware/nxp/mcx/cores/arduino/usb/tinyusb/`, unmodified.
+its `src/` that the port needs being in `hardware/nxp/mcx/cores/arduino/usb/tinyusb/`, unmodified
+except for one condition in `portable/chipidea/ci_fs/dcd_ci_fs.c`, marked in the file, which leaves that driver out on
+FRDM-MCXN947 and FRDM-MCXN236.
 TinyUSB's license is in `LICENSE` there, and each file retains its own original copyright header.
 `hardware/nxp/mcx/cores/arduino/usb/tusb_config.h`, TinyUSB's settings, and `arduino_usb_serial.h`/
 `.cpp` in `hardware/nxp/mcx/cores/arduino/arduino_api/` are this project's own. The names `SerialUSB`

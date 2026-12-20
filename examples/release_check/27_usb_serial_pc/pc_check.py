@@ -32,6 +32,9 @@ USB_ID = (0x1FC9, 0x0094)
 # Full-speed USB allows 2500ppm; uncorrected, an FRDM-MCXA153 was at 8000
 CLOCK_PPM = 500
 
+# These have a crystal for USB, so their core clock is left as it is
+HIGH_SPEED = ("FRDM-MCXN947", "FRDM-MCXN236")
+
 # How many times the port may come back before the cable check gives up
 CABLE_TRIES = 4
 
@@ -40,6 +43,7 @@ CABLE_TRIES = 4
 PATTERN = bytes((i * 7 + (i >> 8)) & 0xFF for i in range(65536))
 
 fail_count = 0
+high_speed = False
 
 
 def check(label, ok, detail=""):
@@ -143,8 +147,8 @@ def difference(got, sent):
 
 
 def check_echo(s):
-    # around the 64-byte packet, where a lost short packet shows as a stall
-    for size in (1, 63, 64, 65, 127, 128, 129, 256, 257, 65536):
+    # around the 64- and 512-byte packets, where a lost short packet shows as a stall
+    for size in (1, 63, 64, 65, 127, 128, 129, 256, 257, 511, 512, 513, 1024, 65536):
         for blocks in (False, True):
             data = PATTERN[:size]
             back, rate = echo(s, data, blocks)
@@ -179,6 +183,9 @@ def check_clock(s, label="the board's clock against the PC's USB frames"):
         check(label, False, "no answer" if not r else "%d frames seen" % r[0])
         return
     ppm = (r[1] / (r[0] * 1000) - 1) * 1e6
+    if high_speed:
+        print("%s: %+.0fppm, not followed on this board" % (label, ppm), flush=True)
+        return
     check(label, abs(ppm) <= CLOCK_PPM, "%+.0fppm, up to %d allowed" % (ppm, CLOCK_PPM))
 
 
@@ -313,6 +320,7 @@ def check_cable(s, name):
 
 
 def main():
+    global high_speed
     parser = argparse.ArgumentParser(description="Release check 27, the PC side")
     parser.add_argument("port", nargs="?")
     parser.add_argument("--no-cable", action="store_true", help="leave out unplugging the cable")
@@ -337,6 +345,8 @@ def main():
     if not hello.startswith(b"27_usb_serial_pc "):
         sys.exit("%s: no answer from 27_usb_serial_pc (got %r)" % (name, hello))
     print("%s on %s, pyserial %s on %s" % (hello.decode().strip(), name, serial.VERSION, sys.platform))
+
+    high_speed = hello.decode().split()[1] in HIGH_SPEED
 
     try:
         check_echo(s)

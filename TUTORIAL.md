@@ -841,11 +841,9 @@ still uploaded through it.
 Zero. It has the same functions as `Serial`, which stays on the MCU-Link
 USB, so a sketch can use one port for its data and the other for messages.
 
-> **On FRDM-MCXA156 and FRDM-MCXC444**: the MCU USB connector is **J23** on
-> FRDM-MCXA156 and **J12** on FRDM-MCXC444. The sketch runs as it is.
-
-> **On FRDM-MCXN947 and FRDM-MCXN236**: there's no `SerialUSB`, and the
-> sketch doesn't build.
+> **On the other boards**: the MCU USB connector is **J23** on FRDM-MCXA156,
+> **J12** on FRDM-MCXC444, and **J11** on FRDM-MCXN947 and FRDM-MCXN236. The
+> sketch runs as it is.
 
 ```cpp
 #include <Arduino.h>

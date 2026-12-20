@@ -700,9 +700,7 @@ open http://192.168.1.23
 
 `SerialUSB`は、Arduino Zeroと同じく、MCU自身のUSBに出るもう1つのシリアルポートです。関数は`Serial`と同じです。`Serial`はMCU-Link USBのままなので、データとメッセージを別々のポートに分けられます。
 
-> **FRDM-MCXA156とFRDM-MCXC444では**: MCU USBのコネクタは、FRDM-MCXA156が**J23**、FRDM-MCXC444が**J12**です。スケッチはそのまま動きます。
-
-> **FRDM-MCXN947とFRDM-MCXN236では**: `SerialUSB`がなく、このスケッチはビルドできません。
+> **ほかのボードでは**: MCU USBのコネクタは、FRDM-MCXA156が**J23**、FRDM-MCXC444が**J12**、FRDM-MCXN947とFRDM-MCXN236が**J11**です。スケッチはそのまま動きます。
 
 ```cpp
 #include <Arduino.h>

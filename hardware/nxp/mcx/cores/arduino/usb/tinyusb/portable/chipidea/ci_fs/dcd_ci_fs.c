@@ -26,7 +26,8 @@
 
 #include "tusb_option.h"
 
-#if CFG_TUD_ENABLED && defined(TUP_USBIP_CHIPIDEA_FS)
+// mcx-arduino-core: "&& !TUD_OPT_HIGH_SPEED" added, as MCX N has both controllers and uses dcd_ci_hs.c
+#if CFG_TUD_ENABLED && defined(TUP_USBIP_CHIPIDEA_FS) && !TUD_OPT_HIGH_SPEED
 
 #include "device/dcd.h"
 #include "ci_fs_type.h"

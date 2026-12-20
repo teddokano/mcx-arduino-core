@@ -8,9 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
-- `SerialUSB`, a serial port on the MCU's own USB connector, on FRDM-MCXA153 (J8), FRDM-MCXA156 (J23) and FRDM-MCXC444
-  (J12), as on Arduino Zero. `Serial` stays on the MCU-Link USB, and sketches are still uploaded through it.
-  `SERIAL_PORT_USBVIRTUAL` is now defined on these boards. It runs on TinyUSB 0.21.0 (MIT License), which is linked only
+- `SerialUSB`, a serial port on the MCU's own USB connector, as on Arduino Zero: J8 on FRDM-MCXA153, J23 on
+  FRDM-MCXA156, J12 on FRDM-MCXC444, and J11, at high speed (480Mbps), on FRDM-MCXN947 and FRDM-MCXN236. `Serial` stays on the MCU-Link USB, and sketches are still uploaded through it.
+  `SERIAL_PORT_USBVIRTUAL` is now defined. It runs on TinyUSB 0.21.0 (MIT License), which is linked only
   into sketches that use it. TUTORIAL 2.17 shows how to use it
 - The package now carries the full texts of the licenses the NXP MCUXpresso SDK's files (`LICENSE.BSD-3-Clause`) and
   Arm's CMSIS-Core headers (`LICENSE.Apache-2.0`) are under, and THIRD_PARTY_NOTICES lists CMSIS. This project's own

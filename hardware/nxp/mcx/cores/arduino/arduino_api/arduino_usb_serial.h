@@ -8,14 +8,15 @@
  *  SerialUSB: a serial port on the MCU's own USB connector, as on Arduino
  *  Zero. Serial stays the MCU-Link's.
  *
- *  On FRDM-MCXA153, FRDM-MCXA156 and FRDM-MCXC444. A sketch that doesn't
- *  use SerialUSB links none of it.
+ *  Full speed on FRDM-MCXA153, FRDM-MCXA156 and FRDM-MCXC444, high speed on
+ *  FRDM-MCXN947 and FRDM-MCXN236. A sketch that doesn't use SerialUSB links
+ *  none of it.
  */
 
 #ifndef R01LIB_ARDUINO_USB_SERIAL_H
 #define R01LIB_ARDUINO_USB_SERIAL_H
 
-#if defined( CPU_MCXA153VLH ) || defined( CPU_MCXA156VLL ) || defined( CPU_MCXC444VLH )
+#if defined( CPU_MCXA153VLH ) || defined( CPU_MCXA156VLL ) || defined( CPU_MCXC444VLH ) || defined( CPU_MCXN947VDF ) || defined( CPU_MCXN236VDF )
 
 #include	"Stream.h"
 

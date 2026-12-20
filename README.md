@@ -147,9 +147,8 @@ rearranges them.
 - **Pins**: `pinMode`/`digitalWrite`/`digitalRead`, `attachInterrupt`,
   `analogRead`, `analogWrite` (PWM), `shiftOut`/`shiftIn`/`pulseIn`
 - **Serial ports**: `Serial` through the MCU-Link's USB serial port, and
-  hardware UARTs (`Serial1`, ...). On FRDM-MCXA153, FRDM-MCXA156 and
-  FRDM-MCXC444, `SerialUSB` is one more port, on the MCU's own USB
-  connector ([how to use it](TUTORIAL.md#217-a-serial-port-on-the-mcus-own-usb-serialusb)).
+  hardware UARTs (`Serial1`, ...). `SerialUSB` is one more port, on the
+  MCU's own USB connector ([how to use it](TUTORIAL.md#217-a-serial-port-on-the-mcus-own-usb-serialusb)).
   There is no `Keyboard`, `Mouse` or other USB device
 - **I2C and SPI**: `Wire` (controller and target), `SPI`, and the on-board
   sensors on `Wire1`

@@ -123,7 +123,7 @@ LinkServerが要るのは、FRDM-MCXC444と、FRDM-MCXN236のデバッグだけ�
 ## 対応Arduino API
 
 - **ピン**: `pinMode`/`digitalWrite`/`digitalRead`、`attachInterrupt`、`analogRead`、`analogWrite`（PWM）、`shiftOut`/`shiftIn`/`pulseIn`
-- **シリアル**: MCU-LinkのUSBシリアル経由の`Serial`と、ハードウェアのUART（`Serial1`など）。FRDM-MCXA153・FRDM-MCXA156・FRDM-MCXC444では、MCU自身のUSBコネクタに出る`SerialUSB`も使えます（[使い方](TUTORIAL.ja.md#217-mcu自身のusbのシリアルポート-serialusb)）。`Keyboard`・`Mouse`などのUSBデバイスはありません
+- **シリアル**: MCU-LinkのUSBシリアル経由の`Serial`と、ハードウェアのUART（`Serial1`など）。MCU自身のUSBコネクタに出る`SerialUSB`も使えます（[使い方](TUTORIAL.ja.md#217-mcu自身のusbのシリアルポート-serialusb)）。`Keyboard`・`Mouse`などのUSBデバイスはありません
 - **I2CとSPI**: `Wire`（コントローラとターゲット）、`SPI`、`Wire1`のオンボードのセンサー
 - **時間と音**: `millis`/`micros`/`delay`、`tone`/`noTone`
 - **文字列と出力**: `String`、`Print`/`Stream`/`Printable`の基底クラス、`F()`/`PROGMEM`、UNO R3/R4の関数とマクロ
