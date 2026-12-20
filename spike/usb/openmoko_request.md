@@ -1,9 +1,8 @@
-# Request for a USB PID from Openmoko (draft, not sent)
+# Request for a USB PID from Openmoko (sent 2026-12-20)
 
-To be sent as a pull request to https://github.com/openmoko/openmoko-usb-oui, adding one line to
-`usb_product_ids.psv` above the `insert next record here` line. Before sending: push the branch with the
-copyright headers, replace `BRANCH` with its name, and look again at which number comes next. On 2026-12-20
-the next free one was `0x61a9`, which five open requests ask for as well; the maintainer settles the number.
+Sent as https://github.com/openmoko/openmoko-usb-oui/pull/93, which adds one line to `usb_product_ids.psv`. Keep the
+`usb-study` branch, which it links to, until it is settled. `0x61a9` was the next free number, which five open requests
+ask for as well; the maintainer settles the number.
 
 ## Commit message and pull request text
 
@@ -29,7 +28,7 @@ the next free one was `0x61a9`, which five open requests ask for as well; the ma
     Project
       https://github.com/teddokano/mcx-arduino-core
       SerialUSB is on a development branch until the PID is settled:
-      https://github.com/teddokano/mcx-arduino-core/tree/BRANCH
+      https://github.com/teddokano/mcx-arduino-core/tree/usb-study
 
     IDs requested
       One, for all boards. The product string names the board

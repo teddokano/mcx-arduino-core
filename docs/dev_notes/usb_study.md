@@ -261,7 +261,7 @@ Claudeの提案は**TinyUSB**（段3・4の`Keyboard`・`Mouse`・MIDIが目的�
    - **NXPのVID/PIDプログラム**: `0x1FC9`の下のPIDを無料で、1申請者3つまで。番号は選べない。NXPのコミュニティのページは読めず（403）、検索結果の要約による。1万台までなどの条件がある。申請ページ`contact.nxp.com/vid-usb-app`は、この日は「Page Unavailable」だった
    - **pid.codes**（`0x1209`）: オープンソースなら無料。GitHubのPRで申請し、番号は空きから選ぶ（`0xxx`・`1xxx`は不可）。過去1年に出て通ったPR133件は、中央値43日、4分の1は92日以上、最長250日（2026-12-20に集計。まとめて処理される）。開いたままのPRが152件ある。USB-IFは認めていない
    - **Openmoko**（`0x1d50`）: オープンソースなら無料。GitHubのPR。過去1年に出て通った10件は、中央値11日、最長46日。開いたままのPRが9件ある。ボードごとに分けず1つにすることを求めている
-   - **Openmokoで準備する**（2026-12-20、ユーザーが決定。申請はまだ）。審査は、自作のソースの著作権と年、ライセンスの表記と、含まれる全ライセンスの全文を見る。自作のソース（コア・ライブラリ・ツール。`examples/`と`.ino`は除く）に`Copyright (c) <年> Tedd OKANO`と`SPDX-License-Identifier: MIT`を入れ、`LICENSE.Apache-2.0`（CMSIS）と`LICENSE.BSD-3-Clause`（SDK）を足した。申請文の下書きは`spike/usb/openmoko_request.md`
+   - **Openmokoに申請した**（2026-12-20、ユーザーが決定。[openmoko/openmoko-usb-oui#93](https://github.com/openmoko/openmoko-usb-oui/pull/93)、PID 1つを5ボード共通で、希望は`0x61a9`）。決まったら`USB_VID`・`USB_PID`と`pc_check.py`の`USB_ID`を替えて確認27を流し直す。リンク先の`usb-study`ブランチは、決まるまで消さない。審査は、自作のソースの著作権と年、ライセンスの表記と、含まれる全ライセンスの全文を見る。自作のソース（コア・ライブラリ・ツール。`examples/`と`.ino`は除く）に`Copyright (c) <年> Tedd OKANO`と`SPDX-License-Identifier: MIT`を入れ、`LICENSE.Apache-2.0`（CMSIS）と`LICENSE.BSD-3-Clause`（SDK）を足した。申請文は`spike/usb/openmoko_request.md`
    - 同じ表記を上流の`r01lib`・`mcxRCServo`・`mcxPinState`にも入れる（まだ）。A153・N947の`pin_mux.c`・`clock_config.c`・`.h`にはNXPの著作権の表記が元から無い（ほかの3ボードにはある）。`gdb-bridge`・`mcx-discovery`のバイナリは作り直していない（コメントの行が増えただけ）
    - **V-USBの共用**（CDCは`0x16c0`/`0x05e1`）: 申請なし。製造者名の文字列に自分のドメインかメールアドレスを入れる規則がある
    - **USB-IFから自分のVIDを買う**: 6,000米ドル（会員は年5,000米ドルでVID付き）。USB-IFの規則は、VID・PIDをほかへ渡すことを書面の承認なしには認めていない
