@@ -99,6 +99,12 @@ TinyUSB's license is in `LICENSE` there, and each file retains its own original 
 `.cpp` in `hardware/nxp/mcx/cores/arduino/arduino_api/` are this project's own. The names `SerialUSB`
 and `SERIAL_PORT_USBVIRTUAL` are those of the SAMD core (Arduino Zero); no source code was copied from it.
 
+The bundled `hardware/nxp/mcx/libraries/HID/`, which the official Keyboard and Mouse libraries build on,
+has TinyUSB 0.21.0's HID device class in `src/class/hid/`, unmodified, with TinyUSB's `LICENSE`. `HID.h`,
+`HID.cpp` and `tinyusb_hid.c` in `src/` are this project's own, written to the interface (names and
+signatures) of the HID library in the AVR, SAMD and UNO R4 cores; no source code was copied from them.
+The Keyboard and Mouse libraries themselves are not part of this package.
+
 - TinyUSB — https://github.com/hathach/tinyusb (MIT License, Copyright (c) 2012-2026, hathach (tinyusb.org))
 - ArduinoCore-samd — https://github.com/arduino/ArduinoCore-samd (LGPL 2.1)
 

@@ -2,7 +2,7 @@
 
 [English](bundled_libraries.md) | 日本語
 
-mcx-arduino-coreには9つのライブラリが付いています。ボードのパッケージと一緒に入るので、
+mcx-arduino-coreには10個のライブラリが付いています。ボードのパッケージと一緒に入るので、
 ライブラリマネージャーで足すものはありません。ヘッダーを`#include`すれば使えます。この
 案内は[チュートリアル](../TUTORIAL.ja.md)の続きです。それぞれのライブラリが何のためのもの
 かと、短いスケッチ、このボードで知っておくことを書きます。APIの全体は
@@ -25,6 +25,7 @@ IDEの**ファイル → スケッチ例**の、ライブラリの名前の下�
 | 設定や回数を、リセットや書き込みをまたいで残す | `EEPROM` | `<EEPROM.h>` |
 | FRDM-MCXN947のオンボードのEthernetを使う | `MCXEthernet` | `<MCXEthernet.h>` |
 | スケッチが止まったらボードをリセットする（UNO R4のWDTライブラリと同じ） | `WDT` | `<WDT.h>` |
+| ボードをUSBのキーボードやマウスにする（公式の`Keyboard`・`Mouse`ライブラリで） | `HID` | `<Keyboard.h>`、`<Mouse.h>` |
 | 2つの機能が1本のピンを取り合うとき、何がピンを持っているかを調べる | `mcxPinState` | `<PinState.h>` |
 
 ## タイマーで関数を呼ぶ
@@ -276,6 +277,14 @@ void loop() {
 読み方は[mcxPinStateのガイド](mcxpinstate_guide.md)（英語）にあります。作例:
 `BasicPinDump`、`ConflictDemo`、`PullModeCheck`、`MultiPeripheralDump`、
 `CombinedPeripheralsAudit`。
+
+## `HID`: KeyboardとMouseのライブラリのために
+
+Arduinoの`Keyboard`・`Mouse`ライブラリが、コアに必要とするものです。これを`#include`する
+必要はありません。ライブラリマネージャーで`Keyboard`か`Mouse`を入れれば、ビルドのときに
+自動で使われます。ボードは、MCU USBのコネクタで、`SerialUSB`と同時にキーボードやマウスに
+なります。スケッチと知っておくことは
+[チュートリアル](../TUTORIAL.ja.md#218-usbのキーボードやマウスにする)にあります。
 
 ## どの機能がどのタイマーを使うか
 

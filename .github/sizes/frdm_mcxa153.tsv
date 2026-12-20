@@ -43,6 +43,7 @@ Ethernet/examples/UdpNtpClient	55712	12348
 Ethernet/examples/WebClient	58824	12340
 Ethernet/examples/WebClientRepeating	57588	12332
 Ethernet/examples/WebServer	58788	12672
+Keyboard/examples/Serial/Serial.ino	51844	13724
 LiquidCrystal/examples/Autoscroll	40732	12024
 LiquidCrystal/examples/Blink	40140	12024
 LiquidCrystal/examples/Cursor	40140	12024
@@ -126,6 +127,13 @@ builtin:08.Strings/StringReplace	40060	10716
 builtin:08.Strings/StringStartsWithEndsWith	42860	11232
 builtin:08.Strings/StringSubstring	39668	10716
 builtin:08.Strings/StringToInt	40220	10724
+builtin:09.USB/Keyboard/KeyboardLogout	52180	15008
+builtin:09.USB/Keyboard/KeyboardMessage	52584	15012
+builtin:09.USB/Keyboard/KeyboardReprogram	52632	15004
+builtin:09.USB/Keyboard/KeyboardSerial	51844	13724
+builtin:09.USB/KeyboardAndMouseControl	52980	15024
+builtin:09.USB/Mouse/ButtonMouseControl	51676	14996
+builtin:09.USB/Mouse/JoystickMouseControl	54476	15528
 builtin:10.StarterKit_BasicKit/p02_SpaceshipInterface	39096	12000
 builtin:10.StarterKit_BasicKit/p03_LoveOMeter	43904	12512
 builtin:10.StarterKit_BasicKit/p04_ColorMixingLamp	47464	12600
@@ -234,7 +242,7 @@ examples/release_check/16_wire_setpins_A4A5	57308	11868
 examples/release_check/21_combined_peripherals_external_module	71024	13424
 examples/release_check/22_wire_lm75b_external_module	49056	11200
 examples/release_check/24_wire_target_two_boards	50048	11224
-examples/release_check/27_usb_serial_pc	52564	14928
+examples/release_check/27_usb_serial_pc	52668	15040
 hardware/nxp/mcx/libraries/EEPROM/examples/EEPROM_settings	42788	13220
 hardware/nxp/mcx/libraries/MsTimer2/examples/BlinkEvery500ms	40540	12012
 hardware/nxp/mcx/libraries/MsTimer2/examples/MultipleTickers	40936	12120
@@ -254,3 +262,4 @@ hardware/nxp/mcx/libraries/mcxTicker/examples/ArgumentAndOnce	41076	12104
 hardware/nxp/mcx/libraries/mcxTicker/examples/Blink	39668	12036
 repo:examples/Arduino_compatible_API/test_ethernet_throughput	60552	16472
 repo:examples/release_check/26_ethernet_w5500_external_module	61084	15864
+repo:examples/release_check/28_usb_keyboard_mouse	53960	15024

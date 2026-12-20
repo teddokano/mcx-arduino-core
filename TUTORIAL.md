@@ -38,6 +38,7 @@ runnable sketch. See [API_COMPATIBILITY.md](API_COMPATIBILITY.md) for the full A
   - [2.15. Two boards on one I2C bus: target mode](#215-two-boards-on-one-i2c-bus-target-mode)
   - [2.16. Ethernet](#216-ethernet)
   - [2.17. A serial port on the MCU's own USB: `SerialUSB`](#217-a-serial-port-on-the-mcus-own-usb-serialusb)
+  - [2.18. The board as a USB keyboard or mouse](#218-the-board-as-a-usb-keyboard-or-mouse)
 - [3. Troubleshooting](#3-troubleshooting)
   - [3.1. Nothing shows up under Tools → Port](#31-nothing-shows-up-under-tools--port)
   - [3.2. Upload fails](#32-upload-fails)
@@ -888,6 +889,52 @@ Before the next upload, set **Tools → Port** back to the MCU-Link's port.
   Linux), then log out and in again.
 - On FRDM-MCXA153 and FRDM-MCXA156, `D13` reads HIGH while a cable is in the
   MCU USB connector (see the board's pin mapping).
+
+### 2.18. The board as a USB keyboard or mouse
+
+**You need**: the second cable of [2.17](#217-a-serial-port-on-the-mcus-own-usb-serialusb),
+in the **"MCU USB"** connector (**J8**; the other boards' are listed there),
+and the `Keyboard` library by Arduino: **Tools → Manage Libraries...**,
+search for `Keyboard`, and install it. For a mouse, install `Mouse`.
+
+```cpp
+#include <Keyboard.h>
+
+void setup() {
+  pinMode(SW2, INPUT_PULLUP);
+  Keyboard.begin();
+}
+
+void loop() {
+  if (digitalRead(SW2) == LOW) {
+    Keyboard.println("Hello from my board");
+    while (digitalRead(SW2) == LOW)
+      ;
+    delay(50);
+  }
+}
+```
+
+**What you'll see**: click in a text editor on the computer and press
+**SW2**, and the line is typed there, as if on a keyboard.
+
+> **Type only when asked to.** The text goes to whatever window is in front.
+> A sketch that types by itself in `loop()` types into the IDE too. If one
+> does, unplug the cable from the MCU USB connector, then upload another
+> sketch through the MCU-Link USB.
+
+- While compiling, the IDE says the library may be incompatible with your
+  board. It works: the library's list of boards just doesn't name these.
+- macOS opens its Keyboard Setup Assistant the first time. Quit it: the
+  board has no keys for it to ask for, and it types without it.
+- The text is sent as the keys of a US keyboard. Turn off Japanese (or
+  other) input on the computer first. If its keyboard layout isn't US,
+  some symbols come out as others; `Keyboard.begin()` takes a layout, such
+  as `KeyboardLayout_de_DE`, for the ones the library has.
+- `Mouse` works the same way: `Mouse.begin()`, `Mouse.move(x, y)`,
+  `Mouse.click()`. The IDE's own sketches for both are in **File → Examples
+  → 09.USB**; some of them need buttons or a joystick on the pins.
+- `SerialUSB` can be used in the same sketch, on the same cable.
 
 ## 3. Troubleshooting
 

@@ -41,6 +41,7 @@ with one setup each:
 | 25 | `25_ethernet_pc_N947` | N947 only: the RJ45 (J16) on a network with a DHCP server and a PC on it -- or straight to the PC, with the PC sharing its connection to its wired port (macOS: Internet Sharing), which makes the PC the DHCP server. Python 3 on the PC | automatic, on the PC: `python3 pc_check.py <the address the board prints>` in the sketch's folder prints "ALL OK"/"N FAILED"; the board prints its own checks first ("board side: ALL OK"). The board connecting back to the PC needs the PC's firewall to let the connection in |
 | 26 | `26_ethernet_w5500_external_module` | **optional** (see below): any board, with the official `Ethernet` library (2.0.2) and a WIZnet W5500 Lite module: 3.3V, GND, D11 (MOSI), D12 (MISO), D13 (SCLK), D10 (CS), D8 (RST), INT left unconnected (FRDM-MCXA156: with R59/R60 moved to 2-3, for SPI on D10-D13). The module's RJ45 on a network as for #25 | automatic, on the PC as for #25, with #25's script: `python3 ../25_ethernet_pc_N947/pc_check.py <the address the board prints>` in this sketch's folder. Its check of MCXEthernet's 1 ms interrupt prints SKIP here |
 | 27 | `27_usb_serial_pc` | All: a second cable, from the MCU USB connector (J8 on A153, J23 on A156, J12 on C444, J11 on N947 and N236) to the PC, and no jumpers. Python 3 with pyserial on the PC (`python3 -m pip install pyserial`) | automatic, on the PC, about half a minute and then one step by hand: `python3 pc_check.py` in the sketch's folder finds the port, asks at the end for the MCU USB cable to be unplugged (the blue LED blinks) and plugged in again (the blue LED stays on; if the contact bounces, the checks start over by themselves, up to 4 times), and prints "ALL OK"/"N FAILED" |
+| 28 | `28_usb_keyboard_mouse` | All: the cable of #27, and no jumpers. The official `Keyboard` (1.0.7) and `Mouse` (1.0.1) libraries, from the Library Manager | by hand, a few seconds: a text editor open on the PC, the pointer on a word in it, then SW2. Each press: the pointer goes round a square, the word is selected by a double-click, and `mouse ` is typed in its place. Press only with the editor in front: it clicks and types wherever the pointer is |
 
 On A153 and A156, leave the MCU USB connector empty for every other sketch:
 a cable there pulls `D13` (`SPI`'s SCK) HIGH while nothing drives it.
@@ -50,6 +51,10 @@ USB serial driver is half of what it checks. On Linux the port may belong to
 a group (`dialout` or `uucp`) the user has to be in. Where the system takes
 all the board sends without a program reading it, the "open but not read"
 check prints SKIP, which isn't a failure.
+
+Run #28 on the three systems too. macOS opens its Keyboard Setup Assistant the
+first time: quit it. With all five boards on one Mac, macOS can refuse the
+keyboard of one for want of USB bus time: unplug a board or two.
 
 `26_ethernet_w5500_external_module` is optional: a release check can
 leave it out, since a W5500 module is not a common setup. It checks the

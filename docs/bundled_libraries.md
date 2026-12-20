@@ -2,7 +2,7 @@
 
 English | [日本語](bundled_libraries.ja.md)
 
-mcx-arduino-core comes with nine libraries. They install with the board package, so
+mcx-arduino-core comes with ten libraries. They install with the board package, so
 there is nothing to add in the Library Manager: `#include` the header and use it. This
 guide picks up where the [tutorial](../TUTORIAL.md) ends. It says what each library is
 for, shows a short sketch, and lists what to know on these boards. The full API of
@@ -27,6 +27,7 @@ bundled one, which is the one written for these boards.
 | Keep settings or counts across resets and uploads | `EEPROM` | `<EEPROM.h>` |
 | Use FRDM-MCXN947's on-board Ethernet | `MCXEthernet` | `<MCXEthernet.h>` |
 | Reset the board when the sketch stops, as the UNO R4's WDT library does | `WDT` | `<WDT.h>` |
+| Make the board a USB keyboard or mouse, with the official `Keyboard` and `Mouse` libraries | `HID` | `<Keyboard.h>`, `<Mouse.h>` |
 | Find what holds a pin, when two features fight over one | `mcxPinState` | `<PinState.h>` |
 
 ## Calling a function on a timer
@@ -282,6 +283,14 @@ A tool for debugging, not for a finished sketch. The
 [mcxPinState guide](mcxpinstate_guide.md) explains how to read the table and a
 conflict. Examples: `BasicPinDump`, `ConflictDemo`, `PullModeCheck`,
 `MultiPeripheralDump`, `CombinedPeripheralsAudit`.
+
+## `HID`: for the Keyboard and Mouse libraries
+
+What Arduino's `Keyboard` and `Mouse` libraries need of a core. There is nothing to
+`#include` from it: install `Keyboard` or `Mouse` in the Library Manager, and the build
+picks `HID` up by itself. The board is then a keyboard or mouse on the MCU USB
+connector, next to `SerialUSB`. The [tutorial](../TUTORIAL.md#218-the-board-as-a-usb-keyboard-or-mouse)
+has a sketch and what to know.
 
 ## Which timer each feature takes
 

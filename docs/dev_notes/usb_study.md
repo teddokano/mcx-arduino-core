@@ -287,7 +287,9 @@ Claudeの提案は**TinyUSB**（段3・4の`Keyboard`・`Mouse`・MIDIが目的�
   - N947: SW2を押すころに、約10秒の間、切断と再接続を繰り返した。触らずに90秒送り続けたときと、同じプログラムで押し直したとき（3回）は切れない。接触を疑っている
 - 初めてつないだとき、macOSが「キーボード設定アシスタント」を出した。「終了」を押せばそのまま使えた（続けてもShiftの隣のキーを押せないので進めない）。利用者向けの文書に書く
 
-**まだ**: Windows・Linuxでの`SerialUSB`との同時使用と、同じPIDで構成が変わることの影響（分けて見ていない）、ケーブルの抜き差し、PCのスリープからの復帰（リモートウェイクアップは付けていない）、`THIRD_PARTY_NOTICES.md`・利用者向けの文書、Openmokoの申請への追記。
+**まだ**: Windows・Linuxでの`SerialUSB`との同時使用と、同じPIDで構成が変わることの影響（分けて見ていない）、ケーブルの抜き差し、PCのスリープからの復帰（リモートウェイクアップは付けていない）、Openmokoの申請への追記。
+
+**足したもの**（2026-12-20）: 確認28（`28_usb_keyboard_mouse`。SW2で試したスケッチ）、利用者向けの文書（TUTORIAL 2.18・API_COMPATIBILITY・README・同梱ライブラリの案内・`docs/llms.txt`・CHANGELOG）、`THIRD_PARTY_NOTICES.md`。CIのthird_partyに公式の`Keyboard` 1.0.7・`Mouse` 1.0.1を足し、「ビルドできないはず」にしていたIDEの`09.USB`の7つのサンプルを外した。
 
 ## 6. 未確認・試して確かめること
 
@@ -301,7 +303,7 @@ Claudeの提案は**TinyUSB**（段3・4の`Keyboard`・`Mouse`・MIDIが目的�
 
 1. ~~**スタック**~~ → TinyUSB（2026-12-19、ユーザーが決定）
 2. ~~**ネイティブUSBの名前**~~ → `SerialUSB`（2026-12-19、ユーザーが決定）。Arduino Zeroと同じで、`Serial`はMCU-LINKのまま。別名は足さない。共通の名前`SERIAL_PORT_USBVIRTUAL`も`SerialUSB`を指す
-3. ~~**`SerialUSB`を入れる版**~~ → **1.1.0**に、5ボードそろえて入れる（2026-12-20、ユーザーが決定）。段3・4（`Keyboard`・`Mouse`、MIDI）を入れるか、どの版にするかは未定
+3. ~~**`SerialUSB`を入れる版**~~ → **1.1.0**に、5ボードそろえて入れる（2026-12-20、ユーザーが決定）。段3（`Keyboard`・`Mouse`、§5-4）も**1.1.0**に入れる（同日、ユーザーが決定）。段4（MIDI）を入れるか、どの版にするかは未定
 4. ~~**A153・A156の`D13`と`P2_12`**~~ → PIN_MAPPINGに書いた（2026-12-19、ユーザーが決定）。A153は、J8に挿した状態で`INPUT`・`INPUT_PULLUP`・`INPUT_PULLDOWN`のどれでもHIGHになることを1.0.0で実測した（`D12`は正常）。A156の値と、挿していないときの`INPUT_PULLUP`は回路図からの判断で、測っていない
 5. **USBのVID/PID**: NXPのVID `0x1FC9`でSDKの例のPIDを使うか、NXPにPIDを頼むか、ほかの方法か。手元の試しはSDKの例のPIDで足りるが、公開する配布物に入れる前に決める
    - 調べたこと（2026-12-20）。値を替えるのは`arduino_usb_serial.cpp`の`USB_VID`・`USB_PID`と、`pc_check.py`の`USB_ID`だけ。どれもCDCの標準ドライバなので、動きは変わらない

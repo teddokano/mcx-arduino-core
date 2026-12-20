@@ -123,11 +123,11 @@ LinkServerが要るのは、FRDM-MCXC444と、FRDM-MCXN236のデバッグだけ�
 ## 対応Arduino API
 
 - **ピン**: `pinMode`/`digitalWrite`/`digitalRead`、`attachInterrupt`、`analogRead`、`analogWrite`（PWM）、`shiftOut`/`shiftIn`/`pulseIn`
-- **シリアル**: MCU-LinkのUSBシリアル経由の`Serial`と、ハードウェアのUART（`Serial1`など）。MCU自身のUSBコネクタに出る`SerialUSB`も使えます（[使い方](TUTORIAL.ja.md#217-mcu自身のusbのシリアルポート-serialusb)）。`Keyboard`・`Mouse`などのUSBデバイスはありません
+- **シリアル**: MCU-LinkのUSBシリアル経由の`Serial`と、ハードウェアのUART（`Serial1`など）。MCU自身のUSBコネクタに出る`SerialUSB`も使えます（[使い方](TUTORIAL.ja.md#217-mcu自身のusbのシリアルポート-serialusb)）。公式の`Keyboard`・`Mouse`ライブラリも、同じコネクタで使えます（[使い方](TUTORIAL.ja.md#218-usbのキーボードやマウスにする)）。USBのMIDIはありません
 - **I2CとSPI**: `Wire`（コントローラとターゲット）、`SPI`、`Wire1`のオンボードのセンサー
 - **時間と音**: `millis`/`micros`/`delay`、`tone`/`noTone`
 - **文字列と出力**: `String`、`Print`/`Stream`/`Printable`の基底クラス、`F()`/`PROGMEM`、UNO R3/R4の関数とマクロ
-- **同梱ライブラリ**: `EEPROM`、`Servo`、タイマー割り込みの`MsTimer2`・`TimerOne`・`mcxTicker`、ウォッチドッグ（`<avr/wdt.h>`と`WDT`）、`mcxRCServo`と`mcxPinState`（[それぞれ何のためのものか](docs/bundled_libraries.ja.md)）
+- **同梱ライブラリ**: `EEPROM`、`Servo`、タイマー割り込みの`MsTimer2`・`TimerOne`・`mcxTicker`、ウォッチドッグ（`<avr/wdt.h>`と`WDT`）、`Keyboard`・`Mouse`のための`HID`、`mcxRCServo`と`mcxPinState`（[それぞれ何のためのものか](docs/bundled_libraries.ja.md)）
 - **Ethernet**: どのボードでも公式のEthernetライブラリとWIZnetのW5500のモジュールで、FRDM-MCXN947ではオンボードのEthernetを同梱の`MCXEthernet`で（TLS・IPv6・Wi-Fiは非対応）
 - **サードパーティのライブラリ**: `Print`・`Stream`・`Wire`を使うもの（ArduinoJson、LiquidCrystal、Adafruitのセンサーのライブラリなど）
 
@@ -170,6 +170,7 @@ mcx-arduino-core/
 │   │   └── sdk/               #   対応する全チップ共通のNXP MCX SDKドライバファイル
 │   ├── libraries/            # 同梱ライブラリ
 │   │   ├── EEPROM/            #   AVR互換のEEPROM、オンチップのフラッシュに1KB（本体はここ）
+│   │   ├── HID/               #   公式のKeyboard・Mouseライブラリの受け口、TinyUSBの上にある（本体はここ）
 │   │   ├── MCXEthernet/       #   FRDM-MCXN947のオンボードのEthernet、公式のEthernetと同じAPI（本体はここ）
 │   │   ├── MsTimer2/          #   MsTimer2と同じAPI、1msの割り込みでNミリ秒ごとに関数を呼ぶ（本体はここ）
 │   │   ├── Servo/             #   公式のServoライブラリと同じAPI、どのピンでも（本体はここ）

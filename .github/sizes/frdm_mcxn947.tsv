@@ -43,6 +43,7 @@ Ethernet/examples/UdpNtpClient	58848	21200
 Ethernet/examples/WebClient	61968	21192
 Ethernet/examples/WebClientRepeating	60716	21184
 Ethernet/examples/WebServer	62824	21524
+Keyboard/examples/Serial/Serial.ino	55120	24568
 LiquidCrystal/examples/Autoscroll	43712	20868
 LiquidCrystal/examples/Blink	43112	20868
 LiquidCrystal/examples/Cursor	43112	20868
@@ -139,6 +140,13 @@ builtin:08.Strings/StringReplace	43040	19560
 builtin:08.Strings/StringStartsWithEndsWith	46740	20076
 builtin:08.Strings/StringSubstring	42640	19560
 builtin:08.Strings/StringToInt	43200	19568
+builtin:09.USB/Keyboard/KeyboardLogout	55456	25852
+builtin:09.USB/Keyboard/KeyboardMessage	55852	25856
+builtin:09.USB/Keyboard/KeyboardReprogram	55900	25848
+builtin:09.USB/Keyboard/KeyboardSerial	55120	24568
+builtin:09.USB/KeyboardAndMouseControl	56256	25868
+builtin:09.USB/Mouse/ButtonMouseControl	54944	25840
+builtin:09.USB/Mouse/JoystickMouseControl	58652	26372
 builtin:10.StarterKit_BasicKit/p02_SpaceshipInterface	42076	20844
 builtin:10.StarterKit_BasicKit/p03_LoveOMeter	47544	21356
 builtin:10.StarterKit_BasicKit/p04_ColorMixingLamp	51736	21444
@@ -256,7 +264,7 @@ examples/release_check/21_combined_peripherals_external_module	76504	22668
 examples/release_check/22_wire_lm75b_external_module	53176	20088
 examples/release_check/24_wire_target_two_boards	54116	20112
 examples/release_check/25_ethernet_pc_N947	112428	130096
-examples/release_check/27_usb_serial_pc	55856	25848
+examples/release_check/27_usb_serial_pc	55984	25884
 hardware/nxp/mcx/libraries/EEPROM/examples/EEPROM_settings	45800	22088
 hardware/nxp/mcx/libraries/MCXEthernet/examples/DhcpAddress_N947	98092	124756
 hardware/nxp/mcx/libraries/MCXEthernet/examples/HttpGet_N947	105740	124952
@@ -282,3 +290,4 @@ hardware/nxp/mcx/libraries/mcxTicker/examples/ArgumentAndOnce	43744	20948
 hardware/nxp/mcx/libraries/mcxTicker/examples/Blink	42344	20880
 repo:examples/Arduino_compatible_API/test_ethernet_throughput	111332	130668
 repo:examples/release_check/26_ethernet_w5500_external_module	64212	24716
+repo:examples/release_check/28_usb_keyboard_mouse	57236	25868

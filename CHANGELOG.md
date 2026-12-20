@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   `Serial` stays on the MCU-Link USB, and sketches are still uploaded through it. `SERIAL_PORT_USBVIRTUAL` is now
   defined. It runs on TinyUSB 0.21.0 (MIT License), which is linked only into sketches that use it. Each
   board has a USB serial number of its own, made from the chip's unique ID. TUTORIAL 2.17 shows how to use it
+- The official `Keyboard` and `Mouse` libraries, from the Library Manager, work unchanged on every board, on the
+  MCU's own USB connector and together with `SerialUSB`. What they need of a core is the new bundled library `HID`,
+  with the interface of the other cores', on TinyUSB's HID class. TUTORIAL 2.18 shows how to use them
 - The package now carries the full texts of the licenses the NXP MCUXpresso SDK's files (`LICENSE.BSD-3-Clause`) and
   Arm's CMSIS-Core headers (`LICENSE.Apache-2.0`) are under, and THIRD_PARTY_NOTICES lists CMSIS. This project's own
   source files each start with a copyright notice and an SPDX license identifier
@@ -30,7 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   sections (3.1-3.7), listed in the contents
 - README and TUTORIAL (English and Japanese) fill gaps a reader could trip on: "Installing LinkServer" says LinkServer
   is needed only for FRDM-MCXC444 and for debugging FRDM-MCXN236, and that FRDM-MCXC444 has no Upload method menu;
-  `Serial` is the MCU-Link's USB serial port, with no `Keyboard` or `Mouse`; the board to choose is the one ending in
+  `Serial` is the MCU-Link's USB serial port; the board to choose is the one ending in
   "(mcx-arduino-core)"; the example sketch says the LED is active-low; TUTORIAL's troubleshooting explains
   "LinkServer not found", and "Where to go next" points to debugging
 
