@@ -234,7 +234,7 @@ examples/release_check/16_wire_setpins_A4A5	57308	11868
 examples/release_check/21_combined_peripherals_external_module	71024	13424
 examples/release_check/22_wire_lm75b_external_module	49056	11200
 examples/release_check/24_wire_target_two_boards	50048	11224
-examples/release_check/27_usb_serial_pc	52400	14892
+examples/release_check/27_usb_serial_pc	52564	14928
 hardware/nxp/mcx/libraries/EEPROM/examples/EEPROM_settings	42788	13220
 hardware/nxp/mcx/libraries/MsTimer2/examples/BlinkEvery500ms	40540	12012
 hardware/nxp/mcx/libraries/MsTimer2/examples/MultipleTickers	40936	12120

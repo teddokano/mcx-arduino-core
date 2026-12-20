@@ -189,6 +189,19 @@ def check_clock(s, label="the board's clock against the PC's USB frames"):
     check(label, abs(ppm) <= CLOCK_PPM, "%+.0fppm, up to %d allowed" % (ppm, CLOCK_PPM))
 
 
+def serial_number(name):
+    return next((p.serial_number for p in list_ports.comports() if p.device == name), None)
+
+
+def check_serial_number(name, board):
+    number = serial_number(name)
+    if not number and board.startswith("FRDM-MCXA"):
+        print("the USB serial number: SKIP  (none: right only for a preproduction chip, marked PMCXA...)", flush=True)
+        return number
+    check("the USB serial number", re.fullmatch("[0-9A-F]{16}", (number or "").upper()) is not None, str(number))
+    return number
+
+
 def check_closed_port(s, name):
     request(s, "X")
     s.flush()
@@ -348,6 +361,8 @@ def main():
 
     high_speed = hello.decode().split()[1] in HIGH_SPEED
 
+    number = check_serial_number(name, hello.decode().split()[1])
+
     try:
         check_echo(s)
         check_echo_repeated(s)
@@ -358,6 +373,8 @@ def main():
         check_unread_port(s)
         s = check_reopen(s, name)
         s, name = check_end_begin(s, name)
+        if s:
+            check("the same serial number after it", serial_number(name) == number)
         if s and not args.no_cable:
             s = check_cable(s, name)
         if s:

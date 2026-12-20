@@ -18,6 +18,12 @@
 #if !defined( CPU_MCXC444VLH )
 #include	"fsl_reset.h"
 #endif
+#if defined( CPU_MCXA153VLH ) || defined( CPU_MCXA156VLL )
+#include	"fsl_romapi.h"
+#elif defined( CPU_MCXN947VDF ) || defined( CPU_MCXN236VDF )
+#include	"fsl_flash.h"
+#include	"fsl_flash_ffr.h"
+#endif
 
 #if defined( CPU_MCXA153VLH )
 #define	USB_PRODUCT	"FRDM-MCXA153 SerialUSB"
@@ -200,7 +206,7 @@ void interrupt( void )
 }
 #endif
 
-const tusb_desc_device_t	device_descriptor	= {
+tusb_desc_device_t	device_descriptor	= {
 	.bLength		= sizeof( tusb_desc_device_t ),
 	.bDescriptorType	= TUSB_DESC_DEVICE,
 	.bcdUSB			= 0x0200,
@@ -213,9 +219,51 @@ const tusb_desc_device_t	device_descriptor	= {
 	.bcdDevice		= 0x0100,
 	.iManufacturer		= 1,
 	.iProduct		= 2,
-	.iSerialNumber		= 0,
+	.iSerialNumber		= 0,	// 3 once there is one
 	.bNumConfigurations	= 1,
 };
+
+//	From the chip's own number, so the PC can tell two boards of a kind apart and
+//	knows a board again on another connector. Without it there's no number: the
+//	same one on two boards would be worse than none. Preproduction MCX A chips
+//	(marked PMCXA...) have all 0xFF there
+char	serial_number[ 16 + 1 ];
+
+void make_serial_number( void )
+{
+	uint8_t	id[ 16 ]	= {};
+
+#if defined( CPU_MCXC444VLH )
+	const uint32_t	uid[]	= { SIM->UIDL, SIM->UIDML, SIM->UIDMH };
+	memcpy( id, uid, sizeof( uid ) );
+#elif defined( CPU_MCXN947VDF ) || defined( CPU_MCXN236VDF )
+	static_assert( sizeof( id ) == FLASH_FFR_UUID_SIZE, "" );
+	flash_config_t	config	= {};
+	if ( FLASH_Init( &config ) != kStatus_Success || FFR_Init( &config ) != kStatus_Success || FFR_GetUUID( &config, id ) != kStatus_Success )
+		return;
+#elif defined( CPU_MCXA153VLH ) || defined( CPU_MCXA156VLL )
+	ROMAPI_GetUUID( id );
+#else
+#error "make_serial_number(): unsupported board"
+#endif
+
+	uint64_t	h	= 0xCBF29CE484222325ull;	// FNV-1a, as in MCXEthernet's MAC address
+	uint8_t		any	= 0;
+	uint8_t		all	= 0xFF;
+
+	for ( uint8_t c : id )
+	{
+		h	 = ( h ^ c ) * 0x100000001B3ull;
+		any	|= c;
+		all	&= c;
+	}
+	if ( !any || all == 0xFF )
+		return;
+
+	for ( int i = 0; i < 16; i++ )
+		serial_number[ i ]	= "0123456789ABCDEF"[ ( h >> ( 60 - 4 * i ) ) & 0xF ];
+	device_descriptor.iSerialNumber	= 3;
+}
 
 //	TUD_CDC_DESCRIPTOR() has the PC ask for notifications every 1ms (every 125us
 //	at high speed), and none are ever sent. The PC sets that time aside: with
@@ -304,7 +352,7 @@ uint8_t const *tud_descriptor_other_speed_configuration_cb( uint8_t index )
 
 uint16_t const *tud_descriptor_string_cb( uint8_t index, uint16_t langid )
 {
-	static const char *const	text[]	= { "", "mcx-arduino-core", USB_PRODUCT };
+	static const char *const	text[]	= { "", "mcx-arduino-core", USB_PRODUCT, serial_number };
 	static uint16_t			desc[ 1 + sizeof( USB_PRODUCT ) ];
 	uint32_t			n	= 0;
 
@@ -371,6 +419,7 @@ void USBSerialClass::begin( unsigned long baud )
 	}
 	started	= true;
 	usb_isr	= interrupt;
+	make_serial_number();
 
 #if defined( CPU_MCXC444VLH )
 	CLOCK_EnableUsbfs0Clock( kCLOCK_UsbSrcIrc48M, 48000000U );
