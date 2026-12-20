@@ -258,7 +258,7 @@ Claudeの提案は**TinyUSB**（段3・4の`Keyboard`・`Mouse`・MIDIが目的�
 - **50msと16msのコアでの確かめ直し**（macOS、ケーブルの抜き差しを除く）: 5ボードとも確認27はALL OK、`end()`→`begin()`は10回中10回。A153はN947・N236が12Mbpsのときに実施
 - **USBのシリアル番号を付けた**（2026-12-20、ユーザーが決定）: チップの固有の番号を、`MCXEthernet`と同じFNV-1aで64ビットにして16進16文字にする。A153・A156は`0x01100800`の16バイト（`ROMAPI_GetUUID()`）、N947・N236はROMの`FFR_GetUUID()`、C444は`SIM->UIDL`・`UIDML`・`UIDMH`。読めない、全部0、全部FFのときは番号を付けない（同じ番号のボードが2枚できないように）
   - macOSで、A156・N947・N236・C444は別々の番号になり、`end()`→`begin()`とリセットのあとも同じ。確認27の自動部分もALL OK
-  - **手元のA153（MCU-Linkのシリアル`PZU5XXMWG442Y`）は、番号の場所が全部FF**で、番号なしで動く。チップの版はA0（`DIEID`=`0x0055f1a0`）。NXPのコミュニティの回答では、刻印が`PMCXA...`の試作品には番号が無い（https://community.nxp.com/t5/MCX-Microcontrollers/How-to-read-UUID-of-MCXA153/m-p/1850802）。別のA153（`HHAZ3XLWRJBCL`）も、デバッガで読むと全部FFで、版も同じA0。刻印は`PMCXA`で始まる（ユーザーが確認）ので、試作品。確認27は、A153・A156で番号が無いときSKIPにする。番号のあるA153では試していない
+  - **手元のA153（MCU-Linkのシリアル`PZU5XXMWG442Y`）は、番号の場所が全部FF**で、番号なしで動く。チップの版はA0（`DIEID`=`0x0055f1a0`）。NXPのコミュニティの回答では、刻印が`PMCXA...`の試作品には番号が無い（https://community.nxp.com/t5/MCX-Microcontrollers/How-to-read-UUID-of-MCXA153/m-p/1850802）。別のA153（`HHAZ3XLWRJBCL`）も、デバッガで読むと全部FFで、版も同じA0。刻印は`PMCXA`で始まる（ユーザーが確認）ので、試作品。確認27は、A153・A156で番号が無いときSKIPにする。刻印の違うA153（`AM1N3ZFSNDWRL`、版は同じA0）には番号があり、`SerialUSB`の番号はデバッガで読んだ値から別に計算したものと一致した。確認27の自動部分もALL OK
   - 使うスケッチのフラッシュは約160〜360バイト、RAMは約40バイト増える
 - **まだ**: 16msの通知とシリアル番号を入れたコアでのWindows・Linuxと、ケーブルの抜き差し。HSの交渉からFSに落ちるとき（USB 1.1のハブなど）
 
