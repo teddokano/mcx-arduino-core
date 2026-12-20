@@ -32,8 +32,8 @@
  * - read() blocks (polls) until conversion completes — do not call from
  *   ISR context.
  *
- * @author  Tedd OKANO
- * @copyright MIT License
+ * @copyright Copyright (c) 2026 Tedd OKANO
+ * SPDX-License-Identifier: MIT
  */
 
 #ifndef R01LIB_ANALOGIN_H

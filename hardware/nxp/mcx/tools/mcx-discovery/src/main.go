@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Tedd OKANO
+// SPDX-License-Identifier: MIT
+
 // mcx-discovery tells Arduino IDE 2 and arduino-cli which FRDM board is on
 // a serial port, so the IDE selects the board by itself.
 //

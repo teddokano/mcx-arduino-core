@@ -1,7 +1,7 @@
 /*
  *  @author Tedd OKANO
- *
- *  Released under the MIT license
+ *  Copyright (c) 2026 Tedd OKANO
+ *  SPDX-License-Identifier: MIT
  *
  *  Arduino-compatible IPAddress class -- an IPv4 or IPv6 address that the
  *  network base classes (Client, Server, UDP) and the libraries built on

@@ -1,7 +1,7 @@
 /*
  *  @author Tedd OKANO
- *
- *  Released under the MIT license
+ *  Copyright (c) 2026 Tedd OKANO
+ *  SPDX-License-Identifier: MIT
  *
  *  avr-libc's ltoa()/ultoa()/dtostrf(), which newlib doesn't have. Written
  *  to match avr-libc's documented behavior, not copied from it or from

@@ -1,4 +1,8 @@
 #!/bin/sh
+# Copyright (c) 2026 Tedd OKANO
+# SPDX-License-Identifier: MIT
+#
+# Upload with LinkServer. The counterpart of upload_probe-rs.sh.
 ELF="$1"
 LINKSERVER_TARGET="$2"
 PORT_SERIAL="$3"

@@ -1,7 +1,7 @@
 /*
  *  @author Tedd OKANO
- *
- *  Released under the MIT license
+ *  Copyright (c) 2026 Tedd OKANO
+ *  SPDX-License-Identifier: MIT
  *
  *  Hooks into interrupts the core owns, for the bundled MsTimer2,
  *  TimerOne and mcxTicker libraries. Internal: not part of the public API, and not

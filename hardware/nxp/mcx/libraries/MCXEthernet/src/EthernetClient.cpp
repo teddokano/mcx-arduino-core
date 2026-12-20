@@ -1,4 +1,9 @@
 /*
+ *  Copyright (c) 2026 Tedd OKANO
+ *  SPDX-License-Identifier: MIT
+ */
+
+/*
  *  MCXEthernet: EthernetClient, and the TCP connections it and EthernetServer share
  *
  *  lwIP's callbacks run in the CTIMER2 interrupt and only change a slot's state and

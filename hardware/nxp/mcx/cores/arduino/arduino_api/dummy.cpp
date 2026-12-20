@@ -1,3 +1,8 @@
+/*
+ *  Copyright (c) 2026 Tedd OKANO
+ *  SPDX-License-Identifier: MIT
+ */
+
 // C-runtime plumbing this bare-metal target needs but the toolchain/newlib
 // don't provide on their own: minimal operator new/delete (heap-backed via
 // _sbrk below, no exceptions), and the newlib syscall stubs libc's I/O

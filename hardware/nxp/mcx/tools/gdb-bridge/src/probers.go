@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Tedd OKANO
+// SPDX-License-Identifier: MIT
+
 // The probe-rs backend: Tools > Upload method > probe-rs points the board at
 // a .cfg carrying a `gdb-bridge-probe-rs-chip:` line (a153-probe-rs.cfg and
 // the like), and gdb-bridge then runs `probe-rs gdb` for that chip in place

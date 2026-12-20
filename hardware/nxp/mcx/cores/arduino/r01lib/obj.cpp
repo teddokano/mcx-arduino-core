@@ -1,7 +1,7 @@
 /*
  *  @author Tedd OKANO
- *
- *  Released under the MIT license License
+ *  Copyright (c) 2024-2026 Tedd OKANO
+ *  SPDX-License-Identifier: MIT
  */
 
 #include	"obj.h"

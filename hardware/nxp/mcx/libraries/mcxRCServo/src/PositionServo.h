@@ -1,3 +1,8 @@
+/*
+ *  Copyright (c) 2026 Tedd OKANO
+ *  SPDX-License-Identifier: MIT
+ */
+
 #ifndef POSITIONSERVO_H
 #define POSITIONSERVO_H
 

@@ -1,7 +1,7 @@
 /*
  *  @author Tedd OKANO
- *
- *  Released under the MIT license
+ *  Copyright (c) 2026 Tedd OKANO
+ *  SPDX-License-Identifier: MIT
  */
 
 #ifndef MCX_PIN_STATE_H

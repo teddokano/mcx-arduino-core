@@ -1,7 +1,7 @@
 /*
  *  @author Tedd OKANO
- *
- *  Released under the MIT license
+ *  Copyright (c) 2026 Tedd OKANO
+ *  SPDX-License-Identifier: MIT
  *
  *  Original implementation of the official Servo library's interface on
  *  FlexPWM/TPM, and on a timer interrupt for the pins without PWM; none of

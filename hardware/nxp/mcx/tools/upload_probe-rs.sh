@@ -1,4 +1,7 @@
 #!/bin/sh
+# Copyright (c) 2026 Tedd OKANO
+# SPDX-License-Identifier: MIT
+#
 # Upload with probe-rs: Tools > Upload method > probe-rs (boards.txt).
 # The counterpart of upload.sh, which uses LinkServer.
 #

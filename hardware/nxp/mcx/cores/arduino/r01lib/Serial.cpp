@@ -22,9 +22,9 @@
  *        ISR pops one byte -> writes to hardware.
  *        When _tx_buf is empty the ISR disables TX interrupt and calls
  *        _tx_callback (if attached).
- *
- *  @author  Based on r01lib pattern by Tedd OKANO
- *  Released under the MIT License
+ *  @author  Tedd OKANO
+ *  Copyright (c) 2026 Tedd OKANO
+ *  SPDX-License-Identifier: MIT
  */
 
 extern "C" {

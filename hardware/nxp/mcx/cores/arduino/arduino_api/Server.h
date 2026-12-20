@@ -1,7 +1,7 @@
 /*
  *  @author Tedd OKANO
- *
- *  Released under the MIT license
+ *  Copyright (c) 2026 Tedd OKANO
+ *  SPDX-License-Identifier: MIT
  *
  *  Arduino-compatible Server class -- the abstract base of a listening TCP
  *  server (EthernetServer, WiFiServer, ...). Writing to it sends to every

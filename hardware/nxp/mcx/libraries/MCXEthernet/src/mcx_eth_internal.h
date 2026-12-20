@@ -1,4 +1,9 @@
 /*
+ *  Copyright (c) 2026 Tedd OKANO
+ *  SPDX-License-Identifier: MIT
+ */
+
+/*
  *  MCXEthernet internals shared by its .cpp files
  */
 

@@ -17,8 +17,8 @@
  *    takes no FIFO-index argument and FIFO reset is `LPADC_DoResetFIFO()`
  *    (no "0" suffix) — the 2-FIFO variants of these calls don't exist here.
  *
- * @author  Tedd OKANO
- * @copyright MIT License
+ * @copyright Copyright (c) 2026 Tedd OKANO
+ * SPDX-License-Identifier: MIT
  */
 
 #if defined( CPU_MCXA153VLH ) || defined( CPU_MCXA156VLL )

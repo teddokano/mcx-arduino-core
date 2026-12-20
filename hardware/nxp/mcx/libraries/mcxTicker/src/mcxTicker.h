@@ -1,7 +1,7 @@
 /*
  *  @author Tedd OKANO
- *
- *  Released under the MIT license
+ *  Copyright (c) 2026 Tedd OKANO
+ *  SPDX-License-Identifier: MIT
  *
  *  mcxTicker: calls a function every given time, or once after it, from an
  *  interrupt, with any number of objects. The interface is that of the

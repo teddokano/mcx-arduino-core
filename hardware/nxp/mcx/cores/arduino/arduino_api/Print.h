@@ -1,7 +1,7 @@
 /*
  *  @author Tedd OKANO
- *
- *  Released under the MIT license
+ *  Copyright (c) 2026 Tedd OKANO
+ *  SPDX-License-Identifier: MIT
  *
  *  Arduino-compatible Print class -- a hardware-independent abstract base
  *  for anything bytes can be written to. This is an original, from-scratch

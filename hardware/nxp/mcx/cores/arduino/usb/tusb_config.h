@@ -1,4 +1,9 @@
 /*
+ *  Copyright (c) 2026 Tedd OKANO
+ *  SPDX-License-Identifier: MIT
+ */
+
+/*
  *  TinyUSB's settings for this core's SerialUSB (arduino_usb_serial.*).
  *  TinyUSB itself, in tinyusb/, is version 0.21.0's src/ as it came, the
  *  parts this core doesn't use left out.

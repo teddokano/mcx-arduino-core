@@ -1,4 +1,6 @@
 @echo off
+rem Copyright (c) 2026 Tedd OKANO
+rem SPDX-License-Identifier: MIT
 rem Upload with probe-rs: Tools > Upload method > probe-rs (boards.txt).
 rem The counterpart of upload.bat, which uses LinkServer; same logic as
 rem upload_probe-rs.sh.

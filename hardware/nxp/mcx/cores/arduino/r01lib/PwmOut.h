@@ -41,8 +41,8 @@
  *   and set to the nearest tick: the duty has as many steps as the 16-bit
  *   counter counts in one period at any frequency.
  *
- * @author  Tedd OKANO
- * @copyright MIT License
+ * @copyright Copyright (c) 2026 Tedd OKANO
+ * SPDX-License-Identifier: MIT
  */
 
 #ifndef R01LIB_PWMOUT_H

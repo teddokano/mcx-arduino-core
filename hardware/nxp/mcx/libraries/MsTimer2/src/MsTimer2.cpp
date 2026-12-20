@@ -1,7 +1,7 @@
 /*
  *  @author Tedd OKANO
- *
- *  Released under the MIT license
+ *  Copyright (c) 2026 Tedd OKANO
+ *  SPDX-License-Identifier: MIT
  *
  *  Original implementation of the MsTimer2 library's interface on the
  *  core's SysTick interrupt; none of its source (LGPL 2.1 or later) is copied.

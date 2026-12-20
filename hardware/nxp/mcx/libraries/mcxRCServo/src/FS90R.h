@@ -1,3 +1,8 @@
+/*
+ *  Copyright (c) 2026 Tedd OKANO
+ *  SPDX-License-Identifier: MIT
+ */
+
 #ifndef FS90R_H
 #define FS90R_H
 

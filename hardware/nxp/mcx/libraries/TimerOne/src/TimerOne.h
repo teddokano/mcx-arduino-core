@@ -1,7 +1,7 @@
 /*
  *  @author Tedd OKANO
- *
- *  Released under the MIT license
+ *  Copyright (c) 2026 Tedd OKANO
+ *  SPDX-License-Identifier: MIT
  *
  *  TimerOne's interface: a timer with a period in microseconds that can
  *  call a function from its interrupt. Written from scratch to the TimerOne

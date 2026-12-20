@@ -1,7 +1,7 @@
 /*
  *  @author Tedd OKANO
- *
- *  Released under the MIT license
+ *  Copyright (c) 2026 Tedd OKANO
+ *  SPDX-License-Identifier: MIT
  *
  *  Arduino-compatible Stream class -- a hardware-independent abstract base
  *  for a byte source, adding polled/timeout-based parsing helpers on top

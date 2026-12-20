@@ -1,3 +1,8 @@
+/*
+ *  Copyright (c) 2026 Tedd OKANO
+ *  SPDX-License-Identifier: MIT
+ */
+
 /** MCXEthernet: the on-board Ethernet of FRDM-MCXN947, with the official Ethernet library's interface
  *
  *  The classes and the global object have the official library's names (Ethernet,

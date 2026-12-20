@@ -1,4 +1,7 @@
 #!/bin/sh
+# Copyright (c) 2026 Tedd OKANO
+# SPDX-License-Identifier: MIT
+#
 # Picks the right mcx-discovery binary for this OS/arch and passes
 # everything through untouched (see mcx-discovery/src/main.go).
 DIR=$(cd "$(dirname "$0")" && pwd)

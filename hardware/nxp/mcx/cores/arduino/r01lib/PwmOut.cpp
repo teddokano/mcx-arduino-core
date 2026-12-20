@@ -30,8 +30,8 @@
  * is set to the nearest tick (0.12.0; before, 8 bits held only up to about
  * 3.9kHz, and a frequency was set to the nearest whole microsecond).
  *
- * @author  Tedd OKANO
- * @copyright MIT License
+ * @copyright Copyright (c) 2026 Tedd OKANO
+ * SPDX-License-Identifier: MIT
  */
 
 #if defined( CPU_MCXA153VLH ) || defined( CPU_MCXA156VLL ) || defined( CPU_MCXN947VDF ) || defined( CPU_MCXN236VDF )

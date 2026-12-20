@@ -1,7 +1,7 @@
 /*
  *  @author Tedd OKANO
- *
- *  Released under the MIT license
+ *  Copyright (c) 2026 Tedd OKANO
+ *  SPDX-License-Identifier: MIT
  *
  *  tone()/noTone() toggle an arbitrary GPIO pin from a periodic timer
  *  interrupt (square wave, 2 toggles per cycle) so any digital pin can be

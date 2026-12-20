@@ -1,3 +1,8 @@
+/*
+ *  Copyright (c) 2026 Tedd OKANO
+ *  SPDX-License-Identifier: MIT
+ */
+
 #ifndef MCXRCSERVO_H
 #define MCXRCSERVO_H
 

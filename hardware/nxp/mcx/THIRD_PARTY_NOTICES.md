@@ -83,7 +83,12 @@ not stop the board, and turns the watchdog (COP) off itself, where
 marked, so that a sketch can keep it. Each file retains its own original copyright
 header.
 
-- NXP MCUXpresso SDK — https://github.com/nxp-mcuxpresso/mcux-sdk (BSD-3-Clause)
+- NXP MCUXpresso SDK — https://github.com/nxp-mcuxpresso/mcux-sdk (BSD-3-Clause; full text in `hardware/nxp/mcx/LICENSE.BSD-3-Clause`)
+
+Among the SDK's files are Arm's CMSIS-Core headers (`core_cm33.h`, `core_cm0plus.h`, `cmsis_*.h`,
+`mpu_*.h` and `tz_context.h` in each board's `include/`), unmodified and under a license of their own:
+
+- CMSIS — https://github.com/ARM-software/CMSIS_5 (Apache License 2.0; full text in `hardware/nxp/mcx/LICENSE.Apache-2.0`)
 
 `SerialUSB`, the serial port on the MCU's own USB connector, runs on TinyUSB 0.21.0, the parts of
 its `src/` that the port needs being in `hardware/nxp/mcx/cores/arduino/usb/tinyusb/`, unmodified.

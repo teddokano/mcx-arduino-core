@@ -1,7 +1,7 @@
 /*
  *  @author Tedd OKANO
- *
- *  Released under the MIT license
+ *  Copyright (c) 2026 Tedd OKANO
+ *  SPDX-License-Identifier: MIT
  *
  *  avr-libc's <avr/pgmspace.h> for this core, so AVR-era sketches and
  *  libraries that put constants in flash build unchanged. Arduino.h

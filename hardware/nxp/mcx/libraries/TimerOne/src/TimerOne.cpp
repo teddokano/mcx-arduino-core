@@ -1,7 +1,7 @@
 /*
  *  @author Tedd OKANO
- *
- *  Released under the MIT license
+ *  Copyright (c) 2026 Tedd OKANO
+ *  SPDX-License-Identifier: MIT
  *
  *  Original implementation of the TimerOne library's interface on CTIMER1
  *  (MCX A and N) and PIT channel 1 (FRDM-MCXC444); none of its source

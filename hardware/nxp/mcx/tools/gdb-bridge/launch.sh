@@ -1,4 +1,7 @@
 #!/bin/sh
+# Copyright (c) 2026 Tedd OKANO
+# SPDX-License-Identifier: MIT
+#
 # Picks the right gdb-bridge binary for this OS/arch and passes everything
 # through untouched. Board-agnostic: gdb-bridge reads which board to debug
 # from the OpenOCD script boards.txt names for it (see gdb-bridge/src/main.go),

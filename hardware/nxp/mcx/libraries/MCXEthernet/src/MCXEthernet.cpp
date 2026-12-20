@@ -1,4 +1,9 @@
 /*
+ *  Copyright (c) 2026 Tedd OKANO
+ *  SPDX-License-Identifier: MIT
+ */
+
+/*
  *  MCXEthernet: EthernetClass, the 1 ms CTIMER2 tick that runs lwIP, and lwIP's system interface
  */
 

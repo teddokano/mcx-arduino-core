@@ -1,4 +1,6 @@
 @echo off
+rem Copyright (c) 2026 Tedd OKANO
+rem SPDX-License-Identifier: MIT
 set ELF=%1
 set LINKSERVER_TARGET=%2
 set "BOARD_DEVICE=%~2"

@@ -1,4 +1,9 @@
 /*
+ *  Copyright (c) 2026 Tedd OKANO
+ *  SPDX-License-Identifier: MIT
+ */
+
+/*
  *  MCXEthernet: EthernetUDP
  *
  *  Received packets wait in a short queue per socket, filled by lwIP's callback in the

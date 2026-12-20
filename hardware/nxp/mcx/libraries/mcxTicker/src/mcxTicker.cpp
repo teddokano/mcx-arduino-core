@@ -1,7 +1,7 @@
 /*
  *  @author Tedd OKANO
- *
- *  Released under the MIT license
+ *  Copyright (c) 2026 Tedd OKANO
+ *  SPDX-License-Identifier: MIT
  *
  *  Original implementation of the interface of the ESP32 and ESP8266
  *  cores' Ticker, on the core's SysTick interrupt; none of their source

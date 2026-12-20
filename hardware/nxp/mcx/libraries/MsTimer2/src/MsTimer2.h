@@ -1,7 +1,7 @@
 /*
  *  @author Tedd OKANO
- *
- *  Released under the MIT license
+ *  Copyright (c) 2026 Tedd OKANO
+ *  SPDX-License-Identifier: MIT
  *
  *  MsTimer2's interface: calls a function every given number of
  *  milliseconds, from an interrupt. Written from scratch to the MsTimer2

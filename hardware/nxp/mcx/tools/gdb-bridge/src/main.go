@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Tedd OKANO
+// SPDX-License-Identifier: MIT
+
 // gdb-bridge masquerades as "openocd" for the two different ways this
 // project's tooling ends up launching it, because arduino-cli's debug
 // support and Arduino IDE 2's bundled cortex-debug extension both only know

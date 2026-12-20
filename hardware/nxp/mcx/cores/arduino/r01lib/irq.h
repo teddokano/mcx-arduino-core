@@ -1,7 +1,7 @@
 /*
  *  @author Tedd OKANO
- *
- *  Released under the MIT license
+ *  Copyright (c) 2024-2026 Tedd OKANO
+ *  SPDX-License-Identifier: MIT
  */
 
 #ifndef R01LIB_IRQ_H

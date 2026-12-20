@@ -1,7 +1,7 @@
 /*
  *  @author Tedd OKANO
- *
- *  Released under the MIT license
+ *  Copyright (c) 2026 Tedd OKANO
+ *  SPDX-License-Identifier: MIT
  *
  *  Arduino-compatible String class. This is an original, from-scratch
  *  implementation matching the Arduino String API surface -- it is not a

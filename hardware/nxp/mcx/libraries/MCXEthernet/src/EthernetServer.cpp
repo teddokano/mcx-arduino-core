@@ -1,4 +1,9 @@
 /*
+ *  Copyright (c) 2026 Tedd OKANO
+ *  SPDX-License-Identifier: MIT
+ */
+
+/*
  *  MCXEthernet: EthernetServer
  *
  *  A connection made to the server takes a TCP slot in lwIP's accept callback and

@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   (J12), as on Arduino Zero. `Serial` stays on the MCU-Link USB, and sketches are still uploaded through it.
   `SERIAL_PORT_USBVIRTUAL` is now defined on these boards. It runs on TinyUSB 0.21.0 (MIT License), which is linked only
   into sketches that use it. TUTORIAL 2.17 shows how to use it
+- The package now carries the full texts of the licenses the NXP MCUXpresso SDK's files (`LICENSE.BSD-3-Clause`) and
+  Arm's CMSIS-Core headers (`LICENSE.Apache-2.0`) are under, and THIRD_PARTY_NOTICES lists CMSIS. This project's own
+  source files each start with a copyright notice and an SPDX license identifier
 
 ### Changed
 - FRDM-MCXA153: LinkServer 26.12.162 reads the flash as 128KB, so sketches larger than 32KB upload and debug
