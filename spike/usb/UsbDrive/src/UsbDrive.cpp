@@ -11,7 +11,8 @@
  *
  *  The USB interrupt only copies. Erasing and programming are done in the
  *  SysTick interrupt, the lowest priority, a step or two each millisecond:
- *  no tick is lost, and SerialUSB goes on.
+ *  no tick is lost, and SerialUSB goes on. On FRDM-MCXC444 everything waits
+ *  for an erase, 6ms, and the ticks lost are made up for.
  */
 
 #include	"msc_config.h"
@@ -36,10 +37,12 @@
 namespace
 {
 constexpr uint32_t	BLOCK	= 512;
-constexpr uint32_t	PAGE	= 128;
 constexpr uint32_t	IDLE	= 300;	// ms with no write, and what is in RAM is saved
 constexpr uint32_t	STEPS	= 450;	// us: no further step in the same tick after this
 
+#if !defined( CPU_MCXC444VLH )
+constexpr uint32_t	PAGE	= 128;
+#endif
 #if defined( CPU_MCXN947VDF )
 constexpr uint32_t	START	= 0x100000, END = 0x1F0000, UNIT = 8192;	// the second bank, up to EEPROM
 #elif defined( CPU_MCXN236VDF )
@@ -48,6 +51,7 @@ constexpr uint32_t	START	= 0x80000, END = 0xF0000, UNIT = 8192;
 constexpr uint32_t	START	= 0x80000, END = 0xFC000, UNIT = 8192;
 #elif defined( CPU_MCXC444VLH )
 constexpr uint32_t	START	= 0x20000, END = 0x3E000, UNIT = 1024;
+constexpr uint32_t	PAGE	= 32;	// 60us for 4 bytes
 #else
 #error "UsbDrive: this board is not supported"
 #endif
@@ -70,9 +74,12 @@ volatile bool		dirty;		// it has what the flash has not
 volatile uint32_t	last_write;	// ms
 volatile bool		save_now;
 
-enum State { READY, COMPARE, ERASE, PROGRAM };
-volatile State		state	= READY;	// saving unit, unless READY
+enum State { READY, LOAD, COMPARE, ERASE, PROGRAM };
+volatile State		state	= READY;	// LOAD: filling unit, the others: saving it
+uint32_t		load_at;
 uint32_t		step;			// offset in unit
+uint32_t		lost;			// ticks to make up for
+bool			fresh;			// unit's sector has just been erased
 
 //	What is for another unit, or comes while unit is saved. TinyUSB or the sketch
 //	keeps it until it is done
@@ -102,16 +109,53 @@ void clear_cache( void )
 	MCM->PLACR		|= MCM_PLACR_CFCC_MASK;
 #else
 	SYSCON->LPCAC_CTRL	|= SYSCON_LPCAC_CTRL_CLR_LPCAC_MASK;
+#if defined( SYSCON_NVM_CTRL_CLR_FLASH_CACHE_MASK )
+	SYSCON->NVM_CTRL	|= SYSCON_NVM_CTRL_CLR_FLASH_CACHE_MASK;
+	SYSCON->NVM_CTRL	&= ~SYSCON_NVM_CTRL_CLR_FLASH_CACHE_MASK;
+#endif
 #endif
 }
+
+#if defined( CPU_MCXC444VLH )
+//	Runs in RAM, as nothing can be read from the flash meanwhile, and with
+//	interrupts off. @return the milliseconds that went by
+__attribute__(( section( ".ramfunc" ), noinline, long_call )) uint32_t flash_command( void )
+{
+	uint32_t	ms	= 0;
+
+	(void)SysTick->CTRL;	// clears COUNTFLAG
+	FTFA->FSTAT	= FTFA_FSTAT_CCIF_MASK;
+	while ( !( FTFA->FSTAT & FTFA_FSTAT_CCIF_MASK ) )
+		if ( SysTick->CTRL & SysTick_CTRL_COUNTFLAG_Msk )
+			ms++;
+	return ms;
+}
+
+status_t erase_sector( uint32_t address )
+{
+	constexpr uint8_t	ERRORS	= FTFA_FSTAT_ACCERR_MASK | FTFA_FSTAT_FPVIOL_MASK;
+	InterruptLock		lock;
+
+	FTFA->FSTAT	= ERRORS | FTFA_FSTAT_RDCOLERR_MASK;
+	FTFA->FCCOB0	= 0x09;	// erase a sector
+	FTFA->FCCOB1	= address >> 16;
+	FTFA->FCCOB2	= address >> 8;
+	FTFA->FCCOB3	= address;
+
+	uint32_t	ms	= flash_command();
+
+	if ( ms > 1 )
+		lost	+= ms - 1;	// one tick waits
+	return FTFA->FSTAT & ( ERRORS | FTFA_FSTAT_MGSTAT0_MASK ) ? kStatus_Fail : kStatus_Success;
+}
+#endif
 
 bool erase( uint32_t address )
 {
 #if defined( CPU_MCXA156VLL )
 	status_t	s	= FLASH_EraseSector( &flash, address, UNIT, kFLASH_ApiEraseKey );
 #elif defined( CPU_MCXC444VLH )
-	InterruptLock	lock;	// the program is in the same flash
-	status_t	s	= FLASH_Erase( &flash, address, UNIT, kFLASH_ApiEraseKey );
+	status_t	s	= erase_sector( address );
 #else
 	status_t	s	= FLASH_Erase( &flash, address, UNIT, kFLASH_ApiEraseKey );
 #endif
@@ -125,8 +169,14 @@ bool program( uint32_t address, const uint8_t *page )
 #if defined( CPU_MCXA156VLL )
 	status_t	s	= FLASH_ProgramPage( &flash, address, (uint8_t *)page, PAGE );
 #elif defined( CPU_MCXC444VLH )
-	InterruptLock	lock;
-	status_t	s	= FLASH_Program( &flash, address, (uint8_t *)page, PAGE );
+	status_t	s	= kStatus_Success;
+
+	for ( uint32_t i = 0; i < PAGE && s == kStatus_Success; i += 4 )
+	{
+		InterruptLock	lock;	// the program is in the same flash
+
+		s	= FLASH_Program( &flash, address + i, (uint8_t *)page + i, 4 );
+	}
 #else
 	status_t	s	= FLASH_Program( &flash, address, (uint8_t *)page, PAGE );
 #endif
@@ -147,6 +197,11 @@ bool read_flash( void *dst, uint32_t address, size_t n )
 	uint32_t		*d	= (uint32_t *)dst;
 	uint32_t		faultmask	= __get_FAULTMASK();
 
+	//	What the flash reads ahead isn't cleared by anything: it gave FRDM-MCXA156
+	//	a page as it was before an erase
+	uint32_t	nvm	= SYSCON->NVM_CTRL;
+
+	SYSCON->NVM_CTRL	= nvm | SYSCON_NVM_CTRL_DIS_DATA_SPEC_MASK;
 	SCB->CFSR	= SCB_CFSR_BUSFAULTSR_Msk;
 	__set_FAULTMASK( 1 );
 	SCB->CCR	|= SCB_CCR_BFHFNMIGN_Msk;
@@ -161,6 +216,7 @@ bool read_flash( void *dst, uint32_t address, size_t n )
 	SCB->CFSR	= bfsr;
 	SCB->CCR	&= ~SCB_CCR_BFHFNMIGN_Msk;
 	__set_FAULTMASK( faultmask );
+	SYSCON->NVM_CTRL	= nvm;
 	__ISB();
 	return bfsr == 0;
 #endif
@@ -174,40 +230,55 @@ bool erased( const uint8_t *p, size_t n )
 	return true;
 }
 
-void load( uint32_t at )
+void begin_load( uint32_t at )
 {
-	for ( uint32_t i = 0; i < UNIT; i += PAGE )
-		if ( !read_flash( unit + i, START + at + i, PAGE ) )
-		{
-			memset( unit + i, 0xFF, PAGE );
-			counts.errors++;
-		}
-	unit_at	= at;
+	unit_at	= NONE;		// until it is all there, reads are from the flash
+	load_at	= at;
+	step	= 0;
+	state	= LOAD;
 }
 
 void begin_save( void )
 {
 	step	= 0;
+	fresh	= false;
 	state	= COMPARE;
 }
 
-//	Does one step of saving unit: one page to compare or program (reading a page
-//	and comparing it takes 46us, so all of unit would hold up the tick for 3ms),
-//	or the erase. A page the flash already has is left alone, and with only
+//	Does one step: one page to load, compare or program (all of unit at once
+//	would hold up the tick for 3ms, even for reading), or the erase. A page the flash already has is left alone, and with only
 //	erased pages to fill there's no erasing
-void save_step( void )
+void do_step( void )
 {
+	if ( state == LOAD )
+	{
+		if ( !read_flash( unit + step, START + load_at + step, PAGE ) )
+		{
+			memset( unit + step, 0xFF, PAGE );
+			counts.errors++;
+		}
+		step	+= PAGE;
+		if ( step == UNIT )
+		{
+			unit_at	= load_at;
+			state	= READY;
+		}
+		return;
+	}
+
 	if ( state == ERASE )
 	{
 		if ( !erase( START + unit_at ) )
 			counts.errors++;
+		fresh	= true;
 		state	= PROGRAM;
 		return;
 	}
 
+	//	After an erase, the flash isn't read: what it read ahead may still be there
 	alignas( 4 ) uint8_t	now[ PAGE ];
-	bool			readable	= read_flash( now, START + unit_at + step, PAGE );
-	bool			same		= readable && !memcmp( now, unit + step, PAGE );
+	bool			readable	= !fresh && read_flash( now, START + unit_at + step, PAGE );
+	bool			same		= fresh ? erased( unit + step, PAGE ) : readable && !memcmp( now, unit + step, PAGE );
 
 	if ( state == COMPARE )
 	{
@@ -217,6 +288,7 @@ void save_step( void )
 		if ( to_erase || step == UNIT )
 		{
 			step	= 0;
+			fresh	= false;
 			state	= to_erase ? ERASE : PROGRAM;
 		}
 		return;
@@ -250,7 +322,7 @@ bool work( void )
 {
 	if ( state != READY )
 	{
-		save_step();
+		do_step();
 		return true;
 	}
 
@@ -265,7 +337,8 @@ bool work( void )
 				begin_save();
 				return true;
 			}
-			load( unit_of( at ) );
+			begin_load( unit_of( at ) );
+			return true;
 		}
 
 		uint32_t	n	= min( pending_length - pending_done, unit_at + UNIT - at );
@@ -298,6 +371,19 @@ bool work( void )
 
 void tick( void )
 {
+	//	Ticks lost: one more interrupt each, unless a real one is near
+	if ( lost )
+	{
+		InterruptLock	lock;
+
+		if ( !( SCB->ICSR & SCB_ICSR_PENDSTSET_Msk ) && SysTick->VAL > SysTick->LOAD / 16 )
+		{
+			lost--;
+			SCB->ICSR	= SCB_ICSR_PENDSTSET_Msk;
+		}
+		return;
+	}
+
 	if ( state == READY && !pending && !dirty )
 		return;
 
@@ -307,15 +393,31 @@ void tick( void )
 		return;
 
 	uint32_t	start	= micros();
+#if !defined( CPU_MCXC444VLH )
+	//	An erase takes 1.6 to 2.05ms: over 2 from this tick's start, and a tick
+	//	is lost. They are counted by the cycle counter. The C444 counts in its erase
+	uint32_t	period	= SysTick->LOAD + 1;
+	uint32_t	into	= SysTick->LOAD - SysTick->VAL;
+	uint32_t	c0	= MSDK_GetCpuCycleCount();
+#endif
 
-	//	Erasing takes 1.6ms, 2.0 at most: alone, so that one tick waits and none is lost
+	//	An erase alone, so that it starts at the beginning of a tick
 	if ( state == ERASE )
 		work();
 	else
 		while ( work() && state != ERASE && micros() - start < STEPS )
 			;
 
+#if defined( CPU_MCXC444VLH )
 	uint32_t	time	= micros() - start;
+#else
+	uint32_t	took	= MSDK_GetCpuCycleCount() - c0;
+	uint32_t	ticks	= ( into + took ) / period;	// one of them waits, pending
+	uint32_t	time	= took / ( period / 1000 );
+
+	if ( ticks > 1 && ticks < 100 )		// not if a debugger has written the counter
+		lost	+= ticks - 1;
+#endif
 	if ( counts.longest_us < time )
 		counts.longest_us	= time;
 }
@@ -333,8 +435,9 @@ void write_now( uint32_t block, const uint8_t *data )
 	{
 		if ( dirty )
 			for ( begin_save(); state != READY; )
-				save_step();
-		load( unit_of( at ) );
+				do_step();
+		for ( begin_load( unit_of( at ) ); state != READY; )
+			do_step();
 	}
 	copy_in( at, data, BLOCK );
 }
@@ -380,7 +483,7 @@ void format( void )
 		write_now( 1 + i, b );
 	}
 	for ( begin_save(); state != READY; )
-		save_step();
+		do_step();
 }
 
 extern "C" const uint32_t	__data_section_table[], __data_section_table_end[];
