@@ -150,7 +150,8 @@ rearranges them.
   hardware UARTs (`Serial1`, ...). `SerialUSB` is one more port, on the
   MCU's own USB connector ([how to use it](TUTORIAL.md#217-a-serial-port-on-the-mcus-own-usb-serialusb)).
   The official `Keyboard` and `Mouse` libraries work there too
-  ([how to use them](TUTORIAL.md#218-the-board-as-a-usb-keyboard-or-mouse)); there is no USB MIDI
+  ([how to use them](TUTORIAL.md#218-the-board-as-a-usb-keyboard-or-mouse)), and so does MIDI
+  ([how to use it](TUTORIAL.md#219-the-board-as-a-usb-midi-device))
 - **I2C and SPI**: `Wire` (controller and target), `SPI`, and the on-board
   sensors on `Wire1`
 - **Time and sound**: `millis`/`micros`/`delay`, `tone`/`noTone`
@@ -158,7 +159,7 @@ rearranges them.
   `F()`/`PROGMEM`, and the UNO R3/R4 helpers and macros
 - **Bundled libraries**: `EEPROM`, `Servo`, the timer-interrupt libraries
   `MsTimer2`, `TimerOne` and `mcxTicker`, the watchdog (`<avr/wdt.h>` and
-  `WDT`), `HID` (for `Keyboard` and `Mouse`), and `mcxRCServo` and `mcxPinState`
+  `WDT`), `HID` (for `Keyboard` and `Mouse`), `MIDIUSB`, and `mcxRCServo` and `mcxPinState`
   ([what each is for](docs/bundled_libraries.md))
 - **Ethernet**: the official Ethernet library with a WIZnet W5500 module on
   every board, and FRDM-MCXN947's on-board Ethernet with the bundled
@@ -222,6 +223,7 @@ mcx-arduino-core/
 │   ├── libraries/            # Bundled libraries
 │   │   ├── EEPROM/            #   AVR-compatible EEPROM, 1KB in on-chip flash (lives here)
 │   │   ├── HID/               #   What the official Keyboard and Mouse libraries need, on TinyUSB (lives here)
+│   │   ├── MIDIUSB/           #   USB MIDI with the official MIDIUSB library's API, on TinyUSB (lives here)
 │   │   ├── MCXEthernet/       #   FRDM-MCXN947's on-board Ethernet, with the official Ethernet API (lives here)
 │   │   ├── MsTimer2/          #   MsTimer2's API: a function every N ms, on the 1 ms tick (lives here)
 │   │   ├── Servo/             #   The official Servo library's API, on any pin (lives here)

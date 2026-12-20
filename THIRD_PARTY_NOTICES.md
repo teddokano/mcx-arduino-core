@@ -105,8 +105,14 @@ has TinyUSB 0.21.0's HID device class in `src/class/hid/`, unmodified, with Tiny
 signatures) of the HID library in the AVR, SAMD and UNO R4 cores; no source code was copied from them.
 The Keyboard and Mouse libraries themselves are not part of this package.
 
+The bundled `hardware/nxp/mcx/libraries/MIDIUSB/` has TinyUSB 0.21.0's MIDI device class in `src/class/midi/`
+and the header it needs, `src/class/audio/audio.h`, unmodified, with TinyUSB's `LICENSE` in `src/class/`. The other
+files in `src/` are this project's own, written to the interface (names and signatures) of Arduino's MIDIUSB
+library; no source code was copied from it.
+
 - TinyUSB — https://github.com/hathach/tinyusb (MIT License, Copyright (c) 2012-2026, hathach (tinyusb.org))
 - ArduinoCore-samd — https://github.com/arduino/ArduinoCore-samd (LGPL 2.1)
+- MIDIUSB — https://github.com/arduino-libraries/MIDIUSB (LGPL 2.1)
 
 The bundled `hardware/nxp/mcx/libraries/MCXEthernet/` has two parts. Its
 own code (`src/MCXEthernet.h`, `src/MCXEthernet.cpp`, `src/Ethernet*.cpp`

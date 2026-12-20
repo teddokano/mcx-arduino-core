@@ -2,7 +2,7 @@
 
 [English](bundled_libraries.md) | 日本語
 
-mcx-arduino-coreには10個のライブラリが付いています。ボードのパッケージと一緒に入るので、
+mcx-arduino-coreには11個のライブラリが付いています。ボードのパッケージと一緒に入るので、
 ライブラリマネージャーで足すものはありません。ヘッダーを`#include`すれば使えます。この
 案内は[チュートリアル](../TUTORIAL.ja.md)の続きです。それぞれのライブラリが何のためのもの
 かと、短いスケッチ、このボードで知っておくことを書きます。APIの全体は
@@ -26,6 +26,7 @@ IDEの**ファイル → スケッチ例**の、ライブラリの名前の下�
 | FRDM-MCXN947のオンボードのEthernetを使う | `MCXEthernet` | `<MCXEthernet.h>` |
 | スケッチが止まったらボードをリセットする（UNO R4のWDTライブラリと同じ） | `WDT` | `<WDT.h>` |
 | ボードをUSBのキーボードやマウスにする（公式の`Keyboard`・`Mouse`ライブラリで） | `HID` | `<Keyboard.h>`、`<Mouse.h>` |
+| ボードをUSBのMIDI機器にする | `MIDIUSB` | `<MIDIUSB.h>` |
 | 2つの機能が1本のピンを取り合うとき、何がピンを持っているかを調べる | `mcxPinState` | `<PinState.h>` |
 
 ## タイマーで関数を呼ぶ
@@ -285,6 +286,15 @@ Arduinoの`Keyboard`・`Mouse`ライブラリが、コアに必要とするも�
 自動で使われます。ボードは、MCU USBのコネクタで、`SerialUSB`と同時にキーボードやマウスに
 なります。スケッチと知っておくことは
 [チュートリアル](../TUTORIAL.ja.md#218-usbのキーボードやマウスにする)にあります。
+
+## `MIDIUSB`: USBのMIDI
+
+Arduinoの`MIDIUSB`ライブラリと同じインターフェースで、音やコントロールの情報を、パソコンの
+ソフトウェアとやり取りします。ボードは、MCU USBのコネクタで、`SerialUSB`と同時にMIDI機器に
+なります（`Keyboard`・`Mouse`も同じスケッチで使えます）。公式のライブラリを入れる必要は
+ありません。入っていても、ビルドではこちらが使われます。スケッチは
+[チュートリアル](../TUTORIAL.ja.md#219-usbのmidi機器にする)にあります。作例: `PlayScale`、
+`ReceiveNotes`。
 
 ## どの機能がどのタイマーを使うか
 

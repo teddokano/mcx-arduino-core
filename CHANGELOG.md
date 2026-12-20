@@ -16,6 +16,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - The official `Keyboard` and `Mouse` libraries, from the Library Manager, work unchanged on every board, on the
   MCU's own USB connector and together with `SerialUSB`. What they need of a core is the new bundled library `HID`,
   with the interface of the other cores', on TinyUSB's HID class. TUTORIAL 2.18 shows how to use them
+- `MIDIUSB`, a bundled library with the interface of Arduino's: the board is a USB MIDI device on every board, on the
+  MCU's own USB connector, together with `SerialUSB`, `Keyboard` and `Mouse`. It is on TinyUSB's MIDI class. TUTORIAL
+  2.19 shows how to use it, with a page that plays what the board sends, for Chrome and Edge
 - The package now carries the full texts of the licenses the NXP MCUXpresso SDK's files (`LICENSE.BSD-3-Clause`) and
   Arm's CMSIS-Core headers (`LICENSE.Apache-2.0`) are under, and THIRD_PARTY_NOTICES lists CMSIS. This project's own
   source files each start with a copyright notice and an SPDX license identifier

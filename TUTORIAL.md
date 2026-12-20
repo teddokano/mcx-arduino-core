@@ -39,6 +39,7 @@ runnable sketch. See [API_COMPATIBILITY.md](API_COMPATIBILITY.md) for the full A
   - [2.16. Ethernet](#216-ethernet)
   - [2.17. A serial port on the MCU's own USB: `SerialUSB`](#217-a-serial-port-on-the-mcus-own-usb-serialusb)
   - [2.18. The board as a USB keyboard or mouse](#218-the-board-as-a-usb-keyboard-or-mouse)
+  - [2.19. The board as a USB MIDI device](#219-the-board-as-a-usb-midi-device)
 - [3. Troubleshooting](#3-troubleshooting)
   - [3.1. Nothing shows up under Tools → Port](#31-nothing-shows-up-under-tools--port)
   - [3.2. Upload fails](#32-upload-fails)
@@ -935,6 +936,50 @@ void loop() {
   `Mouse.click()`. The IDE's own sketches for both are in **File → Examples
   → 09.USB**; some of them need buttons or a joystick on the pins.
 - `SerialUSB` can be used in the same sketch, on the same cable.
+
+### 2.19. The board as a USB MIDI device
+
+**You need**: the second cable of [2.17](#217-a-serial-port-on-the-mcus-own-usb-serialusb),
+in the **"MCU USB"** connector. The `MIDIUSB` library comes with
+mcx-arduino-core, so there is nothing to install.
+
+```cpp
+#include <MIDIUSB.h>
+
+void setup() {
+  pinMode(SW2, INPUT_PULLUP);
+}
+
+void loop() {
+  if (digitalRead(SW2) == LOW) {
+    MidiUSB.sendMIDI({0x09, 0x90, 60, 100});  // note on: middle C, velocity 100
+    delay(250);
+    MidiUSB.sendMIDI({0x08, 0x80, 60, 0});    // note off
+    while (digitalRead(SW2) == LOW)
+      ;
+    delay(50);
+  }
+}
+```
+
+**What you'll see**: open the [MIDI check page](https://teddokano.github.io/mcx-arduino-core/midi_check.html)
+in Chrome or Edge, press **Start**, allow MIDI, and choose your board
+(`FRDM-MCXA153`). Press **SW2** on the board, and the page plays the note.
+
+- The board sends notes, not sound. Any program that takes a MIDI keyboard
+  can play them, such as GarageBand on a Mac or a DAW.
+- A message is four numbers: the kind of message (`0x09` for note on, `0x08`
+  for note off, `0x0B` for a control change), then the three bytes of MIDI
+  itself. The channel is in the second number: `0x90` is channel 1, `0x91`
+  channel 2.
+- `MidiUSB.read()` returns the next message from the computer; its `header`
+  is 0 when there is none.
+- More sketches are in **File → Examples → MIDIUSB**: `PlayScale` and
+  `ReceiveNotes`.
+- The interface is that of Arduino's own `MIDIUSB` library, so sketches
+  written for that build here too. `SerialUSB`, and the `Keyboard` and
+  `Mouse` libraries of 2.18, can be used in the same sketch, on the same
+  cable.
 
 ## 3. Troubleshooting
 

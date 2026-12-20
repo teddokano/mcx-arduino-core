@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
-<title>MIDIの確認</title>
+<title>MIDI check - mcx-arduino-core</title>
 <style>
 body { font: 16px/1.6 system-ui, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; color: #222; background: #fff; }
 button, select { font: inherit; padding: .3rem .8rem; margin: .2rem 0; }
 #log { white-space: pre-wrap; background: #f3f3f3; padding: .8rem; min-height: 12rem; }
 </style>
-<h1>MIDIの確認</h1>
-<p>1. <button id="start">始める</button>（MIDIを使ってよいか聞かれたら、許可する）</p>
-<p>2. ボード <select id="port" disabled></select></p>
-<p>3. <button id="echo" disabled>往復を試す</button>（2,000件を送り、同じものが戻るか比べる）</p>
-<p>4. ボードのSW2を押す。音階が鳴り、届いた音が下に出る</p>
+<h1>MIDI check</h1>
+<p>Plays and lists the notes a board sends over USB MIDI. Open it in Chrome or Edge.</p>
+<p>1. <button id="start">Start</button> (allow MIDI if the browser asks)</p>
+<p>2. Board <select id="port" disabled></select></p>
+<p>3. Have the board send notes, for example by pressing its button. They sound, and are listed below</p>
+<p>4. <button id="echo" disabled>Test the round trip</button>: sends 2,000 messages and compares what comes back. Only for a sketch that returns each message (<code>29_usb_midi</code>)</p>
 <div id="log"></div>
 <script>
 const $ = id => document.getElementById(id);
@@ -21,13 +22,14 @@ let midi, audio, testing = false, got = [];
 const voices = new Map();
 
 function play(d) {
-  const key = d[1];
+  const key = d[1], type = d[0] & 0xF0;
+  if (type !== 0x90 && type !== 0x80) return;
   if (voices.has(key)) { const v = voices.get(key); v.gain.gain.setTargetAtTime(0, audio.currentTime, .05); v.osc.stop(audio.currentTime + .4); voices.delete(key); }
-  if ((d[0] & 0xF0) !== 0x90 || !d[2]) return;
+  if (type !== 0x90 || !d[2]) return;
   const osc = audio.createOscillator(), gain = audio.createGain();
   osc.type = "triangle"; osc.frequency.value = 440 * 2 ** ((key - 69) / 12); gain.gain.value = .2;
   osc.connect(gain).connect(audio.destination); osc.start(); voices.set(key, { osc, gain });
-  log("届いた: 音 " + key);
+  log("Note " + key);
 }
 function receive(e) {
   if (e.target.name !== $("port").value) return;
@@ -41,17 +43,17 @@ function list() {
   $("port").disabled = $("echo").disabled = !names.length;
 }
 $("start").onclick = async () => {
-  audio = new AudioContext();
-  if (!navigator.requestMIDIAccess) return log("このブラウザーはMIDIに対応していません（ChromeかEdgeで開く）");
-  try { midi = await navigator.requestMIDIAccess(); } catch (e) { return log("MIDIを使えません: " + e.message); }
+  audio ??= new AudioContext();
+  if (!navigator.requestMIDIAccess) return log("This browser has no MIDI: use Chrome or Edge");
+  try { midi = await navigator.requestMIDIAccess(); } catch (e) { return log("MIDI can't be used: " + e.message); }
   midi.onstatechange = list; list();
-  log("入口: " + ([...midi.inputs.values()].map(p => p.name).join("、") || "なし"));
-  log("出口: " + ([...midi.outputs.values()].map(p => p.name).join("、") || "なし"));
+  log("Inputs: " + ([...midi.inputs.values()].map(p => p.name).join(", ") || "none"));
+  log("Outputs: " + ([...midi.outputs.values()].map(p => p.name).join(", ") || "none"));
 };
 $("echo").onclick = async () => {
-  // Windowsは入口と出口の名前の頭に番号を付けることがあるので、外して比べる
+  // Windows may put a number before the names, not the same for both
   const plain = n => n.replace(/^\d+- /, ""), out = [...midi.outputs.values()].find(p => plain(p.name) === plain($("port").value));
-  if (!out) return log("NG: 同じ名前の出口がありません");
+  if (!out) return log("NG: no output of the same name");
   $("echo").disabled = testing = true; got = [];
   const sent = [], t = performance.now();
   for (let i = 0; i < 2000; ) {
@@ -61,7 +63,7 @@ $("echo").onclick = async () => {
     if (got.length < sent.length) break;
   }
   const ok = sent.length === 6000 && got.length === sent.length && sent.every((b, i) => b === got[i]);
-  log(`${ok ? "OK" : "NG"}: ${sent.length / 3}件送って${got.length / 3}件戻った（${((performance.now() - t) / 1000).toFixed(1)}秒）`);
+  log(`${ok ? "OK" : "NG"}: ${sent.length / 3} sent, ${got.length / 3} came back (${((performance.now() - t) / 1000).toFixed(1)} s)`);
   testing = false; $("echo").disabled = false;
 };
 </script>

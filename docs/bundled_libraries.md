@@ -2,7 +2,7 @@
 
 English | [日本語](bundled_libraries.ja.md)
 
-mcx-arduino-core comes with ten libraries. They install with the board package, so
+mcx-arduino-core comes with eleven libraries. They install with the board package, so
 there is nothing to add in the Library Manager: `#include` the header and use it. This
 guide picks up where the [tutorial](../TUTORIAL.md) ends. It says what each library is
 for, shows a short sketch, and lists what to know on these boards. The full API of
@@ -28,6 +28,7 @@ bundled one, which is the one written for these boards.
 | Use FRDM-MCXN947's on-board Ethernet | `MCXEthernet` | `<MCXEthernet.h>` |
 | Reset the board when the sketch stops, as the UNO R4's WDT library does | `WDT` | `<WDT.h>` |
 | Make the board a USB keyboard or mouse, with the official `Keyboard` and `Mouse` libraries | `HID` | `<Keyboard.h>`, `<Mouse.h>` |
+| Make the board a USB MIDI device | `MIDIUSB` | `<MIDIUSB.h>` |
 | Find what holds a pin, when two features fight over one | `mcxPinState` | `<PinState.h>` |
 
 ## Calling a function on a timer
@@ -291,6 +292,15 @@ What Arduino's `Keyboard` and `Mouse` libraries need of a core. There is nothing
 picks `HID` up by itself. The board is then a keyboard or mouse on the MCU USB
 connector, next to `SerialUSB`. The [tutorial](../TUTORIAL.md#218-the-board-as-a-usb-keyboard-or-mouse)
 has a sketch and what to know.
+
+## `MIDIUSB`: USB MIDI
+
+The interface of Arduino's `MIDIUSB` library, for notes and controls to and from a
+program on the computer. The board is a MIDI device on the MCU USB connector, next to
+`SerialUSB`, and to `Keyboard` and `Mouse` if the sketch has them. Arduino's own library
+isn't needed; if it is installed, the build picks this one. The
+[tutorial](../TUTORIAL.md#219-the-board-as-a-usb-midi-device) has a sketch. Examples:
+`PlayScale`, `ReceiveNotes`.
 
 ## Which timer each feature takes
 

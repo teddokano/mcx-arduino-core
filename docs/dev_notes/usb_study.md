@@ -291,7 +291,7 @@ Claudeの提案は**TinyUSB**（段3・4の`Keyboard`・`Mouse`・MIDIが目的�
 
 **足したもの**（2026-12-20）: 確認28（`28_usb_keyboard_mouse`。SW2で試したスケッチ）、利用者向けの文書（TUTORIAL 2.18・API_COMPATIBILITY・README・同梱ライブラリの案内・`docs/llms.txt`・CHANGELOG）、`THIRD_PARTY_NOTICES.md`。CIのthird_partyに公式の`Keyboard` 1.0.7・`Mouse` 1.0.1を足し、「ビルドできないはず」にしていたIDEの`09.USB`の7つのサンプルを外した。
 
-### 5-5. MIDIの試作（2026-12-20、5ボード・macOSで動いた。入れる版は未決定）
+### 5-5. MIDIの試作（2026-12-20にmacOS、12-21にWindows・Linuxで動いた。1.1.0に入れる）
 **公式の`MIDIUSB`と同じAPIのライブラリ**`MIDIUSB`（`hardware/nxp/mcx/libraries/MIDIUSB/`）を同梱する形。公式のもの（1.0.5）は`PluggableUSB`とAVR・SAMDのUSBの関数を直接使うので、そのままでは使えない。公式のコードは写していない。
 - TinyUSBのMIDIのクラス（`class/midi/`・`class/audio/audio.h`、無変更）はライブラリの側に置いた。HIDと同じく、使わないスケッチには入らない
 - **接続口を作り直した**: ライブラリは`UsbFunction`（インターフェースの数、ディスクリプタの長さと書き出す関数、TinyUSBのドライバー）を`usb_add_function()`で登録する。`SerialUSB`の後ろに、HID、MIDIの順で並ぶ（どのライブラリのコンストラクタが先でも同じ）。`Keyboard`・`Mouse`・MIDI・`SerialUSB`を1つのスケッチで同時に使える。ストレージ（MSC）も同じ口に足せるはず
@@ -307,8 +307,13 @@ Claudeの提案は**TinyUSB**（段3・4の`Keyboard`・`Mouse`・MIDIが目的�
 - 確認27（抜き差しを除く）は5ボードとも全部OK
 - A153のSW2で送った音階が、Macのソフトウェア音源で正しく鳴った（ユーザーが確認）
 - **5枚を同時につなぐと、Macで不安定になった**: N236・A156・C444で「MIDIのポートが無い」が計5回、A156とC444で`SerialUSB`のポートが10秒たっても現れないことがあった。Macの`addEndpoint`の拒否（結果コード8）が9回。確認する1枚のほかのUSBをスケッチで止めると、3枚とも全部OKで、拒否は0回。確認は2組（A153・A156・C444と、N947・N236）に分けてつなぐ
+- **Windows・Linux**（2026-12-21、ユーザーが確かめた）: 確認のページで、すべてOK。ページは`spike/usb/`から`docs/midi_check.html`へ移して英語にした（リリースすると https://teddokano.github.io/mcx-arduino-core/midi_check.html で開ける）。それまでは、pushすれば https://raw.githack.com/teddokano/mcx-arduino-core/usb-study/docs/midi_check.html で開ける（GitHubのファイルをWebページとして見せる外部のサービス）
 
-**まだ**: Windows・Linux（`spike/usb/midi_check.html`をChromeかEdgeで開いて確かめる。偽の機器でページの判定だけ試した）、DAWなどのアプリ、新しい接続口での`Keyboard`・`Mouse`の実際の入力、PCが読まないときの動き（macOSは常に読むので、試せていない）、ケーブルの抜き差し。MIDIの名前は「FRDM-MCXA153 SerialUSB」（USBの製品名がそのまま出る）。
+**まだ**: DAWなどのアプリ、PCが読まないときの動き（macOSは常に読むので、試せていない）、ケーブルの抜き差し。
+
+**MIDIの名前**（2026-12-21）: USBの製品名がそのまま出て「FRDM-MCXA153 SerialUSB」だったので、HID・MIDIを使うスケッチでは製品名をボード名だけ（「FRDM-MCXA153」）にした。`SerialUSB`だけのスケッチは今までどおり。5ボードのUSBの製品名で確かめ、MIDIの往復・USBの切って戻す・確認27も全部OK。新しい接続口での`Keyboard`・`Mouse`の入力（確認28）も、5ボードでOK（ユーザーが確認）。macOSのMIDIの一覧は前の名前を覚えていて、そのまま出る。覚えた機器との照合はVID/PIDとつないだ場所が先のようで、N947がつながっていた場所にC444をつなぐと「FRDM-MCXN947 SerialUSB」と出た（全ボードが同じPIDなので。動作には影響しない）。
+
+**足したもの**（2026-12-21）: 確認29（`29_usb_midi`）、サンプル2つ（`PlayScale`・`ReceiveNotes`）、利用者向けの文書（TUTORIAL 2.19など）、`THIRD_PARTY_NOTICES.md`。CIのthird_partyに公式の`MIDIUSB` 1.0.5を足し、そのサンプル5つを同梱の側でビルドする。
 
 ## 6. 未確認・試して確かめること
 
@@ -322,7 +327,7 @@ Claudeの提案は**TinyUSB**（段3・4の`Keyboard`・`Mouse`・MIDIが目的�
 
 1. ~~**スタック**~~ → TinyUSB（2026-12-19、ユーザーが決定）
 2. ~~**ネイティブUSBの名前**~~ → `SerialUSB`（2026-12-19、ユーザーが決定）。Arduino Zeroと同じで、`Serial`はMCU-LINKのまま。別名は足さない。共通の名前`SERIAL_PORT_USBVIRTUAL`も`SerialUSB`を指す
-3. ~~**`SerialUSB`を入れる版**~~ → **1.1.0**に、5ボードそろえて入れる（2026-12-20、ユーザーが決定）。段3（`Keyboard`・`Mouse`、§5-4）も**1.1.0**に入れる（同日、ユーザーが決定）。段4（MIDI）を入れるか、どの版にするかは未定
+3. ~~**`SerialUSB`を入れる版**~~ → **1.1.0**に、5ボードそろえて入れる（2026-12-20、ユーザーが決定）。段3（`Keyboard`・`Mouse`、§5-4）も**1.1.0**に入れる（同日、ユーザーが決定）。段4（MIDI、§5-5）も**1.1.0**に入れる（2026-12-21、ユーザーが決定）
 4. ~~**A153・A156の`D13`と`P2_12`**~~ → PIN_MAPPINGに書いた（2026-12-19、ユーザーが決定）。A153は、J8に挿した状態で`INPUT`・`INPUT_PULLUP`・`INPUT_PULLDOWN`のどれでもHIGHになることを1.0.0で実測した（`D12`は正常）。A156の値と、挿していないときの`INPUT_PULLUP`は回路図からの判断で、測っていない
 5. **USBのVID/PID**: NXPのVID `0x1FC9`でSDKの例のPIDを使うか、NXPにPIDを頼むか、ほかの方法か。手元の試しはSDKの例のPIDで足りるが、公開する配布物に入れる前に決める
    - 調べたこと（2026-12-20）。値を替えるのは`arduino_usb_serial.cpp`の`USB_VID`・`USB_PID`と、`pc_check.py`の`USB_ID`だけ。どれもCDCの標準ドライバなので、動きは変わらない

@@ -43,7 +43,7 @@ Ethernet/examples/UdpNtpClient	55712	12348
 Ethernet/examples/WebClient	58824	12340
 Ethernet/examples/WebClientRepeating	57588	12332
 Ethernet/examples/WebServer	58788	12672
-Keyboard/examples/Serial/Serial.ino	51844	13724
+Keyboard/examples/Serial	51844	13724
 LiquidCrystal/examples/Autoscroll	40732	12024
 LiquidCrystal/examples/Blink	40140	12024
 LiquidCrystal/examples/Cursor	40140	12024
@@ -54,6 +54,11 @@ LiquidCrystal/examples/Scroll	40156	12024
 LiquidCrystal/examples/SerialDisplay	40656	12024
 LiquidCrystal/examples/TextDirection	40120	12028
 LiquidCrystal/examples/setCursor	40052	12024
+MIDIUSB/examples/MIDIUSB_buzzer	54076	13732
+MIDIUSB/examples/MIDIUSB_clock	51008	13732
+MIDIUSB/examples/MIDIUSB_loop	51428	15008
+MIDIUSB/examples/MIDIUSB_read	51480	13728
+MIDIUSB/examples/MIDIUSB_write	51220	13728
 OneWire/examples/DS18x20_Temperature	42696	12016
 OneWire/examples/DS2408_Switch	41992	12016
 OneWire/examples/DS250x_PROM	41508	12016
@@ -242,8 +247,11 @@ examples/release_check/16_wire_setpins_A4A5	57308	11868
 examples/release_check/21_combined_peripherals_external_module	71024	13424
 examples/release_check/22_wire_lm75b_external_module	49056	11200
 examples/release_check/24_wire_target_two_boards	50048	11224
-examples/release_check/27_usb_serial_pc	52668	15040
+examples/release_check/27_usb_serial_pc	52708	14944
+examples/release_check/29_usb_midi	52088	15008
 hardware/nxp/mcx/libraries/EEPROM/examples/EEPROM_settings	42788	13220
+hardware/nxp/mcx/libraries/MIDIUSB/examples/PlayScale	51032	15008
+hardware/nxp/mcx/libraries/MIDIUSB/examples/ReceiveNotes	52020	15008
 hardware/nxp/mcx/libraries/MsTimer2/examples/BlinkEvery500ms	40540	12012
 hardware/nxp/mcx/libraries/MsTimer2/examples/MultipleTickers	40936	12120
 hardware/nxp/mcx/libraries/Servo/examples/Knob	47892	12868
@@ -262,4 +270,4 @@ hardware/nxp/mcx/libraries/mcxTicker/examples/ArgumentAndOnce	41076	12104
 hardware/nxp/mcx/libraries/mcxTicker/examples/Blink	39668	12036
 repo:examples/Arduino_compatible_API/test_ethernet_throughput	60552	16472
 repo:examples/release_check/26_ethernet_w5500_external_module	61084	15864
-repo:examples/release_check/28_usb_keyboard_mouse	53960	15024
+repo:examples/release_check/28_usb_keyboard_mouse	54408	14956

@@ -378,7 +378,11 @@ uint16_t const *tud_descriptor_string_cb( uint8_t index, uint16_t langid )
 	if ( !index )
 		desc[ ++n ]	= 0x0409;	// English (US)
 
-	for ( const char *s = text[ index ]; *s; s++ )
+	//	The board's name alone when it is more than SerialUSB: programs show
+	//	this as the MIDI port's name
+	bool	board_only	= index == 2 && usb_start_hook;
+
+	for ( const char *s = text[ index ]; *s && !( board_only && *s == ' ' ); s++ )
 		desc[ ++n ]	= *s;
 
 	desc[ 0 ]	= ( TUSB_DESC_STRING << 8 ) | ( 2 * n + 2 );

@@ -35,6 +35,7 @@ English version → [TUTORIAL.md](TUTORIAL.md)
   - [2.16. Ethernet](#216-ethernet)
   - [2.17. MCU自身のUSBのシリアルポート: `SerialUSB`](#217-mcu自身のusbのシリアルポート-serialusb)
   - [2.18. USBのキーボードやマウスにする](#218-usbのキーボードやマウスにする)
+  - [2.19. USBのMIDI機器にする](#219-usbのmidi機器にする)
 - [3. トラブルシューティング](#3-トラブルシューティング)
   - [3.1. Tools → Portに何も表示されない](#31-tools--portに何も表示されない)
   - [3.2. アップロードに失敗する](#32-アップロードに失敗する)
@@ -766,6 +767,37 @@ void loop() {
 - 文字は、US配列のキーボードのキーとして送られます。パソコンの日本語入力は切っておいてください。パソコンのキーボードの配列がUSでないと、一部の記号が別の文字になります。`Keyboard.begin()`には、ライブラリにある配列（`KeyboardLayout_de_DE`など）を渡せます。
 - `Mouse`も同じように使えます（`Mouse.begin()`、`Mouse.move(x, y)`、`Mouse.click()`）。両方のスケッチ例は、IDEの**File → Examples → 09.USB**にあります。ピンにボタンやジョイスティックをつなぐものもあります。
 - 同じスケッチで、同じケーブルのまま`SerialUSB`も使えます。
+
+### 2.19. USBのMIDI機器にする
+
+**用意するもの**: [2.17](#217-mcu自身のusbのシリアルポート-serialusb)と同じ2本目のケーブル（**"MCU USB"**のコネクタにつなぎます）。`MIDIUSB`ライブラリはmcx-arduino-coreに付いているので、何も入れる必要はありません。
+
+```cpp
+#include <MIDIUSB.h>
+
+void setup() {
+  pinMode(SW2, INPUT_PULLUP);
+}
+
+void loop() {
+  if (digitalRead(SW2) == LOW) {
+    MidiUSB.sendMIDI({0x09, 0x90, 60, 100});  // note on: middle C, velocity 100
+    delay(250);
+    MidiUSB.sendMIDI({0x08, 0x80, 60, 0});    // note off
+    while (digitalRead(SW2) == LOW)
+      ;
+    delay(50);
+  }
+}
+```
+
+**結果**: [MIDIの確認ページ（英語）](https://teddokano.github.io/mcx-arduino-core/midi_check.html)をChromeかEdgeで開き、**Start**を押してMIDIの使用を許可し、ボード（`FRDM-MCXA153`）を選びます。ボードの**SW2**を押すと、ページから音が鳴ります。
+
+- ボードが送るのは音ではなく、「どの音を鳴らすか」の情報です。MIDIキーボードを使えるソフトウェアなら、どれでも鳴らせます（MacのGarageBandや、DAWなど）。
+- 1つのメッセージは4つの数です。最初がメッセージの種類（`0x09`が音の開始、`0x08`が音の終わり、`0x0B`がコントロールチェンジ）、残りの3つがMIDIそのものの3バイトです。チャンネルは2つ目の数に入ります。`0x90`がチャンネル1、`0x91`がチャンネル2です。
+- `MidiUSB.read()`は、パソコンから届いた次のメッセージを返します。届いていなければ`header`が0です。
+- ほかのスケッチ例は、**File → Examples → MIDIUSB**の`PlayScale`と`ReceiveNotes`にあります。
+- Arduinoの公式の`MIDIUSB`ライブラリと同じ使い方なので、そのライブラリ向けのスケッチもビルドできます。`SerialUSB`や、2.18の`Keyboard`・`Mouse`も、同じスケッチで、同じケーブルのまま使えます。
 
 ## 3. トラブルシューティング
 

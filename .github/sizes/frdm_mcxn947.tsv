@@ -43,7 +43,7 @@ Ethernet/examples/UdpNtpClient	58848	21200
 Ethernet/examples/WebClient	61968	21192
 Ethernet/examples/WebClientRepeating	60716	21184
 Ethernet/examples/WebServer	62824	21524
-Keyboard/examples/Serial/Serial.ino	55120	24568
+Keyboard/examples/Serial	55120	24568
 LiquidCrystal/examples/Autoscroll	43712	20868
 LiquidCrystal/examples/Blink	43112	20868
 LiquidCrystal/examples/Cursor	43112	20868
@@ -67,6 +67,11 @@ MCXEthernet:UdpNtpClient	102772	126388
 MCXEthernet:WebClient	107336	125040
 MCXEthernet:WebClientRepeating	106016	125028
 MCXEthernet:WebServer	110748	125492
+MIDIUSB/examples/MIDIUSB_buzzer	57304	26468
+MIDIUSB/examples/MIDIUSB_clock	54260	26444
+MIDIUSB/examples/MIDIUSB_loop	54680	27720
+MIDIUSB/examples/MIDIUSB_read	54732	26440
+MIDIUSB/examples/MIDIUSB_write	54472	26440
 OneWire/examples/DS18x20_Temperature	45700	20860
 OneWire/examples/DS2408_Switch	44972	20860
 OneWire/examples/DS250x_PROM	44488	20860
@@ -264,7 +269,8 @@ examples/release_check/21_combined_peripherals_external_module	76504	22668
 examples/release_check/22_wire_lm75b_external_module	53176	20088
 examples/release_check/24_wire_target_two_boards	54116	20112
 examples/release_check/25_ethernet_pc_N947	112428	130096
-examples/release_check/27_usb_serial_pc	55984	25884
+examples/release_check/27_usb_serial_pc	56000	25864
+examples/release_check/29_usb_midi	55340	27720
 hardware/nxp/mcx/libraries/EEPROM/examples/EEPROM_settings	45800	22088
 hardware/nxp/mcx/libraries/MCXEthernet/examples/DhcpAddress_N947	98092	124756
 hardware/nxp/mcx/libraries/MCXEthernet/examples/HttpGet_N947	105740	124952
@@ -272,6 +278,8 @@ hardware/nxp/mcx/libraries/MCXEthernet/examples/UdpEcho_N947	102620	127800
 hardware/nxp/mcx/libraries/MCXEthernet/examples/WebButtonsRgb_N947	108972	126228
 hardware/nxp/mcx/libraries/MCXEthernet/examples/WebServerLed_N947	108032	126224
 hardware/nxp/mcx/libraries/MCXEthernet/examples/WebTemperature_N947	126164	125780
+hardware/nxp/mcx/libraries/MIDIUSB/examples/PlayScale	54284	27720
+hardware/nxp/mcx/libraries/MIDIUSB/examples/ReceiveNotes	55272	27720
 hardware/nxp/mcx/libraries/MsTimer2/examples/BlinkEvery500ms	43520	20856
 hardware/nxp/mcx/libraries/MsTimer2/examples/MultipleTickers	43940	20964
 hardware/nxp/mcx/libraries/Servo/examples/Knob	52196	21736
@@ -290,4 +298,4 @@ hardware/nxp/mcx/libraries/mcxTicker/examples/ArgumentAndOnce	43744	20948
 hardware/nxp/mcx/libraries/mcxTicker/examples/Blink	42344	20880
 repo:examples/Arduino_compatible_API/test_ethernet_throughput	111332	130668
 repo:examples/release_check/26_ethernet_w5500_external_module	64212	24716
-repo:examples/release_check/28_usb_keyboard_mouse	57236	25868
+repo:examples/release_check/28_usb_keyboard_mouse	57660	25876
