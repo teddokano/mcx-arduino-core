@@ -6,7 +6,7 @@
 
 /** @file UsbDrive.h
  *  Trial: part of the MCU's flash as a drive, for the sketch's files, and for
- *  the PC over USB, next to SerialUSB.
+ *  the PC over USB, next to SerialUSB. On FRDM-MCXA153, an SD card on SPI.
  *
  *  The PC has it from begin() to end(), or until it ejects it. The sketch can
  *  read files at any time, and write them while the PC doesn't have the drive:
@@ -59,6 +59,14 @@ class UsbDrive_
 public:
 	UsbDrive_( void );
 
+#if defined( CPU_MCXA153VLH )
+	/** The SD card on SPI, FRDM-MCXA153's drive. Before anything else, and
+	 *  again after the card is changed, while the PC doesn't have the drive.
+	 *  The sketch must not use SPI itself while the drive is in use.
+	 *  @return false with no card */
+	bool	card( uint8_t cs, uint32_t hz = 12000000 );
+#endif
+
 	/** Show the drive to the PC. @return false with a file open for writing */
 	bool	begin( void );
 
@@ -75,9 +83,9 @@ public:
 	bool		remove( const char *path );	///< a file, or an empty directory
 	bool		mkdir( const char *path );
 	bool		rename( const char *from, const char *to );
-	uint32_t	freeBytes( void );
+	uint64_t	freeBytes( void );
 
-	/** @return 512-byte blocks, 0 when the sketch reaches into the drive's part of the flash */
+	/** @return 512-byte blocks, 0 when the sketch reaches into the drive's part of the flash, or with no card */
 	uint32_t	blocks( void );
 
 	/** @return false when part of it couldn't be read */

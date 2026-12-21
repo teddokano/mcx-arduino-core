@@ -428,6 +428,13 @@ status_t SPI::write( uint8_t *wp, uint8_t *rp, int length )
 	masterXfer.dataSize		= length;
 	masterXfer.configFlags	= master_pcs_4_xfer | kLPSPI_MasterPcsContinuous | kLPSPI_MasterByteSwap;
 
+	//	The last frame may still be going out, after transfer_byte() and after
+	//	a transfer at a low rate (at 400kHz, for some 20us). The SDK's transfer
+	//	then returns kStatus_LPSPI_Busy at once, and nothing would be sent or
+	//	received
+	while ( LPSPI_GetStatusFlags( unit_base ) & (uint32_t)kLPSPI_ModuleBusyFlag )
+		;
+
 	return LPSPI_MasterTransferBlocking( unit_base, &masterXfer );
 }
 

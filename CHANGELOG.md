@@ -40,6 +40,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   "(mcx-arduino-core)"; the example sketch says the LED is active-low; TUTORIAL's troubleshooting explains
   "LinkServer not found", and "Where to go next" points to debugging
 
+### Fixed
+- `SPI.transfer(buffer, size)` sent and received nothing when it came right after a one-byte
+  `SPI.transfer()`, or after a transfer at a low rate, while the last frame was still going out (at 400kHz the
+  next transfer had to wait some 20us; at 4MHz, rarely; at 12MHz, never seen). The buffer was filled with whatever
+  was on the stack. It now waits for the last frame. On every board but FRDM-MCXC444, whose SPI is another
+  peripheral. An SD card, which starts at 400kHz, did not answer before this
+
 ## [1.0.0] - 2026-12-06
 
 ### Highlights
