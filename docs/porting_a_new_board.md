@@ -116,10 +116,12 @@ Every property below is required. The ones that bite hardest are marked.
   number.
 - **VID/PID are identical across all FRDM boards** (same MCU-Link probe
   family), so they alone cannot tell the boards apart. Since 0.12.0
-  `tools/mcx-discovery` (at the top of the repository) reads the board's name from the probe's USB
+  mcx-discovery (now `tools/mcx-discovery/` at the top of the repository,
+  installed as a tool of its own) reads the board's name from the probe's USB
   product string (`MCU-LINK FRDM-MCXN947 (r0E7) CMSIS-DAP V3.128`) and
   reports it as the port property `board`, which `upload_port.0.board`
-  matches. Check the new board's string with `arduino-cli board list`
+  matches. mcx-discovery itself needs no change for a new board: it takes
+  any `FRDM-...` name it finds there. Check the new board's string with `arduino-cli board list`
   (the port should show the board) or, on macOS, `ioreg -p IOUSB -l -w0`.
   A probe with no target strings stored reports `MCU-LINK on-board`
   instead (the FRDM-MCXA156 used here does) and matches no board, so

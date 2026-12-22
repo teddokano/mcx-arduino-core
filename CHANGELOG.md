@@ -5,7 +5,16 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.0.1] - 2026-12-22
+
+### Highlights
+- Windows: updating in Boards Manager no longer fails with "mcx-discovery-windows-amd64.exe: Access is denied".
+  Updating from 0.12.0-1.0.0 straight to 1.0.1 works with Arduino IDE left open (#7)
+- FRDM-MCXA153: LinkServer 26.12.162 reads the whole 128KB flash; the README and the upload and debug messages
+  now point to it
+- README and TUTORIAL (English and Japanese) are easier to follow
+- No change to the core, the board support or the bundled libraries' code: sketches build to the same binaries as
+  with 1.0.0
 
 ### Fixed
 - Windows: updating the core in Boards Manager failed with "Cannot upgrade platform: ... mcx-discovery-windows-amd64.exe:
@@ -13,7 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   running program, so the old version's folder could not be removed. `mcx-discovery` is now a Boards Manager tool of
   its own, installed apart from the core, so later updates leave it alone. Updating from 0.12.0-1.0.0 to this
   version works too: on Windows, installing the tool first stops and deletes the old core's copy
-  (`post_install.bat`). The README (English and Japanese) says what to do if an update still fails
+  (`post_install.bat`). The README and TUTORIAL 3.8 (English and Japanese) say what to do if an update still fails
 
 ### Changed
 - FRDM-MCXA153: LinkServer 26.12.162 reads the flash as 128KB, so sketches larger than 32KB upload and debug
