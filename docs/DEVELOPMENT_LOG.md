@@ -4019,6 +4019,15 @@ CLAUDE.mdが大きくなったので、今は効かない経緯・確認の記�
 - **6・7. バイナリ比較**（パッチリリースの決まり）: 1.0.0のタグのコアと作業ツリーのコアを、同じパス（スクラッチパッドの`ARDUINO_DIRECTORIES_DATA`の`packages/nxp/hardware/mcx/9.9.9`）に順に置き、今のブランチの全サンプル（`compile_examples.sh <ボード> full --list`）を5ボードでビルドして`.bin`を比べた。**578個すべてがバイト単位で同じで、ビルドの失敗も無かった**（A153 112、N947 127、A156 113、N236 112、C444 114）。`mcxPinState`のサンプルも同じだった（版の数字がイメージに入らないため）。バイナリが同じなので、`release_check`の実機の確認は流さず、サイズも1.0.0の基準のまま。書き込み・デバッグの経路は案内の文だけ変わったので、ステージングの3OSで1回ずつ試す
 - **8. CLAUDE.mdの棚卸し**: 「現在のリリース」を1.0.1（準備中）、「開発中」を「なし」にし、`mcx-discovery`をツールにした決定を「決定の要点」に移した
 
+### タグ・Release・ステージング（2026-12-22）
+- `main`を`d23bb81`へfast-forwardし（#7は`Fixes #7`で閉じた）、タグ`1.0.1`（軽量、`d23bb81`）とGitHub Releaseを作った。zipは`git archive --format=zip --prefix=mcx/ d23bb81:hardware/nxp/mcx`でSHA-256 `c5b601d7afc870e23c404aced06c380beaf312820c432a15c255802dcda0a22d`、12608214 bytes（789項目。1.0.0の19MBから、`mcx-discovery`のバイナリが抜けた分だけ小さい）。添付は`mcx_discovery_tool.py archives`の5つと合わせて6つで、5つとも`main`の索引のツールのエントリと合った
+- `staging-1.0.1`（`919fee8`）は、1.0.0のエントリを写して版・URL・チェックサム・大きさを変え、`discoveryDependencies`に`nxp:mcx-discovery`を足しただけ。`check_repo_hygiene.py --release --package-index`と`check_release_assets.py`（6つ）が通った
+- **3OSの確認**: macOSはUPDATE・書き込み・Debug。Linuxは書き込みとDebug。WindowsはUPDATE（rcで0.12.0・1.0.0から）と書き込み。**3OSとも、5ボードを同時にDebugできた**（2026-12-22、ユーザーが確かめた。WindowsのN947はprobe-rs）
+- **3OSともDebugが起動しなかった件**（2026-12-22）: 1.0.0でも同じで、1.0.1の変更ではなかった
+  - **Linux**: LinkServerが26.9.130と26.6.137だけ（`/usr/local/LinkServer`は26.9.130）。gdb-bridgeは26.9を避けて26.6.137を選ぶが、その前に`LinkServer --version`を3回と`LinkServer probes`を1回起動し（LinkServerは1回の起動に時間がかかる）、`gdbserver`の立ち上がりを待つ間に、cortex-debugが「`Listening on port`」の行を待つ**10秒**を超えた（IDEのログで、開始が`04:40:10.834`、閉じたのが`04:40:20.835`）。26.12.162を入れると版を調べるのが1回で済み、動いた。**直すのは1.1.0**（Pending 12）
+  - **Windows**: 26.12.162は正しく選ばれたが、最初のC444だけ`Probe not open`で書き込めなかった。`LinkServer probes`でDevice列が空、26.9.130でも同じ、再起動・電源の再投入・プローブのファームウェアを3.178に上げても（macOSから）同じ。別のC444に替えると動いたので、その基板の問題（macOSとLinuxでは同じ基板のプローブを開けていた）
+  - **macOS**: もう一度試したら動いた（26.12.162が入っている）
+
 ## variants/*/README.mdから移した記録（2026-11-29）
 
 各ボードの`hardware/nxp/mcx/variants/<board>/README.md`は、移植の作業記録（実機での確認、実機で見つけた不具合と直し方）を日本語で持っていた。
