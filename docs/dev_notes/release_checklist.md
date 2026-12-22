@@ -64,6 +64,7 @@ v0.4.0の`main`マージ直前、ユーザーから「今回のリリース準�
 1. バイナリを作り直したら（`tools/mcx-discovery/src`、gdb-bridgeと同じコマンド）、`python3 .github/scripts/mcx_discovery_tool.py index <このリリースの版>`で索引のエントリを足す。**出したあとの版のエントリとアーカイブは変えない**。作り直していなければ、エントリは前のリリースを指したままでよい
 2. 新しい版のときは、`python3 .github/scripts/mcx_discovery_tool.py archives <フォルダー>`で5つのzipを作り、**このリリースに添付する**。Windowsのzipには`tools/mcx-discovery/post_install.bat`も入る（Boards Managerはツールを入れた直後、上げる前のコアを消すより前にこれを走らせる。0.12.0〜1.0.0のコアが自分のフォルダーで動かしている`mcx-discovery-windows-amd64.exe`を止めて消し、#7を起こさずに上げられるようにする）
 3. そのリリースの`platforms[]`のエントリに`"discoveryDependencies": [{"packager": "nxp", "name": "mcx-discovery"}]`を足す（版は書かない。Boards Managerは索引の一番新しい版を入れる。これが無いとツールが入らず、IDEがポートのボードを見分けなくなる。`update_package_index.yml`の最初の段の`--package-index`が見る）
+4. リリースに添付し、索引にエントリを入れたら、ステージングの前に`python3 .github/scripts/check_release_assets.py`で、索引が要るこのリポジトリのアーカイブ（`mcx-discovery`の5つと、probe-rsのWindows用）をダウンロードし、チェックサムと大きさが索引と合うかを見る。添付を忘れると、Boards Managerは1.0.1をどのOSにも入れられない。`update_package_index.yml`も、2段目で同じものを流す（2026-12-22に足した）
 
 
 | OS | ツール | URL |

@@ -30,6 +30,13 @@ jobs:
       - name: Verify the release's package index entry exists
         run: python3 .github/scripts/check_repo_hygiene.py --release --package-index
 
+      # From 1.0.1 the release carries tool archives of its own
+      # (mcx-discovery's, and probe-rs's for Windows). One left off the
+      # release would make Boards Manager unable to install it at all, so
+      # download each and compare it with the index.
+      - name: Verify the tool archives attached to the release
+        run: python3 .github/scripts/check_release_assets.py
+
       - name: Update tool sizes via HEAD request (no download)
         run: |
           python3 << 'PYEOF'
