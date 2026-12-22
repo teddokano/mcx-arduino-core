@@ -10,8 +10,8 @@
 - **同梱ライブラリ**: `mcxPinState`（ピン所有状況のデバッグ表示）、`mcxRCServo`（RCサーボ）、`EEPROM`（0.7.0で追加）、`Servo`（0.10.0で追加、公式のServoライブラリと同じAPI。0.12.0からPWMの無いピンもタイマーの割り込みで）、`MsTimer2`と`TimerOne`（0.12.0で追加、AVR向けの同じ名前のライブラリと同じAPI。TimerOneのPWMの関数は無い）、`mcxTicker`（0.12.0で追加、ESP32・ESP8266のコアの`Ticker`と同じAPI）、`WDT`（0.13.0で追加、UNO R4の同じ名前のライブラリと同じAPI。コアの`<avr/wdt.h>`と同じウォッチドッグ`mcx_watchdog.*`の上にある）。
   前の2つは別リポジトリが開発の本拠地で、`hardware/nxp/mcx/libraries/`配下はリリース時に同期する取り込みコピー。
   `EEPROM`はこのリポジトリが本体（フラッシュの配置がリンカスクリプトと一体なので）。`Servo`もこのリポジトリが本体で、コアの`analog_pwm_out()`（`arduino_analog.h`）でピンの`PwmOut`を受け取り、マイクロ秒でパルス幅を設定する（`analogWriteResolution()`に触らない）。PWMの無いピンはタイマーの割り込みでGPIOを上げ下げする（下の`Servo`の項目）
-- **現在のリリース**: **v1.0.1**（2026-12-22に準備。タグ・zip・ステージングはこれから）。範囲は、Windowsで上げると失敗した件（#7）の対策と文書の直しだけで、コア・ボード・ライブラリのソースは1.0.0と同じ（`mcxPinState`の`MCXPINSTATE_VERIFIED_AGAINST`だけ1.0.1に上げた）。前の版は1.0.0（2026-12-06、zipのSHA-256 `4bef2f28aa49b2bca341331a1f0c2ba727ba1557cbeb5501fcabb26b134038df`、タグ`61f0783`）。
-- **開発中**: なし（1.0.1のリリースのあとに次の`-dev`ブランチを切る。USBは`usb-study`で1.1.0に向けて試作中）。
+- **現在のリリース**: **v1.0.1**（2026-12-22）。リリースzipはSHA-256 `c5b601d7afc870e23c404aced06c380beaf312820c432a15c255802dcda0a22d`、12608214 bytes（789項目）。タグ`1.0.1`は`d23bb81`、`main`の索引のエントリは`919fee8`。添付は`mcx-discovery`のアーカイブ5つと合わせて6つ。範囲は、Windowsで上げると失敗した件（#7）の対策と文書の直しだけで、全サンプル（578個）が1.0.0と同じバイナリになることを確かめて、実機の`release_check`は流さなかった。ステージングで、macOS・Linux・WindowsのUPDATE・書き込み・5ボード同時のDebugを確かめた。`update_package_index.yml`は成功し、追加のコミットは無かった。前の版は1.0.0（2026-12-06）。
+- **開発中**: `1.1.0-dev`（2026-12-22に`main`の`919fee8`から切り、`1.0.1-dev`の記録のコミットを写した）。入れる予定は、USB（`usb-study`、PR #93で試作中）、usb-studyのSPIの直し（`d467cbe`）、gdb-bridgeの10秒の件（Pending 12）。IDEのsymlinkはまだ付けていない（付けたら`mcx_discovery_tool.py install`も）。
 - **リリースごとの変更点**: [CHANGELOG.md](CHANGELOG.md)
 - **各リリースで何をやり、どこで詰まったかの詳細**: [docs/DEVELOPMENT_LOG.md](docs/DEVELOPMENT_LOG.md)
   （v0.1.5〜v1.0.0の全作業記録と、CLAUDE.mdから移した記述。自動では読み込まれないので、経緯が必要なときだけ開く）
@@ -176,3 +176,4 @@
 - **9**: LinkServer 26.9.130はA153のフラッシュを32KBと読む。**26.12.162で直った**（2026-12-14にA153で確かめ、5ボードの書き込みとA153のIDEのDebugも26.12.162で確かめた。案内は`1.0.1-dev`で26.12.162に変えた。26.9を避ける仕組みは残す）。避ける版の一覧は`upload.sh`の`flash_size_bug()`、`upload.bat`の`:consider`、`gdb-bridge`の`flashSizeBug`の3か所。公開リポジトリには症状だけを書く。0.13.0からは、Upload method → probe-rsならこの件に当たらない。
 - **10**: A4/A5の`Wire.setPins()`は0.12.0で入れた（解消）。
 - **11**: PWMの無いピンへの`analogWrite()`をソフトウェアのPWMにするのは1.0のあと（2026-11-29、ユーザーが決定）。`Servo`とCTIMERを分け合う必要がある。
+- **12**: gdb-bridgeが、cortex-debugの待つ10秒に間に合わないことがある（2026-12-22。LinkServer 26.12.162が無く26.9と26.6が並ぶと、版を調べるのに時間がかかる）。1.1.0で、「Listening」の行をLinkServerを探す前に出すように直す。
