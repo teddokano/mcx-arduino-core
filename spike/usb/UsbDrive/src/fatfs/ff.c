@@ -41,8 +41,8 @@
 #define MAX_FAT16	0xFFF5			/* Max FAT16 clusters (differs from specs, but right for real DOS/Windows behavior) */
 #define MAX_FAT32	0x0FFFFFF5		/* Max FAT32 clusters (not defined in specs, practical limit) */
 #define MAX_EXFAT	0x7FFFFFFD		/* Max exFAT clusters (differs from specs, implementation limit) */
-#define MIN_FAT12	32				/* Min FAT12 clusters (Not defined in specs, implementation limit) */
-#define MIN_VOLUME	64				/* Min volume sectors (Not defined in specs, implementation limit) */
+#define MIN_FAT12	0				/* UsbDrive: 32 in FatFs. An 8KB volume has 5 (Not defined in specs, implementation limit) */
+#define MIN_VOLUME	16				/* UsbDrive: 64 in FatFs. A RAM disk or an FRAM may be 8KB (Not defined in specs, implementation limit) */
 
 
 /* Character code support macros */
