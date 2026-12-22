@@ -1,4 +1,4 @@
-/** Release check 29: the bundled MIDIUSB library, on the MCU's own USB
+/** Release check 33: the bundled MIDIUSB library, on the MCU's own USB
  *  connector, next to SerialUSB.
  *
  *  Wiring: none. A cable from the MCU USB connector (J8 on FRDM-MCXA153, J23
@@ -41,7 +41,7 @@ void setup() {
   pinMode(SW2, INPUT_PULLUP);
   pinMode(LED_BUILTIN, OUTPUT);
   Serial.begin(115200);
-  Serial.println("29_usb_midi: open docs/midi_check.html, test the round trip, then press SW2");
+  Serial.println("33_usb_midi: open docs/midi_check.html, test the round trip, then press SW2");
 }
 
 void loop() {

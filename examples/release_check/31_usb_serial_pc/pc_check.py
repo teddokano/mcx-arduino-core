@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Release check 27, the PC side: run against a board running
-27_usb_serial_pc.ino, with a cable in its MCU USB connector (and the
+"""Release check 31, the PC side: run against a board running
+31_usb_serial_pc.ino, with a cable in its MCU USB connector (and the
 MCU-Link's, which powers it). macOS, Linux and Windows.
 
     python3 pc_check.py [port] [--no-cable]
@@ -334,7 +334,7 @@ def check_cable(s, name):
 
 def main():
     global high_speed
-    parser = argparse.ArgumentParser(description="Release check 27, the PC side")
+    parser = argparse.ArgumentParser(description="Release check 31, the PC side")
     parser.add_argument("port", nargs="?")
     parser.add_argument("--no-cable", action="store_true", help="leave out unplugging the cable")
     args = parser.parse_args()
@@ -343,7 +343,7 @@ def main():
     if not name:
         found = ports()
         if not found:
-            sys.exit("No SerialUSB port: is 27_usb_serial_pc running, and a cable in the MCU USB connector?")
+            sys.exit("No SerialUSB port: is 31_usb_serial_pc running, and a cable in the MCU USB connector?")
         if len(found) > 1:
             sys.exit("More than one SerialUSB port, name one: " + ", ".join(found))
         name = found[0]
@@ -355,8 +355,8 @@ def main():
     hello = b""
     while b"\n" not in hello and time.perf_counter() < end:
         hello += s.read(s.in_waiting or 1)
-    if not hello.startswith(b"27_usb_serial_pc "):
-        sys.exit("%s: no answer from 27_usb_serial_pc (got %r)" % (name, hello))
+    if not hello.startswith(b"31_usb_serial_pc "):
+        sys.exit("%s: no answer from 31_usb_serial_pc (got %r)" % (name, hello))
     print("%s on %s, pyserial %s on %s" % (hello.decode().strip(), name, serial.VERSION, sys.platform))
 
     high_speed = hello.decode().split()[1] in HIGH_SPEED

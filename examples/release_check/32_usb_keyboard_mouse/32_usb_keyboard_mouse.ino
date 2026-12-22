@@ -1,4 +1,4 @@
-/** Release check 28: Arduino's Keyboard and Mouse libraries, on the MCU's own
+/** Release check 32: Arduino's Keyboard and Mouse libraries, on the MCU's own
  *  USB connector, next to SerialUSB.
  *
  *  Needs the official Keyboard (1.0.7) and Mouse (1.0.1) libraries from the
@@ -45,7 +45,7 @@ void setup() {
   Serial.begin(115200);
   Keyboard.begin();
   Mouse.begin();
-  Serial.println("28_usb_keyboard_mouse: pointer on a word in a text editor, then press SW2");
+  Serial.println("32_usb_keyboard_mouse: pointer on a word in a text editor, then press SW2");
 }
 
 void loop() {

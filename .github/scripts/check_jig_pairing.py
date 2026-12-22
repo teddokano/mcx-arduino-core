@@ -2,7 +2,7 @@
 """Validate the GPIO loopback jig wiring against what the sketches actually do.
 
 NOT run by CI (yet). This is a design tool: it holds the wiring of the
-shield jig that release_check/31_gpio_loopback is meant to use, and checks
+shield jig that a GPIO loopback release check (never made) was to use, and checks
 that shorting those pin pairs cannot break any other release_check sketch
 that might be run with the jig still installed.
 
@@ -51,7 +51,7 @@ IO_H = "hardware/nxp/mcx/cores/arduino/r01lib/io.h"
 # round of wrong conclusions).
 BOARD_CPU = {"A153": "CPU_MCXA153VLH", "N947": "CPU_MCXN947VDF"}
 
-# The pins release_check/31 walks: the same set 02's walk covers today.
+# The pins that check was to walk: the same set 02's walk covers today.
 WALK = (
     ["D%d" % n for n in range(14)]
     + ["D18", "D19"]

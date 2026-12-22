@@ -247,8 +247,8 @@ examples/release_check/16_wire_setpins_A4A5	57308	11868
 examples/release_check/21_combined_peripherals_external_module	71024	13424
 examples/release_check/22_wire_lm75b_external_module	49056	11200
 examples/release_check/24_wire_target_two_boards	50048	11224
-examples/release_check/27_usb_serial_pc	52708	14944
-examples/release_check/29_usb_midi	52088	15008
+examples/release_check/31_usb_serial_pc	52708	14944
+examples/release_check/33_usb_midi	52088	15008
 hardware/nxp/mcx/libraries/EEPROM/examples/EEPROM_settings	42788	13220
 hardware/nxp/mcx/libraries/MIDIUSB/examples/PlayScale	51032	15008
 hardware/nxp/mcx/libraries/MIDIUSB/examples/ReceiveNotes	52020	15008
@@ -270,4 +270,4 @@ hardware/nxp/mcx/libraries/mcxTicker/examples/ArgumentAndOnce	41076	12104
 hardware/nxp/mcx/libraries/mcxTicker/examples/Blink	39668	12036
 repo:examples/Arduino_compatible_API/test_ethernet_throughput	60552	16472
 repo:examples/release_check/26_ethernet_w5500_external_module	61084	15864
-repo:examples/release_check/28_usb_keyboard_mouse	54408	14956
+repo:examples/release_check/32_usb_keyboard_mouse	54408	14956

@@ -1,4 +1,4 @@
-/** Release check 27: SerialUSB, the serial port on the MCU's own USB
+/** Release check 31: SerialUSB, the serial port on the MCU's own USB
  *  connector, against a PC.
  *
  *  Wiring: none. Two cables to the PC: the MCU-Link USB, as always, and the
@@ -27,7 +27,7 @@
 #elif defined(FRDM_MCXC444)
 #define BOARD "FRDM-MCXC444"
 #else
-#error "27_usb_serial_pc: which board is this?"
+#error "31_usb_serial_pc: which board is this?"
 #endif
 
 uint8_t buf[256];
@@ -46,7 +46,7 @@ uint8_t frameNumber() {
 #elif defined(FRDM_MCXA153) || defined(FRDM_MCXA156) || defined(FRDM_MCXC444)
   return USB0->FRMNUML;
 #else
-#error "27_usb_serial_pc: which board is this?"
+#error "31_usb_serial_pc: which board is this?"
 #endif
 }
 
@@ -216,7 +216,7 @@ void request(char *line) {
     case 'I':
       led(-1);
       cable = NOTHING;
-      SerialUSB.println("27_usb_serial_pc " BOARD);
+      SerialUSB.println("31_usb_serial_pc " BOARD);
       break;
     case 'E':
       echo(n, false);
@@ -279,7 +279,7 @@ void loop() {
 
   if (!SerialUSB && millis() - told > 2000) {
     told = millis();
-    Serial.println("27_usb_serial_pc on " BOARD ": on the PC, run pc_check.py (in this sketch's folder)");
+    Serial.println("31_usb_serial_pc on " BOARD ": on the PC, run pc_check.py (in this sketch's folder)");
   }
 
   showCable();
