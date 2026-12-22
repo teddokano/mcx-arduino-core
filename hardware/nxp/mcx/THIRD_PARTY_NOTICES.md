@@ -147,8 +147,9 @@ details were cross-checked and where.
 - arduino-cli — https://github.com/arduino/arduino-cli (GNU GPL v3)
 - cortex-debug — https://github.com/Marus/cortex-debug (MIT License, Copyright 2017-2022 Marcel Ball)
 
-`hardware/nxp/mcx/tools/mcx-discovery` (Go, original code, no dependencies
-beyond Go's standard library) reports the MCU-LINK serial ports with the board's name,
+`tools/mcx-discovery` (Go, original code, no dependencies
+beyond Go's standard library; from 1.0.1 not in the package's zip, Boards Manager
+installs it as a tool of its own, whose archive carries its `LICENSE`) reports the MCU-LINK serial ports with the board's name,
 so Arduino IDE 2 and arduino-cli recognize each board. It speaks
 Arduino's pluggable discovery protocol, written from arduino-cli's
 published specification of that protocol, and gives its ports the same
@@ -169,7 +170,7 @@ into one folder, unchanged, and attached to this repository's release
 - probe-rs — https://probe.rs/, https://github.com/probe-rs/probe-rs (MIT License or Apache License 2.0, at your option)
 
 The executables of `hardware/nxp/mcx/tools/gdb-bridge` and
-`hardware/nxp/mcx/tools/mcx-discovery` are built with the Go toolchain and
+`tools/mcx-discovery` are built with the Go toolchain and
 contain parts of Go's standard library and runtime, which are under this license:
 
 - Go — https://go.dev/ (BSD-3-Clause)

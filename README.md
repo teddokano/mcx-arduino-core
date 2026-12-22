@@ -54,6 +54,15 @@ do the [one-time step](#on-linux). FRDM-MCXC444 needs
 The install → build → upload flow has been checked on **macOS, Windows 11
 and Linux**.
 
+**Updating from 1.0.0 or earlier on Windows** can fail with "Cannot
+upgrade platform: ... mcx-discovery-windows-amd64.exe: Access is denied".
+The IDE keeps that program running, so Windows will not let Boards Manager
+delete the old version. Close Arduino IDE, delete the old version's folder
+`%LOCALAPPDATA%\Arduino15\packages\nxp\hardware\mcx\<old version>` in
+File Explorer, then start the IDE and install the new version again. From
+1.0.1 on, the program is installed apart from the core, and later updates
+no longer hit this.
+
 ## Example Sketch
 
 ```cpp
@@ -231,10 +240,8 @@ mcx-arduino-core/
 │   ├── tools/
 │   │   ├── upload.sh         # Upload script (auto-detects LinkServer), upload.bat for Windows
 │   │   ├── upload_probe-rs.sh # Upload with probe-rs (Tools → Upload method), .bat for Windows
-│   │   ├── gdb-bridge/       # Bridges Arduino IDE 2's cortex-debug (expects OpenOCD) to
-│   │   │                     #   LinkServer's or probe-rs's gdbserver, for in-IDE debugging
-│   │   └── mcx-discovery/    # Tells the IDE which board is on a port, from the name
-│   │                         #   in the MCU-LINK probe's USB product string
+│   │   └── gdb-bridge/       # Bridges Arduino IDE 2's cortex-debug (expects OpenOCD) to
+│   │                         #   LinkServer's or probe-rs's gdbserver, for in-IDE debugging
 │   └── variants/
 │       └── frdm_mcxa153/     # one such directory per supported board
 │           ├── include/      # Board-specific headers
@@ -243,6 +250,9 @@ mcx-arduino-core/
 │           │                 #   debugger's Cortex Peripherals register view
 │           └── src/          # Board-specific source: pin_mux, clock_config, board,
 │                              #   device startup, and the SDK drivers that differ per chip
+├── tools/mcx-discovery/      # Tells the IDE which board is on a port, from the name in
+│                             #   the MCU-LINK probe's USB product string; Boards Manager
+│                             #   installs it as a tool of its own (from 1.0.1)
 └── package_nxp_mcx_index.json
 ```
 

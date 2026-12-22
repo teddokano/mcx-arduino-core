@@ -3990,6 +3990,15 @@ CLAUDE.mdが大きくなったので、今は効かない経緯・確認の記�
 - TUTORIAL: 1.7のボードごとの箇条書きを外し、各節のスケッチの直前の注意書きにまとめた（2.6のN947・N236、2.7のN947、2.11のA156は1.7にしか無かったので足した。2.7と2.16の注意書きはコードの後ろから前へ移した）。トラブルシューティングを3.1〜3.7の見出しにし、目次に載せた
 - 英日の見出しの数（README 14、TUTORIAL 55）と、ボードごとの注意書きの数（11）がそろっていること、README・TUTORIALへのアンカーのリンクがすべて実在する見出しを指していることを確かめた（GitHubの見出しのIDの規則をまねたスクリプトで）。pushしたあと、ユーザーがGitHubの`1.0.1-dev`で表示を確かめた（`0d0ee2b`）
 
+### Windowsで0.12.0から1.0.0へ上げられなかった件（2026-12-22）
+- **症状**（ユーザーの報告、WindowsのIDEの写真）: Boards Managerで0.12.0から1.0.0へUPDATEすると、`Error upgrading platform: removing platform files: unlinkat ...\hardware\mcx\0.12.0\tools\mcx-discovery\mcx-discovery-windows-amd64.exe: Access is denied`。arduino-cliは入れた1.0.0を消して戻し、0.12.0は「installed」のまま残ったが、消すときに先に消えたファイルがあれば壊れている
+- **原因**: 0.12.0から`mcx-discovery`をプラットフォームのフォルダーに入れ、`platform.txt`の`pluggable_discovery.mcx.pattern`で走らせていた。IDEは入っているプラットフォームのdiscoveryを動かし続け、Windowsは動いている`.exe`を消させない。macOS・Linuxは動いているファイルも消せるので起きない。これまで3OSで確かめていたのは新しく入れる流れだけで、Windowsで上げる流れは試していなかった
+- **arduino-cliのソースで確かめたこと**（1.5系、`install_uninstall.go`）: 上げるときは、新しい版を入れてから古い版を消し、消せなければ新しい版を消して失敗にする。要らなくなった古いツールは、消せなくても失敗にしない（エラーを返さない）。`pluggable_discovery.required.N=PACKAGER:TOOL`は、そのツールの入っている一番新しい版の`<フォルダー>/<ツール名>`を走らせる。索引の`discoveryDependencies`は版を持たず、索引の一番新しい版が入る
+- **直し方**（ユーザーが決定）: `mcx-discovery`を索引の`tools[]`のツールにし、`platform.txt`は`pluggable_discovery.required.2=nxp:mcx-discovery`にした。ソースとバイナリはリポジトリの直下の`tools/mcx-discovery/`へ移し（`launch.sh`は要らなくなった）、リリースzipには入らない（作り直したzipは19MBから12.6MBになった）。ツールの版はそのバイナリを最初に載せるリリースの版（1.0.1）で、アーカイブ5つはそのリリースに添付する。`.github/scripts/mcx_discovery_tool.py`がアーカイブ（圧縮しないzip、日付を固定。`LICENSE`にこのプロジェクトとGoの条文）と索引のエントリを作り、hygieneの`mcx-discovery-tool`が、索引の一番新しいエントリが今のバイナリから作ったものと同じかを毎push見る（バイナリを作り直して版を上げ忘れると落ちる）。`--package-index`では、出す版の`platforms[]`のエントリに`discoveryDependencies`があるかを見る（`package-index-discovery`）
+- **確認**（macOS、arduino-cli 1.5.1、データのフォルダーを分けて）: 作業ツリーから作ったzipと、ツールのURLをローカルのHTTPサーバーに向けた索引で、本物の1.0.0を入れてから1.0.1へ`core upgrade`した。`mcx-discovery` 1.0.1が`packages/nxp/tools/mcx-discovery/1.0.1/`に入り、`board list`でA153のポートが前と同じく`FRDM-MCXA153 (mcx-arduino-core)`になった。A153向けのビルドも通った。Windowsで動いているdiscoveryを抱えたまま上げる流れは、ステージングで確かめる
+- **1.0.0以前から上げる1回は避けられない**（消せないのは古い版のフォルダーにある`.exe`なので）。README（英日）のInstallationに、IDEを閉じて古い版のフォルダーを消してから入れ直す手順を書いた
+- **開発の環境**: `-dev`のsymlinkのプラットフォームは索引に無いので、ツールは`mcx_discovery_tool.py install`で`Arduino15/packages/nxp/tools/mcx-discovery/<版>/`に写す（`workflow.md`）
+
 ## variants/*/README.mdから移した記録（2026-11-29）
 
 各ボードの`hardware/nxp/mcx/variants/<board>/README.md`は、移植の作業記録（実機での確認、実機で見つけた不具合と直し方）を日本語で持っていた。

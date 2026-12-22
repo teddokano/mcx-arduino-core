@@ -11,7 +11,7 @@
   前の2つは別リポジトリが開発の本拠地で、`hardware/nxp/mcx/libraries/`配下はリリース時に同期する取り込みコピー。
   `EEPROM`はこのリポジトリが本体（フラッシュの配置がリンカスクリプトと一体なので）。`Servo`もこのリポジトリが本体で、コアの`analog_pwm_out()`（`arduino_analog.h`）でピンの`PwmOut`を受け取り、マイクロ秒でパルス幅を設定する（`analogWriteResolution()`に触らない）。PWMの無いピンはタイマーの割り込みでGPIOを上げ下げする（下の`Servo`の項目）
 - **現在のリリース**: **v1.0.0**（2026-12-06）。リリースzipはSHA-256 `4bef2f28aa49b2bca341331a1f0c2ba727ba1557cbeb5501fcabb26b134038df`、19006582 bytes。タグ`1.0.0`は`61f0783`、`main`の索引のエントリは`5ea2e4a`。ステージングと本番（`main`）の索引から、macOS・Windows・Linuxで確かめた（インストール・書き込み・デバッグ）。`update_package_index.yml`は成功し、追加のコミットは無かった。前の版は0.14.0（2026-11-29）。
-- **開発中**: `1.0.1-dev`（2026-12-14に`main`の`9dcab8b`から切った）。LinkServer 26.12.162がA153のフラッシュを正しく読むので、READMEと書き込み・デバッグの案内を26.6.137から26.12.162以降に変えた（Pending 9）。IDEのsymlinkはまだ付けていない（Boards Managerの1.0.0が入っている）。
+- **開発中**: `1.0.1-dev`（2026-12-14に`main`の`9dcab8b`から切った）。LinkServer 26.12.162がA153のフラッシュを正しく読むので、READMEと書き込み・デバッグの案内を26.6.137から26.12.162以降に変えた（Pending 9）。Windowsで0.12.0から1.0.0へ上げると、動いている`mcx-discovery`の`.exe`を消せずに失敗したので（2026-12-22）、`mcx-discovery`を索引の独立したツールにした（ソースとバイナリは直下の`tools/mcx-discovery/`、手順は`release_checklist.md`の索引の構成。1.0.1のリリースにアーカイブ5つを添付し、`platforms[]`のエントリに`discoveryDependencies`を足す）。IDEのsymlinkはまだ付けていない（Boards Managerの1.0.0が入っている。付けたら`mcx_discovery_tool.py install`も）。
 - **リリースごとの変更点**: [CHANGELOG.md](CHANGELOG.md)
 - **各リリースで何をやり、どこで詰まったかの詳細**: [docs/DEVELOPMENT_LOG.md](docs/DEVELOPMENT_LOG.md)
   （v0.1.5〜v1.0.0の全作業記録と、CLAUDE.mdから移した記述。自動では読み込まれないので、経緯が必要なときだけ開く）

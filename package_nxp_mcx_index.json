@@ -931,6 +931,47 @@
               "size": "11024371"
             }
           ]
+        },
+        {
+          "name": "mcx-discovery",
+          "version": "1.0.1",
+          "systems": [
+            {
+              "host": "arm64-apple-darwin",
+              "url": "https://github.com/teddokano/mcx-arduino-core/releases/download/1.0.1/mcx-discovery-1.0.1-darwin-arm64.zip",
+              "archiveFileName": "mcx-discovery-1.0.1-darwin-arm64.zip",
+              "checksum": "SHA-256:a714de19e220c88d4bd54fec939e23a67071f22a920db8d47aa9df6ee69f6f09",
+              "size": "3045638"
+            },
+            {
+              "host": "x86_64-apple-darwin",
+              "url": "https://github.com/teddokano/mcx-arduino-core/releases/download/1.0.1/mcx-discovery-1.0.1-darwin-amd64.zip",
+              "archiveFileName": "mcx-discovery-1.0.1-darwin-amd64.zip",
+              "checksum": "SHA-256:0428d3aed8bac455618197ca9af41ed24186ce4a1459e56c1d2f93087b3e2f46",
+              "size": "3210388"
+            },
+            {
+              "host": "x86_64-linux-gnu",
+              "url": "https://github.com/teddokano/mcx-arduino-core/releases/download/1.0.1/mcx-discovery-1.0.1-linux-amd64.zip",
+              "archiveFileName": "mcx-discovery-1.0.1-linux-amd64.zip",
+              "checksum": "SHA-256:778693f6d858dc9a794aad60ef9db48966f1da8200ded766f8ad703176dbd024",
+              "size": "2903380"
+            },
+            {
+              "host": "aarch64-linux-gnu",
+              "url": "https://github.com/teddokano/mcx-arduino-core/releases/download/1.0.1/mcx-discovery-1.0.1-linux-arm64.zip",
+              "archiveFileName": "mcx-discovery-1.0.1-linux-arm64.zip",
+              "checksum": "SHA-256:4dcc1bc8959e2ea0f5869bd70083bb97a99a656aeaaf60af66e385c0c05e803b",
+              "size": "2755924"
+            },
+            {
+              "host": "i686-mingw32",
+              "url": "https://github.com/teddokano/mcx-arduino-core/releases/download/1.0.1/mcx-discovery-1.0.1-windows-amd64.zip",
+              "archiveFileName": "mcx-discovery-1.0.1-windows-amd64.zip",
+              "checksum": "SHA-256:d9f174160637e7230b216be1aaa1f01dcbbfe4252ffcd335b65d30a7b9ec66e1",
+              "size": "3028668"
+            }
+          ]
         }
       ]
     }
