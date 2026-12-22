@@ -84,6 +84,7 @@ Request		from_usb, from_sketch;
 volatile bool	usb_gone;	// the PC has been reset meanwhile: no answer to it
 Request * volatile	current;	// what PendSV is in a block of
 volatile uint8_t	held;
+volatile uint8_t	flash_busy;	// the sketch is in a flash command, EEPROM's
 bool		sketch_next;	// they take turns
 uint8_t		last_lun;
 bool		resting;	// after a long run, the sketch's time
@@ -337,7 +338,7 @@ bool can( Request &r )
 
 void work( void )
 {
-	if ( held || ( resting && !from_sketch.op && (int32_t)( micros() - rest_until ) < 0 ) )
+	if ( held || flash_busy || ( resting && !from_sketch.op && (int32_t)( micros() - rest_until ) < 0 ) )
 		return;
 	resting	= false;
 	run++;
@@ -446,6 +447,24 @@ int32_t usb_ask( Op op, uint8_t lun, uint32_t block, uint8_t *data, uint32_t len
 }
 
 extern "C" void PendSV_Handler( void )	{ work(); }
+
+//	EEPROM calls these around its flash commands. For every drive, also one that
+//	isn't in the flash: they are short
+extern "C" void mcx_flash_busy( void )
+{
+	InterruptLock	lock;
+
+	flash_busy	= flash_busy + 1;
+}
+
+extern "C" void mcx_flash_free( void )
+{
+	InterruptLock	lock;
+
+	flash_busy	= flash_busy - 1;
+	if ( !flash_busy )
+		wake();
+}
 
 void start( void )
 {

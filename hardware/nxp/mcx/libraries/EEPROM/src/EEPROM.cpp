@@ -66,6 +66,12 @@ static const uint32_t	UNIT	= 16;	// four longwords
 extern "C" const uint8_t	__base_EEPROM_FLASH[];
 extern "C" const uint8_t	__top_EEPROM_FLASH[];
 
+//	Another user of the flash may work in an interrupt, as UsbDrive does: a
+//	command begun in the middle of one here hangs in the boot ROM (seen on
+//	FRDM-MCXN947). It defines these two, and keeps off the flash between them
+extern "C" void mcx_flash_busy( void ) __attribute__(( weak ));
+extern "C" void mcx_flash_free( void ) __attribute__(( weak ));
+
 static const uint32_t	SIZE		= E2END + 1;
 static const uint32_t	PAGE		= 128;				// image alignment, for page programming
 static const uint32_t	IMAGE_OFF	= PAGE;
@@ -89,6 +95,13 @@ uint32_t		unit_buf[ ( PAGE > UNIT ? PAGE : UNIT ) / 4 ];
 uint32_t area_base( void )	{ return (uint32_t)__base_EEPROM_FLASH; }
 uint32_t half_size( void )	{ return ( (uint32_t)__top_EEPROM_FLASH - (uint32_t)__base_EEPROM_FLASH ) / 2; }
 uint32_t half_base( int h )	{ return area_base() + h * half_size(); }
+
+class flash_use
+{
+public:
+	flash_use()		{ if ( mcx_flash_busy ) mcx_flash_busy(); }
+	~flash_use()	{ if ( mcx_flash_free ) mcx_flash_free(); }
+};
 
 uint8_t crc8( const uint8_t *p, size_t n, uint8_t c = 0 )
 {
@@ -129,6 +142,7 @@ private:
 
 bool erase_half( int h )
 {
+	flash_use	use;
 	status_t	s;
 #if defined( EEPROM_ROM_FLASH_API )
 	s	= FLASH_EraseSector( &flash, half_base( h ), half_size(), kFLASH_ApiEraseKey );
@@ -147,6 +161,7 @@ bool erase_half( int h )
 //	Program n bytes (a multiple of UNIT, or of PAGE for pages) at addr
 bool program( uint32_t addr, const void *src, uint32_t n )
 {
+	flash_use	use;
 	status_t	s;
 #if defined( EEPROM_ROM_FLASH_API )
 	if ( ( n % PAGE == 0 ) && ( addr % PAGE == 0 ) )
@@ -230,6 +245,8 @@ void start( void )
 {
 	if ( started )
 		return;
+
+	flash_use	use;
 
 	started	= true;
 	memset( &flash, 0, sizeof( flash ) );
