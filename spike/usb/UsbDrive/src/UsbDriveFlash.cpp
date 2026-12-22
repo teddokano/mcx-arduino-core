@@ -11,6 +11,17 @@
  *  FRDM-MCXC444). So one erase unit is kept in RAM, and goes to the flash when
  *  another is written, or in sync().
  *
+ *  Never over what is there, which a reset or a pulled cable half way would
+ *  take with it, with every other file in the same 8KB, or the whole volume.
+ *  It goes to a spare unit, and once it is all there, one record in the map
+ *  makes that the unit in use, and the old one a spare. The spares take turns,
+ *  so the FAT, written the most, doesn't wear out one place.
+ *
+ *  The flash from START: two units for the map, then the drive's and the spares.
+ *  A map unit is the whole map with a sequence number and a checksum, then
+ *  records, 4 bytes each, one a programming unit. When it is full, the other one
+ *  is erased and gets the whole map. The highest valid number counts.
+ *
  *  On FRDM-MCXA156 and FRDM-MCXC444 the program is in the same flash, and
  *  everything waits for an erase, 2 and 6ms. The ticks lost are made up for.
  */
@@ -45,9 +56,30 @@ constexpr uint32_t	PAGE	= 32;	// 60us for 4 bytes
 #error "UsbDrive: this board is not supported"
 #endif
 
+//	What is programmed at once for a record
+#if defined( CPU_MCXA156VLL )
+constexpr uint32_t	RECORD	= 16;
+#elif defined( CPU_MCXC444VLH )
+constexpr uint32_t	RECORD	= 4;
+#else
+constexpr uint32_t	RECORD	= PAGE;
+#endif
+
 constexpr uint32_t	BLOCK	= UsbDriveMedium::BLOCK;
-constexpr uint32_t	BLOCKS	= ( END - START ) / BLOCK;
+constexpr uint32_t	DATA	= START + 2 * UNIT;
+constexpr uint32_t	PLACES	= ( END - DATA ) / UNIT;
+constexpr uint32_t	SPARES	= 4;
+constexpr uint32_t	UNITS	= PLACES - SPARES;	// the drive's
+constexpr uint32_t	BLOCKS	= UNITS * ( UNIT / BLOCK );
 constexpr uint32_t	NONE	= ~0u;
+
+struct Map
+{
+	uint32_t	magic, number, sum;
+	uint8_t		place[ 256 - 12 ];	// of each of the drive's units
+};
+constexpr uint32_t	MAGIC	= 0x3150414D;	// "MAP1"
+static_assert( sizeof( Map ) == 256 && UNITS <= sizeof( Map::place ) && PLACES <= 255, "the map" );
 
 flash_config_t	flash;
 
@@ -55,10 +87,16 @@ alignas( 4 ) uint8_t	unit[ UNIT ];	// what is, or is to be, in the flash at unit
 uint32_t		unit_at	= NONE;	// its offset in the drive
 bool			dirty;		// it has what the flash has not
 
-enum State { READY, COMPARE, ERASE, PROGRAM };
+alignas( 4 ) Map	map;
+uint32_t		map_unit;	// 0 or 1
+uint32_t		map_next;	// where the next record goes in it
+uint32_t		last_place;	// the spare taken last
+uint32_t		place;		// where unit is being saved
+
+enum State { READY, COMPARE, ERASE, PROGRAM, COMMIT, ERASE_MAP, PROGRAM_MAP };
 State			state	= READY;	// of saving it
 uint32_t		step;			// offset in unit
-bool			fresh;			// unit's sector has just been erased
+bool			fresh;			// place has just been erased
 bool			failed;
 
 struct InterruptLock
@@ -240,6 +278,28 @@ bool read_flash( void *dst, uint32_t address, size_t n )
 #endif
 }
 
+//	For the map. @return false when it failed
+bool program_record( uint32_t address, const uint8_t *data )
+{
+#if defined( CPU_MCXA156VLL )
+	bool	ok	= FLASH_ProgramPhrase( &flash, address, (uint8_t *)data, RECORD ) == kStatus_Success;
+
+	clear_cache();
+	return ok;
+#elif defined( CPU_MCXC444VLH )
+	bool	ok;
+	{
+		InterruptLock	lock;
+
+		ok	= FLASH_Program( &flash, address, (uint8_t *)data, RECORD ) == kStatus_Success;
+	}
+	clear_cache();
+	return ok;
+#else
+	return program( address, data );
+#endif
+}
+
 bool erased( const uint8_t *p, size_t n )
 {
 	while ( n-- )
@@ -248,54 +308,216 @@ bool erased( const uint8_t *p, size_t n )
 	return true;
 }
 
+uint32_t map_address( uint32_t n )	{ return START + n * UNIT; }
+uint32_t place_address( uint32_t n )	{ return DATA + n * UNIT; }
+
+//	In the flash, of an offset in the drive
+uint32_t address_of( uint32_t at )	{ return place_address( map.place[ at / UNIT ] ) + at % UNIT; }
+
+uint32_t map_sum( const Map &m )
+{
+	uint32_t	h	= 2166136261u ^ m.number;
+
+	for ( uint8_t c : m.place )
+		h	= ( h ^ c ) * 16777619u;
+	return h;
+}
+
+bool read_map( uint32_t n, Map &m )
+{
+	for ( uint32_t i = 0; i < sizeof( Map ); i += PAGE )
+		if ( !read_flash( (uint8_t *)&m + i, map_address( n ) + i, PAGE ) )
+			return false;
+	if ( m.magic != MAGIC || m.sum != map_sum( m ) )
+		return false;
+	for ( uint32_t i = 0; i < UNITS; i++ )
+		if ( m.place[ i ] >= PLACES )
+			return false;
+	return true;
+}
+
+//	@return a spare unit, the next one after the last taken
+uint32_t spare( void )
+{
+	for ( ;; )
+	{
+		last_place	= ( last_place + 1 ) % PLACES;
+		if ( !memchr( map.place, last_place, UNITS ) )
+			return last_place;
+	}
+}
+
+//	At the start, from the sketch. @return false when the flash doesn't take it
+bool open_map( void )
+{
+	alignas( 4 ) Map	other;
+	bool			first	= read_map( 0, map ), second = read_map( 1, other );
+
+	map_unit	= 0;
+	last_place	= 0;
+	if ( second && ( !first || (int32_t)( other.number - map.number ) > 0 ) )
+	{
+		map		= other;
+		map_unit	= 1;
+	}
+	else if ( !first )	// a new drive, or one from before there was a map
+	{
+		memset( &map, 0xFF, sizeof( map ) );
+		map.magic	= MAGIC;
+		map.number	= 1;
+		for ( uint32_t i = 0; i < UNITS; i++ )
+			map.place[ i ]	= i;
+		map.sum		= map_sum( map );
+		map_next	= sizeof( Map );
+
+		bool	ok	= erase( map_address( 0 ) );
+
+		for ( uint32_t i = 0; ok && i < sizeof( Map ); i += PAGE )
+			ok	= program( map_address( 0 ) + i, (uint8_t *)&map + i );
+		return ok;
+	}
+
+	for ( map_next = sizeof( Map ); map_next < UNIT; map_next += RECORD )
+	{
+		alignas( 4 ) uint8_t	record[ RECORD ];
+
+		//	One cut short is skipped: what it was for hasn't happened
+		if ( !read_flash( record, map_address( map_unit ) + map_next, RECORD ) )
+			continue;
+		if ( erased( record, RECORD ) )
+			break;
+		if ( ( record[ 0 ] ^ record[ 2 ] ) == 0xFF && ( record[ 1 ] ^ record[ 3 ] ) == 0xFF && record[ 0 ] < UNITS && record[ 1 ] < PLACES )
+		{
+			map.place[ record[ 0 ] ]	= record[ 1 ];
+			last_place			= record[ 1 ];
+		}
+	}
+	return true;
+}
+
 void load( uint32_t at )
 {
 	for ( uint32_t i = 0; i < UNIT; i += PAGE )
-		if ( !read_flash( unit + i, START + at + i, PAGE ) )
+		if ( !read_flash( unit + i, address_of( at + i ), PAGE ) )
 			memset( unit + i, 0xFF, PAGE );
 	unit_at	= at;
 }
 
+void finish( bool ok )
+{
+	failed	= !ok;
+	dirty	= false;
+	state	= READY;
+	if ( !ok )
+		unit_at	= NONE;		// what is in the flash counts
+}
+
 //	Compares or programs one page, or erases. A page the flash already has is left
-//	alone, and with only erased pages to fill there's no erasing
+//	alone. With only erased pages to fill it stays where it is
 void do_step( void )
 {
-	if ( state == ERASE )
+	switch ( state )
 	{
-		if ( !erase( START + unit_at ) )
-			failed	= true;
-		fresh	= true;
-		state	= PROGRAM;
-		return;
-	}
-
-	//	After an erase, the flash isn't read: what it read ahead may still be there
-	alignas( 4 ) uint8_t	now[ PAGE ];
-	bool			readable	= !fresh && read_flash( now, START + unit_at + step, PAGE );
-	bool			same		= fresh ? erased( unit + step, PAGE ) : readable && !memcmp( now, unit + step, PAGE );
-
-	if ( state == COMPARE )
+	case COMPARE:
 	{
+		alignas( 4 ) uint8_t	now[ PAGE ];
+		bool	readable	= read_flash( now, place_address( place ) + step, PAGE );
+		bool	same		= readable && !memcmp( now, unit + step, PAGE );
 		bool	to_erase	= !same && !( readable && erased( now, PAGE ) );
 
 		step	+= PAGE;
-		if ( to_erase || step == UNIT )
+		if ( to_erase )
+		{
+			place	= spare();
+			state	= ERASE;
+		}
+		else if ( step == UNIT )
 		{
 			step	= 0;
-			fresh	= false;
-			state	= to_erase ? ERASE : PROGRAM;
+			state	= PROGRAM;
 		}
 		return;
 	}
+	case ERASE:
+		step	= 0;
+		fresh	= true;
+		state	= PROGRAM;
+		if ( !erase( place_address( place ) ) )
+			finish( false );
+		return;
 
-	if ( !same && !program( START + unit_at + step, unit + step ) )
-		failed	= true;
-
-	step	+= PAGE;
-	if ( step == UNIT )
+	case PROGRAM:
 	{
-		dirty	= false;
-		state	= READY;
+		//	After an erase, the flash isn't read: what it read ahead may still be there
+		alignas( 4 ) uint8_t	now[ PAGE ];
+		bool	same	= fresh ? erased( unit + step, PAGE )
+					: read_flash( now, place_address( place ) + step, PAGE ) && !memcmp( now, unit + step, PAGE );
+
+		if ( !same && !program( place_address( place ) + step, unit + step ) )
+			return finish( false );
+		step	+= PAGE;
+		if ( step == UNIT )
+		{
+			if ( fresh )
+				state	= COMMIT;
+			else
+				finish( true );
+		}
+		return;
+	}
+	case COMMIT:
+	{
+		uint8_t	number	= unit_at / UNIT;
+
+		if ( map_next + RECORD > UNIT )
+		{
+			state	= ERASE_MAP;
+			return;
+		}
+
+		alignas( 4 ) uint8_t	record[ RECORD ];
+
+		memset( record, 0xFF, RECORD );
+		record[ 0 ]	= number;
+		record[ 1 ]	= place;
+		record[ 2 ]	= ~number;
+		record[ 3 ]	= ~place;
+
+		bool	ok	= program_record( map_address( map_unit ) + map_next, record );
+
+		map_next	+= RECORD;
+		if ( ok )
+			map.place[ number ]	= place;
+		return finish( ok );
+	}
+	case ERASE_MAP:
+		step	= 0;
+		state	= PROGRAM_MAP;
+		if ( !erase( map_address( !map_unit ) ) )
+			finish( false );
+		return;
+
+	case PROGRAM_MAP:
+	{
+		alignas( 4 ) Map	next	= map;
+
+		next.number++;
+		next.place[ unit_at / UNIT ]	= place;
+		next.sum			= map_sum( next );
+		if ( !program( map_address( !map_unit ) + step, (uint8_t *)&next + step ) )
+			return finish( false );
+		step	+= PAGE;
+		if ( step == sizeof( Map ) )
+		{
+			map		= next;
+			map_unit	= !map_unit;
+			map_next	= sizeof( Map );
+			finish( true );
+		}
+		return;
+	}
+	case READY:
+		return;
 	}
 }
 
@@ -311,6 +533,7 @@ int save( void )
 		step	= 0;
 		fresh	= false;
 		failed	= false;
+		place	= map.place[ unit_at / UNIT ];
 		state	= COMPARE;
 	}
 
@@ -348,7 +571,10 @@ public:
 #else
 		FLASH_Init( &flash );
 #endif
-		return BLOCKS;
+		unit_at	= NONE;
+		dirty	= false;
+		state	= READY;
+		return open_map() ? BLOCKS : 0;
 	}
 
 	//	What an erase or a program cut short has left unreadable is as if erased
@@ -360,7 +586,7 @@ public:
 			memcpy( data, unit + at - unit_at, BLOCK );
 		else
 			for ( uint32_t i = 0; i < BLOCK; i += PAGE )
-				if ( !read_flash( data + i, START + at + i, PAGE ) )
+				if ( !read_flash( data + i, address_of( at + i ), PAGE ) )
 					memset( data + i, 0xFF, PAGE );
 		return true;
 	}
