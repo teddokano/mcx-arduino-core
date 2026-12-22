@@ -4005,6 +4005,13 @@ CLAUDE.mdが大きくなったので、今は効かない経緯・確認の記�
 - **1.0.0以前から上げる1回は避けられない**（消せないのは古い版のフォルダーにある`.exe`なので）。README（英日）のInstallationに、IDEを閉じて古い版のフォルダーを消してから入れ直す手順を書いた
 - **開発の環境**: `-dev`のsymlinkのプラットフォームは索引に無いので、ツールは`mcx_discovery_tool.py install`で`Arduino15/packages/nxp/tools/mcx-discovery/<版>/`に写す（`workflow.md`）
 
+### 0.12.0〜1.0.0から1.0.1へ、手作業なしで上げられるようにした（2026-12-22）
+- **きっかけ**: 1.0.1を入れる前の0.12.0〜1.0.0のWindowsユーザーに、もっと簡単に上げる方法を出したい（ユーザー）。上の直しのままでは、1.0.0以前から上げる1回は、IDEを閉じて古い版のフォルダーを消す手作業が要った
+- **使った仕組み**（arduino-cliの`install_uninstall.go`で確かめた）: 上げるときは、足りないツールを入れ、そのたびにツールの`post_install.bat`（Windows。ほかは`.sh`）を走らせ、そのあとで新しいコアを入れて古いコアを消す。`post_install`はツールのその版を初めて入れたときだけ走る。arduino-cliは対話の無い実行では飛ばす（`--run-post-install`で走る）が、IDEのBoards Managerでは走る
+- **直し方**（案Aとしてユーザーが決定）: `tools/mcx-discovery/post_install.bat`をWindowsのアーカイブにだけ入れた。`taskkill`で`mcx-discovery-windows-amd64.exe`を止め（新しいツールは`mcx-discovery.exe`なので止まらない）、`packages\nxp\hardware\mcx\*\tools\mcx-discovery\`の古い`.exe`を消す（止めた直後はファイルを放していないことがあるので、1秒ずつ最大5回）。IDEがその間にdiscoveryを起動し直しても、ファイルが無いので空振りする。失敗しても終了コードは0で、上げる流れは止めない。パスに`)`があっても壊れないよう、くり返しは`( )`のブロックでなくラベルで書いた。1.0.0の索引のエントリにツールを足す案（案B）は、出したエントリを書き換えて1.0.0の全員に影響しうるので採らなかった
+- **Windowsでの確認**（ユーザーのWindows 11とIDE）: 試験用のプレリリース`wintest2-1.0.1`（タグは`eb4ef90`、添付は作業ツリーから作ったコア`1.0.1-rc.4`のzipと、`post_install.bat`入りのツール`rc.4`のアーカイブ）と、索引だけのブランチ`wintest2-1.0.1`で、0.12.0からも1.0.0からも、IDEを開いたまま`rc.4`へのUPDATEが通った（1.0.0からの回は、先にツールのフォルダーを消し、`post_install`が走るようにした）。前回の名前（`wintest-1.0.1`）はBoards Managerのダウンロードのキャッシュに残りうるので、名前を変えた
+- README（英日）は「0.12.0〜1.0.0からは1.0.1以降へ直接上げる。それでも失敗したら手作業」にした
+
 ## variants/*/README.mdから移した記録（2026-11-29）
 
 各ボードの`hardware/nxp/mcx/variants/<board>/README.md`は、移植の作業記録（実機での確認、実機で見つけた不具合と直し方）を日本語で持っていた。

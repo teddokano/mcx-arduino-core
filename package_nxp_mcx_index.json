@@ -968,8 +968,8 @@
               "host": "i686-mingw32",
               "url": "https://github.com/teddokano/mcx-arduino-core/releases/download/1.0.1/mcx-discovery-1.0.1-windows-amd64.zip",
               "archiveFileName": "mcx-discovery-1.0.1-windows-amd64.zip",
-              "checksum": "SHA-256:d9f174160637e7230b216be1aaa1f01dcbbfe4252ffcd335b65d30a7b9ec66e1",
-              "size": "3028668"
+              "checksum": "SHA-256:c7050261cf224cff35ad4e015576945eaa2a2e38973e7b07eccfa4723529e01e",
+              "size": "3030369"
             }
           ]
         }

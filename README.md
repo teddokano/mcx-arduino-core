@@ -54,14 +54,15 @@ do the [one-time step](#on-linux). FRDM-MCXC444 needs
 The install → build → upload flow has been checked on **macOS, Windows 11
 and Linux**.
 
-**Updating from 1.0.0 or earlier on Windows** can fail with "Cannot
-upgrade platform: ... mcx-discovery-windows-amd64.exe: Access is denied".
-The IDE keeps that program running, so Windows will not let Boards Manager
-delete the old version. Close Arduino IDE, delete the old version's folder
+**Updating from 0.12.0–1.0.0 on Windows**: update straight to 1.0.1 or
+later. Updating to 1.0.0 fails with "Cannot upgrade platform: ...
+mcx-discovery-windows-amd64.exe: Access is denied": the IDE keeps that
+program running, and Windows will not let Boards Manager delete the old
+version. From 1.0.1 the program is installed apart from the core, and the
+update stops the old one first. If an update still fails this way, close
+Arduino IDE, delete the old version's folder
 `%LOCALAPPDATA%\Arduino15\packages\nxp\hardware\mcx\<old version>` in
-File Explorer, then start the IDE and install the new version again. From
-1.0.1 on, the program is installed apart from the core, and later updates
-no longer hit this.
+File Explorer, then start the IDE and install the new version again.
 
 ## Example Sketch
 

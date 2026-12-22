@@ -11,8 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Windows: updating the core in Boards Manager failed with "Cannot upgrade platform: ... mcx-discovery-windows-amd64.exe:
   Access is denied" (seen from 0.12.0 to 1.0.0). The IDE keeps `mcx-discovery` running, and Windows will not delete a
   running program, so the old version's folder could not be removed. `mcx-discovery` is now a Boards Manager tool of
-  its own, installed apart from the core, so later updates leave it alone. Updating from 1.0.0 or earlier can still
-  fail once; the README (English and Japanese) says how to get past it
+  its own, installed apart from the core, so later updates leave it alone. Updating from 0.12.0-1.0.0 to this
+  version works too: on Windows, installing the tool first stops and deletes the old core's copy
+  (`post_install.bat`). The README (English and Japanese) says what to do if an update still fails
 
 ### Changed
 - FRDM-MCXA153: LinkServer 26.12.162 reads the flash as 128KB, so sketches larger than 32KB upload and debug

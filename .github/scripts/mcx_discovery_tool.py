@@ -70,6 +70,12 @@ def archive_bytes(target):
 
     arduino-cli strips the single top folder and runs <tool>/mcx-discovery,
     which is what pluggable_discovery.required names.
+
+    The Windows archive also holds post_install.bat, which Boards Manager
+    runs right after installing the tool and before removing the core
+    being updated: it stops and deletes the mcx-discovery-windows-amd64.exe
+    that cores 0.12.0-1.0.0 run from their own folder, so that removing
+    them no longer fails with "Access is denied" (issue #7).
     """
     exe = ".exe" if target.startswith("windows") else ""
     with open(binary_path(target), "rb") as f:
@@ -90,6 +96,12 @@ def archive_bytes(target):
             notice.create_system = 3
             notice.external_attr = 0o100644 << 16
             z.writestr(notice, f.read())
+        if exe:
+            with open(os.path.join(BIN_DIR, "post_install.bat"), "rb") as f:
+                script = zipfile.ZipInfo(NAME + "/post_install.bat", DATE)
+                script.create_system = 3
+                script.external_attr = 0o100644 << 16
+                z.writestr(script, f.read())
     return buf.getvalue()
 
 
@@ -134,7 +146,7 @@ def check():
                 "`%s index <version>`" % (NAME, os.path.relpath(__file__, REPO))]
     want = systems(entry["version"])
     if entry["systems"] != want:
-        return ["tools[]'s %s %s does not match tools/mcx-discovery/'s binaries and LICENSE. If they "
+        return ["tools[]'s %s %s does not match tools/mcx-discovery/'s binaries, LICENSE and post_install.bat. If they "
                 "changed, give them a new version (the platform release that will "
                 "carry them) with `%s index <version>`; a released version's archives must "
                 "not change" % (NAME, entry["version"], os.path.relpath(__file__, REPO))]

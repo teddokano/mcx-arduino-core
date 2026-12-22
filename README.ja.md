@@ -44,7 +44,7 @@ English version → [README.md](README.md)
 
 インストール→ビルド→書き込みの流れは、**macOS・Windows 11・Linux**で確かめてあります。
 
-**Windowsで1.0.0以前から上げるとき**、「Cannot upgrade platform: ... mcx-discovery-windows-amd64.exe: Access is denied」で失敗することがあります。IDEがこのプログラムを動かしたままにしているので、WindowsがBoards Managerに古い版を消させないためです。Arduino IDEを閉じ、エクスプローラーで古い版のフォルダー`%LOCALAPPDATA%\Arduino15\packages\nxp\hardware\mcx\<古い版>`を消してから、IDEを起動して新しい版を入れ直してください。1.0.1からはこのプログラムをコアと別に入れるので、そのあとの更新ではこうなりません。
+**Windowsで0.12.0〜1.0.0から上げるとき**は、1.0.1以降へ直接上げてください。1.0.0へ上げると、「Cannot upgrade platform: ... mcx-discovery-windows-amd64.exe: Access is denied」で失敗します。IDEがこのプログラムを動かしたままにしているので、WindowsがBoards Managerに古い版を消させないためです。1.0.1からはこのプログラムをコアと別に入れ、上げるときに古いほうを先に止めます。それでもこのエラーで失敗したときは、Arduino IDEを閉じ、エクスプローラーで古い版のフォルダー`%LOCALAPPDATA%\Arduino15\packages\nxp\hardware\mcx\<古い版>`を消してから、IDEを起動して新しい版を入れ直してください。
 
 ## サンプルスケッチ
 
