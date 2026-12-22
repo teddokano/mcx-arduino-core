@@ -5,7 +5,8 @@
 <title>MIDI check - mcx-arduino-core</title>
 <style>
 body { font: 16px/1.6 system-ui, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; color: #222; background: #fff; }
-button, select { font: inherit; padding: .3rem .8rem; margin: .2rem 0; }
+button, select, input { font: inherit; padding: .3rem .8rem; margin: .2rem 0; }
+#text { font-size: 1.5rem; }
 #log { white-space: pre-wrap; background: #f3f3f3; padding: .8rem; min-height: 12rem; }
 </style>
 <h1>MIDI check</h1>
@@ -13,19 +14,23 @@ button, select { font: inherit; padding: .3rem .8rem; margin: .2rem 0; }
 <p>1. <button id="start">Start</button> (allow MIDI if the browser asks)</p>
 <p>2. Board <select id="port" disabled></select></p>
 <p>3. Have the board send notes, for example by pressing its button. They sound, and are listed below</p>
-<p>4. <button id="echo" disabled>Test the round trip</button>: sends 2,000 messages and compares what comes back. Only for a sketch that returns each message (<code>33_usb_midi</code>)</p>
+<p>4. <button id="echo" disabled>Test the round trip</button>: sends 2,000 messages and compares what comes back. Only for a sketch that returns each message (the package's release check 32, <code>32_usb_keyboard_mouse_midi</code>)</p>
+<p>5. Keyboard and mouse, also with release check 32 only: put the pointer on the word "two", and press the board's button SW2</p>
+<p><input id="text" value="one two three" size="30" autocomplete="off" spellcheck="false"></p>
 <div id="log"></div>
 <script>
 const $ = id => document.getElementById(id);
 const log = text => { $("log").textContent += text + "\n"; };
 let midi, audio, testing = false, got = [];
 const voices = new Map();
+let moves = [], notes = [];
 
 function play(d) {
   const key = d[1], type = d[0] & 0xF0;
   if (type !== 0x90 && type !== 0x80) return;
   if (voices.has(key)) { const v = voices.get(key); v.gain.gain.setTargetAtTime(0, audio.currentTime, .05); v.osc.stop(audio.currentTime + .4); voices.delete(key); }
   if (type !== 0x90 || !d[2]) return;
+  notes.push(key);
   const osc = audio.createOscillator(), gain = audio.createGain();
   osc.type = "triangle"; osc.frequency.value = 440 * 2 ** ((key - 69) / 12); gain.gain.value = .2;
   osc.connect(gain).connect(audio.destination); osc.start(); voices.set(key, { osc, gain });
@@ -65,6 +70,23 @@ $("echo").onclick = async () => {
   const ok = sent.length === 6000 && got.length === sent.length && sent.every((b, i) => b === got[i]);
   log(`${ok ? "OK" : "NG"}: ${sent.length / 3} sent, ${got.length / 3} came back (${((performance.now() - t) / 1000).toFixed(1)} s)`);
   testing = false; $("echo").disabled = false;
+};
+// Release check 32: the pointer goes round a square, double-clicks the word,
+// types "mouse " over it, and plays eight notes, all within 3 seconds
+const recent = () => moves = moves.filter(m => performance.now() - m[0] < 1500);
+onmousemove = e => { moves.push([performance.now(), e.clientX, e.clientY]); recent(); };
+$("text").ondblclick = () => {
+  recent();
+  const width = i => Math.max(...moves.map(m => m[i])) - Math.min(...moves.map(m => m[i]));
+  const x = moves.length ? width(1) : 0, y = moves.length ? width(2) : 0;
+  notes = [];
+  setTimeout(() => {
+    const text = $("text").value, scale = notes.join(" ");
+    log(`${x > 50 && y > 50 ? "OK" : "NG"}: the pointer went round ${Math.round(x)} x ${Math.round(y)} pixels, and double-clicked`);
+    log(`${text.trim().split(/\s+/).join(" ") === "one mouse three" ? "OK" : "NG"}: the text is "${text}"`);
+    log(`${scale === "60 62 64 65 67 69 71 72" ? "OK" : "NG"}: the notes were ${scale || "none (\"Start\" pressed, and the board chosen?)"}`);
+    $("text").value = "one two three";
+  }, 4000);
 };
 </script>
 </html>

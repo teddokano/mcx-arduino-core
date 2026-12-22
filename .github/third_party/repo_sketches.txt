@@ -6,4 +6,4 @@
 # libraries it installs. A failure fails the check: none is expected.
 examples/release_check/26_ethernet_w5500_external_module
 examples/Arduino_compatible_API/test_ethernet_throughput
-examples/release_check/32_usb_keyboard_mouse
+examples/release_check/32_usb_keyboard_mouse_midi
