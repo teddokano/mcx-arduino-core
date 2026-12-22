@@ -19,12 +19,12 @@
  */
 
 #include	<Arduino.h>
+#include	"drive.h"
 
-#if defined( CPU_MCXA153VLH )
+#if defined( CPU_MCXA153VLH ) && !USBDRIVE_WORKER
 
 #include	<SPI.h>
 #include	"msc_config.h"
-#include	"drive.h"
 
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wvolatile"	// TinyUSB's, in osal_none.h
@@ -477,8 +477,15 @@ uint32_t start_card( uint32_t hz )
 	uint8_t		r	= 0xFF;
 
 	select();
-	for ( int i = 0; i < 10 && r != 0x01; i++ )
-		r	= command( 0, 0 );	// to SPI mode
+	for ( int i = 0; i < 10; i++ )
+	{
+		if ( ( r = command( 0, 0 ) ) == 0x01 )	// in SPI mode
+			break;
+
+		//	A reset broke off a stream of blocks, and the card goes on with it: to its end
+		for ( int j = 0; j < 520; j++ )
+			SPI.transfer( 0xFF );
+	}
 	if ( r != 0x01 )
 		goto done;
 

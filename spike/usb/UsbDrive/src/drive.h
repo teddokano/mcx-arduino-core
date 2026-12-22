@@ -4,12 +4,19 @@
  */
 
 //	Between the files, the PC's side and the medium under them: part of the
-//	MCU's flash (medium_flash.cpp), or an SD card on SPI (medium_card.cpp)
+//	MCU's flash (medium_flash.cpp), or an SD card on SPI
+//	(medium_card_worker.cpp, or medium_card.cpp)
 
 #ifndef MCX_USB_DRIVE_MEDIUM_H
 #define MCX_USB_DRIVE_MEDIUM_H
 
 #include	"UsbDrive.h"
+
+//	1: the card is talked to in PendSV, waiting as it goes (medium_card_worker.cpp)
+//	0: in SysTick, a little each millisecond, never waiting (medium_card.cpp)
+#ifndef USBDRIVE_WORKER
+#define	USBDRIVE_WORKER	1
+#endif
 
 namespace drive
 {
