@@ -259,6 +259,15 @@ mcx-arduino-core/
 
 </details>
 
+## Branches and releases
+
+- `main` is the latest release. Boards Manager reads the package index (`package_nxp_mcx_index.json`) from here
+- Development happens on a `<version>-dev` branch (the newest one in the
+  [branch list](https://github.com/teddokano/mcx-arduino-core/branches)), which goes into `main` at the next release
+- A release is tagged first, then checked on macOS, Windows and Linux from a staging copy of the package index.
+  Only after that does the release's entry go into the index on `main`, so `main` is always one commit (the
+  index entry) ahead of the release's tag
+
 ## License
 
 MIT License — see [LICENSE](LICENSE). The code from other projects, and the projects whose interfaces it was

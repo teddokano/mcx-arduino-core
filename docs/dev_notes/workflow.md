@@ -48,7 +48,7 @@ CLAUDE.mdが大きくなったので、読むときだけ開くようにここ�
 3. 各OS（macOS/Windows/Linux）で、Arduino IDEの**Additional Boards Manager URLsを一時的にこのステージングブランチのraw URL**に切り替えてインストール検証。**新しく入れる流れだけでなく、前の版からのUPDATEもIDEを開いたまま試す**（1.0.1から。0.12.0から1.0.0へは、Windowsで動いているdiscoveryの`.exe`を消せずに失敗したのに、新しく入れる流れしか試していなかったので気づかなかった。#7）
 4. 全OSで問題なければ、いつも通り`main`に対して`update_package_index.yml`を手動実行してchecksum確定
 
-**`package_nxp_mcx_index.json`のエントリを入れる時期**（0.8.0・0.9.0とも）: タグとリリースzipを作ったあと、本物のchecksum・sizeで`staging-<version>`だけに入れ、3OSの確認が済んでから`main`をそのコミットまでfast-forwardする。
+**`package_nxp_mcx_index.json`のエントリを入れる時期**（0.8.0・0.9.0とも）: タグとリリースzipを作ったあと、本物のchecksum・sizeで`staging-<version>`だけに入れ、3OSの確認が済んでから`main`をそのコミットまでfast-forwardする。**このコミットの題は`Publish <version> in the package index`にする**（1.1.0から。1.0.1の`Add the 1.0.1 entry to the package index (staging)`は、外から見て何のコミットか分かりにくかった。READMEの「Branches and releases」が、タグのあとに`main`へこの1コミットが増えることを説明している）。
 `main`には仮の値のエントリを入れない（Boards Managerに未確認の版が出るため）。0.10.0までは、そのためにタグのコミットを`main`にpushした回とタグの回帰チェックが、hygieneの`package-index-entry`で失敗していた。2026-10-25に、このチェックを回帰チェックの`--release`から外し、`update_package_index.yml`だけが流す`--package-index`に移した（ユーザーが決定）。`main`とタグの回帰チェックは、ほかが通れば緑になる
 
 **リリースzipを同じ名前で作り直したら、確かめる前に各OSのダウンロードのキャッシュから消す**（2026-10-25、ユーザーが決定）: Boards Managerは`staging/packages/`（macOSは`~/Library/Arduino15/staging/packages/`、Windowsは`%LOCALAPPDATA%\Arduino15\staging\packages\`、Linuxは`~/.arduino15/staging/packages/`）に同じ名前のファイルがあると、ダウンロードし直さずにそれを使う。0.4.0では作り直す前のzipでインストールされ、直したはずの不具合が各OSで再現した。作り直したときは`mcx-arduino-core-<version>.zip`を3つのOSとも消してから確かめる（`packages/nxp`の退避や索引の`package_nxp_mcx_index.json`の削除だけでは足りない）。checksumが合わないときも、このキャッシュに壊れたファイルが残っていないかを先に見る（issue #6）
