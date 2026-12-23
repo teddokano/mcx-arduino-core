@@ -4,6 +4,9 @@
  *  Wiring: the module's MOSI, MISO and SCK on D11, D12 and D13, its CS on D5,
  *  and 3.3V and GND. Not on FRDM-MCXC444.
  *
+ *  A shield with a display or a touch panel on the same SPI: set the CS pins of
+ *  those to OUTPUT and HIGH at the top of setup(), or the card isn't found.
+ *
  *  The card has to be formatted already, as FAT16 or FAT32 (not exFAT, which
  *  cards over 32GB come with). Nothing here erases it.
  */
