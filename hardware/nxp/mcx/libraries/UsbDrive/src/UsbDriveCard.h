@@ -5,8 +5,8 @@
  */
 
 /** @file UsbDriveCard.h
- *  Trial: an SD card on SPI, as a medium. Not on FRDM-MCXC444. Tried
- *  on FRDM-MCXA153 and FRDM-MCXN947
+ *  An SD card on SPI (D11 to D13), as a medium for a UsbDriveVolume. Not on
+ *  FRDM-MCXC444. Experimental: a later version may change it.
  */
 
 #ifndef MCX_USB_DRIVE_CARD_H
@@ -14,6 +14,12 @@
 
 #include	"UsbDrive.h"
 
+#if defined( CPU_MCXC444VLH )
+#error "UsbDriveCard: not on FRDM-MCXC444"
+#endif
+
+/** @param cs the pin the card's CS is on
+ *  @param hz SPI's clock */
 class UsbDriveCard : public UsbDriveMedium
 {
 public:

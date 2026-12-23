@@ -2,7 +2,7 @@
 
 [English](bundled_libraries.md) | 日本語
 
-mcx-arduino-coreには11個のライブラリが付いています。ボードのパッケージと一緒に入るので、
+mcx-arduino-coreには12個のライブラリが付いています。ボードのパッケージと一緒に入るので、
 ライブラリマネージャーで足すものはありません。ヘッダーを`#include`すれば使えます。この
 案内は[チュートリアル](../TUTORIAL.ja.md)の続きです。それぞれのライブラリが何のためのもの
 かと、短いスケッチ、このボードで知っておくことを書きます。APIの全体は
@@ -27,6 +27,7 @@ IDEの**ファイル → スケッチ例**の、ライブラリの名前の下�
 | スケッチが止まったらボードをリセットする（UNO R4のWDTライブラリと同じ） | `WDT` | `<WDT.h>` |
 | ボードをUSBのキーボードやマウスにする（公式の`Keyboard`・`Mouse`ライブラリで） | `HID` | `<Keyboard.h>`、`<Mouse.h>` |
 | ボードをUSBのMIDI機器にする | `MIDIUSB` | `<MIDIUSB.h>` |
+| ファイルを置き、USBドライブとしてパソコンに渡す | `UsbDrive` | `<UsbDrive.h>` |
 | 2つの機能が1本のピンを取り合うとき、何がピンを持っているかを調べる | `mcxPinState` | `<PinState.h>` |
 
 ## タイマーで関数を呼ぶ
@@ -296,6 +297,16 @@ Arduinoの`MIDIUSB`ライブラリと同じインターフェースで、音や�
 [チュートリアル](../TUTORIAL.ja.md#219-usbのmidi機器にする)にあります。作例: `PlayScale`、
 `ReceiveNotes`。
 
+## `UsbDrive`: ファイルと、USBドライブ
+
+ボードのフラッシュ（114〜912 KB）に置くファイルです。スケッチが読み書きし
+（`UsbDrive.open("/log.csv", "a")`で`Stream`が返ります）、`UsbDrive.begin()`を呼ぶと、MCU USBの
+コネクタで、`SerialUSB`と同時にUSBドライブとしてパソコンに見えます。書けるのは片方ずつで、
+パソコンが取り出すまではパソコンのものです。FRDM-MCXA153には場所が無いので、SDカードを使います。
+最初のスケッチは[チュートリアル](../TUTORIAL.ja.md#220-スケッチのファイルをusbドライブで渡す)に、
+残りは全部[UsbDriveガイド](usb_drive_guide.ja.md)にあります。SDカードと自作のメディアは実験的な
+機能です。作例: `FileForPC`、`LogAndShow`、`SDCard`、`OwnMedium`。
+
 ## どの機能がどのタイマーを使うか
 
 同じタイマーを使う2つの機能は、同時には動きません。同梱のライブラリとコアは、どれも
@@ -303,7 +314,7 @@ Arduinoの`MIDIUSB`ライブラリと同じインターフェースで、音や�
 
 | 機能 | MCXのボード | FRDM-MCXC444 |
 |---|---|---|
-| `millis()`、`delay()`、`MsTimer2`、`mcxTicker` | SysTick | SysTick |
+| `millis()`、`delay()`、`MsTimer2`、`mcxTicker`、`UsbDrive` | SysTick | SysTick |
 | `tone()` | CTIMER0 | PITのチャネル0 |
 | `TimerOne` | CTIMER1 | PITのチャネル1 |
 | PWMの無いピンの`Servo` | CTIMER2（FRDM-MCXN947はCTIMER3） | TPM2 |

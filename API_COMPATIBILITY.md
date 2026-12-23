@@ -26,7 +26,7 @@ Covered:
   (`enum Light { RED, YELLOW, GREEN };`)
 - The board macros: `ARDUINO_FRDM_*` and `FRDM_*`
 - The instance names and what each is on, per board (below)
-- The bundled libraries' interfaces: `EEPROM`, `Servo`, `MsTimer2`, `TimerOne`, `mcxTicker`, `WDT`, `HID`, `MIDIUSB`, `MCXEthernet`,
+- The bundled libraries' interfaces: `EEPROM`, `Servo`, `MsTimer2`, `TimerOne`, `mcxTicker`, `WDT`, `HID`, `MIDIUSB`, `UsbDrive` (its experimental parts aside, below), `MCXEthernet`,
   `mcxRCServo` and `mcxPinState`'s `PinState` (its tables aside, below), and `<avr/wdt.h>`
 - The board names in the FQBN (`nxp:mcx:frdm_mcxa153`, `frdm_mcxn947`, `frdm_mcxa156`, `frdm_mcxn236`,
   `frdm_mcxc444`) and the Tools menus' option names for arduino-cli: `opt=o2`/`os`, `eeprom=on`/`off`
@@ -40,6 +40,7 @@ Not covered:
 - The numbers behind the pin names: use the names
 - The values `Wire.lastStatus()` returns, which are the SDK's
 - `mcxPinState`'s printed tables, which are for people to read
+- What is marked experimental: `UsbDriveCard`, `UsbDriveMedium`, and `UsbDriveVolume`'s `hold()` and `release()`
 - Which option a Tools menu starts at (the Upload method on each board, for
   one), and the tools behind the menus: the versions of probe-rs, LinkServer
   and the compiler
@@ -70,7 +71,7 @@ What most often surprises a sketch written for another board, in one place.
 Each row below has the details.
 
 - **Not available**: `SoftwareSerial` (use a hardware `Serial1`/`Serial2`),
-  USB device classes other than `SerialUSB`, `Keyboard`, `Mouse` and MIDI, and AVR's registers (`PORTB`,
+  USB device classes other than `SerialUSB`, `Keyboard`, `Mouse`, MIDI and `UsbDrive`, and AVR's registers (`PORTB`,
   `DDRD`, `TCCR1A`, ...) and libraries written only for AVR. `portOutputRegister()`
   and the other pin-register macros work, on this chip's GPIO.
 - **Not on every board**: `Serial1`, `Serial2`, `Wire1`, `Wire2` and `SPI1` mean
@@ -172,6 +173,15 @@ The official `Keyboard` and `Mouse` libraries, installed from the Library Manage
 | `Keyboard` / `Mouse` | ✅ (libraries from the Library Manager) | New in v1.1.0. Every function of `Keyboard` 1.0.7 and `Mouse` 1.0.1. Tried on every board with macOS, Windows and Linux. USB starts before `setup()` in a sketch with them, and the board is also `SerialUSB` on the same cable; `SerialUSB.end()` takes all of them off the bus. Reports go out every 4ms: about 125 characters or 250 mouse moves a second. The IDE warns that the libraries may be incompatible, as their `library.properties` doesn't name this core; they build all the same. They don't wake a sleeping PC, and what is typed while it sleeps is lost. The PC's keyboard lights (Caps Lock and so on) can't be read: the libraries have no function for it |
 | `HID().AppendDescriptor` / `HID().SendReport` (`HID.h`) | ✅ | New in v1.1.0. The bundled `HID` library, with the interface other cores' have, for libraries that build on it. `AppendDescriptor()` is for the constructor of a global object, before `setup()`. `SendReport()` waits up to 100ms for the report before to go, and returns the bytes sent, or `-1` at once with no PC or with the PC asleep, so a sketch doesn't stop without a PC. `PluggableUSB.h` isn't there |
 | `MidiUSB.read` / `available` / `sendMIDI` / `write` / `flush` (`MIDIUSB.h`) | ✅ | New in v1.1.0. The bundled `MIDIUSB` library, with the interface of Arduino's 1.0.5, whose own source needs `PluggableUSB.h`; with that one installed too, the build still picks this one. One input and one output, on the MCU's own USB connector, next to `SerialUSB` and, in the same sketch, `Keyboard` and `Mouse`. Tried on every board with macOS, Windows and Linux. The computer shows it under the board's name. USB starts before `setup()`. Each message goes out at once, so `flush()` has nothing to do; `available()` counts messages. With the computer not reading, a message waits up to 100ms for room and is then dropped; with no computer, or a sleeping one, it is dropped at once. `if (MidiUSB)` is true with a computer connected and awake. `pitchToNote.h`, `pitchToFrequency.h` and `frequencyToNote.h` are there too |
+
+## USB drive
+
+| API | Status | Notes |
+|-----|--------|-------|
+| `UsbDrive.begin` / `end` / `open` / `exists` / `remove` / `mkdir` / `rename` / `format` / `totalBytes` / `freeBytes` / `saved` / `errors` / `restart`, `if (UsbDrive)` (`UsbDrive.h`) | ✅ (FRDM-MCXA153: SD card only) | New in v1.1.0. The bundled `UsbDrive` library: a FAT drive in the MCU's flash, 912KB on FRDM-MCXN947, 448KB on FRDM-MCXA156, 400KB on FRDM-MCXN236 and 114KB on FRDM-MCXC444, that `begin()` shows to the PC on the MCU's own USB connector, next to `SerialUSB`. The sketch and the PC take turns writing. Kept across resets and uploads. There is no drive with a sketch larger than 1MB, 512KB, 512KB and 128KB. Tried with macOS, Windows and Linux. How to use it, and what it costs: the [UsbDrive guide](docs/usb_drive_guide.md) |
+| `UsbDriveFile` | ✅ | New in v1.1.0. An open file or folder, a `Stream`: also `read(buffer, n)`, `write(buffer, n)`, `seek`, `position`, `size`, `name`, `flush`, `close`, `isDirectory` and `openNextFile`. Four open at once |
+| `UsbDriveVolume` | ✅ | New in v1.1.0. The class of `UsbDrive`; each global object of it is one drive, up to four |
+| `UsbDriveCard` (`UsbDriveCard.h`), `UsbDriveMedium`, `UsbDriveVolume::hold` / `release` | ⚠️ Experimental | New in v1.1.0. An SD card on `SPI` (not on FRDM-MCXC444), a drive on a medium of your own, and keeping the library off a bus for a moment. A later 1.x version may change them |
 
 ## Wire (I2C / I3C)
 

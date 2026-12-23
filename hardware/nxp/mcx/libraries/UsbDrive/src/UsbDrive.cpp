@@ -5,12 +5,12 @@
  */
 
 /*
- *  The files, and the PC's side. The media are called in worker.cpp
+ *  The files, and the PC's side. The media are called in UsbDriveWorker.cpp
  */
 
 #include	"msc_config.h"
 
-#include	"worker.h"
+#include	"UsbDriveWorker.h"
 #include	"arduino_usb_hooks.h"
 #include	"fatfs/ff.h"
 #include	"fatfs/diskio.h"
@@ -300,17 +300,10 @@ bool UsbDriveVolume::mount( bool to_write )
 	return s.mounted;
 }
 
-uint32_t UsbDriveVolume::blocks( void )		{ return use() ? drive::blocks( lun ) : 0; }
 bool UsbDriveVolume::saved( void )		{ return drive::saved( lun ); }
 uint32_t UsbDriveVolume::errors( void )		{ return drive::errors( lun ); }
-UsbDriveVolume::Stats UsbDriveVolume::stats( void )	{ return counts; }
 bool UsbDriveVolume::hold( void )		{ return drive::hold(); }
 void UsbDriveVolume::release( void )		{ drive::release(); }
-
-bool UsbDriveVolume::read( uint32_t block, void *buffer )
-{
-	return use() && drive::read( lun, block, (uint8_t *)buffer );
-}
 
 bool UsbDriveVolume::begin( void )
 {

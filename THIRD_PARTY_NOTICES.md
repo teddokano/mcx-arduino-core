@@ -110,9 +110,15 @@ and the header it needs, `src/class/audio/audio.h`, unmodified, with TinyUSB's `
 files in `src/` are this project's own, written to the interface (names and signatures) of Arduino's MIDIUSB
 library; no source code was copied from it.
 
+The bundled `hardware/nxp/mcx/libraries/UsbDrive/` has TinyUSB 0.21.0's mass storage device class in
+`src/class/msc/`, unmodified, with TinyUSB's `LICENSE`, and FatFs R0.16 in `src/fatfs/`, with its license in
+`LICENSE.txt`: `ffconf.h` has this library's settings, and two limits in `ff.c` are lower, for small drives. The
+other files in `src/` are this project's own.
+
 - TinyUSB — https://github.com/hathach/tinyusb (MIT License, Copyright (c) 2012-2026, hathach (tinyusb.org))
 - ArduinoCore-samd — https://github.com/arduino/ArduinoCore-samd (LGPL 2.1)
 - MIDIUSB — https://github.com/arduino-libraries/MIDIUSB (LGPL 2.1)
+- FatFs — http://elm-chan.org/fsw/ff/ (FatFs License, BSD style, Copyright (C) 2025, ChaN)
 
 The bundled `hardware/nxp/mcx/libraries/MCXEthernet/` has two parts. Its
 own code (`src/MCXEthernet.h`, `src/MCXEthernet.cpp`, `src/Ethernet*.cpp`

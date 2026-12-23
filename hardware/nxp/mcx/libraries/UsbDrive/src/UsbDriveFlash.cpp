@@ -15,7 +15,10 @@
  *  take with it, with every other file in the same 8KB, or the whole volume.
  *  It goes to a spare unit, and once it is all there, one record in the map
  *  makes that the unit in use, and the old one a spare. The spares take turns,
- *  so the FAT, written the most, doesn't wear out one place.
+ *  so the FAT, written the most, doesn't wear out one place. What is never
+ *  written would keep its place out of that, so one unit in MOVE_EVERY goes to a
+ *  spare for no other reason, each place in turn. The count is the map's records,
+ *  which a reset doesn't lose.
  *
  *  The flash from START: two units for the map, then the drive's and the spares.
  *  A map unit is the whole map with a sequence number and a checksum, then
@@ -32,8 +35,10 @@
 
 #if defined( CPU_MCXA156VLL )
 #include	"fsl_romapi.h"
-#else
+#elif defined( CPU_MCXN947VDF ) || defined( CPU_MCXN236VDF ) || defined( CPU_MCXC444VLH )
 #include	"fsl_flash.h"
+#else
+#error "UsbDrive: this board is not supported"
 #endif
 
 namespace
@@ -61,8 +66,10 @@ constexpr uint32_t	PAGE	= 32;	// 60us for 4 bytes
 constexpr uint32_t	RECORD	= 16;
 #elif defined( CPU_MCXC444VLH )
 constexpr uint32_t	RECORD	= 4;
-#else
+#elif defined( CPU_MCXN947VDF ) || defined( CPU_MCXN236VDF )
 constexpr uint32_t	RECORD	= PAGE;
+#else
+#error "UsbDrive: this board is not supported"
 #endif
 
 constexpr uint32_t	BLOCK	= UsbDriveMedium::BLOCK;
@@ -72,6 +79,7 @@ constexpr uint32_t	SPARES	= 4;
 constexpr uint32_t	UNITS	= PLACES - SPARES;	// the drive's
 constexpr uint32_t	BLOCKS	= UNITS * ( UNIT / BLOCK );
 constexpr uint32_t	NONE	= ~0u;
+constexpr uint32_t	MOVE_EVERY	= 32;	// records in the map
 
 struct Map
 {
@@ -91,12 +99,15 @@ alignas( 4 ) Map	map;
 uint32_t		map_unit;	// 0 or 1
 uint32_t		map_next;	// where the next record goes in it
 uint32_t		last_place;	// the spare taken last
-uint32_t		place;		// where unit is being saved
+uint32_t		number;		// the drive's unit being saved, or moved
+uint32_t		place;		// where to
+uint32_t		moved_at;	// records() at the last move, done or failed
 
-enum State { READY, COMPARE, ERASE, PROGRAM, COMMIT, ERASE_MAP, PROGRAM_MAP };
+enum State { READY, MOVE, COPY, COMPARE, ERASE, PROGRAM, COMMIT, ERASE_MAP, PROGRAM_MAP };
 State			state	= READY;	// of saving it
 uint32_t		step;			// offset in unit
 bool			fresh;			// place has just been erased
+bool			moving;			// not unit, but one that is in its way
 bool			failed;
 
 struct InterruptLock
@@ -206,8 +217,10 @@ bool erase( uint32_t address )
 	status_t	s	= FLASH_EraseSector( &flash, address, UNIT, kFLASH_ApiEraseKey );
 #elif defined( CPU_MCXC444VLH )
 	status_t	s	= erase_sector( address );
-#else
+#elif defined( CPU_MCXN947VDF ) || defined( CPU_MCXN236VDF )
 	status_t	s	= FLASH_Erase( &flash, address, UNIT, kFLASH_ApiEraseKey );
+#else
+#error "UsbDrive: this board is not supported"
 #endif
 	clear_cache();
 #if !defined( CPU_MCXC444VLH )
@@ -234,8 +247,10 @@ bool program( uint32_t address, const uint8_t *page )
 
 		s	= FLASH_Program( &flash, address + i, (uint8_t *)page + i, 4 );
 	}
-#else
+#elif defined( CPU_MCXN947VDF ) || defined( CPU_MCXN236VDF )
 	status_t	s	= FLASH_Program( &flash, address, (uint8_t *)page, PAGE );
+#else
+#error "UsbDrive: this board is not supported"
 #endif
 	clear_cache();
 	return s == kStatus_Success;
@@ -295,8 +310,10 @@ bool program_record( uint32_t address, const uint8_t *data )
 	}
 	clear_cache();
 	return ok;
-#else
+#elif defined( CPU_MCXN947VDF ) || defined( CPU_MCXN236VDF )
 	return program( address, data );
+#else
+#error "UsbDrive: this board is not supported"
 #endif
 }
 
@@ -336,6 +353,26 @@ bool read_map( uint32_t n, Map &m )
 	return true;
 }
 
+//	All there have been, with a whole map as one of them
+uint32_t records( void )
+{
+	return map.number * ( ( UNIT - sizeof( Map ) ) / RECORD + 1 ) + ( map_next - sizeof( Map ) ) / RECORD;
+}
+
+//	@return the drive's unit to move: what is in the place whose turn it is, or in
+//	the next one. Not unit's, which goes to a spare itself
+uint32_t unit_to_move( void )
+{
+	for ( uint32_t p = records() / MOVE_EVERY; ; p++ )
+	{
+		const void	*found	= memchr( map.place, p % PLACES, UNITS );
+		uint32_t	n	= (const uint8_t *)found - map.place;
+
+		if ( found && n != unit_at / UNIT )
+			return n;
+	}
+}
+
 //	@return a spare unit, the next one after the last taken
 uint32_t spare( void )
 {
@@ -355,6 +392,7 @@ bool open_map( void )
 
 	map_unit	= 0;
 	last_place	= 0;
+	moved_at	= NONE;
 	if ( second && ( !first || (int32_t)( other.number - map.number ) > 0 ) )
 	{
 		map		= other;
@@ -403,8 +441,21 @@ void load( uint32_t at )
 	unit_at	= at;
 }
 
+void compare( void )
+{
+	number	= unit_at / UNIT;
+	place	= map.place[ number ];
+	step	= 0;
+	fresh	= false;
+	moving	= false;
+	state	= COMPARE;
+}
+
 void finish( bool ok )
 {
+	if ( moving )
+		return compare();	// a failed move has changed nothing
+
 	failed	= !ok;
 	dirty	= false;
 	state	= READY;
@@ -418,6 +469,29 @@ void do_step( void )
 {
 	switch ( state )
 	{
+	case MOVE:
+		moved_at	= records();
+		number		= unit_to_move();
+		place		= spare();
+		step		= 0;
+		state		= COPY;
+		if ( !erase( place_address( place ) ) )
+			finish( false );
+		return;
+
+	case COPY:
+	{
+		alignas( 4 ) uint8_t	page[ PAGE ];
+
+		//	One that can't be read stays erased, as read() has it
+		if ( read_flash( page, place_address( map.place[ number ] ) + step, PAGE ) && !erased( page, PAGE )
+				&& !program( place_address( place ) + step, page ) )
+			return finish( false );
+		step	+= PAGE;
+		if ( step == UNIT )
+			state	= COMMIT;
+		return;
+	}
 	case COMPARE:
 	{
 		alignas( 4 ) uint8_t	now[ PAGE ];
@@ -467,8 +541,6 @@ void do_step( void )
 	}
 	case COMMIT:
 	{
-		uint8_t	number	= unit_at / UNIT;
-
 		if ( map_next + RECORD > UNIT )
 		{
 			state	= ERASE_MAP;
@@ -485,10 +557,15 @@ void do_step( void )
 
 		bool	ok	= program_record( map_address( map_unit ) + map_next, record );
 
-		map_next	+= RECORD;
-		if ( ok )
-			map.place[ number ]	= place;
-		return finish( ok );
+		//	Records after one that isn't there wouldn't be read: on to the other map unit
+		if ( !ok )
+		{
+			map_next	= UNIT;
+			return;
+		}
+		map_next		+= RECORD;
+		map.place[ number ]	= place;
+		return finish( true );
 	}
 	case ERASE_MAP:
 		step	= 0;
@@ -502,7 +579,7 @@ void do_step( void )
 		alignas( 4 ) Map	next	= map;
 
 		next.number++;
-		next.place[ unit_at / UNIT ]	= place;
+		next.place[ number ]		= place;
 		next.sum			= map_sum( next );
 		if ( !program( map_address( !map_unit ) + step, (uint8_t *)&next + step ) )
 			return finish( false );
@@ -530,11 +607,13 @@ int save( void )
 	{
 		if ( !dirty )
 			return true;
-		step	= 0;
-		fresh	= false;
 		failed	= false;
-		place	= map.place[ unit_at / UNIT ];
-		state	= COMPARE;
+		compare();
+		if ( records() % MOVE_EVERY == 0 && records() != moved_at )
+		{
+			moving	= true;
+			state	= MOVE;
+		}
 	}
 
 	for ( uint32_t start = micros(); state != READY; )
@@ -568,8 +647,10 @@ public:
 
 #if defined( CPU_MCXA156VLL )
 		FLASH_API->flash_init( &flash );
-#else
+#elif defined( CPU_MCXN947VDF ) || defined( CPU_MCXN236VDF ) || defined( CPU_MCXC444VLH )
 		FLASH_Init( &flash );
+#else
+#error "UsbDrive: this board is not supported"
 #endif
 		unit_at	= NONE;
 		dirty	= false;

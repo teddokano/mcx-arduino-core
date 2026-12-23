@@ -19,6 +19,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - `MIDIUSB`, a bundled library with the interface of Arduino's: the board is a USB MIDI device on every board, on the
   MCU's own USB connector, together with `SerialUSB`, `Keyboard` and `Mouse`. It is on TinyUSB's MIDI class. TUTORIAL
   2.19 shows how to use it, with a page that plays what the board sends, for Chrome and Edge
+- `UsbDrive`, a bundled library: files in the MCU's flash for the sketch, which `UsbDrive.begin()` shows to the PC as a
+  USB drive, next to `SerialUSB`: 912KB on FRDM-MCXN947, 448KB on FRDM-MCXA156, 400KB on FRDM-MCXN236, 114KB on
+  FRDM-MCXC444. A reset or a pulled cable during a write leaves the other files whole. FRDM-MCXA153 needs an SD card on
+  `SPI`, for which there is `UsbDriveCard`; it and drives on a medium of your own (`UsbDriveMedium`) are experimental, and
+  may change in 1.x. It is on TinyUSB's mass storage class and FatFs R0.16. TUTORIAL 2.20 has a first sketch, and the new
+  [UsbDrive guide](docs/usb_drive_guide.md) the details
 - The package now carries the full texts of the licenses the NXP MCUXpresso SDK's files (`LICENSE.BSD-3-Clause`) and
   Arm's CMSIS-Core headers (`LICENSE.Apache-2.0`) are under, and THIRD_PARTY_NOTICES lists CMSIS. This project's own
   source files each start with a copyright notice and an SPDX license identifier

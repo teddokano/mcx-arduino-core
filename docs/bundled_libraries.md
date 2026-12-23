@@ -2,7 +2,7 @@
 
 English | [日本語](bundled_libraries.ja.md)
 
-mcx-arduino-core comes with eleven libraries. They install with the board package, so
+mcx-arduino-core comes with twelve libraries. They install with the board package, so
 there is nothing to add in the Library Manager: `#include` the header and use it. This
 guide picks up where the [tutorial](../TUTORIAL.md) ends. It says what each library is
 for, shows a short sketch, and lists what to know on these boards. The full API of
@@ -29,6 +29,7 @@ bundled one, which is the one written for these boards.
 | Reset the board when the sketch stops, as the UNO R4's WDT library does | `WDT` | `<WDT.h>` |
 | Make the board a USB keyboard or mouse, with the official `Keyboard` and `Mouse` libraries | `HID` | `<Keyboard.h>`, `<Mouse.h>` |
 | Make the board a USB MIDI device | `MIDIUSB` | `<MIDIUSB.h>` |
+| Keep files, and give them to the computer on a USB drive | `UsbDrive` | `<UsbDrive.h>` |
 | Find what holds a pin, when two features fight over one | `mcxPinState` | `<PinState.h>` |
 
 ## Calling a function on a timer
@@ -302,6 +303,17 @@ isn't needed; if it is installed, the build picks this one. The
 [tutorial](../TUTORIAL.md#219-the-board-as-a-usb-midi-device) has a sketch. Examples:
 `PlayScale`, `ReceiveNotes`.
 
+## `UsbDrive`: files, on a USB drive
+
+Files in the board's flash, 114 to 912 KB, for the sketch to read and write
+(`UsbDrive.open("/log.csv", "a")` gives a `Stream`). `UsbDrive.begin()` shows them to the
+computer as a drive on the MCU USB connector, next to `SerialUSB`. One side writes at a
+time: the computer has the drive until it ejects it. FRDM-MCXA153 has no room for it, and
+uses an SD card. The [tutorial](../TUTORIAL.md#220-a-usb-drive-for-the-sketchs-files) has a
+first sketch, and the [UsbDrive guide](usb_drive_guide.md) everything else. SD cards and
+drives on a medium of your own are experimental. Examples: `FileForPC`, `LogAndShow`,
+`SDCard`, `OwnMedium`.
+
 ## Which timer each feature takes
 
 Two features that want the same timer can't both run. The bundled libraries and the
@@ -309,7 +321,7 @@ core are set up so that none of them share one:
 
 | Feature | MCX boards | FRDM-MCXC444 |
 |---|---|---|
-| `millis()`, `delay()`, `MsTimer2`, `mcxTicker` | SysTick | SysTick |
+| `millis()`, `delay()`, `MsTimer2`, `mcxTicker`, `UsbDrive` | SysTick | SysTick |
 | `tone()` | CTIMER0 | PIT channel 0 |
 | `TimerOne` | CTIMER1 | PIT channel 1 |
 | `Servo` on a pin without PWM | CTIMER2 (CTIMER3 on FRDM-MCXN947) | TPM2 |

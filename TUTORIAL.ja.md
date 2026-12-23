@@ -36,6 +36,7 @@ English version → [TUTORIAL.md](TUTORIAL.md)
   - [2.17. MCU自身のUSBのシリアルポート: `SerialUSB`](#217-mcu自身のusbのシリアルポート-serialusb)
   - [2.18. USBのキーボードやマウスにする](#218-usbのキーボードやマウスにする)
   - [2.19. USBのMIDI機器にする](#219-usbのmidi機器にする)
+  - [2.20. スケッチのファイルをUSBドライブで渡す](#220-スケッチのファイルをusbドライブで渡す)
 - [3. トラブルシューティング](#3-トラブルシューティング)
   - [3.1. Tools → Portに何も表示されない](#31-tools--portに何も表示されない)
   - [3.2. アップロードに失敗する](#32-アップロードに失敗する)
@@ -799,6 +800,43 @@ void loop() {
 - ほかのスケッチ例は、**File → Examples → MIDIUSB**の`PlayScale`と`ReceiveNotes`にあります。
 - Arduinoの公式の`MIDIUSB`ライブラリと同じ使い方なので、そのライブラリ向けのスケッチもビルドできます。`SerialUSB`や、2.18の`Keyboard`・`Mouse`も、同じスケッチで、同じケーブルのまま使えます。
 
+### 2.20. スケッチのファイルをUSBドライブで渡す
+
+**用意するもの**: [2.17](#217-mcu自身のusbのシリアルポート-serialusb)と同じ2本目のケーブル（**"MCU USB"**のコネクタにつなぎます）。`UsbDrive`ライブラリはmcx-arduino-coreに付いています。FRDM-MCXA153にはドライブに使えるフラッシュの余りがないので、SDカードのモジュールが要ります。配線と、書き足す2行は、[UsbDriveガイド](docs/usb_drive_guide.ja.md#実験的-sdカード)にあります。
+
+このスケッチは、`A2`を100回読んでボードのフラッシュの中のファイルに書き、それをUSBドライブとしてパソコンに見せます。
+
+```cpp
+#include <UsbDrive.h>
+
+void setup() {
+  UsbDriveFile file = UsbDrive.open("/readings.csv", "w");
+
+  file.println("ms,A2");
+  for (int i = 0; i < 100; i++) {
+    file.print(millis());
+    file.print(',');
+    file.println(analogRead(A2));
+    delay(10);
+  }
+  file.close();
+
+  UsbDrive.begin();  // ここからは、パソコンがドライブを持つ
+}
+
+void loop() {
+}
+```
+
+**結果**: パソコンに**MCX DRIVE**という名前のドライブが現れます。中の`readings.csv`は、表計算ソフトで開けます。
+
+- ケーブルを抜く前、RESETを押す前、別のスケッチを書き込む前に、**パソコンでドライブを取り出してください**。USBメモリーと同じです。
+- 書けるのは、同時には片方だけです。`UsbDrive.begin()`まではスケッチ、そのあとはパソコン、取り出したあとはまたスケッチです。
+- ファイルは、電源を切っても、スケッチを書き込んでも、フラッシュに残ります。
+- 書くたびにフラッシュが少しずつ傷みます。`loop()`のたびに書かず、ときどきまとめて書いてください。
+- ほかのスケッチ例は、**File → Examples → UsbDrive**にあります。`LogAndShow`は、ログを書き続け、SW2を押すとパソコンに渡します。
+- 残りは[UsbDriveガイド](docs/usb_drive_guide.ja.md)にあります。ボードごとのドライブの大きさ、すべての関数、書き込みの回数の目安、SDカード、困ったときのことを書いています。
+
 ## 3. トラブルシューティング
 
 ### 3.1. Tools → Portに何も表示されない
@@ -858,7 +896,7 @@ Tools → Portにボード名が出ない、またはボードが自動で選ば
 
 ## 次に見るべきもの
 
-- [同梱ライブラリ](docs/bundled_libraries.ja.md) — 9つの同梱ライブラリが何のためのものかと短いスケッチ: タイマー（`mcxTicker`、`MsTimer2`、`TimerOne`）、サーボ（`Servo`、`mcxRCServo`）、`EEPROM`、`MCXEthernet`、ウォッチドッグ（`WDT`）、`mcxPinState`
+- [同梱ライブラリ](docs/bundled_libraries.ja.md) — 12個の同梱ライブラリが何のためのものかと短いスケッチ: タイマー（`mcxTicker`、`MsTimer2`、`TimerOne`）、サーボ（`Servo`、`mcxRCServo`）、`EEPROM`、`MCXEthernet`、ウォッチドッグ（`WDT`）、USB（`HID`、`MIDIUSB`、`UsbDrive`）、`mcxPinState`
 - [API_COMPATIBILITY.md](API_COMPATIBILITY.md) — API対応表。このチュートリアルで省いた細かい点もここにあります
 - ピン配置: [FRDM-MCXA153](PIN_MAPPING_A153.md)、[FRDM-MCXA156](PIN_MAPPING_A156.md)、[FRDM-MCXN947](PIN_MAPPING_N947.md)、[FRDM-MCXN236](PIN_MAPPING_N236.md)、[FRDM-MCXC444](PIN_MAPPING_C444.md)
 - [`examples/Arduino_compatible_API/`](examples/Arduino_compatible_API) — 機能ごとの単体サンプル
@@ -866,6 +904,7 @@ Tools → Portにボード名が出ない、またはボードが自動で選ば
 - [デバッグ](README.ja.md#デバッグ) — IDEのDebugボタンで、ブレークポイント・ステップ実行・変数の表示
 - [CHANGELOG.md](CHANGELOG.md) — バージョン間の変更点
 - 標準Arduino APIの先にある上級者向けガイド（英語のみ）:
+  [UsbDriveでファイルをUSBドライブに](docs/usb_drive_guide.ja.md)、
   [MCUXpresso SDKを直接呼び出す](docs/advanced_sdk_tuning.md)、
   [r01libによるネイティブI3C](docs/advanced_r01lib_i3c.md)、
   [mcxPinStateによるピン所有状況のデバッグ](docs/mcxpinstate_guide.md)

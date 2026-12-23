@@ -14,7 +14,7 @@
  */
 
 #include	<mcxTicker.h>
-#include	"worker.h"
+#include	"UsbDriveWorker.h"
 #include	"msc_config.h"
 
 #pragma GCC diagnostic push
@@ -30,7 +30,7 @@
 
 namespace drive
 {
-UsbDriveVolume::Stats	counts;
+Stats	counts;
 
 namespace
 {
@@ -344,7 +344,7 @@ void work( void )
 	run++;
 
 	uint32_t	start	= micros();
-	bool		more	= true;
+	bool		more	= true, first = true;
 
 	//	A run which ends early, with AGAIN, may be followed by the next at once
 	if ( start - run_end >= REST )
@@ -352,8 +352,11 @@ void work( void )
 
 	while ( more )
 	{
-		if ( in_a_row + ( micros() - start ) >= BUDGET && !can( from_sketch ) )
+		//	Always once: the sketch, waiting, starts the next run at once, and what
+		//	it waits for may be another request that has said AGAIN, or sync()
+		if ( !first && in_a_row + ( micros() - start ) >= BUDGET && !can( from_sketch ) )
 			break;
+		first	= false;
 
 		more	= false;
 		for ( uint8_t i = 0; i < count; i++ )

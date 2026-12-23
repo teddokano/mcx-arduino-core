@@ -20,7 +20,9 @@ struct InterruptLock
 	~InterruptLock()	{ EnableGlobalIRQ( primask ); }
 };
 
-extern UsbDriveVolume::Stats	counts;
+//	For tests: of all the drives
+struct Stats { uint32_t written, errors, longest_us; };
+extern Stats	counts;
 
 //	Before USB starts
 void		start( void );

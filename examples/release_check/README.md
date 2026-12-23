@@ -43,6 +43,7 @@ with one setup each:
 | 26 | `26_ethernet_w5500_external_module` | **optional** (see below): any board, with the official `Ethernet` library (2.0.2) and a WIZnet W5500 Lite module: 3.3V, GND, D11 (MOSI), D12 (MISO), D13 (SCLK), D10 (CS), D8 (RST), INT left unconnected (FRDM-MCXA156: with R59/R60 moved to 2-3, for SPI on D10-D13). The module's RJ45 on a network as for #25 | automatic, on the PC as for #25, with #25's script: `python3 ../25_ethernet_pc_N947/pc_check.py <the address the board prints>` in this sketch's folder. Its check of MCXEthernet's 1 ms interrupt prints SKIP here |
 | 31 | `31_usb_serial_pc` | All: a second cable, from the MCU USB connector (J8 on A153, J23 on A156, J12 on C444, J11 on N947 and N236) to the PC, and no jumpers. Python 3 with pyserial on the PC (`python3 -m pip install pyserial`) | automatic, on the PC, about half a minute and then one step by hand: `python3 pc_check.py` in the sketch's folder finds the port, asks at the end for the MCU USB cable to be unplugged (the blue LED blinks) and plugged in again (the blue LED stays on; if the contact bounces, the checks start over by themselves, up to 4 times), and prints "ALL OK"/"N FAILED" |
 | 32 | `32_usb_keyboard_mouse_midi` | All: the cable of #31, and no jumpers. The official `Keyboard` (1.0.7) and `Mouse` (1.0.1) libraries, from the Library Manager. Chrome or Edge on the PC | by hand, a few seconds: open [`docs/midi_check.html`](../../docs/midi_check.html) in the browser, "Start", choose the board, then "Test the round trip" ("OK", 2,000 sent and 2,000 back). Then put the pointer on "two" in the text field and press SW2: the pointer goes round a square, the word is replaced by `mouse `, eight notes up the scale sound, and the page says "OK" three times. Press only with the pointer there: it clicks and types wherever the pointer is |
+| 33 | `33_usb_drive` | All: the cable of #31, and no jumpers. On A153 also the shield of #23 with an SD card in it (FAT16 or FAT32; only the folder `check33` on it is written). About 200 KB free on the drive (A153: on the card; C444: 70 KB), or `--format`, which erases all of it. Python 3 with pyserial on the PC. It overwrites the EEPROM | automatic, on the PC, under a minute (A153: about two): `python3 pc_check.py` in the sketch's folder checks files written on both sides, with `EEPROM` and `SerialUSB` in use meanwhile, ejects the drive (or asks for it), resets the board and looks at everything again, and prints "ALL OK"/"N FAILED" |
 
 On A153 and A156, leave the MCU USB connector empty for every other sketch:
 a cable there pulls `D13` (`SPI`'s SCK) HIGH while nothing drives it.
@@ -60,6 +61,10 @@ release's). macOS opens its Keyboard Setup Assistant the first time: quit it.
 Connect two or three boards at a time: with all five on one Mac, it refused
 the keyboard of one for want of USB bus time, and some boards' ports failed
 to appear.
+
+Run #33 on the three systems as well. The PC has to mount the drive by itself,
+as a desktop does. Eject the drive before uploading the next sketch; the
+script leaves it ejected.
 
 `26_ethernet_w5500_external_module` is optional: a release check can
 leave it out, since a W5500 module is not a common setup. It checks the

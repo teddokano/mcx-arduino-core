@@ -159,7 +159,8 @@ rearranges them.
   `F()`/`PROGMEM`, and the UNO R3/R4 helpers and macros
 - **Bundled libraries**: `EEPROM`, `Servo`, the timer-interrupt libraries
   `MsTimer2`, `TimerOne` and `mcxTicker`, the watchdog (`<avr/wdt.h>` and
-  `WDT`), `HID` (for `Keyboard` and `Mouse`), `MIDIUSB`, and `mcxRCServo` and `mcxPinState`
+  `WDT`), `HID` (for `Keyboard` and `Mouse`), `MIDIUSB`, `UsbDrive` (files, on a USB
+  drive), and `mcxRCServo` and `mcxPinState`
   ([what each is for](docs/bundled_libraries.md))
 - **Ethernet**: the official Ethernet library with a WIZnet W5500 module on
   every board, and FRDM-MCXN947's on-board Ethernet with the bundled
@@ -228,6 +229,7 @@ mcx-arduino-core/
 │   │   ├── MsTimer2/          #   MsTimer2's API: a function every N ms, on the 1 ms tick (lives here)
 │   │   ├── Servo/             #   The official Servo library's API, on any pin (lives here)
 │   │   ├── TimerOne/          #   TimerOne's API: a function every N us, without its PWM (lives here)
+│   │   ├── UsbDrive/          #   Files in the flash, as a USB drive for the PC, on TinyUSB and FatFs (lives here)
 │   │   ├── WDT/               #   The UNO R4's WDT API: the watchdog (lives here; <avr/wdt.h> is in the core)
 │   │   ├── mcxTicker/         #   The ESP32/ESP8266 cores' Ticker API: many functions, each every N ms (lives here)
 │   │   ├── mcxPinState/       #   Pin-ownership debugging (see docs/mcxpinstate_guide.md);

@@ -5,13 +5,16 @@
  */
 
 /** @file UsbDrive.h
- *  Trial: drives for the sketch's files, and for the PC over USB, next to
- *  SerialUSB, each on a medium of anyone's. The reasons are in
- *  docs/dev_notes/usb_study.md, 5-7.
+ *  A drive for the sketch's files that the PC can have too, on the MCU's own USB
+ *  connector, next to SerialUSB. docs/usb_drive_guide.md shows how to use it.
  *
- *  - UsbDriveMedium: what keeps the 512-byte blocks. Three functions to write
- *  - UsbDriveVolume: one drive on one medium, its files, and whose it is now
+ *  - UsbDrive: the drive in the MCU's flash, on every board but FRDM-MCXA153
  *  - UsbDriveFile: an open file, a Stream
+ *  - UsbDriveVolume: what UsbDrive is one of. A drive on another medium is one too
+ *  - UsbDriveMedium (experimental): what keeps the 512-byte blocks. Three
+ *    functions to write. An SD card's is in UsbDriveCard.h
+ *
+ *  Experimental: a later version may change it.
  */
 
 #ifndef MCX_USB_DRIVE_H
@@ -19,7 +22,7 @@
 
 #include	<Arduino.h>
 
-/** What keeps the blocks. Derive from it to add a medium.
+/** What keeps the blocks. Derive from it to add a medium. Experimental.
  *
  *  begin() is called from the sketch. read(), write(), sync() and idle() are
  *  called one at a time, never while another of any medium is running, in the
@@ -156,13 +159,7 @@ public:
 	bool		saved( void );			///< everything written stays without power
 	uint32_t	errors( void );			///< blocks not read or written so far
 
-	/** For the trial's tests: of all the drives, but blocks */
-	struct Stats { uint32_t written, errors, longest_us; };
-	Stats		stats( void );
-	uint32_t	blocks( void );
-	bool		read( uint32_t block, void *buffer );
-
-	/** The sketch wants a bus a medium is on, or the flash for EEPROM: every medium
+	/** Experimental, with release(). The sketch wants a bus a medium is on, or the flash for EEPROM: every medium
 	 *  leaves it, and none is called until release(). The PC waits meanwhile, so
 	 *  keep it to some 100ms; files can't be used. @return false in an interrupt */
 	static bool	hold( void );

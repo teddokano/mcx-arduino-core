@@ -40,6 +40,7 @@ runnable sketch. See [API_COMPATIBILITY.md](API_COMPATIBILITY.md) for the full A
   - [2.17. A serial port on the MCU's own USB: `SerialUSB`](#217-a-serial-port-on-the-mcus-own-usb-serialusb)
   - [2.18. The board as a USB keyboard or mouse](#218-the-board-as-a-usb-keyboard-or-mouse)
   - [2.19. The board as a USB MIDI device](#219-the-board-as-a-usb-midi-device)
+  - [2.20. A USB drive for the sketch's files](#220-a-usb-drive-for-the-sketchs-files)
 - [3. Troubleshooting](#3-troubleshooting)
   - [3.1. Nothing shows up under Tools → Port](#31-nothing-shows-up-under-tools--port)
   - [3.2. Upload fails](#32-upload-fails)
@@ -981,6 +982,56 @@ in Chrome or Edge, press **Start**, allow MIDI, and choose your board
   `Mouse` libraries of 2.18, can be used in the same sketch, on the same
   cable.
 
+### 2.20. A USB drive for the sketch's files
+
+**You need**: the second cable of [2.17](#217-a-serial-port-on-the-mcus-own-usb-serialusb),
+in the **"MCU USB"** connector. The `UsbDrive` library comes with
+mcx-arduino-core. FRDM-MCXA153 has no flash to spare for a drive and needs an
+SD card module: the
+[UsbDrive guide](docs/usb_drive_guide.md#experimental-an-sd-card) has the
+wiring and the two lines to add.
+
+The sketch reads `A2` a hundred times into a file in the board's flash, then
+shows the file to the computer on a USB drive.
+
+```cpp
+#include <UsbDrive.h>
+
+void setup() {
+  UsbDriveFile file = UsbDrive.open("/readings.csv", "w");
+
+  file.println("ms,A2");
+  for (int i = 0; i < 100; i++) {
+    file.print(millis());
+    file.print(',');
+    file.println(analogRead(A2));
+    delay(10);
+  }
+  file.close();
+
+  UsbDrive.begin();  // from here on, the computer has the drive
+}
+
+void loop() {
+}
+```
+
+**What you'll see**: a drive named **MCX DRIVE** shows up on the computer,
+with `readings.csv` in it, which opens in a spreadsheet.
+
+- **Eject the drive on the computer** before you unplug the cable, press RESET
+  or upload another sketch, as with a USB memory stick.
+- Only one side can write at a time. Up to `UsbDrive.begin()` it is the
+  sketch, then the computer, and after the eject the sketch again.
+- The files stay in the flash without power, and through uploads.
+- Writing wears the flash: write now and then, not on every pass through
+  `loop()`.
+- More sketches are in **File → Examples → UsbDrive**. `LogAndShow` keeps a log and hands
+  it to the computer when you press SW2.
+- The [UsbDrive guide](docs/usb_drive_guide.md) has the rest: the size of the
+  drive on each board, all the functions, how often to write, SD cards, and
+  what to do when something goes wrong.
+
 ## 3. Troubleshooting
 
 ### 3.1. Nothing shows up under Tools → Port
@@ -1085,7 +1136,7 @@ an issue on the
 
 ## Where to go next
 
-- [Bundled libraries](docs/bundled_libraries.md) — what each of the nine bundled libraries is for, with a short sketch: timers (`mcxTicker`, `MsTimer2`, `TimerOne`), servos (`Servo`, `mcxRCServo`), `EEPROM`, `MCXEthernet`, the watchdog (`WDT`) and `mcxPinState`
+- [Bundled libraries](docs/bundled_libraries.md) — what each of the twelve bundled libraries is for, with a short sketch: timers (`mcxTicker`, `MsTimer2`, `TimerOne`), servos (`Servo`, `mcxRCServo`), `EEPROM`, `MCXEthernet`, the watchdog (`WDT`), USB (`HID`, `MIDIUSB`, `UsbDrive`) and `mcxPinState`
 - [API_COMPATIBILITY.md](API_COMPATIBILITY.md) — full API support table, with the details this tutorial leaves out
 - Pin mapping: [FRDM-MCXA153](PIN_MAPPING_A153.md), [FRDM-MCXA156](PIN_MAPPING_A156.md), [FRDM-MCXN947](PIN_MAPPING_N947.md), [FRDM-MCXN236](PIN_MAPPING_N236.md), [FRDM-MCXC444](PIN_MAPPING_C444.md)
 - [`examples/Arduino_compatible_API/`](examples/Arduino_compatible_API) — one focused sketch per feature
@@ -1093,6 +1144,7 @@ an issue on the
 - [Debugging](README.md#debugging) — breakpoints, stepping and variables in the IDE, with its Debug button
 - [CHANGELOG.md](CHANGELOG.md) — what changed between versions
 - Advanced guides, past the standard Arduino API:
+  [files on a USB drive with UsbDrive](docs/usb_drive_guide.md),
   [calling the MCUXpresso SDK directly](docs/advanced_sdk_tuning.md),
   [native I3C via r01lib](docs/advanced_r01lib_i3c.md), and
   [debugging pin ownership with mcxPinState](docs/mcxpinstate_guide.md)

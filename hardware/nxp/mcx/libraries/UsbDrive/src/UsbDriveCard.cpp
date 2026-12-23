@@ -14,16 +14,20 @@
  *  sum is made while waiting for the bytes, so it takes no time of its own
  */
 
-#include	<SPI.h>
-#include	"UsbDriveCard.h"
+#include	<Arduino.h>
 
 #if !defined( CPU_MCXC444VLH )
+
+#include	<SPI.h>
+#include	"UsbDriveCard.h"
 
 //	What SPI (D11-D13) is on
 #if defined( CPU_MCXN236VDF )
 #define	CARD_SPI	LPSPI3
-#else
+#elif defined( CPU_MCXN947VDF ) || defined( CPU_MCXA156VLL ) || defined( CPU_MCXA153VLH )
 #define	CARD_SPI	LPSPI1
+#else
+#error "UsbDriveCard: this board is not supported"
 #endif
 
 namespace

@@ -82,7 +82,8 @@ compiler.c.elf.cmd=arm-none-eabi-c++
 # -u _scanf_float are newlib-nano's switches for %f, as MCUXpresso's projects
 # link them. newlib-nano's printf has no %lld; the core's Print and String
 # convert 64-bit numbers themselves.
-compiler.c.elf.flags=-nostdlib -specs=nano.specs -Xlinker --gc-sections -Xlinker -print-memory-usage -Xlinker --sort-section=alignment -u _printf_float -u _scanf_float {compiler.cpu_flags}
+# no-warn-rwx-segments: UsbDrive on FRDM-MCXC444 has a function in RAM, on purpose
+compiler.c.elf.flags=-nostdlib -specs=nano.specs -Xlinker --gc-sections -Xlinker -print-memory-usage -Xlinker --sort-section=alignment -Xlinker --no-warn-rwx-segments -u _printf_float -u _scanf_float {compiler.cpu_flags}
 recipe.c.combine.pattern="{compiler.path}{compiler.c.elf.cmd}" {compiler.c.elf.flags} -T "{build.variant.path}/linker/{build.ldscript}" -o "{build.path}/{build.project_name}.elf" {object_files} -Wl,--whole-archive "{archive_file_path}" -Wl,--no-whole-archive -lc -lm -lgcc
 
 compiler.objcopy.cmd=arm-none-eabi-objcopy
