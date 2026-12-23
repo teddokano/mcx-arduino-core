@@ -43,6 +43,10 @@ physical MCU port pin.
 > effect. With J8 unplugged, R10 still pulls `D13` down, so
 > `INPUT_PULLUP` may not bring it HIGH.
 
+> **PWM on the other pins**: `analogWrite` works on every digital pin (since
+> 1.1.0). On those not listed with it here a timer interrupt makes the PWM,
+> always at 1kHz.
+
 > **PWM frequency**: `analogWriteFrequency(pin, hz)` sets a pin's PWM
 > frequency (non-standard extension, not part of the official Arduino API —
 > modeled on Teensy's function of the same name). `PWM0`/`PWM1`,

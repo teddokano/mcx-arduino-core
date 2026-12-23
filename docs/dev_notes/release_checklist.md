@@ -60,6 +60,12 @@ v0.4.0の`main`マージ直前、ユーザーから「今回のリリース準�
 2. そのzipを**このリリースに添付する**（索引のURLはリリースのタグを指す。probe-rsの版を変えないときも、URLが前のリリースを指したままでよいなら作り直さなくてよい）
 3. そのリリースの`platforms[]`のエントリの`toolsDependencies`に`{"packager": "nxp", "name": "probe-rs", "version": "<版>"}`を足す（これが無いとBoards Managerはprobe-rsを入れない）
 
+**mcx-discovery（1.0.1から）もツールとして載せている**。1.0.0まではプラットフォームのフォルダーに入れていたが、IDEはdiscoveryを動かしたままにし、Windowsは動いている`.exe`を消せないので、Windowsで0.12.0から1.0.0へ上げると古い版を消すところで「Access is denied」になった（2026-12-22、ユーザーの報告）。ツールにすると、プラットフォームを上げても触られない（arduino-cliは、要らなくなった古いツールを消せなくても、上げることを失敗にしない）。ツールの版は、そのバイナリを最初に載せるリリースの版にし、アーカイブはそのリリースに添付する（1.0.1は`.../releases/download/1.0.1/`）。アーカイブは圧縮しないzipを決まった形で作るので、同じバイナリならどのマシンでも同じチェックサムになり、hygieneの`mcx-discovery-tool`が索引の一番新しいエントリと`tools/mcx-discovery/`のバイナリが合うことを毎push見る。リリースのたびに:
+1. バイナリを作り直したら（`tools/mcx-discovery/src`、gdb-bridgeと同じコマンド）、`python3 .github/scripts/mcx_discovery_tool.py index <このリリースの版>`で索引のエントリを足す。**出したあとの版のエントリとアーカイブは変えない**。作り直していなければ、エントリは前のリリースを指したままでよい
+2. 新しい版のときは、`python3 .github/scripts/mcx_discovery_tool.py archives <フォルダー>`で5つのzipを作り、**このリリースに添付する**。Windowsのzipには`tools/mcx-discovery/post_install.bat`も入る（Boards Managerはツールを入れた直後、上げる前のコアを消すより前にこれを走らせる。0.12.0〜1.0.0のコアが自分のフォルダーで動かしている`mcx-discovery-windows-amd64.exe`を止めて消し、#7を起こさずに上げられるようにする）
+3. そのリリースの`platforms[]`のエントリに`"discoveryDependencies": [{"packager": "nxp", "name": "mcx-discovery"}]`を足す（版は書かない。Boards Managerは索引の一番新しい版を入れる。これが無いとツールが入らず、IDEがポートのボードを見分けなくなる。`update_package_index.yml`の最初の段の`--package-index`が見る）
+4. リリースに添付し、索引にエントリを入れたら、ステージングの前に`python3 .github/scripts/check_release_assets.py`で、索引が要るこのリポジトリのアーカイブ（`mcx-discovery`の5つと、probe-rsのWindows用）をダウンロードし、チェックサムと大きさが索引と合うかを見る。添付を忘れると、Boards Managerは1.0.1をどのOSにも入れられない。`update_package_index.yml`も、2段目で同じものを流す（2026-12-22に足した）
+
 
 | OS | ツール | URL |
 |---|---|---|

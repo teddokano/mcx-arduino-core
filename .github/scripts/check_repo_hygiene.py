@@ -184,6 +184,56 @@ def check_package_index_entry():
         )
 
 
+def check_mcx_discovery_tool():
+    """mcx-discovery must come from the package index as a tool, matching the committed binaries.
+
+    Until 1.0.0 the platform carried mcx-discovery in its own folder. The
+    IDE keeps a discovery running, Windows will not delete a running .exe,
+    and so upgrading 0.12.0 to 1.0.0 on Windows failed ("Access is denied")
+    while removing the old platform. From 1.0.1 it is a tool of its own
+    (see .github/scripts/mcx_discovery_tool.py), which this checks: that
+    platform.txt asks for it rather than for a file in the platform, and
+    that the index's newest entry was built from tools/mcx-discovery/'s
+    binaries as committed.
+    """
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import mcx_discovery_tool
+
+    text = read(PLATFORM_TXT)
+    if not re.search(r"^pluggable_discovery\.required\.\d+=nxp:mcx-discovery\s*$", text, re.M):
+        fail("mcx-discovery-tool", "platform.txt does not list nxp:mcx-discovery in pluggable_discovery.required.N")
+    if re.search(r"^pluggable_discovery\.\w+\.pattern", text, re.M):
+        fail("mcx-discovery-tool", "platform.txt runs a discovery from a pattern; on Windows a running "
+             "file inside the platform makes the next upgrade fail -- make it a tool")
+    if os.path.exists(os.path.join(PLATFORM_DIR, "tools/mcx-discovery")):
+        fail("mcx-discovery-tool", "hardware/nxp/mcx/tools/mcx-discovery/ is back inside the platform")
+    for problem in mcx_discovery_tool.check():
+        fail("mcx-discovery-tool", problem)
+    if not any(m == "mcx-discovery-tool" for m, _ in failures):
+        entry = mcx_discovery_tool.newest(mcx_discovery_tool.load_index())
+        notes.append("mcx-discovery-tool: platform.txt asks for nxp:mcx-discovery, and the index's %s "
+                     "matches the committed binaries" % entry["version"])
+
+
+def check_package_index_discovery():
+    """The release's platforms[] entry must list mcx-discovery in discoveryDependencies.
+
+    Without it Boards Manager installs the platform but not the tool, and
+    the IDE no longer tells which board is on a port. Only with
+    --package-index, like check_package_index_entry.
+    """
+    version = platform_version()[0]
+    data = json.loads(read(PACKAGE_INDEX))
+    for entry in data["packages"][0]["platforms"]:
+        if entry.get("version") != version:
+            continue
+        deps = entry.get("discoveryDependencies") or []
+        if {"packager": "nxp", "name": "mcx-discovery"} not in deps:
+            fail("package-index-discovery",
+                 "platforms[]'s %s entry has no discoveryDependencies "
+                 "[{\"packager\": \"nxp\", \"name\": \"mcx-discovery\"}]" % version)
+
+
 def version_key(v):
     """Sort key for "x.y.z": numbers, not strings (0.13.0 after 0.9.2)."""
     return tuple(int(x) for x in re.findall(r"\d+", v or ""))
@@ -822,6 +872,7 @@ def main():
     check_board_fallbacks()
     check_mcxpinstate_aliases()
     check_claude_md_versions()
+    check_mcx_discovery_tool()
 
     if args.release:
         check_changelog_heading()
@@ -830,6 +881,7 @@ def main():
         check_claude_md_pending()
     if args.package_index:
         check_package_index_entry()
+        check_package_index_discovery()
 
     for note in notes:
         print("ok: %s" % note)

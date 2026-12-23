@@ -49,7 +49,9 @@
  *       one on D4 on D5 through jumper 2. Each edge's time is taken with
  *       micros() in a pin interrupt: the widths, the 20ms period, the
  *       D4 pulse starting as the D2 pulse ends (one after another, as on
- *       AVR), and detach() stopping the pulses.
+ *       AVR), and detach() stopping the pulses. The same again with
+ *       analogWrite() running on D11, which has no PWM hardware either and
+ *       shares the timer (nothing to wire to D11).
  *
  *  FRDM-MCXC444: D0/D1 are Serial there (the USB serial port's own lines,
  *  driven by the MCU-LINK), so jumper 1's data pair moves to D8 <-> D9.
@@ -253,6 +255,17 @@ void checkTimedServos() {
   Serial.print(follows); Serial.print(" of "); Serial.print(pairs);
   Serial.print(" (farthest "); Serial.print(worstGap); Serial.println("us)");
   check("Two servos: D4's pulse starts as D2's ends", pairs >= 3 && follows == pairs);
+
+  // analogWrite() on a pin without PWM hardware shares the servos' timer
+  analogWrite(D11, 100);
+  captureEdges(110);
+  sa = statsFor(0);
+  sb = statsFor(1);
+  printStats("  D3", sa);
+  printStats("  D5", sb);
+  check("Two servos and analogWrite(D11): D2 still 1000us at 20ms", widthsNear(sa, 1000) && periodsNear20ms(sa));
+  check("Two servos and analogWrite(D11): D4 still 2000us at 20ms", widthsNear(sb, 2000) && periodsNear20ms(sb));
+  digitalWrite(D11, LOW);
 
   // detach() stops D2's pulses and leaves it LOW; D4's go on
   a.detach();

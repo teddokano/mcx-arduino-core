@@ -44,6 +44,8 @@ English version → [README.md](README.md)
 
 インストール→ビルド→書き込みの流れは、**macOS・Windows 11・Linux**で確かめてあります。
 
+**Windowsで0.12.0〜1.0.0から上げるとき**は、1.0.1以降へ直接上げてください。1.0.0へ上げると、「Cannot upgrade platform: ... mcx-discovery-windows-amd64.exe: Access is denied」で失敗します。IDEがこのプログラムを動かしたままにしているので、WindowsがBoards Managerに古い版を消させないためです。1.0.1からはこのプログラムをコアと別に入れ、上げるときに古いほうを先に止めます。それでもこのエラーで失敗したときは、Arduino IDEを閉じ、エクスプローラーで古い版のフォルダー`%LOCALAPPDATA%\Arduino15\packages\nxp\hardware\mcx\<古い版>`を消してから、IDEを起動して新しい版を入れ直してください。
+
 ## サンプルスケッチ
 
 ```cpp
@@ -185,10 +187,8 @@ mcx-arduino-core/
 │   ├── tools/
 │   │   ├── upload.sh         # アップロードスクリプト（LinkServer自動検出）、Windows用はupload.bat
 │   │   ├── upload_probe-rs.sh # probe-rsで書き込む（Tools → Upload method）、Windows用は.bat
-│   │   ├── gdb-bridge/       # Arduino IDE 2のcortex-debug（OpenOCDを想定）をLinkServerか
-│   │   │                     #   probe-rsのgdbserverへ橋渡しし、IDE内デバッグを実現
-│   │   └── mcx-discovery/    # MCU-LINKのUSBの製品名にあるボード名から、ポートのボードを
-│   │                         #   IDEに知らせる
+│   │   └── gdb-bridge/       # Arduino IDE 2のcortex-debug（OpenOCDを想定）をLinkServerか
+│   │                         #   probe-rsのgdbserverへ橋渡しし、IDE内デバッグを実現
 │   └── variants/
 │       └── frdm_mcxa153/     # 対応ボードごとにこのようなディレクトリが1つずつ
 │           ├── include/      # ボード固有のヘッダ
@@ -197,10 +197,20 @@ mcx-arduino-core/
 │           │                 #   Cortex Peripheralsレジスタビュー用）
 │           └── src/          # ボード固有のソース: pin_mux、clock_config、board、
 │                              #   デバイス起動処理、チップごとに異なるSDKドライバ
+├── tools/mcx-discovery/      # MCU-LINKのUSBの製品名にあるボード名から、ポートのボードを
+│                             #   IDEに知らせる。Boards Managerがコアと別のツールとして
+│                             #   入れる（1.0.1から）
 └── package_nxp_mcx_index.json
 ```
 
 </details>
+
+## ブランチとリリース
+
+- `main`は最新のリリースです。Boards Managerは、ここにある索引（`package_nxp_mcx_index.json`）を読みます
+- 開発は`<version>-dev`ブランチ（[ブランチの一覧](https://github.com/teddokano/mcx-arduino-core/branches)の一番新しいもの）で進め、次のリリースのときに`main`へ入れます
+- リリースは、先にタグを打ち、索引のステージング用の写しを使ってmacOS・Windows・Linuxで確かめます。
+  そのあとで`main`の索引にリリースのエントリを入れるので、`main`はいつもリリースのタグより1コミット（索引のエントリ）先にあります
 
 ## ライセンス
 

@@ -54,6 +54,16 @@ do the [one-time step](#on-linux). FRDM-MCXC444 needs
 The install → build → upload flow has been checked on **macOS, Windows 11
 and Linux**.
 
+**Updating from 0.12.0–1.0.0 on Windows**: update straight to 1.0.1 or
+later. Updating to 1.0.0 fails with "Cannot upgrade platform: ...
+mcx-discovery-windows-amd64.exe: Access is denied": the IDE keeps that
+program running, and Windows will not let Boards Manager delete the old
+version. From 1.0.1 the program is installed apart from the core, and the
+update stops the old one first. If an update still fails this way, close
+Arduino IDE, delete the old version's folder
+`%LOCALAPPDATA%\Arduino15\packages\nxp\hardware\mcx\<old version>` in
+File Explorer, then start the IDE and install the new version again.
+
 ## Example Sketch
 
 ```cpp
@@ -238,10 +248,8 @@ mcx-arduino-core/
 │   ├── tools/
 │   │   ├── upload.sh         # Upload script (auto-detects LinkServer), upload.bat for Windows
 │   │   ├── upload_probe-rs.sh # Upload with probe-rs (Tools → Upload method), .bat for Windows
-│   │   ├── gdb-bridge/       # Bridges Arduino IDE 2's cortex-debug (expects OpenOCD) to
-│   │   │                     #   LinkServer's or probe-rs's gdbserver, for in-IDE debugging
-│   │   └── mcx-discovery/    # Tells the IDE which board is on a port, from the name
-│   │                         #   in the MCU-LINK probe's USB product string
+│   │   └── gdb-bridge/       # Bridges Arduino IDE 2's cortex-debug (expects OpenOCD) to
+│   │                         #   LinkServer's or probe-rs's gdbserver, for in-IDE debugging
 │   └── variants/
 │       └── frdm_mcxa153/     # one such directory per supported board
 │           ├── include/      # Board-specific headers
@@ -250,10 +258,22 @@ mcx-arduino-core/
 │           │                 #   debugger's Cortex Peripherals register view
 │           └── src/          # Board-specific source: pin_mux, clock_config, board,
 │                              #   device startup, and the SDK drivers that differ per chip
+├── tools/mcx-discovery/      # Tells the IDE which board is on a port, from the name in
+│                             #   the MCU-LINK probe's USB product string; Boards Manager
+│                             #   installs it as a tool of its own (from 1.0.1)
 └── package_nxp_mcx_index.json
 ```
 
 </details>
+
+## Branches and releases
+
+- `main` is the latest release. Boards Manager reads the package index (`package_nxp_mcx_index.json`) from here
+- Development happens on a `<version>-dev` branch (the newest one in the
+  [branch list](https://github.com/teddokano/mcx-arduino-core/branches)), which goes into `main` at the next release
+- A release is tagged first, then checked on macOS, Windows and Linux from a staging copy of the package index.
+  Only after that does the release's entry go into the index on `main`, so `main` is always one commit (the
+  index entry) ahead of the release's tag
 
 ## License
 

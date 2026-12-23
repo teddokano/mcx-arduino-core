@@ -3990,6 +3990,80 @@ CLAUDE.mdが大きくなったので、今は効かない経緯・確認の記�
 - TUTORIAL: 1.7のボードごとの箇条書きを外し、各節のスケッチの直前の注意書きにまとめた（2.6のN947・N236、2.7のN947、2.11のA156は1.7にしか無かったので足した。2.7と2.16の注意書きはコードの後ろから前へ移した）。トラブルシューティングを3.1〜3.7の見出しにし、目次に載せた
 - 英日の見出しの数（README 14、TUTORIAL 55）と、ボードごとの注意書きの数（11）がそろっていること、README・TUTORIALへのアンカーのリンクがすべて実在する見出しを指していることを確かめた（GitHubの見出しのIDの規則をまねたスクリプトで）。pushしたあと、ユーザーがGitHubの`1.0.1-dev`で表示を確かめた（`0d0ee2b`）
 
+### Windowsで0.12.0から1.0.0へ上げられなかった件（2026-12-22）
+- **症状**（ユーザーの報告、WindowsのIDEの写真）: Boards Managerで0.12.0から1.0.0へUPDATEすると、`Error upgrading platform: removing platform files: unlinkat ...\hardware\mcx\0.12.0\tools\mcx-discovery\mcx-discovery-windows-amd64.exe: Access is denied`。arduino-cliは入れた1.0.0を消して戻し、0.12.0は「installed」のまま残ったが、消すときに先に消えたファイルがあれば壊れている
+- **原因**: 0.12.0から`mcx-discovery`をプラットフォームのフォルダーに入れ、`platform.txt`の`pluggable_discovery.mcx.pattern`で走らせていた。IDEは入っているプラットフォームのdiscoveryを動かし続け、Windowsは動いている`.exe`を消させない。macOS・Linuxは動いているファイルも消せるので起きない。これまで3OSで確かめていたのは新しく入れる流れだけで、Windowsで上げる流れは試していなかった
+- **arduino-cliのソースで確かめたこと**（1.5系、`install_uninstall.go`）: 上げるときは、新しい版を入れてから古い版を消し、消せなければ新しい版を消して失敗にする。要らなくなった古いツールは、消せなくても失敗にしない（エラーを返さない）。`pluggable_discovery.required.N=PACKAGER:TOOL`は、そのツールの入っている一番新しい版の`<フォルダー>/<ツール名>`を走らせる。索引の`discoveryDependencies`は版を持たず、索引の一番新しい版が入る
+- **直し方**（ユーザーが決定）: `mcx-discovery`を索引の`tools[]`のツールにし、`platform.txt`は`pluggable_discovery.required.2=nxp:mcx-discovery`にした。ソースとバイナリはリポジトリの直下の`tools/mcx-discovery/`へ移し（`launch.sh`は要らなくなった）、リリースzipには入らない（作り直したzipは19MBから12.6MBになった）。ツールの版はそのバイナリを最初に載せるリリースの版（1.0.1）で、アーカイブ5つはそのリリースに添付する。`.github/scripts/mcx_discovery_tool.py`がアーカイブ（圧縮しないzip、日付を固定。`LICENSE`にこのプロジェクトとGoの条文）と索引のエントリを作り、hygieneの`mcx-discovery-tool`が、索引の一番新しいエントリが今のバイナリから作ったものと同じかを毎push見る（バイナリを作り直して版を上げ忘れると落ちる）。`--package-index`では、出す版の`platforms[]`のエントリに`discoveryDependencies`があるかを見る（`package-index-discovery`）
+- **確認**（macOS、arduino-cli 1.5.1、データのフォルダーを分けて）: 作業ツリーから作ったzipと、ツールのURLをローカルのHTTPサーバーに向けた索引で、本物の1.0.0を入れてから1.0.1へ`core upgrade`した。`mcx-discovery` 1.0.1が`packages/nxp/tools/mcx-discovery/1.0.1/`に入り、`board list`でA153のポートが前と同じく`FRDM-MCXA153 (mcx-arduino-core)`になった。A153向けのビルドも通った。Windowsで動いているdiscoveryを抱えたまま上げる流れは、下の試験用リリースで確かめた
+- **Windowsでの確認**（2026-12-22、ユーザーのWindows 11とIDE）: 公開リポジトリに試験用のプレリリース`wintest-1.0.1`（`4db1896`、`platform.txt`の`version=`だけを`1.0.1-rc.N`に替えたzip3つと、Windows用のツールのアーカイブ`1.0.1-rc.1`・`rc.2`）と、索引だけを置いたorphanのブランチ`wintest-1.0.1`を作った（ユーザーが決定）。索引は2段階で、段階Aはコアのrc.1・rc.2とツールのrc.1、段階Bはコアのrc.3とツールのrc.2を足したもの
+  1. 1.0.0からrc.1へのUPDATEは、#7と同じ「Access is denied」で失敗し、IDEを閉じて`hardware\mcx\1.0.0`を消し、入れ直して抜けられた（READMEの手順）
+  2. rc.1で、`packages\nxp\tools\mcx-discovery\1.0.1-rc.1\`に`mcx-discovery.exe`（3,025,408バイト、リポジトリのバイナリと同じ大きさ）と`LICENSE`が入り、ポートにボード名が出た（`.exe`の無い名前から起動できる）
+  3. IDEを開いたまま、rc.1からrc.2へのUPDATEが通った（今回の直しの本題）
+  4. 索引を段階Bにして、rc.2からrc.3へ（ツールもrc.2に上がる）のUPDATEが通り、ポートにボード名が出続けた
+- **踏んだこと**: 段階Bをpushしたあと、IDEを起動し直してもrc.3が出なかった。raw URLはもう段階Bを返していたので、IDEが`Arduino15\package_nxp_mcx_index.json`に保存した古い索引を使い続けていたと見た。IDEを閉じてそのファイルを消し、起動し直すと出た。同じ索引のURLの中身を替えて確かめるときは、各OSでこのファイルを消してから起動する
+- **1.0.0以前から上げる1回は避けられない**（消せないのは古い版のフォルダーにある`.exe`なので）。README（英日）のInstallationに、IDEを閉じて古い版のフォルダーを消してから入れ直す手順を書いた
+- **開発の環境**: `-dev`のsymlinkのプラットフォームは索引に無いので、ツールは`mcx_discovery_tool.py install`で`Arduino15/packages/nxp/tools/mcx-discovery/<版>/`に写す（`workflow.md`）
+
+### 0.12.0〜1.0.0から1.0.1へ、手作業なしで上げられるようにした（2026-12-22）
+- **きっかけ**: 1.0.1を入れる前の0.12.0〜1.0.0のWindowsユーザーに、もっと簡単に上げる方法を出したい（ユーザー）。上の直しのままでは、1.0.0以前から上げる1回は、IDEを閉じて古い版のフォルダーを消す手作業が要った
+- **使った仕組み**（arduino-cliの`install_uninstall.go`で確かめた）: 上げるときは、足りないツールを入れ、そのたびにツールの`post_install.bat`（Windows。ほかは`.sh`）を走らせ、そのあとで新しいコアを入れて古いコアを消す。`post_install`はツールのその版を初めて入れたときだけ走る。arduino-cliは対話の無い実行では飛ばす（`--run-post-install`で走る）が、IDEのBoards Managerでは走る
+- **直し方**（案Aとしてユーザーが決定）: `tools/mcx-discovery/post_install.bat`をWindowsのアーカイブにだけ入れた。`taskkill`で`mcx-discovery-windows-amd64.exe`を止め（新しいツールは`mcx-discovery.exe`なので止まらない）、`packages\nxp\hardware\mcx\*\tools\mcx-discovery\`の古い`.exe`を消す（止めた直後はファイルを放していないことがあるので、1秒ずつ最大5回）。IDEがその間にdiscoveryを起動し直しても、ファイルが無いので空振りする。失敗しても終了コードは0で、上げる流れは止めない。パスに`)`があっても壊れないよう、くり返しは`( )`のブロックでなくラベルで書いた。1.0.0の索引のエントリにツールを足す案（案B）は、出したエントリを書き換えて1.0.0の全員に影響しうるので採らなかった
+- **Windowsでの確認**（ユーザーのWindows 11とIDE）: 試験用のプレリリース`wintest2-1.0.1`（タグは`eb4ef90`、添付は作業ツリーから作ったコア`1.0.1-rc.4`のzipと、`post_install.bat`入りのツール`rc.4`のアーカイブ）と、索引だけのブランチ`wintest2-1.0.1`で、0.12.0からも1.0.0からも、IDEを開いたまま`rc.4`へのUPDATEが通った（1.0.0からの回は、先にツールのフォルダーを消し、`post_install`が走るようにした）。前回の名前（`wintest-1.0.1`）はBoards Managerのダウンロードのキャッシュに残りうるので、名前を変えた
+- README（英日）は「0.12.0〜1.0.0からは1.0.1以降へ直接上げる。それでも失敗したら手作業」にした
+
+### リリースの準備（2026-12-22）
+- **範囲**（ユーザーが決定）: 上げるときの対策（#7）と、すでに入れた文書の直しだけ。コア・ボード・ライブラリのソースは変えず、実機の`release_check`を省いてリリースを早める。usb-studyのSPIの直し（`d467cbe`）は1.1.0に回した
+- **版の数字**: `platform.txt`（`version=1.0.1`、`version.patch=1`）、`Doxyfile`、同梱の`mcxPinState`の`MCXPINSTATE_VERIFIED_AGAINST`を1.0.1にした（`arduino_io.h`が1.0.0から変わっていないことを`git log 1.0.0..HEAD`で確かめてから）。上流の`mcxPinState`も同じ1行を`1f2352a`でコミットしてpushした（上流には1.1.0向けの著作権表示の行`23e116e`が先に入っているが、同梱の写しには入れない）
+- **1. CHANGELOG**: `[1.0.1] - 2026-12-22`にし、Highlightsを書いた。**2. 文書の見直し**（Exploreのエージェント）: 止める問題は無し。TUTORIAL（英日）に3.8「Windowsで更新が"Access is denied"で失敗する」を足し、`porting_a_new_board.md`の`mcx-discovery`の言い回しを直した。**3. Doxygen**: 作り直した（変わったのは版の表示、439ファイル）。**4. ライセンス**: 新しいファイル（ツールの`LICENSE`・`post_install.bat`・スクリプト2つ）はどれもこのプロジェクトのもの。**5. 機械チェック**: `--release`のhygieneは全部通った
+- **6・7. バイナリ比較**（パッチリリースの決まり）: 1.0.0のタグのコアと作業ツリーのコアを、同じパス（スクラッチパッドの`ARDUINO_DIRECTORIES_DATA`の`packages/nxp/hardware/mcx/9.9.9`）に順に置き、今のブランチの全サンプル（`compile_examples.sh <ボード> full --list`）を5ボードでビルドして`.bin`を比べた。**578個すべてがバイト単位で同じで、ビルドの失敗も無かった**（A153 112、N947 127、A156 113、N236 112、C444 114）。`mcxPinState`のサンプルも同じだった（版の数字がイメージに入らないため）。バイナリが同じなので、`release_check`の実機の確認は流さず、サイズも1.0.0の基準のまま。書き込み・デバッグの経路は案内の文だけ変わったので、ステージングの3OSで1回ずつ試す
+- **8. CLAUDE.mdの棚卸し**: 「現在のリリース」を1.0.1（準備中）、「開発中」を「なし」にし、`mcx-discovery`をツールにした決定を「決定の要点」に移した
+
+### タグ・Release・ステージング（2026-12-22）
+- `main`を`d23bb81`へfast-forwardし（#7は`Fixes #7`で閉じた）、タグ`1.0.1`（軽量、`d23bb81`）とGitHub Releaseを作った。zipは`git archive --format=zip --prefix=mcx/ d23bb81:hardware/nxp/mcx`でSHA-256 `c5b601d7afc870e23c404aced06c380beaf312820c432a15c255802dcda0a22d`、12608214 bytes（789項目。1.0.0の19MBから、`mcx-discovery`のバイナリが抜けた分だけ小さい）。添付は`mcx_discovery_tool.py archives`の5つと合わせて6つで、5つとも`main`の索引のツールのエントリと合った
+- `staging-1.0.1`（`919fee8`）は、1.0.0のエントリを写して版・URL・チェックサム・大きさを変え、`discoveryDependencies`に`nxp:mcx-discovery`を足しただけ。`check_repo_hygiene.py --release --package-index`と`check_release_assets.py`（6つ）が通った
+- **3OSの確認**: macOSはUPDATE・書き込み・Debug。Linuxは書き込みとDebug。WindowsはUPDATE（rcで0.12.0・1.0.0から）と書き込み。**3OSとも、5ボードを同時にDebugできた**（2026-12-22、ユーザーが確かめた。WindowsのN947はprobe-rs）
+- **3OSともDebugが起動しなかった件**（2026-12-22）: 1.0.0でも同じで、1.0.1の変更ではなかった
+  - **Linux**: LinkServerが26.9.130と26.6.137だけ（`/usr/local/LinkServer`は26.9.130）。gdb-bridgeは26.9を避けて26.6.137を選ぶが、その前に`LinkServer --version`を3回と`LinkServer probes`を1回起動し（LinkServerは1回の起動に時間がかかる）、`gdbserver`の立ち上がりを待つ間に、cortex-debugが「`Listening on port`」の行を待つ**10秒**を超えた（IDEのログで、開始が`04:40:10.834`、閉じたのが`04:40:20.835`）。26.12.162を入れると版を調べるのが1回で済み、動いた。**直すのは1.1.0**（Pending 12）
+  - **Windows**: 26.12.162は正しく選ばれたが、最初のC444だけ`Probe not open`で書き込めなかった。`LinkServer probes`でDevice列が空、26.9.130でも同じ、再起動・電源の再投入・プローブのファームウェアを3.178に上げても（macOSから）同じ。別のC444に替えると動いたので、その基板の問題と判断した（macOSとLinuxでは同じ基板のプローブを開けていた）。**この判断は誤りで、原因はWindowsの登録だった**（2026-12-24に分かった。v1.1.0の「WindowsでだけMCU-Linkを開けない」）
+  - **macOS**: もう一度試したら動いた（26.12.162が入っている）
+
+## v1.1.0（`1.1.0-dev` ブランチ、2026-12-22に`main`の`919fee8`から切った。開発中）
+
+### PWMの無いピンへの`analogWrite()`（Pending 11）
+
+2026-12-23に作った。ユーザーが決めたのは、5ボードの全デジタルピンを対象にすることと、そのピンでの`analogWriteFrequency()`はpanicのままにすること（周期は1kHz固定）。
+
+- **タイマー**: `Servo`のタイマーをコアに移し（`arduino_shared_timer.*`）、PWMと分け合う。CTIMER2（N947だけは`MCXEthernet`がCTIMER2を使うのでCTIMER3）、C444はTPM2。マッチのチャンネル0が`Servo`、1がPWM（`arduino_soft_pwm.*`）
+- **エッジの時刻**: 割り込みを3us早く起こし、割り込みの中で正確なカウントまで待ってからピンを変える。次のエッジが7us以内なら割り込みを抜けずに待つ
+- **終わり方**: 0と最大は割り込みを使わない一定のレベル。`pinMode()`・`digitalWrite()`・`tone()`がそのピンのPWMを終える（`soft_pwm_release_hook`）
+- **実機確認**（2026-12-23〜24。書き込みは5枚並行）: `test_analogWrite_any_pin`、`release_check`の`01`と`13`が5ボードともALL OK。パルス幅の平均の誤差は、MCXの4枚で2us以内、C444で3us以内。`13`では、PWMをD11に出している間も`Servo`の2本が設定の幅（MCXの4枚は4us以内、C444は7us以内。割り込みで測る遅れを含む）と20msの周期を保った。ごく短い・長いパルス（1/255・254/255）は、エッジの間じゅう割り込みの中にいてスケッチからは測れないので、下のとおりロジックアナライザで見た
+- **ロジックアナライザ**（2026-12-24、A153、25MS/sで2秒。D2・D4・D8・D11に1・64・128・254を同時に出す）: 約2110周期で抜けたパルスは無い。HIGHの幅は4.60〜4.68us（設定3.92us）・249.3〜249.5us（251.0us）・498.3〜498.5us（502.0us）、D11のLOWは3.12〜3.56us（3.92us）。周期は4本とも991.4〜992.3usで、設定より0.8%短い（チップの12MHzの発振器とアナライザの時計の差。中ほどの幅も同じ割合で短い）。その分を引くと、幅のずれは1us以内
+- **C444も同じ測り方で**（2026-12-24）: 約2060周期で抜けたパルスは無い。HIGHの幅は5.36〜5.40us（設定3.92us）・251.8〜251.9us（251.0us）・502.9〜503.0us（502.0us）、D11のLOWは4.20〜4.24us（3.92us）。周期は1000.8〜1001.0us。幅のずれは1.5us以内（TPM2の1カウントは0.67us）。残りの3枚（A156・N236・N947）は見ていない
+- **回帰ビルド**（2026-12-24）: 全サンプル（5ボードで583本）が失敗0・警告0、外部ライブラリは5ボードとも予定どおり。`.github/sizes`の基準を更新した。使わないスケッチでは約100バイト増、`analogWrite()`か`mcxRCServo`を使うスケッチで最大2236バイト増（A156の`SG90_basic`）、RAMは最大76バイト増
+- **やり直した件**: 1回目の回帰ビルドは`ARDUINO_DIRECTORIES_USER`を付け忘れ、Boards Managerで入れた1.0.1のコアで全部通っていた。サイズの差が小さすぎて気づいた。`CLAUDE.md`の回帰スイープの項目に手順を足した
+- **詰まった所**: `13`のジャンパを付けたままC444で`01`を流すと、D2の項目が4件FAILした。C444の`01`は直前にD3へ`analogWrite()`するので、D2-D3のジャンパで2つの出力がぶつかっていた（コアの問題ではない）。`01`が、確認のあとそのピンを`INPUT`に戻すようにした。直した`01`は5ボードともALL OK
+
+### WindowsでだけMCU-Linkを開けない（`Probe not open`）: 原因はWindowsの登録（2026-12-24）
+
+1.0.1のステージングで「基板の問題」として取り替えたFRDM-MCXC444（MCU-Linkのシリアル`AHS4V4DHURB4T`）を調べ直した。**基板の故障ではなかった**。Windowsに残ったこのプローブの登録に`DeviceInterfaceGUID`が無く、登録を作り直すと直った（ユーザーが確かめた）。
+
+- **症状**: WindowsのLinkServerだけが、この1枚を`Probe not open`で開けない。デバイスマネージャーでは正常に見え、シリアルのポートも出る。名前は、ファームウェアを3.178に上げたあとも`V3.167`のまま
+- **ボードの側は正常**（macOSで確かめた）: LinkServerとpyOCDで開け、フラッシュの256KBをエラーなしで読めた。WindowsがWinUSBを割り当てるのに使うMS OS 1.0の記述子もそろっていて、インターフェース0に`WINUSB`と`DeviceInterfaceGUID`=`{CDB3B5AD-293B-4663-AA36-1AAE46463776}`を返す。C444のチップも、MDM-APのStatusが200回とも`0x3a`、リセットの原因は電源投入だけで、スケッチが動いていた
+- **見分け方**（Windows、PowerShell。読むだけ）: 正常なら`DeviceInterfaceGUID`の行が出る。このときは`Status`が`OK`、`Service`が`WINUSB`で、`DeviceInterfaceGUID`だけが無かった
+  ```powershell
+  Get-PnpDevice -PresentOnly | ? InstanceId -like 'USB\VID_1FC9&PID_0143&MI_00*' | % { $_ | fl FriendlyName,Status,Problem,Service,InstanceId; Get-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Enum\$($_.InstanceId)\Device Parameters" | fl DeviceInterfaceGUID* }
+  ```
+- **直し方**: 管理者のPowerShellで、上で出た`InstanceId`（ボードごとに違う）の登録を消し、ボードを抜いて10秒待ってから挿し直す。ドライバーとボードの中身は変わらない
+  ```powershell
+  pnputil /remove-device '<InstanceId>'
+  ```
+- **取り替えると直った理由**: Windowsは機器の登録をシリアル番号ごとに持つので、別のボードは新しく登録される。PCの再起動・電源の入れ直し・プローブのファームウェアの更新では、欠けた登録がそのまま残る。**「ボードを替えたら直った」だけでは、基板の故障とは言えない**
+- **分からなかったこと**: 登録がいつ、なぜ欠けたか（以前は同じWindowsで動いていた）
+- **注意**: `LinkServer probes`のDevice列が空かどうかだけでは見分けられない。FRDM-MCXA156は正常でも空になる
+
+---
+
 ## variants/*/README.mdから移した記録（2026-11-29）
 
 各ボードの`hardware/nxp/mcx/variants/<board>/README.md`は、移植の作業記録（実機での確認、実機で見つけた不具合と直し方）を日本語で持っていた。

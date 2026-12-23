@@ -45,6 +45,7 @@ English version → [TUTORIAL.md](TUTORIAL.md)
   - [3.5. ポートにボード名が出ない](#35-ポートにボード名が出ない)
   - [3.6. 前はビルドできたスケッチがZephyrのエラーで失敗する](#36-前はビルドできたスケッチがzephyrのエラーで失敗する)
   - [3.7. 前の版向けのスケッチで`RED`などが見つからない](#37-前の版向けのスケッチでredなどが見つからない)
+  - [3.8. Windowsで更新が「Access is denied」で失敗する](#38-windowsで更新がaccess-is-deniedで失敗する)
 - [次に見るべきもの](#次に見るべきもの)
 
 ## 1. インストール
@@ -342,7 +343,7 @@ A0 = 517
 
 **用意するもの**: 2.6の可変抵抗と、LEDと1kΩの抵抗。LEDと抵抗を直列にして`PWM0`と`GND`の間につなぎます（LEDの長い足を`PWM0`側に）。
 
-`analogWrite`は、ピンがHighになっている時間の割合を、0（ずっとLow）から255（ずっとHigh）で決めます。従来のArduinoと同じです。使えるのは`PWM0`〜`PWM5`のピンで、すべてのデジタルピンではありません。この例では、可変抵抗でLEDの明るさを変えます。
+`analogWrite`は、ピンがHighになっている時間の割合を、0（ずっとLow）から255（ずっとHigh）で決めます。従来のArduinoと同じです。どのデジタルピンでも使えます。`PWM0`〜`PWM5`にはPWMのハードウェアがあり、最も正確です。ほかのピンではタイマーの割り込みでPWMを作ります。LEDの明るさを変えるにはこれで十分です。この例では、可変抵抗でLEDの明るさを変えます。
 
 > **FRDM-MCXN947では**: 2.6と同じく、`A0`の代わりに`A2`を使ってください。
 >
@@ -363,7 +364,7 @@ void loop() {
 
 **結果**: つまみを回すと、LEDが暗くなったり明るくなったりします。
 
-PWMの周波数は1kHzです。`analogWriteFrequency()`で変えられます。
+PWMの周波数は1kHzです。`analogWriteFrequency()`で変えられます（PWMのハードウェアがあるピンだけ）。
 
 ### 2.8. 時間計測: `millis` / `micros`
 
@@ -396,7 +397,7 @@ millis = 2000  micros = 2000245
 
 **用意するもの**: 圧電ブザー。`D13`と`GND`の間につなぎます。
 
-`tone()`は、`analogWrite`と違って、**どの**デジタルピンにも方形波を出せます。同時に鳴らせる音は1つです。
+`tone()`は、**どの**デジタルピンにも方形波を出せます。同時に鳴らせる音は1つです。
 
 ```cpp
 #include <Arduino.h>
@@ -891,6 +892,13 @@ Tools → Portにボード名が出ない、またはボードが自動で選ば
 
 - これらの名前は1.0.0でなくなりました（0.14.0で予告していました）。RGBのLEDには`LEDR`・`LEDG`・`LEDB`を、ArduinoヘッダーのSPIのピンには`SS`・`MOSI`・`MISO`・`SCK`を使ってください。ピンは同じで、ほかのArduinoのコアと同じ名前です
 - `PWM0`〜`PWM5`を番号で書いている（`analogWrite()`の引数などで）場合は、名前で書いてください。1.0.0で番号が変わったので、番号のままではビルドは通っても別のピンが動きます
+
+### 3.8. Windowsで更新が「Access is denied」で失敗する
+
+Boards Managerが「Cannot upgrade platform: ... mcx-discovery-windows-amd64.exe: Access is denied」と出す場合です。
+
+- 0.12.0〜1.0.0から1.0.0へ上げると起きます。代わりに、IDEを開いたまま1.0.1以降へ直接上げてください
+- それでも失敗するときは、READMEの[インストール](README.ja.md#インストール)の手順に従ってください
 
 これでも解決しない場合は[README.ja.md](README.ja.md)により詳しい情報があるほか、[GitHubリポジトリ](https://github.com/teddokano/mcx-arduino-core/issues)でIssueを立てていただいても構いません。
 

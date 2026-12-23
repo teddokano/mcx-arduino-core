@@ -116,10 +116,12 @@ Every property below is required. The ones that bite hardest are marked.
   number.
 - **VID/PID are identical across all FRDM boards** (same MCU-Link probe
   family), so they alone cannot tell the boards apart. Since 0.12.0
-  `tools/mcx-discovery` reads the board's name from the probe's USB
+  mcx-discovery (now `tools/mcx-discovery/` at the top of the repository,
+  installed as a tool of its own) reads the board's name from the probe's USB
   product string (`MCU-LINK FRDM-MCXN947 (r0E7) CMSIS-DAP V3.128`) and
   reports it as the port property `board`, which `upload_port.0.board`
-  matches. Check the new board's string with `arduino-cli board list`
+  matches. mcx-discovery itself needs no change for a new board: it takes
+  any `FRDM-...` name it finds there. Check the new board's string with `arduino-cli board list`
   (the port should show the board) or, on macOS, `ioreg -p IOUSB -l -w0`.
   A probe with no target strings stored reports `MCU-LINK on-board`
   instead (the FRDM-MCXA156 used here does) and matches no board, so
@@ -177,7 +179,7 @@ is the LPI2C/LPSPI peripheral family the other chips share.
 | File | What to add |
 |------|-------------|
 | `libraries/TimerOne/src/TimerOne.cpp` | CTIMER1's clock divider on an MCX chip (12 MHz from the core's oscillator, so periods agree with `micros()`); FRDM-MCXC444 uses PIT channel 1 instead |
-| `libraries/Servo/src/Servo.cpp` | The timer for servos on pins without PWM, and its clock divider (CTIMER2, CTIMER3 on FRDM-MCXN947 where `MCXEthernet` has CTIMER2, TPM2 on FRDM-MCXC444). It must not be one that `tone()` (CTIMER0) or TimerOne (CTIMER1) takes |
+| `cores/arduino/arduino_api/arduino_shared_timer.cpp` | The timer for `analogWrite()` and servos on pins without PWM, and its clock divider (CTIMER2, CTIMER3 on FRDM-MCXN947 where `MCXEthernet` has CTIMER2, TPM2 on FRDM-MCXC444). It must not be one that `tone()` (CTIMER0) or TimerOne (CTIMER1) takes |
 | `arduino_api/arduino_i2c.cpp` | `s_wire_pins[]`: each bus's own pin pair and, where the chip has I2C on them, `A4`/`A5`, with the peripheral and ALT, for `Wire.setPins()` |
 
 Work out peripheral availability from the device header before writing

@@ -28,6 +28,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - The package now carries the full texts of the licenses the NXP MCUXpresso SDK's files (`LICENSE.BSD-3-Clause`) and
   Arm's CMSIS-Core headers (`LICENSE.Apache-2.0`) are under, and THIRD_PARTY_NOTICES lists CMSIS. This project's own
   source files each start with a copyright notice and an SPDX license identifier
+- `analogWrite()` works on every digital pin. On the pins without PWM hardware (`D0`-`D13` on FRDM-MCXA153 and
+  FRDM-MCXN947, for example, so the IDE's `Fade` on `D9`) a timer interrupt makes the PWM, at 1kHz.
+  `analogWriteFrequency()` still needs a pin with PWM hardware. Example: `test_analogWrite_any_pin`
+
+### Changed
+- `analogWrite()` with a value between 0 and the maximum, on a pin without PWM hardware, used to drive the pin steadily
+  LOW or HIGH; it now gives PWM. 0 and the maximum are steady levels as before
+- `Servo` on pins without PWM hardware shares its timer with that PWM. The timer and its interrupt handler
+  (CTIMER2, CTIMER3 on FRDM-MCXN947, TPM2 on FRDM-MCXC444) are now the core's
+
+### Fixed
+- `SPI.transfer(buffer, size)` sent and received nothing when it came right after a one-byte
+  `SPI.transfer()`, or after a transfer at a low rate, while the last frame was still going out (at 400kHz the
+  next transfer had to wait some 20us; at 4MHz, rarely; at 12MHz, never seen). The buffer was filled with whatever
+  was on the stack. It now waits for the last frame. On every board but FRDM-MCXC444, whose SPI is another
+  peripheral. An SD card, which starts at 400kHz, did not answer before this
+
+## [1.0.1] - 2026-12-22
+
+### Highlights
+- Windows: updating in Boards Manager no longer fails with "mcx-discovery-windows-amd64.exe: Access is denied".
+  Updating from 0.12.0-1.0.0 straight to 1.0.1 works with Arduino IDE left open (#7)
+- FRDM-MCXA153: LinkServer 26.12.162 reads the whole 128KB flash; the README and the upload and debug messages
+  now point to it
+- README and TUTORIAL (English and Japanese) are easier to follow
+- No change to the core, the board support or the bundled libraries' code: sketches build to the same binaries as
+  with 1.0.0
+
+### Fixed
+- Windows: updating the core in Boards Manager failed with "Cannot upgrade platform: ... mcx-discovery-windows-amd64.exe:
+  Access is denied" (seen from 0.12.0 to 1.0.0). The IDE keeps `mcx-discovery` running, and Windows will not delete a
+  running program, so the old version's folder could not be removed. `mcx-discovery` is now a Boards Manager tool of
+  its own, installed apart from the core, so later updates leave it alone. Updating from 0.12.0-1.0.0 to this
+  version works too: on Windows, installing the tool first stops and deletes the old core's copy
+  (`post_install.bat`). The README and TUTORIAL 3.8 (English and Japanese) say what to do if an update still fails
 
 ### Changed
 - FRDM-MCXA153: LinkServer 26.12.162 reads the flash as 128KB, so sketches larger than 32KB upload and debug
@@ -42,16 +77,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   sections (3.1-3.7), listed in the contents
 - README and TUTORIAL (English and Japanese) fill gaps a reader could trip on: "Installing LinkServer" says LinkServer
   is needed only for FRDM-MCXC444 and for debugging FRDM-MCXN236, and that FRDM-MCXC444 has no Upload method menu;
-  `Serial` is the MCU-Link's USB serial port; the board to choose is the one ending in
+  `Serial` is the MCU-Link's USB serial port, with no `Keyboard` or `Mouse`; the board to choose is the one ending in
   "(mcx-arduino-core)"; the example sketch says the LED is active-low; TUTORIAL's troubleshooting explains
   "LinkServer not found", and "Where to go next" points to debugging
-
-### Fixed
-- `SPI.transfer(buffer, size)` sent and received nothing when it came right after a one-byte
-  `SPI.transfer()`, or after a transfer at a low rate, while the last frame was still going out (at 400kHz the
-  next transfer had to wait some 20us; at 4MHz, rarely; at 12MHz, never seen). The buffer was filled with whatever
-  was on the stack. It now waits for the last frame. On every board but FRDM-MCXC444, whose SPI is another
-  peripheral. An SD card, which starts at 400kHz, did not answer before this
+- PIN_MAPPING (FRDM-MCXA153 and FRDM-MCXA156): `D13` reads HIGH while a cable is in the MCU USB connector, which the
+  board wires to it through a divider
 
 ## [1.0.0] - 2026-12-06
 

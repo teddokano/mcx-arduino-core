@@ -2,6 +2,7 @@
 
 MCU-LINKのUSBシリアルではなく、**MCUそのもののUSB**をArduinoから使えるようにする調査。
 実装は専用のブランチで行う（ユーザーの指示）。**ブランチは`usb-study`、`1.0.1-dev`（`ee225d7`）から切り、別のworktree（`.claude/worktrees/usb-study`）で作業する**（2026-12-19、ユーザーが決定）。
+**2026-12-24に`1.1.0-dev`へマージした**（ユーザーの指示）。衝突は文書とサイズの記録だけで、コードには無かった。PWMの無いピンへの`analogWrite()`（CTIMER・TPM2の割り込み）と`SerialUSB`・`UsbDrive`を同じスケッチで使うことは、まだ実機で試していない。
 **2026-12-19、ユーザーが決定: スタックはTinyUSB**（段0でSDKと両方を試したうえで）。段1の実装を`usb-study`で始めた（§5-2）。**ネイティブUSBの名前は`SerialUSB`**（同じ日、ユーザーが決定）。
 
 **`release_check`の番号**（2026-12-23、ユーザーが決定）: USBの項目は、要る準備がほか（ジャンパ、外付けの部品）と違うので`3x`に分けた。同じ日に、3つに統合することも決定: `31_usb_serial_pc`（`SerialUSB`だけの構成。自動）、`32_usb_keyboard_mouse_midi`（キーボード・マウス・MIDI。`docs/midi_check.html`とSW2）、`33_usb_drive`（内蔵フラッシュと、見つかればSDカード。ストレージを試作から移すときに作る）。下の記録の確認27はいまの31、28と29はいまの32（その時点の番号のまま残す）。統合した32は、5ボードともmacOSで全部OK（2026-12-23、ユーザーがSW2を押した。A153は番号の無い`PZU5XXMWG442Y`。`SerialUSB`の32KBの折り返しもOK）。Windows・Linuxでも問題なし（同じ日、ユーザーが確かめた。32を書いてあったのはN947とN236。分かれていたときは5枚ともOK）。リリースの前にページをネットで開くときは、`https://raw.githack.com/teddokano/mcx-arduino-core/<コミット>/docs/midi_check.html`（ブランチ名のURLは、古い版がしばらく残る）。

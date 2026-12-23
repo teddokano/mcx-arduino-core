@@ -1,5 +1,5 @@
 name=NXP FRDM MCX Series
-version=1.0.0
+version=1.0.1
 # version.major/minor/patch mirror the version= line above (split by hand,
 # since platform.txt's {} substitution can't parse a dot-separated string
 # itself) -- keep these three in lockstep with version= at every release.
@@ -8,7 +8,7 @@ version=1.0.0
 # sees via mcx_arduino_core_version.h (included from Arduino.h).
 version.major=1
 version.minor=0
-version.patch=0
+version.patch=1
 
 compiler.path={runtime.tools.arm-none-eabi-gcc.path}/bin/
 compiler.cpu_flags=-mcpu={build.mcu} {build.fpu_flags} -mthumb
@@ -104,12 +104,17 @@ recipe.size.regex.data=^(?:\.data|\.bss|\.noinit|\.uninit_RESERVED|\.heap|\.usb_
 # matched all five boards (their probes share one VID/PID). mcx-discovery
 # reports the MCU-LINK ports again with the board's name from the probe's
 # USB product string as the port property "board", which boards.txt matches
-# (see tools/mcx-discovery/src/main.go). Declaring any discovery here drops
-# the builtin defaults, so the two builtin ones are listed as well.
+# (its source is tools/mcx-discovery/src/ in the repository). Declaring any
+# discovery here drops the builtin defaults, so the two builtin ones are
+# listed as well.
+# mcx-discovery is a tool of its own (the package index's tools[] and the
+# platform's discoveryDependencies), not a file in this folder: the IDE keeps
+# a discovery running, and Windows will not delete a running .exe, so an
+# upgrade that had to remove the old platform's copy failed ("Access is
+# denied"), as it did from 0.12.0 to 1.0.0.
 pluggable_discovery.required.0=builtin:serial-discovery
 pluggable_discovery.required.1=builtin:mdns-discovery
-pluggable_discovery.mcx.pattern="{runtime.platform.path}/tools/mcx-discovery/launch.sh"
-pluggable_discovery.mcx.pattern.windows="{runtime.platform.path}\tools\mcx-discovery\mcx-discovery-windows-amd64.exe"
+pluggable_discovery.required.2=nxp:mcx-discovery
 
 # Upload
 tools.linkserver.upload.params.verbose=

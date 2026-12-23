@@ -142,7 +142,8 @@ less than 512 bytes. A log that has to be saved all the time belongs on an SD ca
 - **`millis()` stays right**, and `Serial` and other interrupts go on. On FRDM-MCXA156 and
   FRDM-MCXC444 the program is in the same flash as the drive, so there everything, interrupts
   included, waits while a place is erased: 2 ms on FRDM-MCXA156, 6 ms on FRDM-MCXC444. A
-  pulse made by an interrupt (`Servo` on a pin without PWM, `tone()`) can be off for as long.
+  pulse made by an interrupt (`Servo` or `analogWrite()` on a pin without PWM hardware,
+  `tone()`) can be off for as long.
 - **`EEPROM` can be used** at any time from `setup()` and `loop()`. Not from an interrupt
   while the drive is in use.
 - `SerialUSB`, `Keyboard`, `Mouse` and `MIDIUSB` work in the same sketch, on the same cable.

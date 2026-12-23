@@ -23,9 +23,12 @@ int		analogRead( int pin_num );
  *  instance on first use, with the default 1kHz period -- or, if the other
  *  pin of its FlexPWM submodule is already running, at that pin's period.
  *  After pinMode() has made the pin GPIO, this puts it back on FlexPWM.
- *  On a pin with no PWM it drives the pin HIGH or LOW instead, as AVR's
- *  core does.
- * @param pin_num PWM pin (PWM0..PWM5, and D3/D5/D6/D9 on FRDM-MCXA156 and FRDM-MCXN236)
+ *  On any other digital pin a timer interrupt makes the PWM, at 1kHz
+ *  (since 1.1.0; before, the pin only went HIGH or LOW). Other interrupts
+ *  can make its pulses a few microseconds longer or shorter.
+ *  digitalWrite(), pinMode() and tone() on such a pin end its PWM.
+ * @param pin_num any digital pin; PWM hardware is on PWM0..PWM5, and also D3/D5/D6/D9 on
+ *  FRDM-MCXA156 and FRDM-MCXN236 (on FRDM-MCXC444, on D3/D5/D6/D9/D10 only)
  * @param value duty cycle, scaled to analogWriteResolution() bits (8 by default, so 0..255).
  *  It is set to the nearest tick of the PWM's counter: every value is a
  *  step of its own while one period has at least as many ticks as the
@@ -55,6 +58,9 @@ void	analogWrite( int pin_num, int value );
  *  keeps its pulse width as above. analogWrite() on
  *  either pin afterwards sets its duty at the shared frequency. See this
  *  board's PIN_MAPPING_*.md.
+ *
+ *  A pin whose PWM a timer interrupt makes (see analogWrite()) stays at
+ *  1kHz: this stops the sketch with panic() there.
  *
  * @param pin_num PWM pin (PWM0..PWM5, and D3/D5/D6/D9 on FRDM-MCXA156 and FRDM-MCXN236)
  * @param frequency new PWM frequency in Hz; call this before analogWrite() to set duty at the new rate

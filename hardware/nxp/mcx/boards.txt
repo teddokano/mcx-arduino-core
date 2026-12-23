@@ -78,7 +78,7 @@ frdm_mcxa153.upload.tool.default=linkserver
 frdm_mcxa153.upload.protocol=
 
 # upload_port.0.board is the board's name in the USB product string of its
-# MCU-LINK, reported by tools/mcx-discovery (see platform.txt).
+# MCU-LINK, reported by the mcx-discovery tool (see platform.txt).
 frdm_mcxa153.vid.0=0x1FC9
 frdm_mcxa153.pid.0=0x0143
 frdm_mcxa153.upload_port.0.vid=0x1FC9

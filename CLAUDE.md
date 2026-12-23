@@ -10,8 +10,8 @@
 - **同梱ライブラリ**: `mcxPinState`（ピン所有状況のデバッグ表示）、`mcxRCServo`（RCサーボ）、`EEPROM`（0.7.0で追加）、`Servo`（0.10.0で追加、公式のServoライブラリと同じAPI。0.12.0からPWMの無いピンもタイマーの割り込みで）、`MsTimer2`と`TimerOne`（0.12.0で追加、AVR向けの同じ名前のライブラリと同じAPI。TimerOneのPWMの関数は無い）、`mcxTicker`（0.12.0で追加、ESP32・ESP8266のコアの`Ticker`と同じAPI）、`WDT`（0.13.0で追加、UNO R4の同じ名前のライブラリと同じAPI。コアの`<avr/wdt.h>`と同じウォッチドッグ`mcx_watchdog.*`の上にある）、`HID`（1.1.0で追加、公式の`Keyboard`・`Mouse`の受け口。UNO R4と同じAPI）、`MIDIUSB`（1.1.0で追加、公式の同じ名前のライブラリと同じAPI）。
   前の2つは別リポジトリが開発の本拠地で、`hardware/nxp/mcx/libraries/`配下はリリース時に同期する取り込みコピー。
   `EEPROM`はこのリポジトリが本体（フラッシュの配置がリンカスクリプトと一体なので）。`Servo`もこのリポジトリが本体で、コアの`analog_pwm_out()`（`arduino_analog.h`）でピンの`PwmOut`を受け取り、マイクロ秒でパルス幅を設定する（`analogWriteResolution()`に触らない）。PWMの無いピンはタイマーの割り込みでGPIOを上げ下げする（下の`Servo`の項目）
-- **現在のリリース**: **v1.0.0**（2026-12-06）。リリースzipはSHA-256 `4bef2f28aa49b2bca341331a1f0c2ba727ba1557cbeb5501fcabb26b134038df`、19006582 bytes。タグ`1.0.0`は`61f0783`、`main`の索引のエントリは`5ea2e4a`。ステージングと本番（`main`）の索引から、macOS・Windows・Linuxで確かめた（インストール・書き込み・デバッグ）。`update_package_index.yml`は成功し、追加のコミットは無かった。前の版は0.14.0（2026-11-29）。
-- **開発中**: `1.0.1-dev`（2026-12-14に`main`の`9dcab8b`から切った）。LinkServer 26.12.162がA153のフラッシュを正しく読むので、READMEと書き込み・デバッグの案内を26.6.137から26.12.162以降に変えた（Pending 9）。IDEのsymlinkはまだ付けていない（Boards Managerの1.0.0が入っている）。
+- **現在のリリース**: **v1.0.1**（2026-12-22）。リリースzipはSHA-256 `c5b601d7afc870e23c404aced06c380beaf312820c432a15c255802dcda0a22d`、12608214 bytes（789項目）。タグ`1.0.1`は`d23bb81`、`main`の索引のエントリは`919fee8`。添付は`mcx-discovery`のアーカイブ5つと合わせて6つ。範囲は、Windowsで上げると失敗した件（#7）の対策と文書の直しだけで、全サンプル（578個）が1.0.0と同じバイナリになることを確かめて、実機の`release_check`は流さなかった。ステージングで、macOS・Linux・WindowsのUPDATE・書き込み・5ボード同時のDebugを確かめた。`update_package_index.yml`は成功し、追加のコミットは無かった。前の版は1.0.0（2026-12-06）。
+- **開発中**: `1.1.0-dev`（2026-12-22に`main`の`919fee8`から切り、`1.0.1-dev`の記録のコミットを写した）。**入ったもの**: PWMの無いピンへの`analogWrite()`（Pending 11）、USB（`SerialUSB`・`HID`・`MIDIUSB`・`UsbDrive`）とSPIの直し（`d467cbe`。2026-12-24に`usb-study`をマージ。経緯と確認の記録は`docs/dev_notes/usb_study.md`。`usb-study`ブランチは、Openmokoへの申請がリンクしているので残す）。**まだ**: gdb-bridgeの10秒の件（Pending 12）、OpenmokoのVID/PIDへの差し替え、SPIの直しを上流r01libへ（Pending 6）。IDEのsymlinkはまだ付けていない（付けたら`mcx_discovery_tool.py install`も）。
 - **リリースごとの変更点**: [CHANGELOG.md](CHANGELOG.md)
 - **各リリースで何をやり、どこで詰まったかの詳細**: [docs/DEVELOPMENT_LOG.md](docs/DEVELOPMENT_LOG.md)
   （v0.1.5〜v1.0.0の全作業記録と、CLAUDE.mdから移した記述。自動では読み込まれないので、経緯が必要なときだけ開く）
@@ -40,6 +40,7 @@
 | リリース準備チェックリスト（8項目）、索引の構成 | [docs/dev_notes/release_checklist.md](docs/dev_notes/release_checklist.md)（リリース準備に入るとき、全文を読む） |
 | Pendingタスクの全文 | [docs/dev_notes/pending_tasks.md](docs/dev_notes/pending_tasks.md) |
 |リリース1.0.0にむけてやっておくべきこと|[memo/notes_toward_1.0.0.md](memo/notes_toward_1.0.0.md)|
+| 1.0のあとに足す機能の候補と優先順位（2026-12-23、案。未決定） | [memo/roadmap_after_1.0.0.md](memo/roadmap_after_1.0.0.md) |
 | チップのレジスタ・ペリフェラルの仕様 | NXPのドキュメントのMCPサーバー**ChipDocs**（2026-10-14に接続）。RMはA153=`MCXAP64M96FS3RM`、A156=`MCXAP100M96FS6RM`、N947=`MCXNP184M150F70RM`（MCX NのRM。N23xは対象外）。N236はデータシート`MCXN23x`とセキュリティRMだけ。C444はChipDocsに無く、ユーザーが`ref/MCXC444-RM.pdf`（RM Rev.1）と`ref/MCXC444-DS.pdf`（データシート Rev.4）を置いた（2026-10-17。RMは1段組みなので`pdftotext -layout`で読める）。ボードの回路図は`ref/`（ページを画像で読む）、ピンのALTはZephyrのpinctrlヘッダで確かめる |
 
 ---
@@ -104,6 +105,7 @@
   一方で`--build-path`を渡すと、arduino-cliはスケッチごとにコアをビルドし直す（2026-10-24に、並列のfullが逐次より遅かった原因）。
   `compile_examples.sh`・`compile_third_party.sh`は、走らせるごとに自分のキャッシュ（`.noindex`のフォルダー）を作り、スケッチごとに`sketches/`だけを消す。
   ローカルでは`.github/scripts/compile_all_boards.sh full --queue 10`が速い（全ボードのビルドを1つの一覧にして10本ずつ流す。fullで約8分。ボードごとの並列は約10.5分、third_partyは約11分）。
+  **IDEのsymlinkが無いときは、そのままだとBoards Managerで入れたリリース版のコアでビルドされ、エラーにもならない**（2026-12-24に、新しい機能の入っていない1.0.1で全部通った。気づいたのはサイズの差が小さすぎたため）。`hardware/nxp/mcx`がリポジトリへのsymlinkになったフォルダーを作り、`full`は`ARDUINO_DIRECTORIES_USER`、`third_party`は`TP_USER_DIR`で渡す。先に1本を`compile -v`してコアのパスを見る。
   1つのボードの中も`SWEEP_JOBS=N`で並列にできる（`.github/scripts/run_builds.sh`。workerごとにキャッシュを分け、最初の1本で作ったコアのキャッシュを複製する。CIは`nproc`）
 - **arduino-cliのビルドキャッシュはスケッチのパスごとに1つで、ボードは区別されない**（0.7.0で2回踏んだ）。
   A153向けにビルドした直後に`arduino-cli upload -b ...:frdm_mcxn947`すると、**A153のバイナリがN947に書き込まれる**
@@ -149,8 +151,9 @@
 - **RGBのLEDの名前は`LEDR`・`LEDG`・`LEDB`**（0.14.0で足した。2026-11-26、ユーザーが決定。Arduinoの公式のボードと同じ名前。`LED_RED`系は要望があれば足す）。**`RED`・`GREEN`・`BLUE`は0.14.0で非推奨（`[[deprecated]]`）にし、1.0.0で外す**（グローバルな名前なので、スケッチの`enum Light { RED, YELLOW, GREEN };`や`const int RED`とぶつかる。UNO R4では通る）。**2026-12-06に`0.15.0-dev`で外した**: `ArduinoPinNum`の`RED`・`GREEN`・`BLUE`の位置に`LEDR`・`LEDG`・`LEDB`を置いたので、ピンの番号は変わらない。`arduino_pin_by_number[]`の行はr01libのマクロ`RED`などのまま残し（LEDの生のピンの番号）、`mcxPinState`の`ALIAS_NAMES`もそれに合わせて`"RED"`のまま（表示は`SHOWN_AS`で`LEDR`）。**`SPI_*`・`ARD_*`も0.14.0で非推奨にし、1.0.0で外す**（2026-11-27、ユーザーが決定。標準の`SS`・`MOSI`・`MISO`・`SCK`・`PIN_SPI_*`は非推奨でない内部用の`MCX_SPI_*`を指す。`arduino_spi.h`は`MCX_SPI_DEFAULT_*`で、`SPI.h`を`Arduino.h`より先に読んでも生のピンの番号になる）。**`SPI_*`・`ARD_*`も2026-12-06に`0.15.0-dev`で外した**: 表から`SPI_*`の行（`ARD_*`と同じピン）を消し、`ArduinoPinNum`の`ARD_*`の位置に`MCX_SPI_*`を置いた（`PWM0`〜`PWM5`の番号が4つ下がる）。`ALIAS_NAMES`は`ARD_*`を残し、表示は`SHOWN_AS`で`SS`・`MOSI`・`MISO`・`SCK`。`PWM0`〜`PWM5`・`MB_*`・`SW2`・`SW3`は基板の表示と同じなのでそのまま固定し、Known limitationsにぶつかることを書いた。
 - **同梱ライブラリの一般的な名前（`mcxRCServo`の`SG90`・`FS90R`・`PositionServo`・`RotationServo`と`SG90.h`・`FS90R.h`、`mcxPinState`の`PinState.h`）はそのまま1.0で固定する**（2026-11-27、ユーザーが決定。Arduinoのライブラリの索引（56,584件）に同じ名前のライブラリは無かった。ぶつかったら、`mcx`の付いたヘッダーや`namespace mcx`の同じクラスを足して逃がす。足すのは1.xでも互換を壊さない）。
 - **1.0.0は12月初旬に出す**（2026-11-28、ユーザーが決定。使う人がまだ多くないので、非推奨にした名前を外すまでの猶予は短くてよい）。**0.14.0は別に出す**（2026-11-29、ユーザーが決定。非推奨の警告を出す最後の版になる。1.0.0で外す名前がほかにあれば、0.14.0で`[[deprecated]]`にしておく）。
+- **`mcx-discovery`は1.0.1から索引の独立したツール**（2026-12-22、ユーザーが決定）。プラットフォームのフォルダーに入れると、IDEが動かしたままにするので、Windowsで上げるときに古い版を消せなかった（#7）。ソースとバイナリは直下の`tools/mcx-discovery/`、Windowsのアーカイブの`post_install.bat`が0.12.0〜1.0.0の古い`.exe`を止めて消す。ツールの版はそのバイナリを最初に載せるリリースの版で、出したあとは変えない（hygieneの`mcx-discovery-tool`が見る）。リリースのときの手順は`release_checklist.md`の索引の構成。ステージングでは、前の版からのUPDATEもIDEを開いたまま試す。開発のsymlinkを付けたら`mcx_discovery_tool.py install`も
 - **ADCの無いピンへの`analogRead()`をビルド時に検出する案は入れない**（実行時の`panic()`のまま）。
-- **`SerialUSB`（MCU自身のUSBのシリアルポート、TinyUSB）は1.1.0に5ボードそろえて入れる**（2026-12-20、ユーザーが決定）。**`Keyboard`・`Mouse`も1.1.0に入れる**（同日、ユーザーが決定。公式のライブラリをそのまま使い、コアには受け口の同梱ライブラリ`HID`を足す）。`usb-study`ブランチにある。リリースの前に、Openmokoに申請中のPID（openmoko/openmoko-usb-oui#93）へ替える。いまの`0x1FC9`/`0x0094`はSDKの例の値なので、公開しない。`spike/`も外す。**MIDIも1.1.0に入れる**（2026-12-21、ユーザーが決定。公式の`MIDIUSB`と同じAPIの同梱ライブラリ）。経緯は`docs/dev_notes/usb_study.md`。
+- **`SerialUSB`（MCU自身のUSBのシリアルポート、TinyUSB）は1.1.0に5ボードそろえて入れる**（2026-12-20、ユーザーが決定）。**`Keyboard`・`Mouse`も1.1.0に入れる**（同日、ユーザーが決定。公式のライブラリをそのまま使い、コアには受け口の同梱ライブラリ`HID`を足す）。2026-12-24に`1.1.0-dev`へマージした。リリースの前に、Openmokoに申請中のPID（openmoko/openmoko-usb-oui#93）へ替える。いまの`0x1FC9`/`0x0094`はSDKの例の値なので、公開しない。`spike/`も外す。**MIDIも1.1.0に入れる**（2026-12-21、ユーザーが決定。公式の`MIDIUSB`と同じAPIの同梱ライブラリ）。経緯は`docs/dev_notes/usb_study.md`。
 - **0.12.0でやらなかった**: `SoftwareSerial`・USB・r01libの名前空間。
 - **0.13.0の範囲（2026-11-20に決めたもの）**: ウォッチドッグのAPIを入れる（`<avr/wdt.h>`と同梱の`WDT`で入れた。仕様は`memo/notes_toward_1.0.0.md`の§11。2026-11-21に5ボードで実機で確かめた）。r01libの名前空間はやらない（効果が薄い）。ほかの大域インスタンス（`Serial1`・`SPI1`など）を使ったときだけリンクする案はやらない（減るのは100バイト以下）。経緯は`memo/notes_toward_1.0.0.md`の§8・§10。
 - **probe-rsで書き込んだA153・A156は、起動から約100msでprobe-rsがコアを止めて離し、そのときxPSRのITの状態が消える**（ITブロックの残りの命令が条件に関係なく最大4つ実行される。2026-11-26に見つけた。probe-rs 0.32.0のMCX Aのリセットの手順のため。probe-rs/probe-rs#4757）。**0.14.0から、`start_mcu()`（`mcu.cpp`）が、スケッチより前に、`DHCSR.C_DEBUGEN`が消えるまでITブロックの無いループで待つ**（最長250ms。probe-rsの書き込みのあとは100〜118ms、LinkServerは1〜2ms、デバッグでは250ms。ユーザーが決定）。**`millis()`・`micros()`・`delay()`・`delayMicroseconds()`は、0.14.0から5ボードともSysTickで数える**（2026-11-26、ユーザーが決定。それまでM33はDWTのCYCCNTで、デバッガに止められたり書き戻されたりした。OSTIMER0の案はやめた。割り込みを1ms以上切ると、その間の刻みはAVRと同じく取りこぼす。比べた3案は`memo/notes_toward_1.0.0.md`の§3）。SDKのドライバーが使う`SDK_DelayAtLeastUs()`はCYCCNTのままで、`MSDK_GetCpuCycleCount()`が`DEMCR.TRCENA`を入れ直す。
@@ -175,4 +178,5 @@
 - **7**: GPIO治具は作らない。
 - **9**: LinkServer 26.9.130はA153のフラッシュを32KBと読む。**26.12.162で直った**（2026-12-14にA153で確かめ、5ボードの書き込みとA153のIDEのDebugも26.12.162で確かめた。案内は`1.0.1-dev`で26.12.162に変えた。26.9を避ける仕組みは残す）。避ける版の一覧は`upload.sh`の`flash_size_bug()`、`upload.bat`の`:consider`、`gdb-bridge`の`flashSizeBug`の3か所。公開リポジトリには症状だけを書く。0.13.0からは、Upload method → probe-rsならこの件に当たらない。
 - **10**: A4/A5の`Wire.setPins()`は0.12.0で入れた（解消）。
-- **11**: PWMの無いピンへの`analogWrite()`をソフトウェアのPWMにするのは1.0のあと（2026-11-29、ユーザーが決定）。`Servo`とCTIMERを分け合う必要がある。
+- **11**: PWMの無いピンへの`analogWrite()`をタイマーの割り込みのPWMにする。1.1.0に入れる（2026-12-23、ユーザーが決定: 全デジタルピン、1kHz固定、`analogWriteFrequency()`はpanicのまま）。タイマーはコアの`arduino_shared_timer.*`で`Servo`と共用。2026-12-24に5ボードの実機で確かめた（`test_analogWrite_any_pin`・`release_check`の`01`・`13`）。1/255と254/255のパルスは、A153とC444をロジックアナライザで確かめた（ほかの3枚は見ていない）。
+- **12**: gdb-bridgeが、cortex-debugの待つ10秒に間に合わないことがある（2026-12-22。LinkServer 26.12.162が無く26.9と26.6が並ぶと、版を調べるのに時間がかかる）。1.1.0で、「Listening」の行をLinkServerを探す前に出すように直す。

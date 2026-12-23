@@ -49,6 +49,7 @@ runnable sketch. See [API_COMPATIBILITY.md](API_COMPATIBILITY.md) for the full A
   - [3.5. The port shows no board name](#35-the-port-shows-no-board-name)
   - [3.6. A sketch that built before fails with Zephyr errors](#36-a-sketch-that-built-before-fails-with-zephyr-errors)
   - [3.7. An older sketch fails with "'RED' was not declared in this scope"](#37-an-older-sketch-fails-with-red-was-not-declared-in-this-scope)
+  - [3.8. Updating fails on Windows with "Access is denied"](#38-updating-fails-on-windows-with-access-is-denied)
 - [Where to go next](#where-to-go-next)
 
 ## 1. Installation
@@ -410,8 +411,9 @@ A0 = 517
 series between `PWM0` and `GND` (the LED's longer leg toward `PWM0`).
 
 `analogWrite` sets how much of the time a pin is high, from 0 (never) to
-255 (always), as on classic Arduino. It works on the pins `PWM0`-`PWM5`, not
-on every digital pin. This example sets the LED's brightness from the
+255 (always), as on classic Arduino. It works on every digital pin. The pins
+`PWM0`-`PWM5` have PWM hardware, which is the most exact; on the others a
+timer interrupt makes the PWM, which is fine for an LED. This example sets the LED's brightness from the
 potentiometer:
 
 > **On FRDM-MCXN947**: use `A2` in place of `A0`, as in 2.6.
@@ -435,7 +437,8 @@ void loop() {
 
 **What you'll see**: turning the knob dims and brightens the LED.
 
-The PWM runs at 1kHz; `analogWriteFrequency()` changes it.
+The PWM runs at 1kHz; `analogWriteFrequency()` changes it, on the pins with
+PWM hardware only.
 
 ### 2.8. Timing: `millis` / `micros`
 
@@ -470,7 +473,7 @@ millis = 2000  micros = 2000245
 
 **You need**: a piezo buzzer between `D13` and `GND`.
 
-`tone()` plays a square wave on **any** digital pin, unlike `analogWrite`.
+`tone()` plays a square wave on **any** digital pin.
 One tone plays at a time.
 
 ```cpp
@@ -1129,6 +1132,16 @@ and the like:
 - If the sketch gives `PWM0`-`PWM5` as numbers (in `analogWrite()`, say),
   write the names instead: their numbers changed in 1.0.0, and a number
   still builds but drives another pin
+
+### 3.8. Updating fails on Windows with "Access is denied"
+
+Boards Manager says "Cannot upgrade platform: ...
+mcx-discovery-windows-amd64.exe: Access is denied":
+
+- This happens when updating from 0.12.0–1.0.0 to 1.0.0. Update straight
+  to 1.0.1 or later instead, with the IDE left open
+- If that fails too, follow the steps in the README's
+  [Installation](README.md#installation)
 
 If none of this helps, the [README.md](README.md) has more detail, or open
 an issue on the

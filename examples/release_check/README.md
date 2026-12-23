@@ -211,7 +211,8 @@ interrupt. The pin interrupt runs after the timer interrupt that made the
 edge, so a width can read a few microseconds long (about 5us on
 FRDM-MCXC444, where a logic analyzer saw them within 0.1% of the
 setting); the checks allow
-15us. `Servo` on a PWM pin is checked by
+15us. They are measured again with `analogWrite()` running on D11, which
+shares the timer (since 1.1.0). `Servo` on a PWM pin is checked by
 `examples/Arduino_compatible_API/test_Servo`.
 
 Also intentionally not folded in: `test_GPIO_D0_to_D7` and
