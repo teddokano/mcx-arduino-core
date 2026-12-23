@@ -73,6 +73,8 @@ The library's own examples are short and use `begin()` with no MAC address:
 | `NtpClock_N947` | A clock on the Serial Monitor that sets itself from an NTP server, once an hour (needs an Internet connection) |
 | `WebTemperature_N947` | The on-board temperature sensor (P3T1755 on `Wire1`) as a page that reloads itself, and as JSON at `/json` |
 | `WebButtonsRgb_N947` | A page that shows `SW2` and `SW3` as they are pressed and sets the RGB LED's color, with a script in the page asking the board for `/state` 4 times a second |
+| `WebTemperatureGraph_N947` | The on-board temperature sensor's last minute as a graph that moves in the browser |
+| `WebColorPicker_N947` | A color picker on the page (a phone's browser works too) that sets the RGB LED, dimmed with `analogWrite()` |
 
 For a DHCP server without a router, connect the board straight to a Mac and
 turn on "Internet Sharing" to its Ethernet port.

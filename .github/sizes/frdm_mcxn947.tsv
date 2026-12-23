@@ -263,7 +263,9 @@ hardware/nxp/mcx/libraries/MCXEthernet/examples/HttpGet_N947	105796	124960
 hardware/nxp/mcx/libraries/MCXEthernet/examples/NtpClock_N947	111524	127780
 hardware/nxp/mcx/libraries/MCXEthernet/examples/UdpEcho_N947	102668	127808
 hardware/nxp/mcx/libraries/MCXEthernet/examples/WebButtonsRgb_N947	109068	126240
+hardware/nxp/mcx/libraries/MCXEthernet/examples/WebColorPicker_N947	115876	126340
 hardware/nxp/mcx/libraries/MCXEthernet/examples/WebServerLed_N947	108120	126236
+hardware/nxp/mcx/libraries/MCXEthernet/examples/WebTemperatureGraph_N947	128004	126280
 hardware/nxp/mcx/libraries/MCXEthernet/examples/WebTemperature_N947	126212	125788
 hardware/nxp/mcx/libraries/MsTimer2/examples/BlinkEvery500ms	43608	20868
 hardware/nxp/mcx/libraries/MsTimer2/examples/MultipleTickers	44028	20976
