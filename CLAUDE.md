@@ -40,6 +40,7 @@
 | リリース準備チェックリスト（8項目）、索引の構成 | [docs/dev_notes/release_checklist.md](docs/dev_notes/release_checklist.md)（リリース準備に入るとき、全文を読む） |
 | Pendingタスクの全文 | [docs/dev_notes/pending_tasks.md](docs/dev_notes/pending_tasks.md) |
 |リリース1.0.0にむけてやっておくべきこと|[memo/notes_toward_1.0.0.md](memo/notes_toward_1.0.0.md)|
+| 1.0のあとに足す機能の候補と優先順位（2026-12-23、案。未決定） | [memo/roadmap_after_1.0.0.md](memo/roadmap_after_1.0.0.md) |
 | チップのレジスタ・ペリフェラルの仕様 | NXPのドキュメントのMCPサーバー**ChipDocs**（2026-10-14に接続）。RMはA153=`MCXAP64M96FS3RM`、A156=`MCXAP100M96FS6RM`、N947=`MCXNP184M150F70RM`（MCX NのRM。N23xは対象外）。N236はデータシート`MCXN23x`とセキュリティRMだけ。C444はChipDocsに無く、ユーザーが`ref/MCXC444-RM.pdf`（RM Rev.1）と`ref/MCXC444-DS.pdf`（データシート Rev.4）を置いた（2026-10-17。RMは1段組みなので`pdftotext -layout`で読める）。ボードの回路図は`ref/`（ページを画像で読む）、ピンのALTはZephyrのpinctrlヘッダで確かめる |
 
 ---
