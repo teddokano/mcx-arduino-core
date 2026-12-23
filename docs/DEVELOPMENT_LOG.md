@@ -4025,8 +4025,28 @@ CLAUDE.mdが大きくなったので、今は効かない経緯・確認の記�
 - **3OSの確認**: macOSはUPDATE・書き込み・Debug。Linuxは書き込みとDebug。WindowsはUPDATE（rcで0.12.0・1.0.0から）と書き込み。**3OSとも、5ボードを同時にDebugできた**（2026-12-22、ユーザーが確かめた。WindowsのN947はprobe-rs）
 - **3OSともDebugが起動しなかった件**（2026-12-22）: 1.0.0でも同じで、1.0.1の変更ではなかった
   - **Linux**: LinkServerが26.9.130と26.6.137だけ（`/usr/local/LinkServer`は26.9.130）。gdb-bridgeは26.9を避けて26.6.137を選ぶが、その前に`LinkServer --version`を3回と`LinkServer probes`を1回起動し（LinkServerは1回の起動に時間がかかる）、`gdbserver`の立ち上がりを待つ間に、cortex-debugが「`Listening on port`」の行を待つ**10秒**を超えた（IDEのログで、開始が`04:40:10.834`、閉じたのが`04:40:20.835`）。26.12.162を入れると版を調べるのが1回で済み、動いた。**直すのは1.1.0**（Pending 12）
-  - **Windows**: 26.12.162は正しく選ばれたが、最初のC444だけ`Probe not open`で書き込めなかった。`LinkServer probes`でDevice列が空、26.9.130でも同じ、再起動・電源の再投入・プローブのファームウェアを3.178に上げても（macOSから）同じ。別のC444に替えると動いたので、その基板の問題（macOSとLinuxでは同じ基板のプローブを開けていた）
+  - **Windows**: 26.12.162は正しく選ばれたが、最初のC444だけ`Probe not open`で書き込めなかった。`LinkServer probes`でDevice列が空、26.9.130でも同じ、再起動・電源の再投入・プローブのファームウェアを3.178に上げても（macOSから）同じ。別のC444に替えると動いたので、その基板の問題と判断した（macOSとLinuxでは同じ基板のプローブを開けていた）。**この判断は誤りで、原因はWindowsの登録だった**（2026-12-24に分かった。v1.1.0の「WindowsでだけMCU-Linkを開けない」）
   - **macOS**: もう一度試したら動いた（26.12.162が入っている）
+
+## v1.1.0（`1.1.0-dev` ブランチ、2026-12-22に`main`の`919fee8`から切った。開発中）
+
+### WindowsでだけMCU-Linkを開けない（`Probe not open`）: 原因はWindowsの登録（2026-12-24）
+
+1.0.1のステージングで「基板の問題」として取り替えたFRDM-MCXC444（MCU-Linkのシリアル`AHS4V4DHURB4T`）を調べ直した。**基板の故障ではなかった**。Windowsに残ったこのプローブの登録に`DeviceInterfaceGUID`が無く、登録を作り直すと直った（ユーザーが確かめた）。
+
+- **症状**: WindowsのLinkServerだけが、この1枚を`Probe not open`で開けない。デバイスマネージャーでは正常に見え、シリアルのポートも出る。名前は、ファームウェアを3.178に上げたあとも`V3.167`のまま
+- **ボードの側は正常**（macOSで確かめた）: LinkServerとpyOCDで開け、フラッシュの256KBをエラーなしで読めた。WindowsがWinUSBを割り当てるのに使うMS OS 1.0の記述子もそろっていて、インターフェース0に`WINUSB`と`DeviceInterfaceGUID`=`{CDB3B5AD-293B-4663-AA36-1AAE46463776}`を返す。C444のチップも、MDM-APのStatusが200回とも`0x3a`、リセットの原因は電源投入だけで、スケッチが動いていた
+- **見分け方**（Windows、PowerShell。読むだけ）: 正常なら`DeviceInterfaceGUID`の行が出る。このときは`Status`が`OK`、`Service`が`WINUSB`で、`DeviceInterfaceGUID`だけが無かった
+  ```powershell
+  Get-PnpDevice -PresentOnly | ? InstanceId -like 'USB\VID_1FC9&PID_0143&MI_00*' | % { $_ | fl FriendlyName,Status,Problem,Service,InstanceId; Get-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Enum\$($_.InstanceId)\Device Parameters" | fl DeviceInterfaceGUID* }
+  ```
+- **直し方**: 管理者のPowerShellで、上で出た`InstanceId`（ボードごとに違う）の登録を消し、ボードを抜いて10秒待ってから挿し直す。ドライバーとボードの中身は変わらない
+  ```powershell
+  pnputil /remove-device '<InstanceId>'
+  ```
+- **取り替えると直った理由**: Windowsは機器の登録をシリアル番号ごとに持つので、別のボードは新しく登録される。PCの再起動・電源の入れ直し・プローブのファームウェアの更新では、欠けた登録がそのまま残る。**「ボードを替えたら直った」だけでは、基板の故障とは言えない**
+- **分からなかったこと**: 登録がいつ、なぜ欠けたか（以前は同じWindowsで動いていた）
+- **注意**: `LinkServer probes`のDevice列が空かどうかだけでは見分けられない。FRDM-MCXA156は正常でも空になる
 
 ## variants/*/README.mdから移した記録（2026-11-29）
 
