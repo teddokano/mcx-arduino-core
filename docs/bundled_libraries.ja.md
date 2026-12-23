@@ -218,7 +218,7 @@ FRDM-MCXN947だけです。5つのどのボードでも、公式のEthernetラ�
 [2.16](../TUTORIAL.ja.md#216-ethernet)から始め、対応していること・いないこと（TLS、IPv6、
 Wi-Fiは無い）はライブラリの[README](../hardware/nxp/mcx/libraries/MCXEthernet/README.md)
 （英語）にあります。作例: `DhcpAddress_N947`、`WebServerLed_N947`、`UdpEcho_N947`、
-`HttpGet_N947`、`WebTemperature_N947`、`WebButtonsRgb_N947`。
+`HttpGet_N947`、`NtpClock_N947`、`WebTemperature_N947`、`WebButtonsRgb_N947`。
 
 ## `WDT`: スケッチが止まったらボードをリセットする
 

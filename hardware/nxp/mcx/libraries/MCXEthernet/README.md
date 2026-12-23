@@ -70,6 +70,7 @@ The library's own examples are short and use `begin()` with no MAC address:
 | `WebServerLed_N947` | A web page that shows how long the board has been up and turns the green LED on and off |
 | `UdpEcho_N947` | Sends every UDP packet on port 8888 back to its sender (`nc -u <address> 8888` on a PC) |
 | `HttpGet_N947` | Looks up `example.com` with DNS and fetches its page (needs an Internet connection) |
+| `NtpClock_N947` | A clock on the Serial Monitor that sets itself from an NTP server, once an hour (needs an Internet connection) |
 | `WebTemperature_N947` | The on-board temperature sensor (P3T1755 on `Wire1`) as a page that reloads itself, and as JSON at `/json` |
 | `WebButtonsRgb_N947` | A page that shows `SW2` and `SW3` as they are pressed and sets the RGB LED's color, with a script in the page asking the board for `/state` 4 times a second |
 

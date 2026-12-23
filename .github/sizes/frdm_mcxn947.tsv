@@ -260,6 +260,7 @@ examples/release_check/25_ethernet_pc_N947	112476	130104
 hardware/nxp/mcx/libraries/EEPROM/examples/EEPROM_settings	45888	22100
 hardware/nxp/mcx/libraries/MCXEthernet/examples/DhcpAddress_N947	98148	124764
 hardware/nxp/mcx/libraries/MCXEthernet/examples/HttpGet_N947	105796	124960
+hardware/nxp/mcx/libraries/MCXEthernet/examples/NtpClock_N947	111524	127780
 hardware/nxp/mcx/libraries/MCXEthernet/examples/UdpEcho_N947	102668	127808
 hardware/nxp/mcx/libraries/MCXEthernet/examples/WebButtonsRgb_N947	109068	126240
 hardware/nxp/mcx/libraries/MCXEthernet/examples/WebServerLed_N947	108120	126236
