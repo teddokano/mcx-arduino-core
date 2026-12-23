@@ -34,12 +34,14 @@ private:
 	void		release( void );
 	void		stop_stream( void );
 	int		settled( void );
+	int		again( void );
 
 	uint8_t		cs;
 	uint32_t	hz;
 	bool		block_address	= false;
 	bool		streaming	= false;
 	bool		busy		= false;
+	uint8_t		tries		= 0;	// of a block that came out wrong
 	uint32_t	next_block	= 0;
 	uint32_t	busy_since	= 0;	// ms
 };

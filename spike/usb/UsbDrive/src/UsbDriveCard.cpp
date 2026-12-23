@@ -8,6 +8,10 @@
  *  An SD card in its SPI mode. Reading is a stream of blocks (CMD18), stopped
  *  in idle(). Writing is a block at a time (CMD24), and the card is busy for up
  *  to 44ms after it, which isn't waited for: the next call says AGAIN
+ *
+ *  Both ways a block has a CRC after it. What was read is checked here, what is
+ *  written by the card (CMD59), and one that came out wrong is done again. The
+ *  sum is made while waiting for the bytes, so it takes no time of its own
  */
 
 #include	<SPI.h>
@@ -25,6 +29,32 @@
 namespace
 {
 constexpr uint32_t	READ_MS	= 200, WRITE_MS = 600;
+constexpr uint8_t	TRIES	= 4;	// of a block that comes out wrong
+
+//	CRC-16 (0x1021) of the data blocks
+inline uint32_t crc16( uint32_t crc, uint8_t b )
+{
+	crc	 = ( crc >> 8 | crc << 8 ) & 0xFFFF;
+	crc	^= b;
+	crc	^= ( crc & 0xFF ) >> 4;
+	crc	^= ( crc << 12 ) & 0xFFFF;
+	crc	^= ( crc & 0xFF ) << 5;
+	return crc;
+}
+
+//	The last byte of a command: CRC-7 (0x09) and a 1
+uint8_t crc7( const uint8_t *p, int n )
+{
+	uint8_t	crc	= 0;
+
+	while ( n-- )
+	{
+		crc	^= *p++;
+		for ( int i = 0; i < 8; i++ )
+			crc	= crc & 0x80 ? crc << 1 ^ 0x12 : crc << 1;
+	}
+	return crc | 1;
+}
 
 void sample_late( void )
 {
@@ -38,7 +68,11 @@ void sample_late( void )
 	CARD_SPI->CR	= cr;
 }
 
-void fast_transfer( uint8_t *data, size_t n )
+//	Everything read at the full rate has to come through here, or one byte at a time:
+//	with sample_late(), SPI.transfer( buffer, n ) gets the last byte's first bit wrong at 12MHz
+//	@return the CRC of what was received, or with SEND of what was sent
+template <bool SEND>
+uint16_t fast_transfer( uint8_t *data, size_t n )
 {
 	constexpr uint32_t	FIFO	= 4;
 
@@ -47,15 +81,29 @@ void fast_transfer( uint8_t *data, size_t n )
 	CARD_SPI->TCR	&= ~( LPSPI_TCR_CONT_MASK | LPSPI_TCR_CONTC_MASK | LPSPI_TCR_RXMSK_MASK | LPSPI_TCR_TXMSK_MASK );
 	CARD_SPI->CR	|= LPSPI_CR_RRF_MASK;
 
-	size_t	sent	= 0, got = 0;
+	size_t		sent	= 0, got = 0;
+	uint32_t	crc	= 0;
 
 	while ( got < n )
 	{
 		if ( sent < n && sent - got < FIFO && ( CARD_SPI->FSR & LPSPI_FSR_TXCOUNT_MASK ) < FIFO )
-			CARD_SPI->TDR	= data[ sent++ ];
+		{
+			uint8_t	b	= data[ sent++ ];
+
+			CARD_SPI->TDR	= b;
+			if ( SEND )
+				crc	= crc16( crc, b );
+		}
 		if ( CARD_SPI->FSR & LPSPI_FSR_RXCOUNT_MASK )
-			data[ got++ ]	= CARD_SPI->RDR;
+		{
+			uint8_t	b	= CARD_SPI->RDR;
+
+			data[ got++ ]	= b;
+			if ( !SEND )
+				crc	= crc16( crc, b );
+		}
 	}
+	return crc;
 }
 }
 
@@ -77,7 +125,8 @@ void UsbDriveCard::release( void )
 uint8_t UsbDriveCard::command( uint8_t index, uint32_t argument )
 {
 	uint8_t	c[]	= { 0xFF, (uint8_t)( 0x40 | index ), (uint8_t)( argument >> 24 ), (uint8_t)( argument >> 16 ),
-			    (uint8_t)( argument >> 8 ), (uint8_t)argument, (uint8_t)( index == 0 ? 0x95 : index == 8 ? 0x87 : 0xFF ) };
+			    (uint8_t)( argument >> 8 ), (uint8_t)argument, 0 };
+	c[ 6 ]	= crc7( c + 1, 5 );
 	SPI.transfer( c, sizeof( c ) );
 
 	uint8_t	r	= 0xFF;
@@ -110,6 +159,15 @@ void UsbDriveCard::stop_stream( void )
 	streaming	= false;
 }
 
+//	A block came out wrong. @return AGAIN, false after too many
+int UsbDriveCard::again( void )
+{
+	if ( ++tries < TRIES )
+		return AGAIN;
+	tries	= 0;
+	return false;
+}
+
 int UsbDriveCard::read( uint32_t block, uint8_t *data )
 {
 	if ( int r = settled(); r != true )
@@ -138,11 +196,17 @@ int UsbDriveCard::read( uint32_t block, uint8_t *data )
 		return false;
 	}
 	memset( data, 0xFF, BLOCK );
-	fast_transfer( data, BLOCK );
 
-	uint8_t	crc[ 2 ]	= { 0xFF, 0xFF };
-	SPI.transfer( crc, sizeof( crc ) );
+	uint16_t	sum	= fast_transfer<false>( data, BLOCK );
+	uint8_t		crc[ 2 ]	= { 0xFF, 0xFF };
 
+	fast_transfer<false>( crc, sizeof( crc ) );
+	if ( sum != ( crc[ 0 ] << 8 | crc[ 1 ] ) )
+	{
+		stop_stream();
+		return again();
+	}
+	tries		= 0;
 	next_block	= block + 1;
 	return true;
 }
@@ -156,16 +220,17 @@ int UsbDriveCard::write( uint32_t block, const uint8_t *data )
 		return r;
 	select();
 
-	bool	ok	= false;
+	bool	ok	= false, wrong = false;
 
 	if ( !command( 24, block_address ? block : block * BLOCK ) )
 	{
 		uint8_t	t[]	= { 0xFF, 0xFE };	// a gap, the start token
 		SPI.transfer( t, sizeof( t ) );
 		memcpy( copy, data, BLOCK );
-		fast_transfer( copy, BLOCK );
 
-		uint8_t	crc[ 2 ]	= { 0xFF, 0xFF };
+		uint16_t	sum	= fast_transfer<true>( copy, BLOCK );
+		uint8_t		crc[ 2 ]	= { (uint8_t)( sum >> 8 ), (uint8_t)sum };
+
 		SPI.transfer( crc, sizeof( crc ) );
 
 		uint8_t		r	= 0xFF;
@@ -178,10 +243,17 @@ int UsbDriveCard::write( uint32_t block, const uint8_t *data )
 			ok		= true;
 			busy		= true;
 			busy_since	= millis();
+			tries		= 0;
+		}
+		else if ( ( r & 0x1F ) == 0x0B )	// the CRC was wrong, and nothing is written. It may be busy all the same
+		{
+			wrong		= true;
+			busy		= true;
+			busy_since	= millis();
 		}
 	}
 	release();
-	return ok;
+	return wrong ? again() : ok;
 }
 
 //	@return AGAIN while the card is still writing a block, false if it never ends. A few bytes looked at, not waited
@@ -222,6 +294,7 @@ uint32_t UsbDriveCard::begin( void )
 
 	streaming	= false;
 	busy		= false;
+	tries		= 0;
 	hz		= 400000;
 
 	uint32_t	n	= start();
@@ -265,6 +338,7 @@ uint32_t UsbDriveCard::start( void )
 			if ( r7[ 3 ] != 0xAA )
 				goto done;
 		}
+		command( 59, 1 );	// the card checks the CRCs too
 
 		uint32_t	t	= millis();
 
