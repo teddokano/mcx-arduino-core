@@ -6,6 +6,7 @@
 
 #include	"r01lib.h"
 #include	"Arduino.h"
+#include	"arduino_soft_pwm.h"
 
 #define	MAX_ANALOG_PINS		128
 #define	PWM_PERIOD_US		1000	// 1kHz, common Arduino-like PWM rate
@@ -162,29 +163,30 @@ void analogWrite( int pin_num, int value )
 
 	//	Landing here is the normal case, not an error: no D-pin on N947
 	//	reaches FlexPWM at all, and on A153 only D3/D7 do, on the channels
-	//	PWM5/PWM4 already own -- so analogWrite( 9, ... ), written for a
-	//	classic Arduino, can be PWM only on FRDM-MCXA156 and FRDM-MCXN236
-	//	(D3/D5/D6/D9 there). Elsewhere, drive the pin
-	//	high or low instead, as AVR's core does for a pin with no timer
-	//	behind it (wiring_analog.c, "case NOT_ON_TIMER"). The midpoint
-	//	follows analogWriteResolution() rather than AVR's hardcoded 128.
+	//	PWM5/PWM4 already own. So for analogWrite( 9, ... ), written for a
+	//	classic Arduino, a timer interrupt makes the PWM. 0 and the maximum
+	//	are plain levels, and leave the timer alone.
 	//	pin_num is still the sketch's own numbering here -- pinMode() and
 	//	digitalWrite() renumber it themselves.
+	if ( value != 0 && value != max_value && soft_pwm_write( pin_num, pin, (uint32_t)value, (uint32_t)max_value ) )
+		return;
+
 	pinMode( pin_num, OUTPUT );	//	this core needs it before digitalWrite()
-	digitalWrite( pin_num, value >= ( max_value + 1 ) / 2 );
+	digitalWrite( pin_num, value != 0 );
 }
 
 void analogWriteFrequency( int pin_num, uint32_t frequency )
 {
 	PwmOut	*pwm	= pwm_for( raw_pin( pin_num ) );
 
-	//	Unlike analogWrite(), there is nothing to fall back to -- a plain
-	//	GPIO has no period. This is also this core's own extension rather
-	//	than a standard Arduino call, so no ported sketch reaches it by
-	//	accident: asking for it on a pin that cannot do PWM is a mistake
-	//	worth saying out loud, as every other unsupported-pin case here does.
+	//	Only the PWM hardware's frequency can be set: analogWrite()'s PWM by
+	//	interrupt, on the other pins, stays at 1kHz. This is also this
+	//	core's own extension rather than a standard Arduino call, so no
+	//	ported sketch reaches it by accident: asking for it on such a pin
+	//	is a mistake worth saying out loud, as every other unsupported-pin
+	//	case here does.
 	if ( pwm == nullptr )
-		panic( "analogWriteFrequency: pin has no PWM -- use PWM0-PWM5 (or D3/D5/D6/D9 on FRDM-MCXA156/N236)" );
+		panic( "analogWriteFrequency: pin has no PWM hardware -- use PWM0-PWM5 (or D3/D5/D6/D9 on FRDM-MCXA156/N236)" );
 
 	if ( frequency < 1 )
 		frequency	= 1;

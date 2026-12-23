@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- `analogWrite()` works on every digital pin. On the pins without PWM hardware (`D0`-`D13` on FRDM-MCXA153 and
+  FRDM-MCXN947, for example, so the IDE's `Fade` on `D9`) a timer interrupt makes the PWM, at 1kHz.
+  `analogWriteFrequency()` still needs a pin with PWM hardware. Example: `test_analogWrite_any_pin`
+
+### Changed
+- `analogWrite()` with a value between 0 and the maximum, on a pin without PWM hardware, used to drive the pin steadily
+  LOW or HIGH; it now gives PWM. 0 and the maximum are steady levels as before
+- `Servo` on pins without PWM hardware shares its timer with that PWM. The timer and its interrupt handler
+  (CTIMER2, CTIMER3 on FRDM-MCXN947, TPM2 on FRDM-MCXC444) are now the core's
+
 ## [1.0.1] - 2026-12-22
 
 ### Highlights

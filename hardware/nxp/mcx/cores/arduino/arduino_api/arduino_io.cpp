@@ -16,6 +16,11 @@ static uint8_t          pin_modes[ MAX_DIGITAL_PINS ]       = {};  // the last p
 // arduino_analog.cpp: a PwmOut on the pin stops owning it
 void analog_pin_to_gpio( int raw_pin );
 
+// arduino_soft_pwm.cpp sets this at the first PWM in software: takes a pin
+// away from it, if it is there. A pointer, so that a sketch without
+// analogWrite() doesn't link the PWM and its interrupt.
+void (*soft_pwm_release_hook)( int raw_pin ) = nullptr;
+
 // Called by analogWrite() when it puts a pin on FlexPWM: the pinMode() GPIO
 // object made for the pin would otherwise still claim it. Returns whether
 // there was one.
@@ -32,6 +37,9 @@ bool digital_pin_drop( int raw_pin )
 static void set_pin_mode( int pin_num, int mode )
 {
 		analog_pin_to_gpio( pin_num );
+
+		if ( soft_pwm_release_hook )
+				soft_pwm_release_hook( pin_num );
 
 		pin_modes[ pin_num ]    = (uint8_t)mode;
 
@@ -99,6 +107,10 @@ void digitalWrite( int pin_num, bool state )
 
 		if ( pin_num < 0 || pin_num >= MAX_DIGITAL_PINS )
 				return;
+
+		// As on AVR, digitalWrite() ends the pin's analogWrite()
+		if ( soft_pwm_release_hook )
+				soft_pwm_release_hook( pin_num );
 
 		if ( digital_pins[ pin_num ] != nullptr )
 				*(digital_pins[ pin_num ]) = state;

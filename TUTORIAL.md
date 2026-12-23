@@ -406,8 +406,9 @@ A0 = 517
 series between `PWM0` and `GND` (the LED's longer leg toward `PWM0`).
 
 `analogWrite` sets how much of the time a pin is high, from 0 (never) to
-255 (always), as on classic Arduino. It works on the pins `PWM0`-`PWM5`, not
-on every digital pin. This example sets the LED's brightness from the
+255 (always), as on classic Arduino. It works on every digital pin. The pins
+`PWM0`-`PWM5` have PWM hardware, which is the most exact; on the others a
+timer interrupt makes the PWM, which is fine for an LED. This example sets the LED's brightness from the
 potentiometer:
 
 > **On FRDM-MCXN947**: use `A2` in place of `A0`, as in 2.6.
@@ -431,7 +432,8 @@ void loop() {
 
 **What you'll see**: turning the knob dims and brightens the LED.
 
-The PWM runs at 1kHz; `analogWriteFrequency()` changes it.
+The PWM runs at 1kHz; `analogWriteFrequency()` changes it, on the pins with
+PWM hardware only.
 
 ### 2.8. Timing: `millis` / `micros`
 
@@ -466,7 +468,7 @@ millis = 2000  micros = 2000245
 
 **You need**: a piezo buzzer between `D13` and `GND`.
 
-`tone()` plays a square wave on **any** digital pin, unlike `analogWrite`.
+`tone()` plays a square wave on **any** digital pin.
 One tone plays at a time.
 
 ```cpp

@@ -52,6 +52,10 @@ three peripherals share).
 > themselves, so `io.h` explicitly reclaims those two names (`#undef`)
 > before redefining them as pin numbers.
 >
+> **PWM on the other pins**: `analogWrite` works on every digital pin (since
+> 1.1.0). On those not listed with it here a timer interrupt makes the PWM,
+> always at 1kHz.
+
 > **PWM frequency**: `analogWriteFrequency(pin, hz)` sets a pin's PWM
 > frequency (non-standard extension, not part of the official Arduino API —
 > modeled on Teensy's function of the same name). Because two channels

@@ -41,8 +41,9 @@
  *  take about 29ms). Other interrupts can make these pulses a few
  *  microseconds longer or shorter, as on AVR. The timer is CTIMER2
  *  (CTIMER3 on FRDM-MCXN947, where MCXEthernet uses CTIMER2), and TPM2 on
- *  FRDM-MCXC444. It runs only while such a servo is attached. A pulse is
- *  at most 20000us here.
+ *  FRDM-MCXC444; analogWrite() uses it too, on the pins without PWM, and
+ *  both can run at once. The interrupt comes only while such a servo is
+ *  attached. A pulse is at most 20000us here.
  *
  *  The two pins of a FlexPWM submodule share their period (see the board's
  *  PIN_MAPPING_*.md): attaching a servo sets the other pin's PWM to 50Hz

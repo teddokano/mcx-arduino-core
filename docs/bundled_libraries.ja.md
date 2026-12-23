@@ -159,7 +159,7 @@ void loop() {
 （`PIN_MAPPING_*.md`）にあります。PWMのピンの、同じFlexPWMのサブモジュールの相方のピンは、
 `analogWrite()`するとサーボと同じ50Hzになります。ほかのピンに使うタイマーはCTIMER2
 （FRDM-MCXN947では`MCXEthernet`がCTIMER2を使うのでCTIMER3）、FRDM-MCXC444ではTPM2で、
-そういうサーボが`attach()`されている間だけ動きます。作例: `Sweep`と、`A2`の
+同じようなピンの`analogWrite()`も使います。両方を同時に使えます。作例: `Sweep`と、`A2`の
 ポテンショメータに合わせて動く`Knob`。
 
 SG90より大きいサーボや、いくつも同時に動かすときは、サーボを別の5Vの電源から動かし、
@@ -287,7 +287,7 @@ void loop() {
 | `millis()`、`delay()`、`MsTimer2`、`mcxTicker` | SysTick | SysTick |
 | `tone()` | CTIMER0 | PITのチャネル0 |
 | `TimerOne` | CTIMER1 | PITのチャネル1 |
-| PWMの無いピンの`Servo` | CTIMER2（FRDM-MCXN947はCTIMER3） | TPM2 |
+| PWMの無いピンの`analogWrite()`と`Servo`（同時に使える） | CTIMER2（FRDM-MCXN947はCTIMER3） | TPM2 |
 | `MCXEthernet`（FRDM-MCXN947） | CTIMER2 | — |
 | `analogWrite()`、PWMのピンの`Servo`・`mcxRCServo` | FlexPWM | TPM0、TPM1 |
 

@@ -59,6 +59,10 @@ notice:
 (3.3V): the board leaves the VREFH pin unconnected (JP6 open).
 `analogRead()` scales that to `analogReadResolution()` bits (10 by default).
 
+> **PWM on the other pins**: `analogWrite` works on every digital pin (since
+> 1.1.0). On those not listed with it here a timer interrupt makes the PWM,
+> always at 1kHz.
+
 > **PWM**: `analogWrite` runs on the TPMs. **`D5`, `D6` and `D9` are all
 > wired to TPM0 channel 2**, so only one of them can be PWM at a time: the
 > one given `analogWrite()` last drives the channel, and the pin that had it

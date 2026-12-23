@@ -11,7 +11,7 @@
   前の2つは別リポジトリが開発の本拠地で、`hardware/nxp/mcx/libraries/`配下はリリース時に同期する取り込みコピー。
   `EEPROM`はこのリポジトリが本体（フラッシュの配置がリンカスクリプトと一体なので）。`Servo`もこのリポジトリが本体で、コアの`analog_pwm_out()`（`arduino_analog.h`）でピンの`PwmOut`を受け取り、マイクロ秒でパルス幅を設定する（`analogWriteResolution()`に触らない）。PWMの無いピンはタイマーの割り込みでGPIOを上げ下げする（下の`Servo`の項目）
 - **現在のリリース**: **v1.0.1**（2026-12-22）。リリースzipはSHA-256 `c5b601d7afc870e23c404aced06c380beaf312820c432a15c255802dcda0a22d`、12608214 bytes（789項目）。タグ`1.0.1`は`d23bb81`、`main`の索引のエントリは`919fee8`。添付は`mcx-discovery`のアーカイブ5つと合わせて6つ。範囲は、Windowsで上げると失敗した件（#7）の対策と文書の直しだけで、全サンプル（578個）が1.0.0と同じバイナリになることを確かめて、実機の`release_check`は流さなかった。ステージングで、macOS・Linux・WindowsのUPDATE・書き込み・5ボード同時のDebugを確かめた。`update_package_index.yml`は成功し、追加のコミットは無かった。前の版は1.0.0（2026-12-06）。
-- **開発中**: `1.1.0-dev`（2026-12-22に`main`の`919fee8`から切り、`1.0.1-dev`の記録のコミットを写した）。入れる予定は、USB（`usb-study`、PR #93で試作中）、usb-studyのSPIの直し（`d467cbe`）、gdb-bridgeの10秒の件（Pending 12）。IDEのsymlinkはまだ付けていない（付けたら`mcx_discovery_tool.py install`も）。
+- **開発中**: `1.1.0-dev`（2026-12-22に`main`の`919fee8`から切り、`1.0.1-dev`の記録のコミットを写した）。入れる予定は、USB（`usb-study`、PR #93で試作中）、usb-studyのSPIの直し（`d467cbe`）、gdb-bridgeの10秒の件（Pending 12）、PWMの無いピンへの`analogWrite()`（Pending 11）。IDEのsymlinkはまだ付けていない（付けたら`mcx_discovery_tool.py install`も）。
 - **リリースごとの変更点**: [CHANGELOG.md](CHANGELOG.md)
 - **各リリースで何をやり、どこで詰まったかの詳細**: [docs/DEVELOPMENT_LOG.md](docs/DEVELOPMENT_LOG.md)
   （v0.1.5〜v1.0.0の全作業記録と、CLAUDE.mdから移した記述。自動では読み込まれないので、経緯が必要なときだけ開く）
@@ -105,6 +105,7 @@
   一方で`--build-path`を渡すと、arduino-cliはスケッチごとにコアをビルドし直す（2026-10-24に、並列のfullが逐次より遅かった原因）。
   `compile_examples.sh`・`compile_third_party.sh`は、走らせるごとに自分のキャッシュ（`.noindex`のフォルダー）を作り、スケッチごとに`sketches/`だけを消す。
   ローカルでは`.github/scripts/compile_all_boards.sh full --queue 10`が速い（全ボードのビルドを1つの一覧にして10本ずつ流す。fullで約8分。ボードごとの並列は約10.5分、third_partyは約11分）。
+  **IDEのsymlinkが無いときは、そのままだとBoards Managerで入れたリリース版のコアでビルドされ、エラーにもならない**（2026-12-24に、新しい機能の入っていない1.0.1で全部通った。気づいたのはサイズの差が小さすぎたため）。`hardware/nxp/mcx`がリポジトリへのsymlinkになったフォルダーを作り、`full`は`ARDUINO_DIRECTORIES_USER`、`third_party`は`TP_USER_DIR`で渡す。先に1本を`compile -v`してコアのパスを見る。
   1つのボードの中も`SWEEP_JOBS=N`で並列にできる（`.github/scripts/run_builds.sh`。workerごとにキャッシュを分け、最初の1本で作ったコアのキャッシュを複製する。CIは`nproc`）
 - **arduino-cliのビルドキャッシュはスケッチのパスごとに1つで、ボードは区別されない**（0.7.0で2回踏んだ）。
   A153向けにビルドした直後に`arduino-cli upload -b ...:frdm_mcxn947`すると、**A153のバイナリがN947に書き込まれる**
@@ -176,5 +177,5 @@
 - **7**: GPIO治具は作らない。
 - **9**: LinkServer 26.9.130はA153のフラッシュを32KBと読む。**26.12.162で直った**（2026-12-14にA153で確かめ、5ボードの書き込みとA153のIDEのDebugも26.12.162で確かめた。案内は`1.0.1-dev`で26.12.162に変えた。26.9を避ける仕組みは残す）。避ける版の一覧は`upload.sh`の`flash_size_bug()`、`upload.bat`の`:consider`、`gdb-bridge`の`flashSizeBug`の3か所。公開リポジトリには症状だけを書く。0.13.0からは、Upload method → probe-rsならこの件に当たらない。
 - **10**: A4/A5の`Wire.setPins()`は0.12.0で入れた（解消）。
-- **11**: PWMの無いピンへの`analogWrite()`をソフトウェアのPWMにするのは1.0のあと（2026-11-29、ユーザーが決定）。`Servo`とCTIMERを分け合う必要がある。
+- **11**: PWMの無いピンへの`analogWrite()`をタイマーの割り込みのPWMにする。1.1.0に入れる（2026-12-23、ユーザーが決定: 全デジタルピン、1kHz固定、`analogWriteFrequency()`はpanicのまま）。タイマーはコアの`arduino_shared_timer.*`で`Servo`と共用。2026-12-24に5ボードの実機で確かめた（`test_analogWrite_any_pin`・`release_check`の`01`・`13`）。1/255と254/255のパルスは、A153とC444をロジックアナライザで確かめた（ほかの3枚は見ていない）。
 - **12**: gdb-bridgeが、cortex-debugの待つ10秒に間に合わないことがある（2026-12-22。LinkServer 26.12.162が無く26.9と26.6が並ぶと、版を調べるのに時間がかかる）。1.1.0で、「Listening」の行をLinkServerを探す前に出すように直す。

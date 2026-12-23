@@ -163,7 +163,7 @@ edge by a few microseconds. Which pins have PWM is in each board's pin mapping
 (`PIN_MAPPING_*.md`). A PWM pin's partner in the same FlexPWM submodule runs at the
 servo's 50 Hz too, if you `analogWrite()` it. The timer for the other pins is CTIMER2,
 CTIMER3 on FRDM-MCXN947 (where `MCXEthernet` uses CTIMER2), and TPM2 on FRDM-MCXC444;
-it runs only while such a servo is attached. Examples: `Sweep`, and `Knob`, which
+`analogWrite()` uses it too, on such pins, and both can run at once. Examples: `Sweep`, and `Knob`, which
 follows a potentiometer on `A2`.
 
 Power the servo from its own 5 V supply, with its ground tied to the board's, when
@@ -286,14 +286,14 @@ conflict. Examples: `BasicPinDump`, `ConflictDemo`, `PullModeCheck`,
 ## Which timer each feature takes
 
 Two features that want the same timer can't both run. The bundled libraries and the
-core are set up so that none of them share one:
+core are set up so that all of these can run at once:
 
 | Feature | MCX boards | FRDM-MCXC444 |
 |---|---|---|
 | `millis()`, `delay()`, `MsTimer2`, `mcxTicker` | SysTick | SysTick |
 | `tone()` | CTIMER0 | PIT channel 0 |
 | `TimerOne` | CTIMER1 | PIT channel 1 |
-| `Servo` on a pin without PWM | CTIMER2 (CTIMER3 on FRDM-MCXN947) | TPM2 |
+| `analogWrite()` and `Servo` on a pin without PWM, together | CTIMER2 (CTIMER3 on FRDM-MCXN947) | TPM2 |
 | `MCXEthernet` (FRDM-MCXN947) | CTIMER2 | — |
 | `analogWrite()`, `Servo` and `mcxRCServo` on a PWM pin | FlexPWM | TPM0, TPM1 |
 

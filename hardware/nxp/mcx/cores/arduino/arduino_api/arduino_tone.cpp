@@ -5,9 +5,8 @@
  *
  *  tone()/noTone() toggle an arbitrary GPIO pin from a periodic timer
  *  interrupt (square wave, 2 toggles per cycle) so any digital pin can be
- *  used, matching classic Arduino tone() — unlike analogWrite() which is
- *  limited to the PWM pins. Only 1 tone can be active at a time (same
- *  limitation as most Arduino cores).
+ *  used, matching classic Arduino tone(). Only 1 tone can be active at a
+ *  time (same limitation as most Arduino cores).
  *
  *  The timer is CTIMER0's match 0 on the MCX A/N chips, and PIT channel 0
  *  on FRDM-MCXC444, which has no CTIMER. Only timer_init(), timer_start()
@@ -18,6 +17,7 @@
 #include	"r01lib.h"
 #include	"Arduino.h"
 #include	"arduino_timer_hooks.h"
+#include	"arduino_soft_pwm.h"
 
 extern "C" {
 #if defined( CPU_MCXC444VLH )
@@ -228,6 +228,9 @@ void tone( int pin_num, unsigned int frequency, unsigned long duration )
 		timer_init();
 
 	timer_stop();
+
+	if ( soft_pwm_release_hook )	// analogWrite() may be driving the pin
+		soft_pwm_release_hook( pin_num );
 
 	if ( tone_pin_num != pin_num )
 	{

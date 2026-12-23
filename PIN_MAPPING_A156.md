@@ -103,6 +103,10 @@ the board has ten:
 | `D5` | `P3_14` | sm1 | A | |
 | `D3` | `P3_12` | sm2 | A | also the red LED, on when LOW: a lower duty lights it brighter |
 
+> **PWM on the other pins**: `analogWrite` works on every digital pin (since
+> 1.1.0). On those not listed with it here a timer interrupt makes the PWM,
+> always at 1kHz.
+
 > **PWM frequency**: `analogWriteFrequency(pin, hz)` sets a pin's PWM
 > frequency (non-standard extension, not part of the official Arduino API —
 > modeled on Teensy's function of the same name). `PWM0`/`PWM1`,

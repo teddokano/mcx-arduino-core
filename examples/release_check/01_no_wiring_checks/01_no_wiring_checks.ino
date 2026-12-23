@@ -157,6 +157,23 @@ void tgtOnRequest() {
     Wire.write(tgtRegs[(tgtPtr + i) & 15]);
 }
 
+// How much of the time a pin is HIGH, over 20ms [%]
+int highPercent(int pin) {
+  volatile uint32_t *in = portInputRegister(digitalPinToPort(pin));
+  uint32_t mask = digitalPinToBitMask(pin);
+  uint32_t high = 0, total = 0;
+
+  delay(3);
+  unsigned long begin = micros();
+  while (micros() - begin < 20000UL) {
+    if (*in & mask)
+      high++;
+    total++;
+  }
+  // 0 and 100 only for a steady level
+  return high == 0 ? 0 : high == total ? 100 : constrain((int)(high * 100 / total), 1, 99);
+}
+
 void setup() {
   Serial.begin(115200);
   while (!Serial)
@@ -292,45 +309,41 @@ void setup() {
     check("analogRead(A2) in range", value >= 0 && value <= 1023);
     analogWrite(PWM_PIN, value >> 2);
     check("analogWrite(" PWM_PIN_NAME ", ...) (reached here without crashing)", true);
+    // Released again: a jumper left on from #13 (D2-D3) would otherwise put
+    // FRDM-MCXC444's D3 against the D2 checks below
+    pinMode(PWM_PIN, INPUT);
   }
 
-  // ---- analogWrite on a pin FlexPWM cannot reach ----
-  // Neither board routes FlexPWM to any of D0-D13 (N947: none at all;
-  // A153: only D3/D7, on channels PWM5/PWM4 already own), so a sketch
-  // written for a classic Arduino -- analogWrite(9, 128) -- can never get
-  // real PWM here. It used to reach PwmOut's constructor and panic(),
-  // killing the sketch with an SOS blink. It now falls back to
-  // digitalWrite the way AVR's core does for a pin with no timer.
-  // Reaching the checks below at all is itself the test that it no longer
-  // panics; the pin is read back to confirm it really was driven.
-  Serial.println("--- analogWrite fallback on a non-PWM pin ---");
+  // ---- analogWrite on a pin without PWM hardware ----
+  // A timer interrupt makes the PWM there since 1.1.0 (before, the pin only
+  // went HIGH or LOW). The level is read from the port's input register:
+  // digitalRead() on an output gives what digitalWrite() set last. More in
+  // test_analogWrite_any_pin.
+  Serial.println("--- analogWrite on a pin without PWM hardware ---");
   {
-    const int PIN = D2;   // plain GPIO on both boards, nothing wired to it
+    const int PIN = D2;   // no PWM hardware on any board, nothing wired to it
 
     analogWrite(PIN, 0);
-    check("analogWrite(D2, 0) drives LOW", digitalRead(PIN) == LOW);
+    check("analogWrite(D2, 0) stays LOW", highPercent(PIN) == 0);
 
     analogWrite(PIN, 255);
-    check("analogWrite(D2, 255) drives HIGH", digitalRead(PIN) == HIGH);
+    check("analogWrite(D2, 255) stays HIGH", highPercent(PIN) == 100);
 
-    analogWrite(PIN, 200);            // above the 8-bit midpoint
-    check("analogWrite(D2, 200) drives HIGH", digitalRead(PIN) == HIGH);
+    analogWrite(PIN, 64);
+    int percent = highPercent(PIN);
+    check("analogWrite(D2, 64) is HIGH for 25% of the time", percent >= 23 && percent <= 27);
 
-    analogWrite(PIN, 50);             // below it
-    check("analogWrite(D2, 50) drives LOW", digitalRead(PIN) == LOW);
-
-    // The midpoint has to follow analogWriteResolution(), not a hardcoded
-    // 128: at 12-bit, 2000 is below half of 4095 and must read LOW.
     analogWriteResolution(12);
-    analogWrite(PIN, 2000);
-    check("12-bit: analogWrite(D2, 2000) drives LOW", digitalRead(PIN) == LOW);
-    analogWrite(PIN, 3000);
-    check("12-bit: analogWrite(D2, 3000) drives HIGH", digitalRead(PIN) == HIGH);
+    analogWrite(PIN, 3072);
+    percent = highPercent(PIN);
+    check("12-bit: analogWrite(D2, 3072) is HIGH for 75%", percent >= 73 && percent <= 77);
     analogWriteResolution(8);         // restore the default for later checks
 
-    // analogWriteFrequency() deliberately still panics on such a pin --
-    // it has no fallback (a GPIO has no period) and no ported sketch calls
-    // it by accident -- so there is nothing to check for here.
+    digitalWrite(PIN, LOW);
+    check("digitalWrite(D2, LOW) ends its PWM", highPercent(PIN) == 0);
+
+    // analogWriteFrequency() panics on such a pin, on purpose, so there is
+    // nothing to check for here.
   }
 
 #if defined(FRDM_MCXN236) || defined(FRDM_MCXC444)

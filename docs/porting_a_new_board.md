@@ -179,7 +179,7 @@ is the LPI2C/LPSPI peripheral family the other chips share.
 | File | What to add |
 |------|-------------|
 | `libraries/TimerOne/src/TimerOne.cpp` | CTIMER1's clock divider on an MCX chip (12 MHz from the core's oscillator, so periods agree with `micros()`); FRDM-MCXC444 uses PIT channel 1 instead |
-| `libraries/Servo/src/Servo.cpp` | The timer for servos on pins without PWM, and its clock divider (CTIMER2, CTIMER3 on FRDM-MCXN947 where `MCXEthernet` has CTIMER2, TPM2 on FRDM-MCXC444). It must not be one that `tone()` (CTIMER0) or TimerOne (CTIMER1) takes |
+| `cores/arduino/arduino_api/arduino_shared_timer.cpp` | The timer for `analogWrite()` and servos on pins without PWM, and its clock divider (CTIMER2, CTIMER3 on FRDM-MCXN947 where `MCXEthernet` has CTIMER2, TPM2 on FRDM-MCXC444). It must not be one that `tone()` (CTIMER0) or TimerOne (CTIMER1) takes |
 | `arduino_api/arduino_i2c.cpp` | `s_wire_pins[]`: each bus's own pin pair and, where the chip has I2C on them, `A4`/`A5`, with the peripheral and ALT, for `Wire.setPins()` |
 
 Work out peripheral availability from the device header before writing
