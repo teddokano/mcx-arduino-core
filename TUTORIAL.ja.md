@@ -1,80 +1,44 @@
 # mcx-arduino-core 入門チュートリアル
 
-NXP FRDM-MCXA153ボードでArduino APIを使うためのハンズオンガイドです。インストールから、対応している各種ペリフェラルまで一通り扱います。各セクションはそのまま書き込んで動く完結したスケッチです。API対応表は[API_COMPATIBILITY.md](API_COMPATIBILITY.md)、概要は[README.ja.md](README.ja.md)、バージョン間の変更点は[CHANGELOG.md](CHANGELOG.md)を参照してください。
-
-> **注**: このチュートリアルの例は**FRDM-MCXA153**を使用しています。ほかのボードで進めるときに変わる所は、[1.7](#17-ほかのボードで使う)にまとめてあります。
+NXPのFRDMボードをArduinoとして動かします。使うのは**ボードとUSBケーブル1本だけ**です。LEDの点滅から始めて、文字の表示、ボタン、温度センサーへと進みます。
 
 English version → [TUTORIAL.md](TUTORIAL.md)
 
-## 目次
+<a name="1-インストール"></a><a name="11-用意するもの"></a><a name="12-arduino-ideの入手"></a><a name="13-linuxでは-ボードに書き込めるようにする"></a><a name="14-どちらのusbコネクタを使うか"></a><a name="15-ボードパッケージのインストール"></a><a name="16-arduino-ideツールバーの基本"></a><a name="17-ほかのボードで使う"></a><a name="2-動作確認"></a><a name="21-最初のスケッチ-オンボードledを点滅させる"></a><a name="22-シリアル出力"></a>
+## 用意するもの
 
-- [1. インストール](#1-インストール)
-  - [1.1. 用意するもの](#11-用意するもの)
-  - [1.2. Arduino IDEの入手](#12-arduino-ideの入手)
-  - [1.3. Linuxでは: ボードに書き込めるようにする](#13-linuxでは-ボードに書き込めるようにする)
-  - [1.4. どちらのUSBコネクタを使うか](#14-どちらのusbコネクタを使うか)
-  - [1.5. ボードパッケージのインストール](#15-ボードパッケージのインストール)
-  - [1.6. Arduino IDEツールバーの基本](#16-arduino-ideツールバーの基本)
-  - [1.7. ほかのボードで使う](#17-ほかのボードで使う)
-- [2. 動作確認](#2-動作確認)
-  - [2.1. 最初のスケッチ: オンボードLEDを点滅させる](#21-最初のスケッチ-オンボードledを点滅させる)
-  - [2.2. シリアル出力](#22-シリアル出力)
-  - [2.3. シリアル入力](#23-シリアル入力)
-  - [2.4. 文字列（String）](#24-文字列string)
-  - [2.5. デジタル入力と割り込み](#25-デジタル入力と割り込み)
-  - [2.6. アナログ入力: `analogRead`](#26-アナログ入力-analogread)
-  - [2.7. PWM出力: `analogWrite`](#27-pwm出力-analogwrite)
-  - [2.8. 時間計測: `millis` / `micros`](#28-時間計測-millis--micros)
-  - [2.9. 音: `tone` / `noTone`](#29-音-tone--notone)
-  - [2.10. I2C: `Wire`とオンボードセンサー（`Wire1`）](#210-i2c-wireとオンボードセンサーwire1)
-  - [2.11. SPI](#211-spi)
-  - [2.12. 2つ目のシリアルポート: `Serial1`](#212-2つ目のシリアルポート-serial1)
-  - [2.13. UNOと同じに使えるほかの関数](#213-unoと同じに使えるほかの関数)
-  - [2.14. リセットしても消えないデータ: `EEPROM`](#214-リセットしても消えないデータ-eeprom)
-  - [2.15. 2枚のボードを1本のI2Cバスで: ターゲットモード](#215-2枚のボードを1本のi2cバスで-ターゲットモード)
-  - [2.16. Ethernet](#216-ethernet)
-- [3. トラブルシューティング](#3-トラブルシューティング)
-  - [3.1. Tools → Portに何も表示されない](#31-tools--portに何も表示されない)
-  - [3.2. アップロードに失敗する](#32-アップロードに失敗する)
-  - [3.3. シリアルモニタの表示がおかしい](#33-シリアルモニタの表示がおかしい)
-  - [3.4. 赤LEDがSOSで点滅する](#34-赤ledがsosで点滅する)
-  - [3.5. ポートにボード名が出ない](#35-ポートにボード名が出ない)
-  - [3.6. 前はビルドできたスケッチがZephyrのエラーで失敗する](#36-前はビルドできたスケッチがzephyrのエラーで失敗する)
-  - [3.7. 前の版向けのスケッチで`RED`などが見つからない](#37-前の版向けのスケッチでredなどが見つからない)
-  - [3.8. Windowsで更新が「Access is denied」で失敗する](#38-windowsで更新がaccess-is-deniedで失敗する)
-- [次に見るべきもの](#次に見るべきもの)
+- **ボード**: FRDM-MCXA153、FRDM-MCXA156、FRDM-MCXN947、FRDM-MCXN236、FRDM-MCXC444のどれか1枚
+- **USB-Cケーブル**: **データ通信対応**のもの。充電専用のケーブルでは動きません
+- **パソコン**（macOS、Windows、Linux）と、**[Arduino IDE 2.x](https://www.arduino.cc/en/software)**
 
-## 1. インストール
+## 1. IDEにボードを追加する
 
-### 1.1. 用意するもの
+最初に一度だけ行います。
 
-- **macOS、Windows、またはLinux**のコンピュータ
-- [FRDM-MCXA153](https://www.nxp.com/design/design-center/development-boards-and-designs/FRDM-MCXA153)ボード
-- Arduino IDE 2.x。コンパイラやボードにスケッチを書き込む道具など、ほかに要るものはボードパッケージがまとめてインストールします
-- USB-Cの**データ通信対応**ケーブル（充電専用ケーブルは不可）。安価なUSB-Cケーブルには電源線しかなくデータ線が入っていないものが多く、**Tools → Port**にボードが表示されない場合、まずこれを疑って別のケーブルに交換してみてください
+1. Arduino IDEの**Preferences**を開きます（macOSは**Arduino IDE → Preferences**、WindowsとLinuxは**File → Preferences**）。
+2. **Additional boards manager URLs**に次の行を貼り付け、**OK**を押します。
 
-第2章のほとんどは、ほかに何も要りません。ボードにLED・ボタン・温度センサーが載っているためです。いくつかの節では、次の部品を使います。
+   ```
+   https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/package_nxp_mcx_index.json
+   ```
 
-| 部品 | 使う節 |
-|---|---|
-| ブレッドボードとジャンパー線 | 2.6、2.7、2.9、2.12、2.15、2.16 |
-| 10kΩの可変抵抗（ボリューム） | [2.6](#26-アナログ入力-analogread)、[2.7](#27-pwm出力-analogwrite) |
-| LEDと1kΩの抵抗 | [2.7](#27-pwm出力-analogwrite) |
-| 圧電ブザー | [2.9](#29-音-tone--notone) |
-| 2枚目のボード | [2.15](#215-2枚のボードを1本のi2cバスで-ターゲットモード) |
-| WIZnet W5500のEthernetモジュール | [2.16](#216-ethernet) |
+   <img src="img/tutorial_preference_dialog.png" alt="Preferencesの画面で、Additional boards manager URLsに貼り付けたところ" width="450">
+3. **Boards Manager**でボードを入れます。番号は図と同じです。
 
-> **ほかのボードをお持ちの場合**: FRDM-MCXA156、FRDM-MCXN947、FRDM-MCXN236、FRDM-MCXC444でも、このチュートリアルで進められます。ボードごとに変わる所は[1.7](#17-ほかのボードで使う)にまとめてあります。
+   <img src="img/wiring/install.svg" alt="Arduino IDEのBoards Manager。1は左の上から2番目の基板のアイコン、2は検索の欄、3はby Tedd OKANOと書かれたNXP FRDM MCX Series" width="700">
 
-### 1.2. Arduino IDEの入手
+   - **1**: 左の上から2番目の、基板のアイコンを押します（メニューの**Tools → Board → Boards Manager**でも開けます）。
+   - **2**: 検索の欄に`nxp mcx`と入れます。
+   - **3**: **by Tedd OKANO**と書かれた**NXP FRDM MCX Series**の**INSTALL**を押します。左のバージョンは、**一番新しいものがはじめから選ばれている**ので、そのままにします。
 
-**[arduino.cc/en/software](https://www.arduino.cc/en/software)**からお使いのOS用インストーラをダウンロードしてインストールしてください。**2.x系**の最新版であれば問題ありません（本ガイドは旧版の1.8.x系IDEには対応していません）。
+   数百MBをダウンロードするので、数分かかることがあります。**installed**と出たら完了です。
 
-### 1.3. Linuxでは: ボードに書き込めるようにする
+> **FRDM-MCXC444の方は、もう1つ**: このボードへの書き込みには、NXPのLinkServerが要ります。[LinkServerのインストール](README.ja.md#linkserverのインストール)のとおりに入れてください。ほかのボードには要りません。
 
-macOSとWindowsでは、ここですることはありません。[1.4](#14-どちらのusbコネクタを使うか)へ進んでください。
+<details>
+<summary><b>Linuxの方</b>: ボードに書き込めるようにする</summary>
 
-Linuxでは、スケッチを書き込むために、IDEがボードのオンボードのデバッグプローブ（MCU-Link）を開けるようにする必要があります。次の2つのコマンドを一度だけ実行し、ボードを挿し直してください。
+次の2つを一度だけ実行します。
 
 ```bash
 curl -fsSL https://probe.rs/files/69-probe-rs.rules | sudo tee /etc/udev/rules.d/69-probe-rs.rules > /dev/null
@@ -84,91 +48,30 @@ curl -fsSL https://probe.rs/files/69-probe-rs.rules | sudo tee /etc/udev/rules.d
 sudo udevadm control --reload && sudo udevadm trigger
 ```
 
-### 1.4. どちらのUSBコネクタを使うか
+</details>
 
-このボードには**2つ**のUSB-Cコネクタがあり、間違った方に挿すとIDEに何も表示されません。**"MCU-Link USB"**とシルク印刷されたコネクタ（**J15**）を使ってください。このポートがオンボードのデバッグプローブで、スケッチの書き込み・ボードへの給電・`Serial`（USB経由のシリアルポート）の出力先すべてを兼ねています。
+## 2. ボードをつなぐ
 
-![tutorial_usb](img/tutorial_usb.png)
+ボードにはUSBコネクタが2つあります。**USBコネクタを上にして置き、右側**（MCU-Link）につなぎます。
 
-もう一方の**"MCU USB"**（**J8**）というコネクタは使わないでください。こちらはMCXA153自体のUSBペリフェラルに直結されており、このチュートリアルではこのボードパッケージ側で使用しません。
+<img src="img/wiring/usb_connectors.svg" alt="MCU-Linkのコネクタにケーブルを挿した5つのボード。FRDM-MCXA153はJ15、FRDM-MCXA156はJ21、FRDM-MCXN947はJ17、FRDM-MCXN236はJ10、FRDM-MCXC444はJ13" width="1000">
 
-### 1.5. ボードパッケージのインストール
+つなぐと、ボードの小さなLEDがいくつか点きます。緑は電源とMCU-Linkのもの、赤はMCU-Linkのものです。**赤いLEDが明るくなったり暗くなったりしても、故障ではありません**。
 
-1. Arduino IDEを開き、**Preferences**を開く。macOSでは**Arduino IDE → Preferences**、Windows・Linuxでは**File → Preferences**
+IDEのメニューで、次の2つを選びます。番号は図と同じです。
 
-   ![tutorial_preference](img/tutorial_preference.png)
+<img src="img/wiring/board_and_port.svg" alt="Arduino IDEのToolsメニュー。1はBoardからNXP FRDM MCX Seriesへ進んでボードを選ぶところ、2はPortでポートを選ぶところ" width="700">
 
-2. **Additional boards manager URLs**に以下を追加:
-   ```
-   https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/package_nxp_mcx_index.json
-   ```
-   ![tutorial_preference_dialog](img/tutorial_preference_dialog.png)
-3. **Tools → Board → Boards Manager**で`NXP MCX`を検索し**Install**
-   — このとき初回はARM GCCツールチェーン（数百MB）も一緒にダウンロードされ、
-   回線速度によっては数分かかります。Boards Managerウィンドウ下部の
-   プログレスバーが進んでいれば、フリーズしているわけではなく
-   ダウンロード中なので待ってください
+1. **Tools → Board → NXP FRDM MCX Series**: お使いのボード。名前が<b>(mcx-arduino-core)</b>で終わります
+2. **Tools → Port**: つないだボードのポート。macOSは`/dev/cu.usbmodem...`、Windowsは`COM3`など、Linuxは`/dev/ttyACM0`など。ボードの名前が付いていないこともあります
 
-   ![tutorial_open_board_manager](img/tutorial_open_board_manager.png)
+ポートが出ないときは、ケーブルを別のものに替え、右側のコネクタに挿してあるかを確かめてください。
 
-   ![install](img/install.png)
-4. **Tools → Board**で**FRDM-MCXA153 (mcx-arduino-core)**を選択
+## 3. LEDを点滅させる
 
-   ![tutorial_selecting_board](img/tutorial_selecting_board.png)
-
-5. ボードを**MCU-Link USB（J15）**コネクタに接続し、**Tools → Port**でポートを選択。下図はmacOSでの例（`/dev/cu.usbmodem...`）。Windowsでは`COM3`のようなCOMポート、Linuxでは`/dev/ttyACM0`のような名前で表示されるので、それを選択
-
-   ![tutorial_selecting_port](img/tutorial_selecting_port.png)
-
-このインストール〜ビルド〜書き込みの流れは、**macOS、Windows 11、Linux**で確かめてあります。詳細は[README.ja.md](README.ja.md#インストール)を参照してください。
-
-### 1.6. Arduino IDEツールバーの基本
-
-スケッチウィンドウ上部のツールバーには、頻繁に使うアイコンがいくつかあります:
-
-| アイコン | 機能 |
-|---|---|
-| ✔（チェックマーク） | **Verify（検証）** — 書き込みせずにコンパイルのみ行う。エラーを素早く確認するのに便利 |
-| →（右向き矢印） | **Upload（アップロード）** — コンパイル**して**ボードへ書き込む（MCU-Link USBコネクタ越し） |
-| 🔍（虫眼鏡アイコン、右上） | **Serial Monitor（シリアルモニタ）** — スケッチが`Serial.print`/`println`で送った内容を表示するパネルを開く |
-
-![buttons](img/buttons.png)
-
-コンパイルエラーやアップロードのログは、ウィンドウ下部の黒い出力ペインに表示されます — アップロードに失敗したら、まずここを確認してください。
-
-このチュートリアルのスケッチの多くは、シリアルモニタに表示します。シリアルモニタのボーレート（パネル右下）を、スケッチの`Serial.begin()`の値（このチュートリアルではすべて115200）に合わせてください。合っていないと、文字化けするか、何も表示されません。
-
-うまくいかないときは、[3. トラブルシューティング](#3-トラブルシューティング)を見てください。
-
-### 1.7. ほかのボードで使う
-
-このチュートリアルは、ボードパッケージが対応しているほかのボードでも、そのまま進められます。変わるのは次の所だけです。
-
-| ボード | Tools → Board | MCU-LinkのUSBコネクタ | ほかに入れるもの | ピン配置 |
-|---|---|---|---|---|
-| FRDM-MCXA153 | FRDM-MCXA153 (mcx-arduino-core) | J15 | — | [PIN_MAPPING_A153.md](PIN_MAPPING_A153.md) |
-| FRDM-MCXA156 | FRDM-MCXA156 (mcx-arduino-core) | J21 | — | [PIN_MAPPING_A156.md](PIN_MAPPING_A156.md) |
-| FRDM-MCXN947 | FRDM-MCXN947 (mcx-arduino-core) | J17（「MCU-LINK」） | — | [PIN_MAPPING_N947.md](PIN_MAPPING_N947.md) |
-| FRDM-MCXN236 | FRDM-MCXN236 (mcx-arduino-core) | J10 | — | [PIN_MAPPING_N236.md](PIN_MAPPING_N236.md) |
-| FRDM-MCXC444 | FRDM-MCXC444 (mcx-arduino-core) | J13 | NXP LinkServer | [PIN_MAPPING_C444.md](PIN_MAPPING_C444.md) |
-
-どのボードでも、MCU-LinkのUSBコネクタは、ピン配置の冒頭の図で**Serial**と書いてあるものです。FRDM-MCXC444で使うNXP LinkServerは、[README.ja.md](README.ja.md#linkserverのインストール)の説明に従って別にインストールします。
-
-第2章のスケッチにボードによって手直しが要るときは、その節のスケッチの直前に注意書きがあります。それ以外のスケッチは、どのボードでもそのまま動きます。
-
-## 2. 動作確認
-
-この章で使うピンを1枚にまとめた図です。
-
-![pins-FRDM-MCXA153](img/pins-FRDM-MCXA153-ard.png)
-
-### 2.1. 最初のスケッチ: オンボードLEDを点滅させる
-
-ボードにはRGBのLEDが1つあり、3色はそれぞれ`LEDR`・`LEDG`・`LEDB`です（RGBのLEDを持つArduinoの公式ボードと同じ名前）。**アクティブLow**で配線されているので、`LOW`で点灯、`HIGH`で消灯します。`LED_BUILTIN`は緑の`LEDG`です。
+新しいスケッチ（**File → New Sketch**）を開きます。はじめから入っている文字を**全部消してから**、次のものを貼り付けます。
 
 ```cpp
-#include <Arduino.h>
-
 void setup() {
   pinMode(LED_BUILTIN, OUTPUT);
 }
@@ -181,65 +84,31 @@ void loop() {
 }
 ```
 
-**結果**: **Upload**をクリックすると、緑のLEDが1秒に1回点滅します。
+このスケッチをボードに書き込みます。番号は図と同じです。
 
-### 2.2. シリアル出力
+<img src="img/wiring/upload.svg" alt="Arduino IDEの画面。1は左上の2つ目の丸いボタン（右向きの矢印）、2は右下に出るDone uploading.の表示" width="700">
 
-`Serial`は、MCU-LinkのUSBコネクタから出ているシリアルポートです。
+1. 左上の<b>→</b>のボタン（Upload）を押します。
+2. 右下に<b>Done uploading.</b>と出るまで待ちます。初めてのときは、少し時間がかかります。この表示は**数秒で消えます**。見逃しても、LEDが点滅していれば成功です。
 
-```cpp
-#include <Arduino.h>
+**ボードの緑のLEDが1秒に1回点滅します**。場所はボードごとに違います。図の「LED」のところを見てください。いつも点いている小さな緑は電源とMCU-LinkのLEDで、これとは別のものです。
 
-void setup() {
-  Serial.begin(115200);
-  Serial.println("Hello, world!");
-}
+<img src="img/wiring/led_and_buttons.svg" alt="5つのボードの、LEDとRESETボタンとSW2の場所。USBコネクタを上にして、LEDはFRDM-MCXA153では左下、FRDM-MCXA156では右下、FRDM-MCXN947では右の中ほど、FRDM-MCXN236では左下、FRDM-MCXC444では中央の少し左上。RESETはどれも右上。SW2はFRDM-MCXA153だけ左下で、ほかは右下" width="1000">
 
-void loop() {
-}
-```
+**点滅しないときは**、IDEの下の欄に赤い文字が出ていないかを見てください。出ていれば、2で選んだボードとポートを確かめて、もう一度Uploadします。それでもだめなら、[アップロードに失敗する](docs/troubleshooting.ja.md#アップロードに失敗する)を見てください。
 
-**結果**: シリアルモニタ（115200 baud）を開くと、次のように表示されます。
+これで準備は完了です。次は、少し変えて遊んでみましょう。
 
-```
-Hello, world!
-```
+- `500`を`100`に変えて、もう一度Uploadすると、点滅が速くなります。
+- `LED_BUILTIN`を`LEDR`や`LEDB`に変えると、赤や青で光ります。
 
-このスケッチは、起動した直後に1回だけ表示します。シリアルモニタを後から開くと見逃すことがあるので、そのときはボードの**RESET**ボタン（SW1）を押して、スケッチを最初からやり直してください。
+このボードのLEDは、`LOW`で点き、`HIGH`で消えます。
 
-### 2.3. シリアル入力
+## 4. 文字を表示する
 
-`Serial`は、シリアルモニタで入力したものも読めます。シリアルモニタの入力欄に数字を入れてEnterを押すと、`Serial.parseInt()`がそれを取り出します。
+ボードからパソコンへ文字を送ります。前のスケッチを**全部消してから**、次のものを貼り付けます。
 
 ```cpp
-#include <Arduino.h>
-
-void setup() {
-  Serial.begin(115200);
-}
-
-void loop() {
-  if (Serial.available()) {
-    int n = Serial.parseInt();
-    Serial.print("got: ");
-    Serial.println(n);
-  }
-}
-```
-
-**結果**: `42`と入れると、`got: 42`と表示されます。
-
-![input_serial](img/input_serial.png)
-
-1秒ほどあとに`got: 0`がもう1行出ることがあります。これはどのArduinoボードでも同じ`parseInt()`の動きで、シリアルモニタが数字のあとに送る改行が単独で読まれ、0になるためです。シリアルモニタの改行の設定（ボーレートの隣）を**No Line Ending**にすると出なくなります。
-
-### 2.4. 文字列（String）
-
-`String`は従来のArduinoと同じように使えます。`+`で数値や他の文字列とつないでテキストを組み立て、その結果をそのまま`Serial.print()`/`println()`に渡せます。
-
-```cpp
-#include <Arduino.h>
-
 int count = 0;
 
 void setup() {
@@ -247,526 +116,107 @@ void setup() {
 }
 
 void loop() {
-  String msg = "reading #" + String(count) + ": " + String(3.3 * count / 10.0, 2) + "V";
-  Serial.println(msg);
+  Serial.print("Hello! ");
+  Serial.println(count);
   count++;
-  delay(500);
+  delay(1000);
 }
 ```
 
-**結果**:
+届いた文字は、IDEの**シリアルモニタ**（Serial Monitor）に出ます。番号は図と同じです。
 
-```
-reading #0: 0.00V
-reading #1: 0.33V
-reading #2: 0.66V
-```
+<img src="img/wiring/serial_monitor.svg" alt="Arduino IDEの画面。1は右上の端のボタン、2は開いた欄の右端の速度、3はボードから届いた文字" width="700">
 
-`substring()`、`indexOf()`、`replace()`、`toUpperCase()`/`toLowerCase()`、`toInt()`/`toFloat()`など、`String`のいつものAPIもすべて使えます。[`examples/Arduino_compatible_API/test_String`](examples/Arduino_compatible_API/test_String)を参照してください。
+まず、LEDのときと同じようにUploadします。終わったら、
 
-### 2.5. デジタル入力と割り込み
+1. **右上の端のボタン**を押します。画面の下に、シリアルモニタが開きます。見つからなければ、メニューの**Tools → Serial Monitor**でも開けます。
+2. 開いた欄の右端の速度を、**115200 baud**にします。スケッチの`Serial.begin(115200)`と同じ値です。違っていると、`�`のような読めない文字が出ます。
+3. `Hello! 0`、`Hello! 1`、`Hello! 2`…と、**1秒ごとに1行ずつ増えていきます**。
 
-ボードには`SW2`と`SW3`の2つのボタンがあります。ピンのプルアップを入れておくと（`INPUT_PULLUP`）、押している間は`LOW`を読みます。この例では、ボタンを何度も調べる代わりに`attachInterrupt`を使い、ボタンを押すたびに青のLEDを切り替えます。
+- **数字が途中から始まっていても、問題ありません**。モニタを開く前から、スケッチが動いていたためです。`Hello! 0`から見たいときは、ボードの<b>SW1（RESET）</b>を押します。スケッチがはじめから動き直します（場所は[3の図](#3-ledを点滅させる)）。
+- **前に出た読めない文字は、速度を直しても残ります**。新しい行が読めれば大丈夫です。
+- **何も出ないとき**も、まず2の速度を確かめてください。
+
+## 5. ボタンで光らせる
+
+ボードのボタン**SW2**を押している間だけ、LEDを点けます。SW2は、USBコネクタを上にして、**FRDM-MCXA153では左下、ほかのボードでは右下**にあります（[3の図](#3-ledを点滅させる)）。
+
+前のスケッチを**全部消してから**、次のものを貼り付けて、Uploadします。
 
 ```cpp
-#include <Arduino.h>
-
-volatile bool sw_pressed = false;
-bool led_state = true;
-
-void callback() {
-  sw_pressed = true;
-}
-
 void setup() {
-  Serial.begin(115200);
-
-  pinMode(LEDB, OUTPUT);
+  pinMode(LED_BUILTIN, OUTPUT);
   pinMode(SW2, INPUT_PULLUP);
-  attachInterrupt(digitalPinToInterrupt(SW2), callback, FALLING);
-
-  digitalWrite(LEDB, led_state);
 }
 
 void loop() {
-  if (sw_pressed) {
-    sw_pressed = false;
-    led_state = !led_state;
-    digitalWrite(LEDB, led_state);
-    Serial.println("SW2 pressed");
-    delay(100);  // チャタリング対策
-  }
+  digitalWrite(LED_BUILTIN, digitalRead(SW2));
 }
 ```
 
-**結果**: SW2を押すたびに青のLEDが点いたり消えたりし、シリアルモニタに`SW2 pressed`と表示されます。
+ボタンは、押すと`LOW`、離すと`HIGH`になります。LEDは`LOW`で点くので、読んだ値をそのまま渡せば、押している間だけ光ります。
 
-逆向きに配線したボタン（押すと`HIGH`を読む）には、`INPUT_PULLDOWN`も使えます。
+## 6. 温度を測る
 
-### 2.6. アナログ入力: `analogRead`
+ボードに載っている温度センサーを読みます。**FRDM-MCXA153、FRDM-MCXA156、FRDM-MCXN947**で試せます。FRDM-MCXN236とFRDM-MCXC444には温度センサーがないので、飛ばしてください。
 
-**用意するもの**: 10kΩの可変抵抗（ボリューム）。両端を`3V3`と`GND`に、真ん中の端子を`A0`につなぎます（つながないと、`A0`はノイズを読むだけです）。
-
-`analogRead`は`A0`〜`A3`のピンを読み、0（0V）から1023（3.3V）の値を返します。従来のArduinoボードと同じ範囲です（このボードの`A4`/`A5`はアナログ値を読めません）。UNOと同じく、`analogRead(0)`も`A0`を読みます。
-
-> **FRDM-MCXN947では**: `A0`と`A1`にはADCが無く、`analogRead()`するとスケッチが止まります。可変抵抗を`A2`につなぎ、下の例の`A0`を`A2`に変えてください。
->
-> **FRDM-MCXN236では**: `A3`は青のLEDのピンで、`analogRead(A3)`は`-1`を返します。`A0`は下の例のとおりに使えます。
+ここでも、前のスケッチを**全部消してから**貼り付けて、Uploadします。
 
 ```cpp
-#include <Arduino.h>
+#include <Wire.h>
+
+// センサーがつながっているところは、ボードで違う
+#ifdef FRDM_MCXA156
+#define SENSOR Wire
+#else
+#define SENSOR Wire1
+#endif
 
 void setup() {
   Serial.begin(115200);
+  SENSOR.begin();
 }
 
 void loop() {
-  int value = analogRead(A0);
-  Serial.print("A0 = ");
-  Serial.println(value);
-  delay(200);
-}
-```
+  SENSOR.beginTransmission(0x48);  // センサーのアドレス
+  SENSOR.write(0x00);              // 温度のレジスタ
+  SENSOR.endTransmission(false);
 
-**結果**: つまみを回すと、数字が0から1023の間で変わります。
+  SENSOR.requestFrom(0x48, 2);
+  int high = SENSOR.read();
+  int low = SENSOR.read();
+  int16_t raw = (high << 8) | low;
 
-```
-A0 = 512
-A0 = 517
-```
-
-### 2.7. PWM出力: `analogWrite`
-
-**用意するもの**: 2.6の可変抵抗と、LEDと1kΩの抵抗。LEDと抵抗を直列にして`PWM0`と`GND`の間につなぎます（LEDの長い足を`PWM0`側に）。
-
-`analogWrite`は、ピンがHighになっている時間の割合を、0（ずっとLow）から255（ずっとHigh）で決めます。従来のArduinoと同じです。使えるのは`PWM0`〜`PWM5`のピンで、すべてのデジタルピンではありません。この例では、可変抵抗でLEDの明るさを変えます。
-
-> **FRDM-MCXN947では**: 2.6と同じく、`A0`の代わりに`A2`を使ってください。
->
-> **FRDM-MCXC444では**: `PWM0`〜`PWM5`がありません。`PWM0`の代わりに`D3`を使ってください。ほかのPWMのピンは[PIN_MAPPING_C444.md](PIN_MAPPING_C444.md)を参照してください。
-
-```cpp
-#include <Arduino.h>
-
-void setup() {
-}
-
-void loop() {
-  int value = analogRead(A0);
-  analogWrite(PWM0, value >> 2);  // 0〜1023 → 0〜255
-  delay(200);
-}
-```
-
-**結果**: つまみを回すと、LEDが暗くなったり明るくなったりします。
-
-PWMの周波数は1kHzです。`analogWriteFrequency()`で変えられます。
-
-### 2.8. 時間計測: `millis` / `micros`
-
-`millis()`と`micros()`は、ボードが起動してからのミリ秒とマイクロ秒を数えます。従来のArduinoと同じです。`millis()`は約49日で0に戻ります。
-
-```cpp
-#include <Arduino.h>
-
-void setup() {
-  Serial.begin(115200);
-}
-
-void loop() {
-  Serial.print("millis = ");
-  Serial.print(millis());
-  Serial.print("  micros = ");
-  Serial.println(micros());
-  delay(500);
-}
-```
-
-**結果**: どちらの数字も増えていき、`micros`は`millis`の1000倍の速さで増えます。
-
-```
-millis = 1500  micros = 1500213
-millis = 2000  micros = 2000245
-```
-
-### 2.9. 音: `tone` / `noTone`
-
-**用意するもの**: 圧電ブザー。`D13`と`GND`の間につなぎます。
-
-`tone()`は、`analogWrite`と違って、**どの**デジタルピンにも方形波を出せます。同時に鳴らせる音は1つです。
-
-```cpp
-#include <Arduino.h>
-
-#define BUZZER_PIN D13
-
-void setup() {
-}
-
-void loop() {
-  tone(BUZZER_PIN, 440, 200);  // A4（ラ）、200ms
-  delay(300);
-  noTone(BUZZER_PIN);
-  delay(700);
-}
-```
-
-**結果**: 1秒ごとに短く「ピッ」（440Hz）と鳴ります。メロディーの例は[`examples/Arduino_compatible_API/test_tone`](examples/Arduino_compatible_API/test_tone)にあります。
-
-### 2.10. I2C: `Wire`とオンボードセンサー（`Wire1`）
-
-ボードには、2つ目のI2Cバス`Wire1`に、P3T1755温度センサーがつながっています。配線しなくてもI2Cを試せます。この例では、ライブラリの無いI2Cの機器と同じように、標準の`Wire`の関数で温度のレジスタを読みます。
-
-> **FRDM-MCXA156では**: センサーは`Wire`にあります。下の例の`Wire1`を`Wire`に変えてください。
->
-> **FRDM-MCXN236とFRDM-MCXC444では**: ボードにP3T1755が載っていません。P3T1755のモジュールを`D18`/`D19`につなぎ、下の例の`Wire1`を`Wire`に変えてください。
-
-```cpp
-#include <Arduino.h>
-
-const uint8_t SENSOR_ADDR = 0x48;
-const uint8_t TEMP_REG = 0x00;
-
-void setup() {
-  Serial.begin(115200);
-  Wire1.begin();
-}
-
-void loop() {
-  Wire1.beginTransmission(SENSOR_ADDR);
-  Wire1.write(TEMP_REG);
-  Wire1.endTransmission(false);  // リピーテッドスタート、バスは保持したまま
-
-  Wire1.requestFrom(SENSOR_ADDR, (size_t)2);
-  uint8_t msb = Wire1.read();
-  uint8_t lsb = Wire1.read();
-
-  // 温度のレジスタ: 2バイト、上位バイトが先、値は上位11ビット、1段0.125℃
-  int16_t raw = (int16_t)((msb << 8) | lsb) >> 5;
-  Serial.println(raw * 0.125f, 4);
-
+  Serial.println(raw / 256.0);  // ℃
   delay(1000);
 }
 ```
 
-**結果**: 1秒ごとに温度（℃）が表示されます。センサーに指を当てると上がります。
+シリアルモニタに、1秒ごとに温度が出ます（開き方は[4](#4-文字を表示する)と同じです）。センサーに指を当てると上がります。
 
-```
-24.1250
-24.2500
-```
+## うまくいかないときは
 
-レジスタを直接読む代わりにライブラリを使う例は、[`examples/Arduino_compatible_API/onboard_temperature_sensor`](examples/Arduino_compatible_API/onboard_temperature_sensor)にあります。
+[困ったとき](docs/troubleshooting.ja.md)に、症状ごとの直し方があります。ポートが出ないときは、まずケーブルを別のものに替え、右側のコネクタに挿してあるかを確かめてください。
 
-自分で用意したI2Cの機器には、`D18`（SDA）・`D19`（SCL）の`Wire`を、従来のArduinoと同じように使います。`Wire.begin()`がピンのプルアップを入れるので、短いバスなら抵抗は要りません。長いバスには、3.3Vへの4.7kΩのプルアップも付けてください。バスが止まったときの時間切れは、AVRと同じ`setWireTimeout()`で決められます（[API_COMPATIBILITY.md](API_COMPATIBILITY.md#wire-i2c--i3c)を参照）。
+## 次に何をする？
 
-### 2.11. SPI
+部品をつなぐ前に1つだけ。**ピンは3.3Vです。5Vの信号をつながないでください。**
 
-`SPI`は`D10`（CS）・`D11`（MOSI）・`D12`（MISO）・`D13`（SCK）にあり、標準の`SPISettings`を使うAPIで動きます。
-
-> **FRDM-MCXA156では**: `SPI`が`D10`/`D11`に出るのは、R59・R60を2-3側に付け替えたときだけです（[PIN_MAPPING_A156.md](PIN_MAPPING_A156.md)を参照）。
-
-```cpp
-#include <Arduino.h>
-
-void setup() {
-  SPI.begin();
-  pinMode(SS, OUTPUT);
-}
-
-void loop() {
-  uint8_t data[] = { 0x00, 0x01, 0x02, 0x03 };
-
-  SPI.beginTransaction(SPISettings(1000000, MSBFIRST, SPI_MODE0));
-  digitalWrite(SS, LOW);
-  SPI.transfer(data, sizeof(data));
-  digitalWrite(SS, HIGH);
-  SPI.endTransaction();
-
-  delay(1000);
-}
-```
-
-**結果**: これだけでは何も見えません。このピンにつないだSPIの機器へ、1秒ごとに4バイト送ります。機器なしでデータが返ってくるのを見るには、`D11`と`D12`を線でつなぎ、[`examples/Arduino_compatible_API/test_SPI_loopback_with_a_wire`](examples/Arduino_compatible_API/test_SPI_loopback_with_a_wire)を試してください。
-
-### 2.12. 2つ目のシリアルポート: `Serial1`
-
-`Serial1`は`D0`（RX）・`D1`（TX）にある2つ目のシリアルポートです。`Serial`をUSBに使ったまま、シリアルの機器とやり取りできます。
-
-> **FRDM-MCXN947では**: `Serial1`は`D0`/`D1`ではなく、MikroBusヘッダの`MB_TX`と`MB_RX`にあります。下のスケッチはそのまま使い、線は`MB_TX`と`MB_RX`の間につないでください。この2本は`Wire1`も使います。
-
-> **FRDM-MCXC444では**: `Serial1`がありません。UNO R3と同じく、`Serial`がUSBと`D0`/`D1`の両方に出ています。
-
-```cpp
-#include <Arduino.h>
-
-void setup() {
-  Serial.begin(115200);
-  Serial1.begin(9600);
-}
-
-void loop() {
-  Serial1.println("hello from Serial1");
-  while (Serial1.available())
-    Serial.write(Serial1.read());
-  delay(1000);
-}
-```
-
-**結果**: `D1`と`D0`を線でつなぐと、`Serial1`が送って受け取ったものがシリアルモニタに表示されます。
-
-```
-hello from Serial1
-```
-
-データ8ビット・パリティなし・ストップ1ビット以外の機器には、AVRと同じく2つ目の引数で形式を指定します: `Serial1.begin(9600, SERIAL_8E1);`
-
-### 2.13. UNOと同じに使えるほかの関数
-
-Arduino UNO向けに書かれたスケッチは、次の関数をそのまま使えます。`#include`も要りません。
-
-- **ピンとパルス**: `shiftOut()`、`shiftIn()`、`pulseIn()`
-- **計算**: `min()`、`max()`、`abs()`、`constrain()`、`map()`、`sq()`、`radians()`、`degrees()`、`PI`
-- **ビットとバイト**: `bitRead()`、`bitWrite()`、`bitSet()`、`bitClear()`、`bit()`、`lowByte()`、`highByte()`、`byte`、`word`、`boolean`
-- **乱数**: `random()`、`randomSeed()`
-- **数値から文字列**: `itoa()`、`dtostrf()`など、AVRと同じもの
-
-1つだけ違うのは、`int`がUNO R3の16ビットではなく32ビットであることです。全部の一覧は[API_COMPATIBILITY.md](API_COMPATIBILITY.md)にあります。
-
-### 2.14. リセットしても消えないデータ: `EEPROM`
-
-同梱の`EEPROM`ライブラリは、UNO R3と同じ1KBで、同じように使えます。保存したデータは、リセットしても、電源を切っても、新しいスケッチを書き込んでも残ります。このスケッチは、ボードが起動した回数を数えます。
-
-```cpp
-#include <Arduino.h>
-#include <EEPROM.h>
-
-void setup() {
-  Serial.begin(115200);
-
-  uint32_t starts;
-  EEPROM.get(0, starts);
-  if (starts == 0xFFFFFFFF)  // 一度も書いていない: どのバイトも0xFFを読む
-    starts = 0;
-  starts++;
-  EEPROM.put(0, starts);
-
-  Serial.print("started ");
-  Serial.print(starts);
-  Serial.println(" times");
-}
-
-void loop() {
-}
-```
-
-**結果**: RESETボタンを押すたびに、1つずつ増えます。
-
-```
-started 1 times
-started 2 times
-```
-
-どのEEPROMとも同じく、`loop()`のたびに書くのではなく、値が変わったときに書いてください。ライブラリ自身の例`EEPROM_settings`（**File → Examples**のEEPROMの下）は、シリアルモニタで入力した設定を保存します。
-
-FRDM-MCXA153では、EEPROMがフラッシュの16KBを使うので、スケッチに使えるのは112KBです。EEPROMを使わないスケッチが大きくなりすぎたら、**Tools → EEPROM → None**で128KB全部を使えます（そのときEEPROMの中身は消えます）。
-
-### 2.15. 2枚のボードを1本のI2Cバスで: ターゲットモード
-
-**用意するもの**: 2枚目のボード。`D18`同士、`D19`同士、`GND`同士をつなぎます。
-
-`Wire.begin(address)`で、ボードはそのアドレスのI2Cの*ターゲット*になります。AVRと同じです。もう1枚のボード（コントローラ）が、そこへ書き込んだり読み出したりします。ターゲット側のスケッチ:
-
-```cpp
-#include <Arduino.h>
-
-volatile int received = 0;
-
-void receiveEvent(int howMany) {  // コントローラがhowManyバイト書いた
-  while (Wire.available())
-    received = Wire.read();
-}
-
-void requestEvent() {  // コントローラが読もうとしている: 返す値を用意
-  Wire.write((uint8_t)(received + 1));
-}
-
-void setup() {
-  Wire.onReceive(receiveEvent);
-  Wire.onRequest(requestEvent);
-  Wire.begin(0x08);
-}
-
-void loop() {
-}
-```
-
-コントローラ側は、ふつうの`Wire`のコードです。送るときは`beginTransmission(0x08)` / `write()` / `endTransmission()`、返事を受け取るときは`requestFrom(0x08, 1)` / `read()`を使います。2つのハンドラはI2Cの割り込みから呼ばれるので短くし、表示などは`loop()`で行ってください。2枚でそのまま試せる組は[`examples/Arduino_compatible_API/Wire_target_demo`](examples/Arduino_compatible_API/Wire_target_demo)と[`Wire_controller_demo`](examples/Arduino_compatible_API/Wire_controller_demo)にあります。
-
-### 2.16. Ethernet
-
-**用意するもの**: WIZnet W5500のEthernetモジュールと、IDEのライブラリマネージャーで入れる**Ethernet**ライブラリ（2.0.2）。モジュールは次のように配線します（どのボードでも同じピン。INTはつなぎません）。
-
-| W5500モジュール | ボード |
+| やりたいこと | 見るところ |
 |---|---|
-| 3.3V / GND | `3V3` / `GND` |
-| MOSI / MISO / SCLK | `D11` / `D12` / `D13` |
-| CS | `D10` |
-| RST | `D8` |
+| つまみやセンサーの値を読む | [`analogRead`](docs/more_sketches.ja.md#アナログ入力-analogread) |
+| LEDの明るさを変える | [`analogWrite`](docs/more_sketches.ja.md#pwm出力-analogwrite) |
+| 音を鳴らす | [`tone`](docs/more_sketches.ja.md#音-tone--notone) |
+| ネットワークにつなぐ | [Ethernet](docs/more_sketches.ja.md#ethernet) |
+| ほかの作例を見る | [作例集](docs/more_sketches.ja.md) |
+| サーボやタイマーのライブラリを使う | [同梱ライブラリ](docs/bundled_libraries.ja.md) |
+| UNO向けのスケッチやシールドを使う | [Arduino UNOから来た方へ](docs/coming_from_uno.ja.md) |
+| 止めながら動きを調べる | [デバッグ](README.ja.md#デバッグ) |
+| 使える関数を調べる | [API_COMPATIBILITY.md](API_COMPATIBILITY.md)（英語） |
 
-<img src="img/W5500-lite_FRDM-MCXA153.png" alt="FRDM-MCXA153に配線したブレッドボード上のW5500 Liteのモジュール" width="500">
+## 移した節
 
-モジュールは、DHCPサーバーのあるネットワーク（家庭のルーターにはあります）か、有線のポートに接続を共有しているPC（macOSでは「インターネット共有」）につなぎます。このスケッチは、アドレスを受け取って小さなページを返します。
+このページにあった節は、次の文書に移りました。
 
-> **FRDM-MCXA156では**: `SPI`が`D10`/`D11`に出るのは、R59・R60を2-3側に付け替えたときだけです（[PIN_MAPPING_A156.md](PIN_MAPPING_A156.md)を参照）。
->
-> **FRDM-MCXN947では**: ボードにEthernetがあり、RJ45コネクタ（J16）と同梱の`MCXEthernet`ライブラリで使えます。W5500のモジュールは要りません。下のスケッチは少し変えるだけで動きます。`<SPI.h>`と`<Ethernet.h>`の代わりに`<MCXEthernet.h>`を読み込み、`Ethernet.begin()`はMACアドレスなしで呼び、RSTのパルス・`Ethernet.init()`・`delay(5)`を外します。[そのREADME](hardware/nxp/mcx/libraries/MCXEthernet/README.md)を参照してください。
-
-```cpp
-#include <Arduino.h>
-#include <SPI.h>
-#include <Ethernet.h>
-
-byte mac[] = { 0xDE, 0xAD, 0xBE, 0xEF, 0xFE, 0xED };
-EthernetServer server(80);
-
-void setup() {
-  Serial.begin(115200);
-
-  pinMode(D8, OUTPUT);  // モジュールのRST: リセットしてから始める
-  digitalWrite(D8, LOW);
-  delay(1);
-  digitalWrite(D8, HIGH);
-  delay(50);
-
-  Ethernet.init(D10);  // モジュールのCS（D10は既定値でもある）
-  if (Ethernet.begin(mac) == 0) {
-    Serial.println("no address from DHCP: check the cable");
-    while (true)
-      ;
-  }
-  server.begin();
-  Serial.print("open http://");
-  Serial.println(Ethernet.localIP());
-}
-
-void loop() {
-  EthernetClient client = server.accept();
-  if (!client)
-    return;
-
-  // ブラウザのリクエストを、終わりを示す空行まで読む
-  bool lineIsBlank = true;
-  while (client.connected()) {
-    if (!client.available())
-      continue;
-    char c = client.read();
-    if (c == '\n' && lineIsBlank)
-      break;
-    if (c == '\n')
-      lineIsBlank = true;
-    else if (c != '\r')
-      lineIsBlank = false;
-  }
-
-  client.println("HTTP/1.1 200 OK");
-  client.println("Content-Type: text/plain");
-  client.println("Connection: close");
-  client.println();
-  client.print("A2 reads ");
-  client.println(analogRead(A2));
-  client.print("up for ");
-  client.print(millis() / 1000);
-  client.println(" s");
-
-  delay(5);  // 閉じる前に返事を送り出す
-  client.stop();
-}
-```
-
-**結果**: シリアルモニタに、次のようにボードのアドレスが表示されます。
-
-```
-open http://192.168.1.23
-```
-
-同じネットワークのブラウザでそのアドレスを開くと、`A2`の値と、ボードが起動してからの時間が表示されます。1つのネットワークのボードには、それぞれ別のMACアドレスが要ります。2枚目は最後のバイトを変えてください。
-
-ライブラリ自身の例（**File → Examples → Ethernet**）も、そのまま動きます。HTTPS、IPv6、Wi-Fiは使えません（[API_COMPATIBILITY.md](API_COMPATIBILITY.md#ethernet)を参照）。
-
-## 3. トラブルシューティング
-
-### 3.1. Tools → Portに何も表示されない
-
-- 別のUSB-Cケーブルを試す — データ通信対応のケーブルであることを確認（[1.1](#11-用意するもの)参照）
-- **MCU-Link USB（J15）**に接続しているか確認、**MCU USB（J8）**ではない（[1.4](#14-どちらのusbコネクタを使うか)参照）
-- ボードを抜き差しする、またはPC側の別のUSBポートを試す
-
-### 3.2. アップロードに失敗する
-
-- Linuxでは、[1.3](#13-linuxでは-ボードに書き込めるようにする)の2つのコマンドを一度実行し、ボードを挿し直す
-- 「LinkServer not found」と出るのは、**Tools → Upload method**がLinkServerになっていて、LinkServerが入っていないときです。メニューを**probe-rs**に戻すか、[README.ja.md](README.ja.md#linkserverのインストール)に従ってLinkServerを入れてください。FRDM-MCXC444にはこのメニューが無く、いつもLinkServerが要ります
-- ボードを2枚以上つないでいるときは、**Tools → Port**でこのボードのポートを選ぶ。スケッチはそのポートのボードに書き込まれます
-- Windowsでは**デバイスマネージャー**でボードのエントリに黄色い警告アイコン（ドライバの問題）が出ていないか確認
-- ポートを掴んだままの他のプログラム（別のシリアルモニタ、ターミナルソフト等）を閉じる
-- 「Written on try 2 of 3」のような行はエラーではありません。最初の試みが失敗し、次の試みで書き込めたという意味です（ボードによって起きます）
-
-### 3.3. シリアルモニタの表示がおかしい
-
-文字化けする、または何も表示されない場合です。
-
-- ボーレートを、スケッチの`Serial.begin()`の値に合わせる（[1.6](#16-arduino-ideツールバーの基本)参照）
-- 書き込みが終わっているか確認（出力ペインに"Done uploading"が表示される）
-- `setup()`で表示する行は、スケッチが起動した直後に1回だけ出ます。RESETボタンを押すと、もう一度見られます
-
-### 3.4. 赤LEDがSOSで点滅する
-
-スケッチが止まり、赤LEDがSOS（`・・・ ─── ・・・`）で点滅する場合です。
-
-- コアが意図的にスケッチを止めています。理由は、シリアルモニタに`error:`で始まる行として数秒ごとに繰り返し表示されます（ボーレートはスケッチの`Serial.begin()`の値、`Serial.begin()`を呼んでいなければ115200）
-- `error: HardFault: ...`は、プログラム自体がクラッシュしたことを示します。不正なポインタや、スタックあふれ（ローカル変数の使いすぎや、終わらない再帰）などです。その行の`PC 0x...`が発生箇所です。ソースの行に直すには、ビルドで作られた`.elf`（**Sketch → Export Compiled Binary**でスケッチのフォルダ内の`build/`に出力されます）に対して`arm-none-eabi-addr2line -e <スケッチ>.elf 0x...`を実行します
-
-### 3.5. ポートにボード名が出ない
-
-Tools → Portにボード名が出ない、またはボードが自動で選ばれない場合です。
-
-- ボードパッケージは、MCU-Linkからボード名を読んでポートの横に出します。NXPのボード向けの別のコア（Zephyr Community Boardsなど）が入っていて、そのボードがUSBのIDだけでどのMCU-Linkのポートにも当てはまると、ポートに当てはまるボードが複数になり、IDEはボードを決めません。ポートだけが出るか、前にそのポートで使ったボードが出ます
-- **Tools → Board**でボード（名前が「(mcx-arduino-core)」で終わるもの）を選んでください。書き込みはいつもどおりできます。別のコアを使わないなら、ボードマネージャーで削除すると、IDEがまた自動で選ぶようになります
-- ボード名が書かれていないMCU-Linkも、ボード名が出ません。同じように選んでください
-
-### 3.6. 前はビルドできたスケッチがZephyrのエラーで失敗する
-
-出力ペインに`zephyr_contrib`や`arm-zephyr-eabi`が出て、「'A2' was not declared in this scope」や、`PWM0`が`PWM_Type *`だというエラーになる場合です。
-
-- 選んでいるボードが、別のコアのボードに変わっています。FRDMボードのMCU-LinkはどれもUSBのIDが同じなので、NXPのボード向けの別のコア（Zephyr Community Boardsなど）が入っていると、同じポートにそのボードも当てはまり、ウィンドウ上部のボードの選択欄からポートを選ぶと、そちらのボードに切り替わることがあります
-- **Tools → Board**でボード（名前が「(mcx-arduino-core)」で終わるもの）を、**Tools → Port**でポートを選び直してください。別のコアを使わないなら、ボードマネージャーで削除すると起きなくなります
-
-### 3.7. 前の版向けのスケッチで`RED`などが見つからない
-
-前の版向けに書いたスケッチが「'RED' was not declared in this scope」で失敗する場合です（`GREEN`・`BLUE`・`SPI_CS`・`SPI_MOSI`・`ARD_SCK`なども同じ）。
-
-- これらの名前は1.0.0でなくなりました（0.14.0で予告していました）。RGBのLEDには`LEDR`・`LEDG`・`LEDB`を、ArduinoヘッダーのSPIのピンには`SS`・`MOSI`・`MISO`・`SCK`を使ってください。ピンは同じで、ほかのArduinoのコアと同じ名前です
-- `PWM0`〜`PWM5`を番号で書いている（`analogWrite()`の引数などで）場合は、名前で書いてください。1.0.0で番号が変わったので、番号のままではビルドは通っても別のピンが動きます
-
-### 3.8. Windowsで更新が「Access is denied」で失敗する
-
-Boards Managerが「Cannot upgrade platform: ... mcx-discovery-windows-amd64.exe: Access is denied」と出す場合です。
-
-- 0.12.0〜1.0.0から1.0.0へ上げると起きます。代わりに、IDEを開いたまま1.0.1以降へ直接上げてください
-- それでも失敗するときは、READMEの[インストール](README.ja.md#インストール)の手順に従ってください
-
-これでも解決しない場合は[README.ja.md](README.ja.md)により詳しい情報があるほか、[GitHubリポジトリ](https://github.com/teddokano/mcx-arduino-core/issues)でIssueを立てていただいても構いません。
-
-## 次に見るべきもの
-
-- [同梱ライブラリ](docs/bundled_libraries.ja.md) — 9つの同梱ライブラリが何のためのものかと短いスケッチ: タイマー（`mcxTicker`、`MsTimer2`、`TimerOne`）、サーボ（`Servo`、`mcxRCServo`）、`EEPROM`、`MCXEthernet`、ウォッチドッグ（`WDT`）、`mcxPinState`
-- [API_COMPATIBILITY.md](API_COMPATIBILITY.md) — API対応表。このチュートリアルで省いた細かい点もここにあります
-- ピン配置: [FRDM-MCXA153](PIN_MAPPING_A153.md)、[FRDM-MCXA156](PIN_MAPPING_A156.md)、[FRDM-MCXN947](PIN_MAPPING_N947.md)、[FRDM-MCXN236](PIN_MAPPING_N236.md)、[FRDM-MCXC444](PIN_MAPPING_C444.md)
-- [`examples/Arduino_compatible_API/`](examples/Arduino_compatible_API) — 機能ごとの単体サンプル
-- [`examples/Arduino_compatible_API/test_combined_peripherals`](examples/Arduino_compatible_API/test_combined_peripherals) — 全機能同時動作の例
-- [デバッグ](README.ja.md#デバッグ) — IDEのDebugボタンで、ブレークポイント・ステップ実行・変数の表示
-- [CHANGELOG.md](CHANGELOG.md) — バージョン間の変更点
-- 標準Arduino APIの先にある上級者向けガイド（英語のみ）:
-  [MCUXpresso SDKを直接呼び出す](docs/advanced_sdk_tuning.md)、
-  [r01libによるネイティブI3C](docs/advanced_r01lib_i3c.md)、
-  [mcxPinStateによるピン所有状況のデバッグ](docs/mcxpinstate_guide.md)
+- <a name="23-シリアル入力"></a><a name="24-文字列string"></a><a name="25-デジタル入力と割り込み"></a><a name="26-アナログ入力-analogread"></a><a name="27-pwm出力-analogwrite"></a><a name="28-時間計測-millis--micros"></a><a name="29-音-tone--notone"></a><a name="210-i2c-wireとオンボードセンサーwire1"></a><a name="211-spi"></a><a name="212-2つ目のシリアルポート-serial1"></a><a name="213-unoと同じに使えるほかの関数"></a><a name="214-リセットしても消えないデータ-eeprom"></a><a name="215-2枚のボードを1本のi2cバスで-ターゲットモード"></a><a name="216-ethernet"></a>機能ごとのスケッチ（2.3〜2.16） → [作例集](docs/more_sketches.ja.md)
+- <a name="3-トラブルシューティング"></a><a name="31-tools--portに何も表示されない"></a><a name="32-アップロードに失敗する"></a><a name="33-シリアルモニタの表示がおかしい"></a><a name="34-赤ledがsosで点滅する"></a><a name="35-ポートにボード名が出ない"></a><a name="36-前はビルドできたスケッチがzephyrのエラーで失敗する"></a><a name="37-前の版向けのスケッチでredなどが見つからない"></a><a name="38-windowsで更新がaccess-is-deniedで失敗する"></a>トラブルシューティング（3章） → [困ったとき](docs/troubleshooting.ja.md)

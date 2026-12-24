@@ -1,0 +1,58 @@
+name: Something doesn't work / うまく動かない
+description: A board, a sketch, an upload or the installation. English or Japanese. 英語でも日本語でも書けます。
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The [Troubleshooting](https://github.com/teddokano/mcx-arduino-core/blob/main/docs/troubleshooting.md) page may already have the answer.
+        先に[困ったとき](https://github.com/teddokano/mcx-arduino-core/blob/main/docs/troubleshooting.ja.md)もご覧ください。
+  - type: dropdown
+    id: board
+    attributes:
+      label: Board / ボード
+      options:
+        - FRDM-MCXA153
+        - FRDM-MCXA156
+        - FRDM-MCXN947
+        - FRDM-MCXN236
+        - FRDM-MCXC444
+        - Not about one board / 特定のボードの話ではない
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of mcx-arduino-core / バージョン
+      description: Tools > Board > Boards Manager shows it, under "NXP MCX". Boards Managerの「NXP MCX」の所に出ています。
+      placeholder: "1.0.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: OS
+      options:
+        - Windows
+        - macOS
+        - Linux
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what you expected / 起きたことと、期待した動き
+      description: With what is connected to the board, if anything. ボードに何かつないでいれば、それも書いてください。
+    validations:
+      required: true
+  - type: textarea
+    id: sketch
+    attributes:
+      label: The sketch / スケッチ
+      description: As short as you can make it. できるだけ短くしたもの。
+      render: cpp
+  - type: textarea
+    id: output
+    attributes:
+      label: The whole message / 表示されたメッセージの全文
+      description: From the IDE's Output pane or the Serial Monitor. Take out anything private, such as your user name in a path. IDEの出力欄かシリアルモニタから。パスに入っているユーザー名など、見せたくないものは消してください。
+      render: text

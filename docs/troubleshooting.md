@@ -1,0 +1,167 @@
+# Troubleshooting
+
+[Check that the board works](#check-that-the-board-works) first: it tells a problem with the board or the cable from one in the sketch or the wiring.
+
+日本語版はこちら → [troubleshooting.ja.md](troubleshooting.ja.md)
+
+| What happens | See |
+|---|---|
+| No port | [Nothing shows up](#nothing-shows-up-under-tools--port), [no board name](#the-port-shows-no-board-name) |
+| It doesn't upload or build | [Upload fails](#upload-fails), [Zephyr errors](#a-sketch-that-built-before-fails-with-zephyr-errors), [`RED` not declared](#an-older-sketch-fails-with-red-was-not-declared-in-this-scope) |
+| Wrong text | [Serial Monitor](#serial-monitor-shows-garbled-text-or-nothing) |
+| The sketch stops | [Red SOS](#the-red-led-blinks-sos), [`analogRead()`](#the-sketch-stops-at-analogread) |
+| A part doesn't work | [I2C part not found](#an-i2c-sensor-or-display-isnt-found), [LED the wrong way](#the-led-does-the-opposite-of-what-it-should) |
+| It doesn't update | [Access is denied](#updating-fails-on-windows-with-access-is-denied) |
+| None of these | [Asking for help](#asking-for-help) |
+
+## Check that the board works
+
+Try the shortest sketch, with nothing connected:
+
+1. Take off any shield and wires
+2. Upload the sketch in [the tutorial's "Blink the LED"](../TUTORIAL.md#3-blink-the-led)
+
+If the LED blinks, the board, the cable, the board package and the upload all
+work. When something goes wrong later, try it again: if it still blinks, the
+trouble is in the sketch or the wiring.
+
+## Nothing shows up under Tools → Port
+
+- Try a different USB-C cable — make sure it's a data cable, not
+  charge-only (see [What you need](../TUTORIAL.md#what-you-need))
+- Make sure you're plugged into the **MCU-Link USB** connector, not **MCU USB**
+  (the right-hand one with the USB connectors at the top; see ["Plug the board in"](../TUTORIAL.md#2-plug-the-board-in))
+- Unplug and replug the board, or try a different USB port on your
+  computer
+
+## Upload fails
+
+- On Linux, run the two commands in [the tutorial's "Add the board to the IDE"](../TUTORIAL.md#1-add-the-board-to-the-ide)
+  once, then unplug and replug the board
+- "LinkServer not found" means **Tools → Upload method** is set to
+  LinkServer, which isn't installed. Set the menu back to **probe-rs**, or
+  install LinkServer as [README.md](../README.md#installing-linkserver)
+  describes. FRDM-MCXC444 has no such menu: it always needs LinkServer
+- With more than one board connected, select this board's port under
+  **Tools → Port**: the sketch is written to the board on that port
+- On Windows, check **Device Manager** for a driver problem (a yellow
+  warning icon) on the board's entry
+- Close any other program that might be holding the port open (another
+  Serial Monitor instance, a terminal program, etc.)
+
+## Serial Monitor shows garbled text or nothing
+
+- Set its baud rate to the sketch's `Serial.begin()` value. The garbled text
+  that is already there stays (see
+  ["Print some text"](../TUTORIAL.md#4-print-some-text))
+- Make sure the upload finished: "Done uploading." shows at the bottom right
+  for a few seconds. When it fails, red text stays in the Output panel
+- A line printed in `setup()` comes out once, right after the sketch
+  starts: press the RESET button to see it again
+
+## The red LED blinks SOS
+
+The sketch stops, and the red LED blinks SOS (`... --- ...`):
+
+- The core stopped the sketch on purpose. The Serial Monitor shows why, in
+  a line starting with `error:`, repeated every few seconds (at the
+  sketch's baud rate, or 115200 if it never called `Serial.begin()`)
+- `error: HardFault: ...` means the program itself crashed: a bad pointer,
+  a stack overflow (too much in local variables, or recursion that never
+  ends), and so on. The `PC 0x...` in that line is where it happened. To
+  turn it into a source line, run `arm-none-eabi-addr2line -e <sketch>.elf
+  0x...` on the `.elf` from the build (**Sketch → Export Compiled Binary**
+  puts one under `build/` in the sketch folder)
+
+## The port shows no board name
+
+Tools → Port shows the port without the board's name, or the board isn't
+selected by itself:
+
+- The board package reads the board's name from the MCU-Link and shows it
+  next to the port. If another installed core for NXP boards, such as
+  Zephyr Community Boards, matches every MCU-Link port by its USB ID alone,
+  the port matches more than one board and the IDE doesn't choose: it
+  shows the port alone, or the board last used with it
+- Select the board under **Tools → Board** (the one ending in
+  "(mcx-arduino-core)"); uploading works as usual. If you don't use the
+  other core, removing it in the Boards Manager lets the IDE choose by
+  itself again
+- An MCU-Link that stores no board name shows no name either, and is chosen
+  the same way
+
+## A sketch that built before fails with Zephyr errors
+
+The output pane shows `zephyr_contrib` or `arm-zephyr-eabi`, with an error
+such as "'A2' was not declared in this scope", or `PWM0` being a
+`PWM_Type *`:
+
+- The selected board has changed to another core's board. Every FRDM
+  board's MCU-Link has the same USB ID, so another installed core for NXP
+  boards, such as Zephyr Community Boards, matches the same port, and
+  picking the port from the board selector at the top of the window can
+  switch to its board
+- Pick the board again under **Tools → Board** (the one ending in
+  "(mcx-arduino-core)"), and the port under **Tools → Port**. If you don't
+  use the other core, removing it in the Boards Manager stops this from
+  happening
+
+## An older sketch fails with "'RED' was not declared in this scope"
+
+The same can happen for `GREEN`, `BLUE`, `SPI_CS`, `SPI_MOSI`, `ARD_SCK`
+and the like:
+
+- These names went in 1.0.0 (0.14.0 warned that they would). Use `LEDR`,
+  `LEDG` and `LEDB` for the RGB LED, and `SS`, `MOSI`, `MISO` and `SCK`
+  for the Arduino header's SPI pins: the same pins under the names other
+  Arduino cores use
+- If the sketch gives `PWM0`-`PWM5` as numbers (in `analogWrite()`, say),
+  write the names instead: their numbers changed in 1.0.0, and a number
+  still builds but drives another pin
+
+## Updating fails on Windows with "Access is denied"
+
+Boards Manager says "Cannot upgrade platform: ...
+mcx-discovery-windows-amd64.exe: Access is denied":
+
+- This happens when updating from 0.12.0–1.0.0 to 1.0.0. Update straight
+  to 1.0.1 or later instead, with the IDE left open
+- If that fails too, follow the steps in the README's
+  [Installation](../README.md#installation)
+
+## An I2C sensor or display isn't found
+
+The library's `begin()` fails, or the I2C scanner finds nothing:
+
+- Check that the part is on `D18` (SDA) and `D19` (SCL), the two pins past
+  `AREF`, not on `A4`/`A5`. Most boards for UNO R3 use either pair. If yours is a
+  shield wired to `A4`/`A5`, see
+  [Coming from Arduino UNO](coming_from_uno.md#i2c-is-not-on-a4a5)
+- `Wire` is the header's bus. The on-board sensor is on `Wire1` on every board
+  but FRDM-MCXA156, so a scan of `Wire` doesn't find it
+- Power the part from `3V3`, and connect its `GND` to the board's
+- Try the part's other address: many have two, set by a pin or a jumper
+- Long wires need pull-up resistors, 4.7kΩ to 3.3V on both lines
+
+## The sketch stops at `analogRead()`
+
+The Serial Monitor shows a line starting with `error:`, and the red LED blinks SOS:
+
+- That pin has no analog input on this board: `A4`/`A5` on FRDM-MCXA153, and
+  `A0`/`A1` on FRDM-MCXN947. Use another `A` pin: the board's pin mapping lists
+  those that work
+- On FRDM-MCXN236, `analogRead(A3)` returns `-1` instead: `A3` is the blue LED
+
+## The LED does the opposite of what it should
+
+`digitalWrite(LED_BUILTIN, HIGH)` turns it **off**: the on-board LEDs light when
+the pin is `LOW`. A sketch that blinks looks the same either way; one that shows a
+state, such as "on while the button is pressed", needs `HIGH` and `LOW` swapped.
+
+## Asking for help
+
+If none of this helps, open an issue on the
+[GitHub repo](https://github.com/teddokano/mcx-arduino-core/issues/new/choose). Its
+form asks for the board, the version of mcx-arduino-core, your OS and the whole
+error message. The
+[README.md](../README.md) has more detail too.

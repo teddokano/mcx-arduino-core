@@ -34,6 +34,13 @@ peripheral pins. It also says why a board needs the changes above, and what
 works differently on it. For [Fritzing](https://fritzing.org/), parts for
 the five boards are in [fritzing/](fritzing/).
 
+The resistor changes are only for some pins (`SPI` and `A4`/`A5` on
+FRDM-MCXA156, `A1`/`A2` on FRDM-MCXN236): the board works without them
+otherwise.
+
+**The pins are 3.3V, not 5V.** Before you connect a 5V part or a UNO shield, see
+[Coming from Arduino UNO](docs/coming_from_uno.md).
+
 ## Installation
 
 1. Open [Arduino IDE](https://docs.arduino.cc/software/ide/) 2.x
@@ -180,7 +187,12 @@ in [API_COMPATIBILITY.md](API_COMPATIBILITY.md).
 ## Documentation
 
 - [Tutorial](TUTORIAL.md) ([日本語版](TUTORIAL.ja.md)) — from installation to
-  every peripheral, one sketch at a time
+  the first sketches, with the board and one USB cable
+- [More sketches](docs/more_sketches.md) — one for each feature, with wiring
+  figures
+- [Troubleshooting](docs/troubleshooting.md) — what to do, by what you see
+- [Coming from Arduino UNO](docs/coming_from_uno.md) — what is different, and
+  what to check before using a UNO shield or sketch
 - [API_COMPATIBILITY.md](API_COMPATIBILITY.md) — the full API support
   table, with each board's differences and limits
 - [Bundled libraries](docs/bundled_libraries.md) — what each bundled
@@ -201,7 +213,7 @@ in [API_COMPATIBILITY.md](API_COMPATIBILITY.md).
 - [Porting a new board](docs/porting_a_new_board.md) — adding another
   FRDM-MCX board to this core
 - [`examples/Arduino_compatible_API/`](examples/Arduino_compatible_API) —
-  one focused sketch per feature (what the tutorial walks through), and
+  one focused sketch per feature (more of them than the documents show), and
   [`examples/release_check/`](examples/release_check) for a quick pass over
   most of them in a handful of uploads
 
@@ -259,6 +271,15 @@ mcx-arduino-core/
 
 </details>
 
+## Branches and releases
+
+- `main` is the latest release. Boards Manager reads the package index (`package_nxp_mcx_index.json`) from here
+- Development happens on a `<version>-dev` branch (the newest one in the
+  [branch list](https://github.com/teddokano/mcx-arduino-core/branches)), which goes into `main` at the next release
+- A release is tagged first, then checked on macOS, Windows and Linux from a staging copy of the package index.
+  Only after that does the release's entry go into the index on `main`, so `main` is a little ahead of the release's
+  tag: by the index entry, and by corrections to the documents
+
 ## License
 
 MIT License — see [LICENSE](LICENSE). The code from other projects, and the projects whose interfaces it was
@@ -270,7 +291,7 @@ Arduino's own [ArduinoCore-zephyr](https://github.com/arduino/ArduinoCore-zephyr
 FRDM-MCXN947 among them, but not FRDM-MCXA153: its design needs far more RAM than the FRDM-MCXA153's 24KB.
 mcx-arduino-core is independent of Arduino, and exists to cover boards such as FRDM-MCXA153.
 
-Both cores can be installed in one Arduino IDE, but the boards of ArduinoCore-zephyr's Zephyr Community Boards match every MCU-Link port by its USB ID alone, so with it installed the IDE doesn't select the board by itself. See [TUTORIAL.md's troubleshooting](TUTORIAL.md#3-troubleshooting).
+Both cores can be installed in one Arduino IDE, but the boards of ArduinoCore-zephyr's Zephyr Community Boards match every MCU-Link port by its USB ID alone, so with it installed the IDE doesn't select the board by itself. See [Troubleshooting](docs/troubleshooting.md).
 
 <details>
 <summary>Why ArduinoCore-zephyr doesn't fit on FRDM-MCXA153</summary>

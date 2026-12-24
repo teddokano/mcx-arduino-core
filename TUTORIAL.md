@@ -1,97 +1,57 @@
-# Getting Started with mcx-arduino-core
+# mcx-arduino-core Tutorial
 
-A hands-on walkthrough of the Arduino API on the NXP FRDM-MCXA153 board, from
-installation to every supported peripheral. Each section is a complete,
-runnable sketch. See [API_COMPATIBILITY.md](API_COMPATIBILITY.md) for the full API support table,
-[README.md](README.md) for the overview, and [CHANGELOG.md](CHANGELOG.md) for version history.
-
-> **Note**: This tutorial's examples target the **FRDM-MCXA153** board. With
-> another board, see [1.7](#17-using-another-board) for what changes.
+Run an NXP FRDM board as an Arduino. **The board and one USB cable are all you
+need.** You'll blink an LED, print some text, use a button and read the
+temperature.
 
 日本語版はこちら → [TUTORIAL.ja.md](TUTORIAL.ja.md)
 
-## Contents
+<a name="1-installation"></a><a name="11-what-you-need"></a><a name="12-get-the-arduino-ide"></a><a name="13-on-linux-let-the-ide-reach-the-board"></a><a name="14-which-usb-connector-to-use"></a><a name="15-install-the-board-package"></a><a name="16-a-quick-tour-of-the-arduino-ide-toolbar"></a><a name="17-using-another-board"></a><a name="2-try-it-out"></a><a name="21-your-first-sketch-blink-the-on-board-led"></a><a name="22-serial-output"></a>
+## What you need
 
-- [1. Installation](#1-installation)
-  - [1.1. What you need](#11-what-you-need)
-  - [1.2. Get the Arduino IDE](#12-get-the-arduino-ide)
-  - [1.3. On Linux: let the IDE reach the board](#13-on-linux-let-the-ide-reach-the-board)
-  - [1.4. Which USB connector to use](#14-which-usb-connector-to-use)
-  - [1.5. Install the board package](#15-install-the-board-package)
-  - [1.6. A quick tour of the Arduino IDE toolbar](#16-a-quick-tour-of-the-arduino-ide-toolbar)
-  - [1.7. Using another board](#17-using-another-board)
-- [2. Try It Out](#2-try-it-out)
-  - [2.1. Your first sketch: blink the on-board LED](#21-your-first-sketch-blink-the-on-board-led)
-  - [2.2. Serial output](#22-serial-output)
-  - [2.3. Serial input](#23-serial-input)
-  - [2.4. Strings](#24-strings)
-  - [2.5. Digital input and interrupts](#25-digital-input-and-interrupts)
-  - [2.6. Analog input: `analogRead`](#26-analog-input-analogread)
-  - [2.7. PWM output: `analogWrite`](#27-pwm-output-analogwrite)
-  - [2.8. Timing: `millis` / `micros`](#28-timing-millis--micros)
-  - [2.9. Sound: `tone` / `noTone`](#29-sound-tone--notone)
-  - [2.10. I2C: `Wire` and the on-board sensor (`Wire1`)](#210-i2c-wire-and-the-on-board-sensor-wire1)
-  - [2.11. SPI](#211-spi)
-  - [2.12. A second serial port: `Serial1`](#212-a-second-serial-port-serial1)
-  - [2.13. More functions that work as on UNO](#213-more-functions-that-work-as-on-uno)
-  - [2.14. Keeping data across resets: `EEPROM`](#214-keeping-data-across-resets-eeprom)
-  - [2.15. Two boards on one I2C bus: target mode](#215-two-boards-on-one-i2c-bus-target-mode)
-  - [2.16. Ethernet](#216-ethernet)
-- [3. Troubleshooting](#3-troubleshooting)
-  - [3.1. Nothing shows up under Tools → Port](#31-nothing-shows-up-under-tools--port)
-  - [3.2. Upload fails](#32-upload-fails)
-  - [3.3. Serial Monitor shows garbled text or nothing](#33-serial-monitor-shows-garbled-text-or-nothing)
-  - [3.4. The red LED blinks SOS](#34-the-red-led-blinks-sos)
-  - [3.5. The port shows no board name](#35-the-port-shows-no-board-name)
-  - [3.6. A sketch that built before fails with Zephyr errors](#36-a-sketch-that-built-before-fails-with-zephyr-errors)
-  - [3.7. An older sketch fails with "'RED' was not declared in this scope"](#37-an-older-sketch-fails-with-red-was-not-declared-in-this-scope)
-  - [3.8. Updating fails on Windows with "Access is denied"](#38-updating-fails-on-windows-with-access-is-denied)
-- [Where to go next](#where-to-go-next)
+- **A board**: FRDM-MCXA153, FRDM-MCXA156, FRDM-MCXN947, FRDM-MCXN236 or
+  FRDM-MCXC444
+- **A USB-C cable** that carries **data**. A charge-only one doesn't work
+- **A computer** (macOS, Windows or Linux) with
+  **[Arduino IDE 2.x](https://www.arduino.cc/en/software)**
 
-## 1. Installation
+## 1. Add the board to the IDE
 
-### 1.1. What you need
+You do this once.
 
-- A **macOS, Windows, or Linux** computer
-- An [FRDM-MCXA153](https://www.nxp.com/design/design-center/development-boards-and-designs/FRDM-MCXA153) board
-- Arduino IDE 2.x. The board package installs everything else, the
-  compiler and the tool that writes sketches to the board included
-- A USB-C **data** cable — not a charge-only one. Many cheap USB-C cables
-  only carry power and no data lines; if the board never shows up under
-  **Tools → Port**, this is the first thing to try swapping
+1. Open the Arduino IDE's **Preferences** (**Arduino IDE → Preferences** on
+   macOS, **File → Preferences** on Windows and Linux).
+2. Paste this line into **Additional boards manager URLs**, and click **OK**.
 
-Most of chapter 2 needs nothing else: the board has LEDs, buttons and a
-temperature sensor of its own. A few sections use parts you may already
-have:
+   ```
+   https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/package_nxp_mcx_index.json
+   ```
 
-| Part | Used in |
-|---|---|
-| A breadboard and jumper wires | 2.6, 2.7, 2.9, 2.12, 2.15, 2.16 |
-| A 10kΩ potentiometer | [2.6](#26-analog-input-analogread), [2.7](#27-pwm-output-analogwrite) |
-| An LED and a 1kΩ resistor | [2.7](#27-pwm-output-analogwrite) |
-| A piezo buzzer | [2.9](#29-sound-tone--notone) |
-| A second board | [2.15](#215-two-boards-on-one-i2c-bus-target-mode) |
-| A WIZnet W5500 Ethernet module | [2.16](#216-ethernet) |
+   <img src="img/tutorial_preference_dialog.png" alt="The Preferences window with the line in Additional boards manager URLs" width="450">
+3. Install the boards in the **Boards Manager**. The numbers are those in the
+   picture.
 
-> **Another board?** FRDM-MCXA156, FRDM-MCXN947, FRDM-MCXN236 and
-> FRDM-MCXC444 work with this tutorial too: [1.7](#17-using-another-board)
-> lists what changes for each.
+   <img src="img/wiring/install.svg" alt="The Arduino IDE's Boards Manager: 1 is the board icon, second from the top on the left, 2 the search box, 3 NXP FRDM MCX Series by Tedd OKANO" width="700">
 
-### 1.2. Get the Arduino IDE
+   - **1**: Click the board icon, second from the top on the left (or
+      **Tools → Board → Boards Manager** in the menu).
+   - **2**: Type `nxp mcx` in the search box.
+   - **3**: Click **INSTALL** on **NXP FRDM MCX Series**, the one **by Tedd OKANO**.
+      Leave the version next to it as it is: **the latest one is already
+      chosen**.
 
-Download the installer for your OS from
-**[arduino.cc/en/software](https://www.arduino.cc/en/software)** and install
-it. Any recent Arduino IDE **2.x** works (this guide doesn't cover the
-legacy 1.8.x IDE).
+   It downloads a few hundred MB, which can take several minutes. When it says
+   **installed**, you are done.
 
-### 1.3. On Linux: let the IDE reach the board
+> **One more step for FRDM-MCXC444**: this board is written with NXP's
+> LinkServer. Install it as in
+> [Installing LinkServer](README.md#installing-linkserver). The other boards
+> don't need it.
 
-On macOS and Windows there is nothing to do here: go on to
-[1.4](#14-which-usb-connector-to-use).
+<details>
+<summary><b>On Linux</b>: let the IDE write to the board</summary>
 
-On Linux, the IDE needs permission to open the board's on-board debug
-probe (the MCU-Link) to write sketches to it. Run these two commands once,
-then unplug and replug the board:
+Run these two commands once.
 
 ```bash
 curl -fsSL https://probe.rs/files/69-probe-rs.rules | sudo tee /etc/udev/rules.d/69-probe-rs.rules > /dev/null
@@ -101,116 +61,37 @@ curl -fsSL https://probe.rs/files/69-probe-rs.rules | sudo tee /etc/udev/rules.d
 sudo udevadm control --reload && sudo udevadm trigger
 ```
 
-### 1.4. Which USB connector to use
+</details>
 
-The board has **two** USB-C connectors — plugging into the wrong one means
-nothing will show up in the IDE. Use the one silkscreened **"MCU-Link
-USB"** (connector **J15**). That port is the on-board debug probe: it's what
-sketches are uploaded through, it powers the board, and it's what `Serial`
-(the USB-bridged serial port) comes out of.
+## 2. Plug the board in
 
-![tutorial_usb](img/tutorial_usb.png)
+The board has two USB connectors. **Hold it with them at the top, and use the
+one on the right** (MCU-Link).
 
-Don't use the other connector, silkscreened **"MCU USB"** (**J8**) — that one
-wires directly to the MCXA153's own USB peripheral, which this board
-package doesn't use for anything in this tutorial.
+<img src="img/wiring/usb_connectors.svg" alt="The five boards with a cable in the MCU-Link connector: J15 on FRDM-MCXA153, J21 on FRDM-MCXA156, J17 on FRDM-MCXN947, J10 on FRDM-MCXN236 and J13 on FRDM-MCXC444" width="1000">
 
-### 1.5. Install the board package
+A few small LEDs light up: the green ones are for power and MCU-Link, and the
+red one is MCU-Link's. **The red one may fade in and out. That is normal.**
 
-1. Open Arduino IDE and open **Preferences**: **Arduino IDE → Preferences**
-   on macOS, **File → Preferences** on Windows and Linux
+In the IDE's menus, choose two things. The numbers are those in the picture.
 
-   ![tutorial_preference](img/tutorial_preference.png)
+<img src="img/wiring/board_and_port.svg" alt="The Arduino IDE's Tools menu: 1 is Board, then NXP FRDM MCX Series, where the boards are, 2 is Port with the board's port" width="700">
 
-2. Add this URL under **Additional boards manager URLs**:
-   ```
-   https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/package_nxp_mcx_index.json
-   ```
-   ![tutorial_preference_dialog](img/tutorial_preference_dialog.png)
-3. **Tools → Board → Boards Manager**, search `NXP MCX`, click **Install**
-   — this also downloads the ARM GCC toolchain (a few hundred MB) the
-   first time, which can take several minutes depending on your
-   connection. Watch the progress bar at the bottom of the Boards Manager
-   window; it isn't frozen, just downloading
+1. **Tools → Board → NXP FRDM MCX Series**: your board. Its name ends in
+   **(mcx-arduino-core)**
+2. **Tools → Port**: the board's port, such as `/dev/cu.usbmodem...` on macOS,
+   `COM3` on Windows or `/dev/ttyACM0` on Linux. It may come without the
+   board's name
 
-   ![tutorial_open_board_manager](img/tutorial_open_board_manager.png)
+If there is no port, try another cable, and check that it is in the right-hand
+connector.
 
-   ![install](img/install.png)
-4. **Tools → Board**, select **FRDM-MCXA153 (mcx-arduino-core)**
+## 3. Blink the LED
 
-   ![tutorial_selecting_board](img/tutorial_selecting_board.png)
-
-5. Plug the board into the **MCU-Link USB (J15)** connector and select its
-   port under **Tools → Port**. The picture below is from macOS
-   (`/dev/cu.usbmodem...`); on Windows the port shows up as a COM port such
-   as `COM3`, and on Linux as a name such as `/dev/ttyACM0`
-
-   ![tutorial_selecting_port](img/tutorial_selecting_port.png)
-
-This install → build → upload flow has been checked on **macOS, Windows 11
-and Linux**. Full details are in [README.md](README.md#installation).
-
-### 1.6. A quick tour of the Arduino IDE toolbar
-
-The toolbar at the top of the sketch window has a few icons you'll use
-constantly:
-
-| Icon | What it does |
-|---|---|
-| ✔ (checkmark) | **Verify** — compiles the sketch without uploading, useful to catch errors quickly |
-| → (right arrow) | **Upload** — compiles *and* uploads to the board (over the MCU-Link USB connector) |
-| 🔍 (magnifying glass), top right | **Serial Monitor** — opens a panel showing whatever the sketch sends with `Serial.print`/`println` |
-
-![buttons](img/buttons.png)
-
-Compiler errors and the upload log show up in the black output pane at the
-bottom of the window — if an upload fails, that's the first place to look.
-
-Most sketches in this tutorial print to the Serial Monitor. Set its baud
-rate (bottom-right of the Serial Monitor panel) to the sketch's
-`Serial.begin()` value, 115200 in every example here — otherwise you'll see
-garbled text or nothing at all.
-
-If something doesn't work, see [3. Troubleshooting](#3-troubleshooting).
-
-### 1.7. Using another board
-
-This tutorial also works on the other boards the package supports. Follow
-it as it is, with these changes:
-
-| Board | Tools → Board | MCU-Link USB connector | Install as well | Pin mapping |
-|---|---|---|---|---|
-| FRDM-MCXA153 | FRDM-MCXA153 (mcx-arduino-core) | J15 | — | [PIN_MAPPING_A153.md](PIN_MAPPING_A153.md) |
-| FRDM-MCXA156 | FRDM-MCXA156 (mcx-arduino-core) | J21 | — | [PIN_MAPPING_A156.md](PIN_MAPPING_A156.md) |
-| FRDM-MCXN947 | FRDM-MCXN947 (mcx-arduino-core) | J17 ("MCU-LINK") | — | [PIN_MAPPING_N947.md](PIN_MAPPING_N947.md) |
-| FRDM-MCXN236 | FRDM-MCXN236 (mcx-arduino-core) | J10 | — | [PIN_MAPPING_N236.md](PIN_MAPPING_N236.md) |
-| FRDM-MCXC444 | FRDM-MCXC444 (mcx-arduino-core) | J13 | NXP LinkServer | [PIN_MAPPING_C444.md](PIN_MAPPING_C444.md) |
-
-On every board, the MCU-Link USB connector is the one marked **Serial** in
-the picture at the top of the board's pin mapping. NXP LinkServer, for
-FRDM-MCXC444, is installed separately, as
-[README.md](README.md#installing-linkserver) describes.
-
-Where a sketch in chapter 2 needs a change on another board, the section
-says so in a note just before the sketch. The rest of chapter 2 runs as it
-is on every board.
-
-## 2. Try It Out
-
-The pins used throughout this chapter, all in one picture:
-
-![pins-FRDM-MCXA153](img/pins-FRDM-MCXA153-ard.png)
-
-### 2.1. Your first sketch: blink the on-board LED
-
-The board has an RGB LED, whose three colors are `LEDR`, `LEDG` and `LEDB`
-(the same names as on Arduino's own boards with one). They are wired
-**active-low**: `LOW` turns a LED on, `HIGH` turns it off. `LED_BUILTIN` is
-the green one, `LEDG`.
+Open a new sketch (**File → New Sketch**). **Delete everything in it**, and paste
+this:
 
 ```cpp
-#include <Arduino.h>
-
 void setup() {
   pinMode(LED_BUILTIN, OUTPUT);
 }
@@ -223,74 +104,39 @@ void loop() {
 }
 ```
 
-**What you'll see**: click **Upload**, and the green LED blinks once a
-second.
+Now write the sketch to the board. The numbers are those in the picture.
 
-### 2.2. Serial output
+<img src="img/wiring/upload.svg" alt="The Arduino IDE's window: 1 is the second round button at the top left, a right arrow, 2 the message Done uploading. at the bottom right" width="700">
 
-`Serial` is the serial port that comes out of the MCU-Link USB connector.
+1. Click the **→** button (Upload) at the top left.
+2. Wait until **Done uploading.** shows at the bottom right. The first time
+   takes a little longer. The message **goes away after a few seconds**: if you
+   missed it, a blinking LED tells you the same.
 
-```cpp
-#include <Arduino.h>
+**The board's green LED blinks once a second**. It is in a different place on
+each board: look for "LED" in the picture. The small green ones that are always
+on are for power and MCU-Link.
 
-void setup() {
-  Serial.begin(115200);
-  Serial.println("Hello, world!");
-}
+<img src="img/wiring/led_and_buttons.svg" alt="Where the LED, the RESET button and SW2 are on the five boards, with the USB connectors at the top. The LED is at the bottom left on FRDM-MCXA153, bottom right on FRDM-MCXA156, halfway down on the right on FRDM-MCXN947, bottom left on FRDM-MCXN236, and a little up and left of the middle on FRDM-MCXC444. RESET is at the top right on all of them. SW2 is at the bottom left on FRDM-MCXA153 and at the bottom right on the others" width="1000">
 
-void loop() {
-}
-```
+**If it doesn't blink**, look for red text in the panel at the bottom of the IDE.
+If there is some, check the board and the port you chose in 2, and upload again.
+If that doesn't help, see
+[Upload fails](docs/troubleshooting.md#upload-fails).
 
-**What you'll see**: open the Serial Monitor (115200 baud), and it shows
+Everything is set up. Now change it a little:
 
-```
-Hello, world!
-```
+- Change `500` to `100` and upload again: it blinks faster.
+- Change `LED_BUILTIN` to `LEDR` or `LEDB`: it blinks red or blue.
 
-The sketch prints this once, right after it starts, so the Serial Monitor
-may miss it if you open it later. Press the board's **RESET** button (SW1)
-to run the sketch again from the start.
+On this board `LOW` turns an LED on, and `HIGH` turns it off.
 
-### 2.3. Serial input
+## 4. Print some text
 
-`Serial` reads what you type, too. Type a number into the Serial Monitor's
-input box and press Enter, and `Serial.parseInt()` picks it out:
+The board sends text to the computer. **Delete the whole sketch** you had, and
+paste this:
 
 ```cpp
-#include <Arduino.h>
-
-void setup() {
-  Serial.begin(115200);
-}
-
-void loop() {
-  if (Serial.available()) {
-    int n = Serial.parseInt();
-    Serial.print("got: ");
-    Serial.println(n);
-  }
-}
-```
-
-**What you'll see**: type `42`, and it shows `got: 42`.
-
-![input_serial](img/input_serial.png)
-
-A second `got: 0` may follow a second later. That's how `parseInt()` works
-on every Arduino board: the newline the Serial Monitor sends after the
-number is read on its own, and gives 0. Set the Serial Monitor's line
-ending (next to the baud rate) to **No Line Ending** to avoid it.
-
-### 2.4. Strings
-
-`String` works the same way as on classic Arduino — build text out of
-numbers and other strings with `+`, and pass the result straight to
-`Serial.print()`/`println()`:
-
-```cpp
-#include <Arduino.h>
-
 int count = 0;
 
 void setup() {
@@ -298,658 +144,124 @@ void setup() {
 }
 
 void loop() {
-  String msg = "reading #" + String(count) + ": " + String(3.3 * count / 10.0, 2) + "V";
-  Serial.println(msg);
+  Serial.print("Hello! ");
+  Serial.println(count);
   count++;
-  delay(500);
+  delay(1000);
 }
 ```
 
-**What you'll see**:
+The text comes out in the IDE's **Serial Monitor**. The numbers are those in the
+picture.
 
-```
-reading #0: 0.00V
-reading #1: 0.33V
-reading #2: 0.66V
-```
+<img src="img/wiring/serial_monitor.svg" alt="The Arduino IDE's window: 1 is the button at the far top right, 2 the speed at the right of the panel that opens, 3 the text from the board" width="700">
 
-`substring()`, `indexOf()`, `replace()`, `toUpperCase()`/`toLowerCase()`,
-`toInt()`/`toFloat()`, and the rest of the usual `String` API are all
-available — see
-[`examples/Arduino_compatible_API/test_String`](examples/Arduino_compatible_API/test_String).
+Upload the sketch first, as you did for the LED. Then:
 
-### 2.5. Digital input and interrupts
+1. Click the button at the **far top right**. The Serial Monitor opens at the
+   bottom of the window. If you can't find the button, the menu
+   **Tools → Serial Monitor** opens it too.
+2. Set the speed, at the right of that panel, to **115200 baud**, the number in
+   the sketch's `Serial.begin(115200)`. With another speed you get unreadable
+   characters such as `�`.
+3. `Hello! 0`, `Hello! 1`, `Hello! 2` and so on come out, **one more line every
+   second**.
 
-The board has two buttons, `SW2` and `SW3`. A button reads `LOW` while it is
-pressed, with the pin's pull-up turned on (`INPUT_PULLUP`). This example
-toggles the blue LED on a button press, using `attachInterrupt` instead of
-checking the button over and over:
+- **It is fine if the numbers don't start at 0**: the sketch was running before
+  you opened the monitor. To see `Hello! 0`, press **SW1 (RESET)** on the board,
+  and the sketch starts over (it is in [the picture in 3](#3-blink-the-led)).
+- **Unreadable characters stay** after you set the speed. If the new lines are
+  readable, all is well.
+- **If nothing comes out**, check the speed in step 2 first too.
+
+## 5. Light it with a button
+
+The LED is on while you hold the board's button **SW2**. With the USB connectors
+at the top, SW2 is at the **bottom left on FRDM-MCXA153, and at the bottom right
+on the other boards** (see [the picture in 3](#3-blink-the-led)).
+
+**Delete the whole sketch** you had, paste this and upload it:
 
 ```cpp
-#include <Arduino.h>
-
-volatile bool sw_pressed = false;
-bool led_state = true;
-
-void callback() {
-  sw_pressed = true;
-}
-
 void setup() {
-  Serial.begin(115200);
-
-  pinMode(LEDB, OUTPUT);
+  pinMode(LED_BUILTIN, OUTPUT);
   pinMode(SW2, INPUT_PULLUP);
-  attachInterrupt(digitalPinToInterrupt(SW2), callback, FALLING);
-
-  digitalWrite(LEDB, led_state);
 }
 
 void loop() {
-  if (sw_pressed) {
-    sw_pressed = false;
-    led_state = !led_state;
-    digitalWrite(LEDB, led_state);
-    Serial.println("SW2 pressed");
-    delay(100);  // debounce
-  }
+  digitalWrite(LED_BUILTIN, digitalRead(SW2));
 }
 ```
 
-**What you'll see**: each press of SW2 turns the blue LED on or off, and the
-Serial Monitor shows `SW2 pressed`.
+The button reads `LOW` while it is pressed and `HIGH` when it isn't. `LOW` also
+turns the LED on, so the sketch just passes on what it reads.
 
-`INPUT_PULLDOWN` is also available, for a button wired the other way
-around (reads `HIGH` when pressed).
+## 6. Read the temperature
 
-### 2.6. Analog input: `analogRead`
+This reads the temperature sensor on the board. It is for **FRDM-MCXA153,
+FRDM-MCXA156 and FRDM-MCXN947**: FRDM-MCXN236 and FRDM-MCXC444 have no
+temperature sensor, so skip it on those.
 
-**You need**: a 10kΩ potentiometer. Connect its ends to `3V3` and `GND`,
-and its middle pin to `A0`. (Without it, `A0` just reads noise.)
-
-`analogRead` reads pins `A0`-`A3` and returns a value from 0 (0V) to 1023
-(3.3V), as on classic Arduino boards. (`A4`/`A5` can't read analog values on
-this board.) `analogRead(0)` means `A0` too, as on UNO.
-
-> **On FRDM-MCXN947**: `A0` and `A1` have no ADC, and `analogRead()` of them
-> stops the sketch. Connect the potentiometer to `A2`, and use `A2` in place
-> of `A0` below.
->
-> **On FRDM-MCXN236**: `A3` is the blue LED's pin, and `analogRead(A3)`
-> returns `-1`. `A0` works as below.
+Here too, **delete the whole sketch** you had, then paste and upload:
 
 ```cpp
-#include <Arduino.h>
+#include <Wire.h>
+
+// where the sensor is connected depends on the board
+#ifdef FRDM_MCXA156
+#define SENSOR Wire
+#else
+#define SENSOR Wire1
+#endif
 
 void setup() {
   Serial.begin(115200);
+  SENSOR.begin();
 }
 
 void loop() {
-  int value = analogRead(A0);
-  Serial.print("A0 = ");
-  Serial.println(value);
-  delay(200);
-}
-```
+  SENSOR.beginTransmission(0x48);  // the sensor's address
+  SENSOR.write(0x00);              // its temperature register
+  SENSOR.endTransmission(false);
 
-**What you'll see**: turning the knob moves the number between 0 and 1023:
+  SENSOR.requestFrom(0x48, 2);
+  int high = SENSOR.read();
+  int low = SENSOR.read();
+  int16_t raw = (high << 8) | low;
 
-```
-A0 = 512
-A0 = 517
-```
-
-### 2.7. PWM output: `analogWrite`
-
-**You need**: the potentiometer from 2.6, and an LED with a 1kΩ resistor in
-series between `PWM0` and `GND` (the LED's longer leg toward `PWM0`).
-
-`analogWrite` sets how much of the time a pin is high, from 0 (never) to
-255 (always), as on classic Arduino. It works on the pins `PWM0`-`PWM5`, not
-on every digital pin. This example sets the LED's brightness from the
-potentiometer:
-
-> **On FRDM-MCXN947**: use `A2` in place of `A0`, as in 2.6.
->
-> **On FRDM-MCXC444**: there's no `PWM0`-`PWM5`. Use `D3` in place of
-> `PWM0`. See [PIN_MAPPING_C444.md](PIN_MAPPING_C444.md) for its other PWM
-> pins.
-
-```cpp
-#include <Arduino.h>
-
-void setup() {
-}
-
-void loop() {
-  int value = analogRead(A0);
-  analogWrite(PWM0, value >> 2);  // 0-1023 -> 0-255
-  delay(200);
-}
-```
-
-**What you'll see**: turning the knob dims and brightens the LED.
-
-The PWM runs at 1kHz; `analogWriteFrequency()` changes it.
-
-### 2.8. Timing: `millis` / `micros`
-
-`millis()` and `micros()` count the milliseconds and microseconds since the
-board started, as on classic Arduino. `millis()` rolls back to 0 after
-about 49 days.
-
-```cpp
-#include <Arduino.h>
-
-void setup() {
-  Serial.begin(115200);
-}
-
-void loop() {
-  Serial.print("millis = ");
-  Serial.print(millis());
-  Serial.print("  micros = ");
-  Serial.println(micros());
-  delay(500);
-}
-```
-
-**What you'll see**: both numbers go up, `micros` a thousand times faster:
-
-```
-millis = 1500  micros = 1500213
-millis = 2000  micros = 2000245
-```
-
-### 2.9. Sound: `tone` / `noTone`
-
-**You need**: a piezo buzzer between `D13` and `GND`.
-
-`tone()` plays a square wave on **any** digital pin, unlike `analogWrite`.
-One tone plays at a time.
-
-```cpp
-#include <Arduino.h>
-
-#define BUZZER_PIN D13
-
-void setup() {
-}
-
-void loop() {
-  tone(BUZZER_PIN, 440, 200);  // A4, 200ms
-  delay(300);
-  noTone(BUZZER_PIN);
-  delay(700);
-}
-```
-
-**What you'll see**: a short beep (440Hz) once a second. See
-[`examples/Arduino_compatible_API/test_tone`](examples/Arduino_compatible_API/test_tone)
-for a melody.
-
-### 2.10. I2C: `Wire` and the on-board sensor (`Wire1`)
-
-The board has a P3T1755 temperature sensor on its second I2C bus, `Wire1`,
-so you can try I2C without wiring anything. This example reads its
-temperature register with the standard `Wire` calls, as you would with any
-I2C device that has no library:
-
-> **On FRDM-MCXA156**: the sensor is on `Wire`. Use `Wire` in place of
-> `Wire1` below.
->
-> **On FRDM-MCXN236 and FRDM-MCXC444**: there's no P3T1755 on the board.
-> Connect a P3T1755 module to `D18`/`D19` and use `Wire` in place of
-> `Wire1` below.
-
-```cpp
-#include <Arduino.h>
-
-const uint8_t SENSOR_ADDR = 0x48;
-const uint8_t TEMP_REG = 0x00;
-
-void setup() {
-  Serial.begin(115200);
-  Wire1.begin();
-}
-
-void loop() {
-  Wire1.beginTransmission(SENSOR_ADDR);
-  Wire1.write(TEMP_REG);
-  Wire1.endTransmission(false);  // repeated start, keep the bus held
-
-  Wire1.requestFrom(SENSOR_ADDR, (size_t)2);
-  uint8_t msb = Wire1.read();
-  uint8_t lsb = Wire1.read();
-
-  // The temperature register: 2 bytes, MSB first, the value in the top
-  // 11 bits, 0.125 degC a step.
-  int16_t raw = (int16_t)((msb << 8) | lsb) >> 5;
-  Serial.println(raw * 0.125f, 4);
-
+  Serial.println(raw / 256.0);  // degrees C
   delay(1000);
 }
 ```
 
-**What you'll see**: the temperature in °C, once a second. Put a finger on
-the sensor and it rises:
+The Serial Monitor, opened as in [4](#4-print-some-text), shows the temperature
+once a second. Put a finger on the sensor, and it goes up.
 
-```
-24.1250
-24.2500
-```
+## If something doesn't work
 
-To use a library instead of the registers, see
-[`examples/Arduino_compatible_API/onboard_temperature_sensor`](examples/Arduino_compatible_API/onboard_temperature_sensor).
+[Troubleshooting](docs/troubleshooting.md) goes by what you see. If there is no
+port, try another cable first, and check that it is in the right-hand connector.
 
-For an I2C device of your own, use `Wire`, on `D18` (SDA) and `D19` (SCL),
-the same way, as on a classic Arduino. `Wire.begin()` turns on the pins'
-pull-ups, so a short bus needs no resistors; a long one wants 4.7kΩ
-pull-ups to 3.3V as well. For a time limit on a stuck bus,
-`setWireTimeout()` works as on AVR: see
-[API_COMPATIBILITY.md](API_COMPATIBILITY.md#wire-i2c--i3c).
+## What next?
 
-### 2.11. SPI
+One thing before you connect any parts: **the pins are 3.3V. Don't connect a 5V
+signal to them.**
 
-`SPI` is on `D10` (CS), `D11` (MOSI), `D12` (MISO) and `D13` (SCK), with
-the standard `SPISettings`-based API:
-
-> **On FRDM-MCXA156**: `SPI` reaches `D10`/`D11` only with R59/R60 moved to
-> 2-3 (see [PIN_MAPPING_A156.md](PIN_MAPPING_A156.md)).
-
-```cpp
-#include <Arduino.h>
-
-void setup() {
-  SPI.begin();
-  pinMode(SS, OUTPUT);
-}
-
-void loop() {
-  uint8_t data[] = { 0x00, 0x01, 0x02, 0x03 };
-
-  SPI.beginTransaction(SPISettings(1000000, MSBFIRST, SPI_MODE0));
-  digitalWrite(SS, LOW);
-  SPI.transfer(data, sizeof(data));
-  digitalWrite(SS, HIGH);
-  SPI.endTransaction();
-
-  delay(1000);
-}
-```
-
-**What you'll see**: nothing by itself: this sends four bytes a second to an
-SPI device on those pins. To see data come back without one, connect `D11`
-to `D12` with a wire, and try
-[`examples/Arduino_compatible_API/test_SPI_loopback_with_a_wire`](examples/Arduino_compatible_API/test_SPI_loopback_with_a_wire).
-
-### 2.12. A second serial port: `Serial1`
-
-`Serial1` is a second serial port on `D0` (RX) and `D1` (TX), for talking
-to a serial device while `Serial` stays on USB:
-
-> **On FRDM-MCXN947**: `Serial1` is on the MikroBus header's `MB_TX` and
-> `MB_RX`, not on `D0`/`D1`. Run the sketch below as it is, and put the wire
-> between `MB_TX` and `MB_RX`. `Wire1` uses the same two pins.
-
-> **On FRDM-MCXC444**: there's no `Serial1`. As on UNO R3, `Serial` itself
-> is on `D0`/`D1` as well as the USB.
-
-```cpp
-#include <Arduino.h>
-
-void setup() {
-  Serial.begin(115200);
-  Serial1.begin(9600);
-}
-
-void loop() {
-  Serial1.println("hello from Serial1");
-  while (Serial1.available())
-    Serial.write(Serial1.read());
-  delay(1000);
-}
-```
-
-**What you'll see**: connect `D1` to `D0` with a wire, and the Serial
-Monitor shows what `Serial1` sent and read back:
-
-```
-hello from Serial1
-```
-
-For a device that doesn't use 8 data bits, no parity and 1 stop bit, give
-the format as a second argument, as on AVR: `Serial1.begin(9600, SERIAL_8E1);`.
-
-### 2.13. More functions that work as on UNO
-
-Sketches written for an Arduino UNO can use these as they are, with no
-extra `#include`:
-
-- **Pins and pulses**: `shiftOut()`, `shiftIn()`, `pulseIn()`
-- **Math**: `min()`, `max()`, `abs()`, `constrain()`, `map()`, `sq()`,
-  `radians()`, `degrees()`, `PI`
-- **Bits and bytes**: `bitRead()`, `bitWrite()`, `bitSet()`, `bitClear()`,
-  `bit()`, `lowByte()`, `highByte()`, `byte`, `word`, `boolean`
-- **Random numbers**: `random()`, `randomSeed()`
-- **Text from numbers**: `itoa()`, `dtostrf()`, and the rest of AVR's
-
-One difference: `int` is 32 bits here, not 16 as on UNO R3. The full list
-is in [API_COMPATIBILITY.md](API_COMPATIBILITY.md).
-
-### 2.14. Keeping data across resets: `EEPROM`
-
-The bundled `EEPROM` library works as on UNO R3, with the same 1KB. What
-you store stays through resets, power cycles and uploads of a new sketch.
-This sketch counts how many times the board has started:
-
-```cpp
-#include <Arduino.h>
-#include <EEPROM.h>
-
-void setup() {
-  Serial.begin(115200);
-
-  uint32_t starts;
-  EEPROM.get(0, starts);
-  if (starts == 0xFFFFFFFF)  // never written: every byte reads 0xFF
-    starts = 0;
-  starts++;
-  EEPROM.put(0, starts);
-
-  Serial.print("started ");
-  Serial.print(starts);
-  Serial.println(" times");
-}
-
-void loop() {
-}
-```
-
-**What you'll see**: each press of the RESET button adds one:
-
-```
-started 1 times
-started 2 times
-```
-
-As with any EEPROM, write when something changes, not on every pass
-through `loop()`. The library's own example, `EEPROM_settings` (under
-EEPROM in **File → Examples**), keeps a setting you type into the Serial
-Monitor.
-
-On FRDM-MCXA153 the EEPROM takes 16KB of the flash, which leaves 112KB for
-the sketch. If a sketch that doesn't use EEPROM grows too large, **Tools →
-EEPROM → None** gives it all 128KB (what EEPROM kept is lost then).
-
-### 2.15. Two boards on one I2C bus: target mode
-
-**You need**: a second board. Connect `D18` to `D18`, `D19` to `D19` and
-`GND` to `GND`.
-
-`Wire.begin(address)` makes the board an I2C *target* at that address, as
-on AVR: the other board, the controller, then writes to it and reads from
-it. The target side:
-
-```cpp
-#include <Arduino.h>
-
-volatile int received = 0;
-
-void receiveEvent(int howMany) {  // the controller wrote howMany bytes
-  while (Wire.available())
-    received = Wire.read();
-}
-
-void requestEvent() {  // the controller is reading: queue the reply
-  Wire.write((uint8_t)(received + 1));
-}
-
-void setup() {
-  Wire.onReceive(receiveEvent);
-  Wire.onRequest(requestEvent);
-  Wire.begin(0x08);
-}
-
-void loop() {
-}
-```
-
-The controller side is ordinary `Wire` code: `beginTransmission(0x08)` /
-`write()` / `endTransmission()` to send, `requestFrom(0x08, 1)` / `read()`
-to get the reply. The handlers run from the I2C interrupt, so keep them
-short and do the printing from `loop()`. For a complete pair to try, see
-[`examples/Arduino_compatible_API/Wire_target_demo`](examples/Arduino_compatible_API/Wire_target_demo)
-and
-[`Wire_controller_demo`](examples/Arduino_compatible_API/Wire_controller_demo).
-
-### 2.16. Ethernet
-
-**You need**: a WIZnet W5500 Ethernet module, and the **Ethernet** library
-(2.0.2), installed from the IDE's Library Manager. Wire the module as below
-(the same pins on every board; INT stays unconnected):
-
-| W5500 module | Board |
+| I want to | See |
 |---|---|
-| 3.3V / GND | `3V3` / `GND` |
-| MOSI / MISO / SCLK | `D11` / `D12` / `D13` |
-| CS | `D10` |
-| RST | `D8` |
+| Read a knob or a sensor | [`analogRead`](docs/more_sketches.md#analog-input-analogread) |
+| Change an LED's brightness | [`analogWrite`](docs/more_sketches.md#pwm-output-analogwrite) |
+| Play a sound | [`tone`](docs/more_sketches.md#sound-tone--notone) |
+| Get on the network | [Ethernet](docs/more_sketches.md#ethernet) |
+| See the other sketches | [More sketches](docs/more_sketches.md) |
+| Use a library for servos, timers and so on | [Bundled libraries](docs/bundled_libraries.md) |
+| Use a sketch or a shield made for UNO | [Coming from Arduino UNO](docs/coming_from_uno.md) |
+| Stop the sketch and look inside | [Debugging](README.md#debugging) |
+| Look up a function | [API_COMPATIBILITY.md](API_COMPATIBILITY.md) |
 
-<img src="img/W5500-lite_FRDM-MCXA153.png" alt="A W5500 Lite module on a breadboard wired to FRDM-MCXA153" width="500">
+## Sections that moved
 
-Plug the module into a network with a DHCP server (a home router has one),
-or straight into a PC that shares its connection to its wired port (macOS:
-Internet Sharing). This sketch takes an address and serves a small page:
+These used to be on this page:
 
-> **On FRDM-MCXA156**: `SPI` reaches `D10`/`D11` only with R59/R60 moved to
-> 2-3 (see [PIN_MAPPING_A156.md](PIN_MAPPING_A156.md)).
->
-> **On FRDM-MCXN947**: the board has Ethernet of its own, on its RJ45
-> connector (J16), with the bundled `MCXEthernet` library. No W5500 module
-> is needed. The sketch below works with a few changes: include
-> `<MCXEthernet.h>` in place of `<SPI.h>` and `<Ethernet.h>`, call
-> `Ethernet.begin()` with no MAC address, and leave out the RST pulse,
-> `Ethernet.init()` and the `delay(5)`. See
-> [its README](hardware/nxp/mcx/libraries/MCXEthernet/README.md).
-
-```cpp
-#include <Arduino.h>
-#include <SPI.h>
-#include <Ethernet.h>
-
-byte mac[] = { 0xDE, 0xAD, 0xBE, 0xEF, 0xFE, 0xED };
-EthernetServer server(80);
-
-void setup() {
-  Serial.begin(115200);
-
-  pinMode(D8, OUTPUT);  // the module's RST: a reset to start from
-  digitalWrite(D8, LOW);
-  delay(1);
-  digitalWrite(D8, HIGH);
-  delay(50);
-
-  Ethernet.init(D10);  // the module's CS (D10 is also the default)
-  if (Ethernet.begin(mac) == 0) {
-    Serial.println("no address from DHCP: check the cable");
-    while (true)
-      ;
-  }
-  server.begin();
-  Serial.print("open http://");
-  Serial.println(Ethernet.localIP());
-}
-
-void loop() {
-  EthernetClient client = server.accept();
-  if (!client)
-    return;
-
-  // read the browser's request up to the blank line that ends it
-  bool lineIsBlank = true;
-  while (client.connected()) {
-    if (!client.available())
-      continue;
-    char c = client.read();
-    if (c == '\n' && lineIsBlank)
-      break;
-    if (c == '\n')
-      lineIsBlank = true;
-    else if (c != '\r')
-      lineIsBlank = false;
-  }
-
-  client.println("HTTP/1.1 200 OK");
-  client.println("Content-Type: text/plain");
-  client.println("Connection: close");
-  client.println();
-  client.print("A2 reads ");
-  client.println(analogRead(A2));
-  client.print("up for ");
-  client.print(millis() / 1000);
-  client.println(" s");
-
-  delay(5);  // let the reply go out before closing
-  client.stop();
-}
-```
-
-**What you'll see**: the Serial Monitor shows the board's address, such as
-
-```
-open http://192.168.1.23
-```
-
-Open it in a browser on the same network, and the page shows `A2`'s
-reading and how long the board has been up. Every board on one network
-needs a MAC address of its own: change the last byte for a second one.
-
-The library's own examples (**File → Examples → Ethernet**) work as they
-are. HTTPS, IPv6 and Wi-Fi aren't available (see
-[API_COMPATIBILITY.md](API_COMPATIBILITY.md#ethernet)).
-
-## 3. Troubleshooting
-
-### 3.1. Nothing shows up under Tools → Port
-
-- Try a different USB-C cable — make sure it's a data cable, not
-  charge-only (see [1.1](#11-what-you-need))
-- Make sure you're plugged into **MCU-Link USB (J15)**, not **MCU USB
-  (J8)** (see [1.4](#14-which-usb-connector-to-use))
-- Unplug and replug the board, or try a different USB port on your
-  computer
-
-### 3.2. Upload fails
-
-- On Linux, run the two commands in [1.3](#13-on-linux-let-the-ide-reach-the-board)
-  once, then unplug and replug the board
-- "LinkServer not found" means **Tools → Upload method** is set to
-  LinkServer, which isn't installed. Set the menu back to **probe-rs**, or
-  install LinkServer as [README.md](README.md#installing-linkserver)
-  describes. FRDM-MCXC444 has no such menu: it always needs LinkServer
-- With more than one board connected, select this board's port under
-  **Tools → Port**: the sketch is written to the board on that port
-- On Windows, check **Device Manager** for a driver problem (a yellow
-  warning icon) on the board's entry
-- Close any other program that might be holding the port open (another
-  Serial Monitor instance, a terminal program, etc.)
-- A line such as "Written on try 2 of 3" is not an error: the first try
-  failed and the next one wrote the sketch (this happens on some boards)
-
-### 3.3. Serial Monitor shows garbled text or nothing
-
-- Set its baud rate to the sketch's `Serial.begin()` value (see
-  [1.6](#16-a-quick-tour-of-the-arduino-ide-toolbar))
-- Make sure the upload finished ("Done uploading" in the output pane)
-- A line printed in `setup()` comes out once, right after the sketch
-  starts: press the RESET button to see it again
-
-### 3.4. The red LED blinks SOS
-
-The sketch stops, and the red LED blinks SOS (`... --- ...`):
-
-- The core stopped the sketch on purpose. The Serial Monitor shows why, in
-  a line starting with `error:`, repeated every few seconds (at the
-  sketch's baud rate, or 115200 if it never called `Serial.begin()`)
-- `error: HardFault: ...` means the program itself crashed: a bad pointer,
-  a stack overflow (too much in local variables, or recursion that never
-  ends), and so on. The `PC 0x...` in that line is where it happened. To
-  turn it into a source line, run `arm-none-eabi-addr2line -e <sketch>.elf
-  0x...` on the `.elf` from the build (**Sketch → Export Compiled Binary**
-  puts one under `build/` in the sketch folder)
-
-### 3.5. The port shows no board name
-
-Tools → Port shows the port without the board's name, or the board isn't
-selected by itself:
-
-- The board package reads the board's name from the MCU-Link and shows it
-  next to the port. If another installed core for NXP boards, such as
-  Zephyr Community Boards, matches every MCU-Link port by its USB ID alone,
-  the port matches more than one board and the IDE doesn't choose: it
-  shows the port alone, or the board last used with it
-- Select the board under **Tools → Board** (the one ending in
-  "(mcx-arduino-core)"); uploading works as usual. If you don't use the
-  other core, removing it in the Boards Manager lets the IDE choose by
-  itself again
-- An MCU-Link that stores no board name shows no name either, and is chosen
-  the same way
-
-### 3.6. A sketch that built before fails with Zephyr errors
-
-The output pane shows `zephyr_contrib` or `arm-zephyr-eabi`, with an error
-such as "'A2' was not declared in this scope", or `PWM0` being a
-`PWM_Type *`:
-
-- The selected board has changed to another core's board. Every FRDM
-  board's MCU-Link has the same USB ID, so another installed core for NXP
-  boards, such as Zephyr Community Boards, matches the same port, and
-  picking the port from the board selector at the top of the window can
-  switch to its board
-- Pick the board again under **Tools → Board** (the one ending in
-  "(mcx-arduino-core)"), and the port under **Tools → Port**. If you don't
-  use the other core, removing it in the Boards Manager stops this from
-  happening
-
-### 3.7. An older sketch fails with "'RED' was not declared in this scope"
-
-The same can happen for `GREEN`, `BLUE`, `SPI_CS`, `SPI_MOSI`, `ARD_SCK`
-and the like:
-
-- These names went in 1.0.0 (0.14.0 warned that they would). Use `LEDR`,
-  `LEDG` and `LEDB` for the RGB LED, and `SS`, `MOSI`, `MISO` and `SCK`
-  for the Arduino header's SPI pins: the same pins under the names other
-  Arduino cores use
-- If the sketch gives `PWM0`-`PWM5` as numbers (in `analogWrite()`, say),
-  write the names instead: their numbers changed in 1.0.0, and a number
-  still builds but drives another pin
-
-### 3.8. Updating fails on Windows with "Access is denied"
-
-Boards Manager says "Cannot upgrade platform: ...
-mcx-discovery-windows-amd64.exe: Access is denied":
-
-- This happens when updating from 0.12.0–1.0.0 to 1.0.0. Update straight
-  to 1.0.1 or later instead, with the IDE left open
-- If that fails too, follow the steps in the README's
-  [Installation](README.md#installation)
-
-If none of this helps, the [README.md](README.md) has more detail, or open
-an issue on the
-[GitHub repo](https://github.com/teddokano/mcx-arduino-core/issues).
-
-## Where to go next
-
-- [Bundled libraries](docs/bundled_libraries.md) — what each of the nine bundled libraries is for, with a short sketch: timers (`mcxTicker`, `MsTimer2`, `TimerOne`), servos (`Servo`, `mcxRCServo`), `EEPROM`, `MCXEthernet`, the watchdog (`WDT`) and `mcxPinState`
-- [API_COMPATIBILITY.md](API_COMPATIBILITY.md) — full API support table, with the details this tutorial leaves out
-- Pin mapping: [FRDM-MCXA153](PIN_MAPPING_A153.md), [FRDM-MCXA156](PIN_MAPPING_A156.md), [FRDM-MCXN947](PIN_MAPPING_N947.md), [FRDM-MCXN236](PIN_MAPPING_N236.md), [FRDM-MCXC444](PIN_MAPPING_C444.md)
-- [`examples/Arduino_compatible_API/`](examples/Arduino_compatible_API) — one focused sketch per feature
-- [`examples/Arduino_compatible_API/test_combined_peripherals`](examples/Arduino_compatible_API/test_combined_peripherals) — everything running at once
-- [Debugging](README.md#debugging) — breakpoints, stepping and variables in the IDE, with its Debug button
-- [CHANGELOG.md](CHANGELOG.md) — what changed between versions
-- Advanced guides, past the standard Arduino API:
-  [calling the MCUXpresso SDK directly](docs/advanced_sdk_tuning.md),
-  [native I3C via r01lib](docs/advanced_r01lib_i3c.md), and
-  [debugging pin ownership with mcxPinState](docs/mcxpinstate_guide.md)
+- <a name="23-serial-input"></a><a name="24-strings"></a><a name="25-digital-input-and-interrupts"></a><a name="26-analog-input-analogread"></a><a name="27-pwm-output-analogwrite"></a><a name="28-timing-millis--micros"></a><a name="29-sound-tone--notone"></a><a name="210-i2c-wire-and-the-on-board-sensor-wire1"></a><a name="211-spi"></a><a name="212-a-second-serial-port-serial1"></a><a name="213-more-functions-that-work-as-on-uno"></a><a name="214-keeping-data-across-resets-eeprom"></a><a name="215-two-boards-on-one-i2c-bus-target-mode"></a><a name="216-ethernet"></a>A sketch for each feature (2.3 to 2.16) → [More sketches](docs/more_sketches.md)
+- <a name="3-troubleshooting"></a><a name="31-nothing-shows-up-under-tools--port"></a><a name="32-upload-fails"></a><a name="33-serial-monitor-shows-garbled-text-or-nothing"></a><a name="34-the-red-led-blinks-sos"></a><a name="35-the-port-shows-no-board-name"></a><a name="36-a-sketch-that-built-before-fails-with-zephyr-errors"></a><a name="37-an-older-sketch-fails-with-red-was-not-declared-in-this-scope"></a><a name="38-updating-fails-on-windows-with-access-is-denied"></a>Troubleshooting (chapter 3) → [Troubleshooting](docs/troubleshooting.md)

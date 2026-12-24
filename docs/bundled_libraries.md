@@ -206,8 +206,8 @@ pins on each board. Examples: `SG90_basic`, `SG90_moves`, `FS90R_rotate`.
 
 1024 bytes with the interface of the AVR EEPROM library (`read()`, `write()`,
 `update()`, `get()`, `put()`, `EEPROM[i]`), kept in the top of the on-chip flash
-across resets, power cycles and uploads. The tutorial's
-[2.14](../TUTORIAL.md#214-keeping-data-across-resets-eeprom) has a sketch that counts
+across resets, power cycles and uploads.
+[More sketches](more_sketches.md#keeping-data-across-resets-eeprom) has a sketch that counts
 how many times the board has started; what a write costs is in
 [API_COMPATIBILITY](../API_COMPATIBILITY.md#eeprom). Write when something
 changes, not on every pass through `loop()`. Example: `EEPROM_settings`.
@@ -218,8 +218,8 @@ The official Ethernet library's classes (`Ethernet`, `EthernetClient`,
 `EthernetServer`, `EthernetUDP`) on the board's own RJ45 port, through lwIP:
 `#include <MCXEthernet.h>` in place of `<Ethernet.h>`, and the rest of a sketch for the
 official library stays as it is. FRDM-MCXN947 only. On any of the five boards, the
-official Ethernet library works with a WIZnet W5500 module instead. The tutorial's
-[2.16](../TUTORIAL.md#216-ethernet) starts there, and the library's
+official Ethernet library works with a WIZnet W5500 module instead.
+[More sketches](more_sketches.md#ethernet) starts there, and the library's
 [README](../hardware/nxp/mcx/libraries/MCXEthernet/README.md) has what is supported
 and what is not (no TLS, IPv6 or Wi-Fi). Examples: `DhcpAddress_N947`,
 `WebServerLed_N947`, `UdpEcho_N947`, `HttpGet_N947`, `WebTemperature_N947`,

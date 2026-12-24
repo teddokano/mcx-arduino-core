@@ -202,8 +202,8 @@ FlexPWMのサブモジュール（FRDM-MCXC444ではTPM）を50Hzにします。
 
 AVRのEEPROMライブラリと同じインターフェース（`read()`、`write()`、`update()`、`get()`、
 `put()`、`EEPROM[i]`）の1024バイトで、オンチップのフラッシュの最後に置かれ、リセット・
-電源の入れ直し・書き込みをまたいで残ります。チュートリアルの
-[2.14](../TUTORIAL.ja.md#214-リセットしても消えないデータ-eeprom)に、ボードが起動した回数を
+電源の入れ直し・書き込みをまたいで残ります。
+[作例集](more_sketches.ja.md#リセットしても消えないデータ-eeprom)に、ボードが起動した回数を
 数えるスケッチがあります。書き込みにかかる時間は
 [API_COMPATIBILITY](../API_COMPATIBILITY.md#eeprom)（英語）にあります。書くのは何かが変わったときにして、
 `loop()`のたびには書きません。作例: `EEPROM_settings`。
@@ -214,8 +214,8 @@ AVRのEEPROMライブラリと同じインターフェース（`read()`、`write
 `EthernetUDP`）を、ボードのRJ45のコネクタでlwIPを通して使います。`<Ethernet.h>`の代わりに
 `#include <MCXEthernet.h>`と書けば、公式のライブラリ向けのスケッチの残りはそのままです。
 FRDM-MCXN947だけです。5つのどのボードでも、公式のEthernetライブラリとWIZnetのW5500の
-モジュールでもEthernetを使えます。チュートリアルの
-[2.16](../TUTORIAL.ja.md#216-ethernet)から始め、対応していること・いないこと（TLS、IPv6、
+モジュールでもEthernetを使えます。
+[作例集](more_sketches.ja.md#ethernet)から始め、対応していること・いないこと（TLS、IPv6、
 Wi-Fiは無い）はライブラリの[README](../hardware/nxp/mcx/libraries/MCXEthernet/README.md)
 （英語）にあります。作例: `DhcpAddress_N947`、`WebServerLed_N947`、`UdpEcho_N947`、
 `HttpGet_N947`、`WebTemperature_N947`、`WebButtonsRgb_N947`。

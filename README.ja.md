@@ -28,6 +28,10 @@ English version → [README.md](README.md)
 ピン配置の文書には、ボードのピンの図と、Arduinoのピン↔MCUのピンの対応表（オンボードのLED・ボタン・ペリフェラルのピンを含む）があります（英語のみ）。
 上の改造が要る理由と、そのボードで動きが違うところも書いてあります。[Fritzing](https://fritzing.org/)用の5つのボードのパーツは[fritzing/](fritzing/)にあります。
 
+抵抗の改造が要るのは一部のピンだけです（FRDM-MCXA156の`SPI`と`A4`/`A5`、FRDM-MCXN236の`A1`/`A2`）。それ以外は、改造しなくても動きます。
+
+**ピンは5Vではなく3.3Vです。** 5Vの部品やUNO用のシールドをつなぐ前に、[Arduino UNOから来た方へ](docs/coming_from_uno.ja.md)を見てください。
+
 ## インストール
 
 1. [Arduino IDE](https://docs.arduino.cc/software/ide/) 2.xを開く
@@ -137,7 +141,10 @@ LinkServerが要るのは、FRDM-MCXC444と、FRDM-MCXN236のデバッグだけ�
 
 ## ドキュメント
 
-- [チュートリアル](TUTORIAL.ja.md)（[英語版](TUTORIAL.md)）— インストールから各ペリフェラルまで、1つずつスケッチで
+- [チュートリアル](TUTORIAL.ja.md)（[英語版](TUTORIAL.md)）— インストールから最初のスケッチまで。ボードとUSBケーブル1本で
+- [作例集](docs/more_sketches.ja.md) — 機能ごとの短いスケッチと配線図
+- [困ったとき](docs/troubleshooting.ja.md) — 症状ごとの直し方
+- [Arduino UNOから来た方へ](docs/coming_from_uno.ja.md) — UNOと違う所と、UNO向けのシールドやスケッチを使う前に確かめること
 - [API_COMPATIBILITY.md](API_COMPATIBILITY.md) — APIの対応表。ボードごとの違いと制限も（英語のみ）
 - [同梱ライブラリ](docs/bundled_libraries.ja.md) — 同梱ライブラリそれぞれが何のためのものかと、短いスケッチ
 - ピン配置: [FRDM-MCXA153](PIN_MAPPING_A153.md)、[FRDM-MCXA156](PIN_MAPPING_A156.md)、[FRDM-MCXN947](PIN_MAPPING_N947.md)、[FRDM-MCXN236](PIN_MAPPING_N236.md)、[FRDM-MCXC444](PIN_MAPPING_C444.md)（英語のみ）
@@ -149,7 +156,7 @@ LinkServerが要るのは、FRDM-MCXC444と、FRDM-MCXN236のデバッグだけ�
   [r01libによるネイティブI3C](docs/advanced_r01lib_i3c.md)、
   [mcxPinStateによるピン所有状況のデバッグ](docs/mcxpinstate_guide.md)
 - [新しいボードの移植](docs/porting_a_new_board.md) — このコアにFRDM-MCXボードを追加する手順（英語のみ）
-- [`examples/Arduino_compatible_API/`](examples/Arduino_compatible_API) — 機能ごとの単体のサンプル（チュートリアルで辿るもの）。少ない書き込み回数でひと通り確かめるなら[`examples/release_check/`](examples/release_check)
+- [`examples/Arduino_compatible_API/`](examples/Arduino_compatible_API) — 機能ごとの単体のサンプル（作例集より多くあります）。少ない書き込み回数でひと通り確かめるなら[`examples/release_check/`](examples/release_check)
 
 ## アーキテクチャ
 
@@ -202,6 +209,13 @@ mcx-arduino-core/
 
 </details>
 
+## ブランチとリリース
+
+- `main`は最新のリリースです。Boards Managerは、ここにある索引（`package_nxp_mcx_index.json`）を読みます
+- 開発は`<version>-dev`ブランチ（[ブランチの一覧](https://github.com/teddokano/mcx-arduino-core/branches)の一番新しいもの）で進め、次のリリースのときに`main`へ入れます
+- リリースは、先にタグを打ち、索引のステージング用の写しを使ってmacOS・Windows・Linuxで確かめます。
+  そのあとで`main`の索引にリリースのエントリを入れるので、`main`はリリースのタグより少し先（索引のエントリと、文書の直しの分）にあります
+
 ## ライセンス
 
 MIT License — [LICENSE](LICENSE)を参照。ほかのプロジェクトから取り込んだコードと、インターフェースを合わせたプロジェクトは
@@ -212,7 +226,7 @@ MIT License — [LICENSE](LICENSE)を参照。ほかのプロジェクトから�
 Arduino公式の[ArduinoCore-zephyr](https://github.com/arduino/ArduinoCore-zephyr)は、FRDM-MCXN947を含む一部のNXP MCXボードに対応していますが、FRDM-MCXA153には対応していません。
 その作りには、FRDM-MCXA153の24KBよりずっと多くのRAMが要るためです。mcx-arduino-coreはArduinoとは無関係の独立プロジェクトで、FRDM-MCXA153のようなボードをカバーするためにあります。
 
-2つのコアは1つのArduino IDEに一緒に入れられます。ただし、ArduinoCore-zephyrのZephyr Community BoardsのボードはUSBのIDだけでどのMCU-Linkのポートにも当てはまるので、入っているとIDEがボードを自動で選びません。[TUTORIAL.ja.mdのトラブルシューティング](TUTORIAL.ja.md#3-トラブルシューティング)を参照してください。
+2つのコアは1つのArduino IDEに一緒に入れられます。ただし、ArduinoCore-zephyrのZephyr Community BoardsのボードはUSBのIDだけでどのMCU-Linkのポートにも当てはまるので、入っているとIDEがボードを自動で選びません。[困ったとき](docs/troubleshooting.ja.md)を参照してください。
 
 <details>
 <summary>ArduinoCore-zephyrがFRDM-MCXA153に収まらない理由</summary>

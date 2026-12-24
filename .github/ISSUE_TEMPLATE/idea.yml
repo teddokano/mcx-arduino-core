@@ -1,0 +1,14 @@
+name: Idea or question / 要望・質問
+description: A function, library or board you would like, or a question. English or Japanese. 英語でも日本語でも書けます。
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you would like to do / したいこと
+      description: What for, rather than only how. 方法だけでなく、何のためかも書いてください。
+    validations:
+      required: true
+  - type: input
+    id: board
+    attributes:
+      label: Board, if it is about one / ボード（あれば）

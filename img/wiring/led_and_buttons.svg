@@ -1,0 +1,662 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1212" height="524" viewBox="0 0 303 131">
+<rect x="0.00" y="0.00" width="303.00" height="131.00" rx="0" fill="#ffffff" stroke="none" stroke-width="0.3"/><g transform="translate(5 15)"><g>
+<rect x="0" y="0" width="53.34" height="88.9" rx="1.5" fill="#1d1d1f" stroke="#000" stroke-width="0.2"/>
+<circle cx="3" cy="3" r="1.3" fill="#c9a227"/><circle cx="3" cy="3" r="0.7" fill="#fff"/>
+<circle cx="50.34" cy="3" r="1.3" fill="#c9a227"/><circle cx="50.34" cy="3" r="0.7" fill="#fff"/>
+<circle cx="3" cy="85.9" r="1.3" fill="#c9a227"/><circle cx="3" cy="85.9" r="0.7" fill="#fff"/>
+<circle cx="50.34" cy="85.9" r="1.3" fill="#c9a227"/><circle cx="50.34" cy="85.9" r="0.7" fill="#fff"/>
+<rect x="16" y="-1" width="8.4" height="7.5" fill="#b8b8b8" stroke="#666" stroke-width="0.2"/><rect x="17.512" y="1" width="5.376" height="1.4" rx="0.7" fill="#333"/>
+<rect x="30" y="-1" width="8.4" height="7.5" fill="#b8b8b8" stroke="#666" stroke-width="0.2"/><rect x="31.512" y="1" width="5.376" height="1.4" rx="0.7" fill="#333"/>
+<rect x="22" y="55" width="10" height="10" fill="#2b2b2b" stroke="#555" stroke-width="0.2"/><circle cx="23.5" cy="56.5" r="0.6" fill="#777"/><text x="27" y="60.5" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#ddd" text-anchor="middle">MCX A153</text>
+<rect x="46.65" y="6.95" width="4.5" height="4.5" fill="#ccc" stroke="#555" stroke-width="0.2"/><circle cx="48.9" cy="9.2" r="1.3" fill="#333"/>
+<text x="48.9" y="13.4" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="middle">SW1</text>
+<text x="48.9" y="14.9" font-size="1.1" font-family="Helvetica,Arial,sans-serif" fill="#bbb" text-anchor="middle">RESET</text>
+<rect x="1.85" y="75.75" width="4.5" height="4.5" fill="#ccc" stroke="#555" stroke-width="0.2"/><circle cx="4.1" cy="78" r="1.3" fill="#333"/>
+<text x="4.1" y="82.2" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="middle">SW2</text>
+<text x="4.1" y="83.7" font-size="1.1" font-family="Helvetica,Arial,sans-serif" fill="#bbb" text-anchor="middle">ISP</text>
+<rect x="46.65" y="75.75" width="4.5" height="4.5" fill="#ccc" stroke="#555" stroke-width="0.2"/><circle cx="48.9" cy="78" r="1.3" fill="#333"/>
+<text x="48.9" y="82.2" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="middle">SW3</text>
+<text x="48.9" y="83.7" font-size="1.1" font-family="Helvetica,Arial,sans-serif" fill="#bbb" text-anchor="middle">WAKEUP</text>
+<rect x="46.86" y="24.9" width="5.34" height="25.66" fill="#111" stroke="#444" stroke-width="0.2"/>
+<rect x="46.86" y="51.8" width="5.34" height="20.58" fill="#111" stroke="#444" stroke-width="0.2"/>
+<rect x="1.14" y="34.4" width="5.34" height="20.58" fill="#111" stroke="#444" stroke-width="0.2"/>
+<rect x="1.14" y="56.9" width="5.34" height="15.5" fill="#111" stroke="#444" stroke-width="0.2"/>
+<rect x="13.9" y="50.9" width="2.8" height="20.58" fill="#111" stroke="#444" stroke-width="0.2"/>
+<rect x="37.1" y="50.9" width="2.8" height="20.58" fill="#111" stroke="#444" stroke-width="0.2"/>
+<text x="26.9" y="72.48" font-size="1.6" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="middle">mikroBUS</text>
+<text x="22" y="22" transform="rotate(90 22 22)" font-size="3.2" font-family="Helvetica,Arial,sans-serif" font-weight="bold" fill="#fff" text-anchor="middle">FRDM-MCXA153</text>
+<text x="27" y="22" transform="rotate(90 27 22)" font-size="2" font-family="Helvetica,Arial,sans-serif" fill="#bbb" text-anchor="middle">NXP</text>
+<text x="49.6" y="26.9" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D19/SCL</text>
+<rect x="50" y="25.5" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="29.44" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D18/SDA</text>
+<rect x="50" y="28.04" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="31.98" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">AREF</text>
+<rect x="50" y="30.58" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="34.52" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">GND</text>
+<rect x="50" y="33.12" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="37.06" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D13/SCK</text>
+<rect x="50" y="35.66" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="39.6" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D12/MISO</text>
+<rect x="50" y="38.2" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="42.14" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D11/MOSI</text>
+<rect x="50" y="40.74" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="44.68" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D10/CS</text>
+<rect x="50" y="43.28" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="47.22" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D9</text>
+<rect x="50" y="45.82" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="49.76" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D8</text>
+<rect x="50" y="48.36" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="53.8" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D7</text>
+<rect x="50" y="52.4" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="56.34" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D6</text>
+<rect x="50" y="54.94" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="58.88" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D5</text>
+<rect x="50" y="57.48" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="61.42" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D4</text>
+<rect x="50" y="60.02" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="63.96" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D3</text>
+<rect x="50" y="62.56" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="66.5" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D2</text>
+<rect x="50" y="65.1" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="69.04" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D1/TX</text>
+<rect x="50" y="67.64" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="71.58" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D0/RX</text>
+<rect x="50" y="70.18" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="6.38" y="36.35" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">NC</text>
+<rect x="1.74" y="35" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="6.38" y="38.89" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">IOREF</text>
+<rect x="1.74" y="37.54" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="6.38" y="41.43" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">RESET</text>
+<rect x="1.74" y="40.08" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="6.38" y="43.97" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">3V3</text>
+<rect x="1.74" y="42.62" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="6.38" y="46.51" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">5V</text>
+<rect x="1.74" y="45.16" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="6.38" y="49.05" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">GND</text>
+<rect x="1.74" y="47.7" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="6.38" y="51.59" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">GND</text>
+<rect x="1.74" y="50.24" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="6.38" y="54.13" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">VIN</text>
+<rect x="1.74" y="52.78" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="3.84" y="58.85" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">A0</text>
+<rect x="1.74" y="57.5" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="3.84" y="61.39" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">A1</text>
+<rect x="1.74" y="60.04" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="3.84" y="63.93" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">A2</text>
+<rect x="1.74" y="62.58" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="3.84" y="66.47" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">A3</text>
+<rect x="1.74" y="65.12" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="3.84" y="69.01" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">A4</text>
+<rect x="1.74" y="67.66" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="3.84" y="71.55" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">A5</text>
+<rect x="1.74" y="70.2" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="11.5" y="41.28" font-size="1.15" font-family="Helvetica,Arial,sans-serif" fill="#e6a0ff" text-anchor="start">PWM0</text>
+<rect x="4.28" y="40.08" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="11.5" y="43.82" font-size="1.15" font-family="Helvetica,Arial,sans-serif" fill="#e6a0ff" text-anchor="start">PWM1</text>
+<rect x="4.28" y="42.62" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="11.5" y="46.36" font-size="1.15" font-family="Helvetica,Arial,sans-serif" fill="#e6a0ff" text-anchor="start">PWM2</text>
+<rect x="4.28" y="45.16" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="11.5" y="48.9" font-size="1.15" font-family="Helvetica,Arial,sans-serif" fill="#e6a0ff" text-anchor="start">PWM3</text>
+<rect x="4.28" y="47.7" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="11.5" y="51.44" font-size="1.15" font-family="Helvetica,Arial,sans-serif" fill="#e6a0ff" text-anchor="start">PWM4</text>
+<rect x="4.28" y="50.24" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="11.5" y="53.98" font-size="1.15" font-family="Helvetica,Arial,sans-serif" fill="#e6a0ff" text-anchor="start">PWM5</text>
+<rect x="4.28" y="52.78" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="16.5" y="52.8" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">AN</text>
+<rect x="14.5" y="51.5" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="16.5" y="55.34" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">RST</text>
+<rect x="14.5" y="54.04" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="16.5" y="57.88" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">CS</text>
+<rect x="14.5" y="56.58" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="16.5" y="60.42" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">SCK</text>
+<rect x="14.5" y="59.12" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="16.5" y="62.96" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">MISO</text>
+<rect x="14.5" y="61.66" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="16.5" y="65.5" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">MOSI</text>
+<rect x="14.5" y="64.2" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="16.5" y="68.04" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">3V3</text>
+<rect x="14.5" y="66.74" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="16.5" y="70.58" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">GND</text>
+<rect x="14.5" y="69.28" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="37.3" y="52.8" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">PWM</text>
+<rect x="37.7" y="51.5" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="37.3" y="55.34" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">INT</text>
+<rect x="37.7" y="54.04" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="37.3" y="57.88" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">RX</text>
+<rect x="37.7" y="56.58" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="37.3" y="60.42" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">TX</text>
+<rect x="37.7" y="59.12" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="37.3" y="62.96" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">SCL</text>
+<rect x="37.7" y="61.66" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="37.3" y="65.5" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">SDA</text>
+<rect x="37.7" y="64.2" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="37.3" y="68.04" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">5V</text>
+<rect x="37.7" y="66.74" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="37.3" y="70.58" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">GND</text>
+<rect x="37.7" y="69.28" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+</g></g><text x="31.67" y="7.00" font-size="5.4" font-family="Helvetica,Arial,sans-serif" font-weight="bold" fill="#222222" text-anchor="middle">FRDM-MCXA153</text><rect x="21.00" y="99.50" width="2.80" height="2.80" rx="0.3" fill="#f4f4ee" stroke="#999" stroke-width="0.2"/><circle cx="22.40" cy="100.90" r="3.4" fill="none" stroke="#35d05c" stroke-width="1.2"/><rect x="17.32" y="91.02" width="10.16" height="5.76" rx="0.8" fill="#1f9d45" stroke="#fff" stroke-width="0.3"/><text x="22.40" y="95.34" font-size="4" font-family="Helvetica,Arial,sans-serif" font-weight="bold" fill="#fff" text-anchor="middle">LED</text><circle cx="53.90" cy="24.20" r="3.3" fill="none" stroke="#aab4bd" stroke-width="1.2"/><rect x="43.74" y="28.72" width="15.60" height="5.76" rx="0.8" fill="#5b6670" stroke="#fff" stroke-width="0.3"/><text x="51.54" y="33.04" font-size="4" font-family="Helvetica,Arial,sans-serif" font-weight="bold" fill="#fff" text-anchor="middle">RESET</text><circle cx="9.10" cy="93.00" r="3.3" fill="none" stroke="#4aa3ff" stroke-width="1.2"/><rect x="4.02" y="83.12" width="10.16" height="5.76" rx="0.8" fill="#1769aa" stroke="#fff" stroke-width="0.3"/><text x="9.10" y="87.44" font-size="4" font-family="Helvetica,Arial,sans-serif" font-weight="bold" fill="#fff" text-anchor="middle">SW2</text><g transform="translate(65 15)"><g>
+<rect x="0" y="0" width="53.34" height="92.5" rx="1.5" fill="#1d1d1f" stroke="#000" stroke-width="0.2"/>
+<circle cx="3" cy="3" r="1.3" fill="#c9a227"/><circle cx="3" cy="3" r="0.7" fill="#fff"/>
+<circle cx="50.34" cy="3" r="1.3" fill="#c9a227"/><circle cx="50.34" cy="3" r="0.7" fill="#fff"/>
+<circle cx="3" cy="89.5" r="1.3" fill="#c9a227"/><circle cx="3" cy="89.5" r="0.7" fill="#fff"/>
+<circle cx="50.34" cy="89.5" r="1.3" fill="#c9a227"/><circle cx="50.34" cy="89.5" r="0.7" fill="#fff"/>
+<rect x="18.1" y="-1" width="8.3" height="7.5" fill="#b8b8b8" stroke="#666" stroke-width="0.2"/><rect x="19.594" y="1" width="5.312" height="1.4" rx="0.7" fill="#333"/>
+<rect x="33" y="-1" width="8.3" height="7.5" fill="#b8b8b8" stroke="#666" stroke-width="0.2"/><rect x="34.494" y="1" width="5.312" height="1.4" rx="0.7" fill="#333"/>
+<rect x="21.4" y="52.5" width="11" height="11" fill="#2b2b2b" stroke="#555" stroke-width="0.2"/><circle cx="22.9" cy="54" r="0.6" fill="#777"/><text x="26.9" y="58.5" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#ddd" text-anchor="middle">MCX A156</text>
+<rect x="46.75" y="5.05" width="4.5" height="4.5" fill="#ccc" stroke="#555" stroke-width="0.2"/><circle cx="49" cy="7.3" r="1.3" fill="#333"/>
+<text x="49" y="11.5" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="middle">SW1</text>
+<text x="49" y="13" font-size="1.1" font-family="Helvetica,Arial,sans-serif" fill="#bbb" text-anchor="middle">RESET</text>
+<rect x="0.65" y="78.25" width="4.5" height="4.5" fill="#ccc" stroke="#555" stroke-width="0.2"/><circle cx="2.9" cy="80.5" r="1.3" fill="#333"/>
+<text x="2.9" y="84.7" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="middle">SW3</text>
+<text x="2.9" y="86.2" font-size="1.1" font-family="Helvetica,Arial,sans-serif" fill="#bbb" text-anchor="middle">ISP</text>
+<rect x="46.65" y="78.25" width="4.5" height="4.5" fill="#ccc" stroke="#555" stroke-width="0.2"/><circle cx="48.9" cy="80.5" r="1.3" fill="#333"/>
+<text x="48.9" y="84.7" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="middle">SW2</text>
+<text x="48.9" y="86.2" font-size="1.1" font-family="Helvetica,Arial,sans-serif" fill="#bbb" text-anchor="middle">WAKEUP</text>
+<rect x="46.86" y="14.1" width="5.34" height="25.66" fill="#111" stroke="#444" stroke-width="0.2"/>
+<rect x="46.86" y="41" width="5.34" height="20.58" fill="#111" stroke="#444" stroke-width="0.2"/>
+<rect x="1.14" y="23.6" width="5.34" height="20.58" fill="#111" stroke="#444" stroke-width="0.2"/>
+<rect x="1.14" y="46.1" width="5.34" height="15.5" fill="#111" stroke="#444" stroke-width="0.2"/>
+<rect x="13.9" y="48.3" width="2.8" height="20.58" fill="#111" stroke="#444" stroke-width="0.2"/>
+<rect x="37.1" y="48.3" width="2.8" height="20.58" fill="#111" stroke="#444" stroke-width="0.2"/>
+<text x="26.9" y="69.88" font-size="1.6" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="middle">mikroBUS</text>
+<text x="22" y="22" transform="rotate(90 22 22)" font-size="3.2" font-family="Helvetica,Arial,sans-serif" font-weight="bold" fill="#fff" text-anchor="middle">FRDM-MCXA156</text>
+<text x="27" y="22" transform="rotate(90 27 22)" font-size="2" font-family="Helvetica,Arial,sans-serif" fill="#bbb" text-anchor="middle">NXP</text>
+<text x="49.6" y="16.1" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D19/SCL</text>
+<rect x="50" y="14.7" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="18.64" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D18/SDA</text>
+<rect x="50" y="17.24" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="21.18" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">AREF</text>
+<rect x="50" y="19.78" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="23.72" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">GND</text>
+<rect x="50" y="22.32" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="26.26" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D13/SCK</text>
+<rect x="50" y="24.86" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="28.8" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D12/MISO</text>
+<rect x="50" y="27.4" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="31.34" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D11/MOSI</text>
+<rect x="50" y="29.94" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="33.88" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D10/CS</text>
+<rect x="50" y="32.48" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="36.42" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D9</text>
+<rect x="50" y="35.02" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="38.96" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D8</text>
+<rect x="50" y="37.56" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="43" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D7</text>
+<rect x="50" y="41.6" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="45.54" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D6</text>
+<rect x="50" y="44.14" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="48.08" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D5</text>
+<rect x="50" y="46.68" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="50.62" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D4</text>
+<rect x="50" y="49.22" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="53.16" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D3</text>
+<rect x="50" y="51.76" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="55.7" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D2</text>
+<rect x="50" y="54.3" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="58.24" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D1/TX</text>
+<rect x="50" y="56.84" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="60.78" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D0/RX</text>
+<rect x="50" y="59.38" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="6.38" y="25.55" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">NC</text>
+<rect x="1.74" y="24.2" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="6.38" y="28.09" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">IOREF</text>
+<rect x="1.74" y="26.74" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="6.38" y="30.63" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">RESET</text>
+<rect x="1.74" y="29.28" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="6.38" y="33.17" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">3V3</text>
+<rect x="1.74" y="31.82" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="6.38" y="35.71" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">5V</text>
+<rect x="1.74" y="34.36" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="6.38" y="38.25" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">GND</text>
+<rect x="1.74" y="36.9" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="6.38" y="40.79" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">GND</text>
+<rect x="1.74" y="39.44" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="6.38" y="43.33" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">VIN</text>
+<rect x="1.74" y="41.98" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="3.84" y="48.05" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">A0</text>
+<rect x="1.74" y="46.7" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="3.84" y="50.59" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">A1</text>
+<rect x="1.74" y="49.24" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="3.84" y="53.13" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">A2</text>
+<rect x="1.74" y="51.78" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="3.84" y="55.67" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">A3</text>
+<rect x="1.74" y="54.32" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="3.84" y="58.21" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">A4</text>
+<rect x="1.74" y="56.86" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="3.84" y="60.75" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">A5</text>
+<rect x="1.74" y="59.4" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="11.5" y="30.48" font-size="1.15" font-family="Helvetica,Arial,sans-serif" fill="#e6a0ff" text-anchor="start">PWM0</text>
+<rect x="4.28" y="29.28" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="11.5" y="33.02" font-size="1.15" font-family="Helvetica,Arial,sans-serif" fill="#e6a0ff" text-anchor="start">PWM1</text>
+<rect x="4.28" y="31.82" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="11.5" y="35.56" font-size="1.15" font-family="Helvetica,Arial,sans-serif" fill="#e6a0ff" text-anchor="start">PWM2</text>
+<rect x="4.28" y="34.36" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="11.5" y="38.1" font-size="1.15" font-family="Helvetica,Arial,sans-serif" fill="#e6a0ff" text-anchor="start">PWM3</text>
+<rect x="4.28" y="36.9" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="11.5" y="40.64" font-size="1.15" font-family="Helvetica,Arial,sans-serif" fill="#e6a0ff" text-anchor="start">PWM4</text>
+<rect x="4.28" y="39.44" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="11.5" y="43.18" font-size="1.15" font-family="Helvetica,Arial,sans-serif" fill="#e6a0ff" text-anchor="start">PWM5</text>
+<rect x="4.28" y="41.98" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="16.5" y="50.2" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">AN</text>
+<rect x="14.5" y="48.9" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="16.5" y="52.74" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">RST</text>
+<rect x="14.5" y="51.44" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="16.5" y="55.28" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">CS</text>
+<rect x="14.5" y="53.98" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="16.5" y="57.82" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">SCK</text>
+<rect x="14.5" y="56.52" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="16.5" y="60.36" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">MISO</text>
+<rect x="14.5" y="59.06" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="16.5" y="62.9" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">MOSI</text>
+<rect x="14.5" y="61.6" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="16.5" y="65.44" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">3V3</text>
+<rect x="14.5" y="64.14" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="16.5" y="67.98" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">GND</text>
+<rect x="14.5" y="66.68" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="37.3" y="50.2" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">PWM</text>
+<rect x="37.7" y="48.9" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="37.3" y="52.74" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">INT</text>
+<rect x="37.7" y="51.44" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="37.3" y="55.28" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">RX</text>
+<rect x="37.7" y="53.98" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="37.3" y="57.82" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">TX</text>
+<rect x="37.7" y="56.52" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="37.3" y="60.36" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">SCL</text>
+<rect x="37.7" y="59.06" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="37.3" y="62.9" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">SDA</text>
+<rect x="37.7" y="61.6" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="37.3" y="65.44" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">5V</text>
+<rect x="37.7" y="64.14" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="37.3" y="67.98" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">GND</text>
+<rect x="37.7" y="66.68" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+</g></g><text x="91.67" y="7.00" font-size="5.4" font-family="Helvetica,Arial,sans-serif" font-weight="bold" fill="#222222" text-anchor="middle">FRDM-MCXA156</text><rect x="106.20" y="94.00" width="2.80" height="2.80" rx="0.3" fill="#f4f4ee" stroke="#999" stroke-width="0.2"/><circle cx="107.60" cy="95.40" r="3.4" fill="none" stroke="#35d05c" stroke-width="1.2"/><rect x="93.02" y="92.52" width="10.16" height="5.76" rx="0.8" fill="#1f9d45" stroke="#fff" stroke-width="0.3"/><text x="98.10" y="96.84" font-size="4" font-family="Helvetica,Arial,sans-serif" font-weight="bold" fill="#fff" text-anchor="middle">LED</text><circle cx="114.00" cy="22.30" r="3.3" fill="none" stroke="#aab4bd" stroke-width="1.2"/><rect x="103.74" y="26.82" width="15.60" height="5.76" rx="0.8" fill="#5b6670" stroke="#fff" stroke-width="0.3"/><text x="111.54" y="31.14" font-size="4" font-family="Helvetica,Arial,sans-serif" font-weight="bold" fill="#fff" text-anchor="middle">RESET</text><circle cx="113.90" cy="95.50" r="3.3" fill="none" stroke="#4aa3ff" stroke-width="1.2"/><rect x="108.82" y="85.62" width="10.16" height="5.76" rx="0.8" fill="#1769aa" stroke="#fff" stroke-width="0.3"/><text x="113.90" y="89.94" font-size="4" font-family="Helvetica,Arial,sans-serif" font-weight="bold" fill="#fff" text-anchor="middle">SW2</text><g transform="translate(125 15)"><g>
+<rect x="0" y="0" width="53.34" height="112.1" rx="1.5" fill="#1d1d1f" stroke="#000" stroke-width="0.2"/>
+<circle cx="3" cy="3" r="1.3" fill="#c9a227"/><circle cx="3" cy="3" r="0.7" fill="#fff"/>
+<circle cx="50.34" cy="3" r="1.3" fill="#c9a227"/><circle cx="50.34" cy="3" r="0.7" fill="#fff"/>
+<circle cx="3" cy="109.1" r="1.3" fill="#c9a227"/><circle cx="3" cy="109.1" r="0.7" fill="#fff"/>
+<circle cx="50.34" cy="109.1" r="1.3" fill="#c9a227"/><circle cx="50.34" cy="109.1" r="0.7" fill="#fff"/>
+<rect x="5.9" y="-1" width="8.6" height="7.5" fill="#b8b8b8" stroke="#666" stroke-width="0.2"/><rect x="7.448" y="1" width="5.504" height="1.4" rx="0.7" fill="#333"/>
+<rect x="36.7" y="-1" width="8.5" height="7.5" fill="#b8b8b8" stroke="#666" stroke-width="0.2"/><rect x="38.23" y="1" width="5.44" height="1.4" rx="0.7" fill="#333"/>
+<rect x="17.7" y="-1" width="15.9" height="14" fill="#a8a8a8" stroke="#666" stroke-width="0.2"/><rect x="19.7" y="1" width="11.9" height="7" fill="#444"/>
+<rect x="22.5" y="63.2" width="9" height="9" fill="#2b2b2b" stroke="#555" stroke-width="0.2"/><circle cx="24" cy="64.7" r="0.6" fill="#777"/><text x="27" y="68.2" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#ddd" text-anchor="middle">MCX N947</text>
+<rect x="46.45" y="2.15" width="4.5" height="4.5" fill="#ccc" stroke="#555" stroke-width="0.2"/><circle cx="48.7" cy="4.4" r="1.3" fill="#333"/>
+<text x="48.7" y="8.6" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="middle">SW1</text>
+<text x="48.7" y="10.1" font-size="1.1" font-family="Helvetica,Arial,sans-serif" fill="#bbb" text-anchor="middle">RESET</text>
+<rect x="1.05" y="100.25" width="4.5" height="4.5" fill="#ccc" stroke="#555" stroke-width="0.2"/><circle cx="3.3" cy="102.5" r="1.3" fill="#333"/>
+<text x="3.3" y="106.7" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="middle">SW3</text>
+<text x="3.3" y="108.2" font-size="1.1" font-family="Helvetica,Arial,sans-serif" fill="#bbb" text-anchor="middle">ISP</text>
+<rect x="44.55" y="100.25" width="4.5" height="4.5" fill="#ccc" stroke="#555" stroke-width="0.2"/><circle cx="46.8" cy="102.5" r="1.3" fill="#333"/>
+<text x="46.8" y="106.7" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="middle">SW2</text>
+<rect x="46.86" y="11.8" width="5.34" height="25.66" fill="#111" stroke="#444" stroke-width="0.2"/>
+<rect x="46.86" y="38.7" width="5.34" height="20.58" fill="#111" stroke="#444" stroke-width="0.2"/>
+<rect x="1.14" y="21.3" width="5.34" height="20.58" fill="#111" stroke="#444" stroke-width="0.2"/>
+<rect x="1.14" y="43.8" width="5.34" height="15.5" fill="#111" stroke="#444" stroke-width="0.2"/>
+<rect x="15.9" y="79.7" width="2.8" height="20.58" fill="#111" stroke="#444" stroke-width="0.2"/>
+<rect x="38.6" y="79.7" width="2.8" height="20.58" fill="#111" stroke="#444" stroke-width="0.2"/>
+<text x="28.65" y="101.28" font-size="1.6" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="middle">mikroBUS</text>
+<text x="22" y="36" transform="rotate(90 22 36)" font-size="3.2" font-family="Helvetica,Arial,sans-serif" font-weight="bold" fill="#fff" text-anchor="middle">FRDM-MCXN947</text>
+<text x="27" y="36" transform="rotate(90 27 36)" font-size="2" font-family="Helvetica,Arial,sans-serif" fill="#bbb" text-anchor="middle">NXP</text>
+<text x="49.6" y="13.8" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D19/SCL</text>
+<rect x="50" y="12.4" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="16.34" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D18/SDA</text>
+<rect x="50" y="14.94" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="18.88" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">AREF</text>
+<rect x="50" y="17.48" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="21.42" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">GND</text>
+<rect x="50" y="20.02" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="23.96" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D13/SCK</text>
+<rect x="50" y="22.56" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="26.5" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D12/MISO</text>
+<rect x="50" y="25.1" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="29.04" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D11/MOSI</text>
+<rect x="50" y="27.64" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="31.58" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D10/CS</text>
+<rect x="50" y="30.18" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="34.12" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D9</text>
+<rect x="50" y="32.72" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="36.66" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D8</text>
+<rect x="50" y="35.26" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="40.7" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D7</text>
+<rect x="50" y="39.3" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="43.24" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D6</text>
+<rect x="50" y="41.84" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="45.78" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D5</text>
+<rect x="50" y="44.38" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="48.32" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D4</text>
+<rect x="50" y="46.92" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="50.86" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D3</text>
+<rect x="50" y="49.46" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="53.4" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D2</text>
+<rect x="50" y="52" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="55.94" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D1/TX</text>
+<rect x="50" y="54.54" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="58.48" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D0/RX</text>
+<rect x="50" y="57.08" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="6.38" y="23.25" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">NC</text>
+<rect x="1.74" y="21.9" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="6.38" y="25.79" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">IOREF</text>
+<rect x="1.74" y="24.44" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="6.38" y="28.33" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">RESET</text>
+<rect x="1.74" y="26.98" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="6.38" y="30.87" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">3V3</text>
+<rect x="1.74" y="29.52" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="6.38" y="33.41" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">5V</text>
+<rect x="1.74" y="32.06" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="6.38" y="35.95" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">GND</text>
+<rect x="1.74" y="34.6" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="6.38" y="38.49" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">GND</text>
+<rect x="1.74" y="37.14" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="6.38" y="41.03" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">VIN</text>
+<rect x="1.74" y="39.68" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="3.84" y="50.83" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">A2</text>
+<rect x="1.74" y="49.48" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="3.84" y="53.37" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">A3</text>
+<rect x="1.74" y="52.02" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="3.84" y="55.91" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">A4</text>
+<rect x="1.74" y="54.56" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="3.84" y="58.45" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">A5</text>
+<rect x="1.74" y="57.1" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="11.5" y="28.18" font-size="1.15" font-family="Helvetica,Arial,sans-serif" fill="#e6a0ff" text-anchor="start">PWM0</text>
+<rect x="4.28" y="26.98" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="11.5" y="30.72" font-size="1.15" font-family="Helvetica,Arial,sans-serif" fill="#e6a0ff" text-anchor="start">PWM1</text>
+<rect x="4.28" y="29.52" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="11.5" y="33.26" font-size="1.15" font-family="Helvetica,Arial,sans-serif" fill="#e6a0ff" text-anchor="start">PWM2</text>
+<rect x="4.28" y="32.06" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="11.5" y="35.8" font-size="1.15" font-family="Helvetica,Arial,sans-serif" fill="#e6a0ff" text-anchor="start">PWM3</text>
+<rect x="4.28" y="34.6" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="11.5" y="38.34" font-size="1.15" font-family="Helvetica,Arial,sans-serif" fill="#e6a0ff" text-anchor="start">PWM4</text>
+<rect x="4.28" y="37.14" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="11.5" y="40.88" font-size="1.15" font-family="Helvetica,Arial,sans-serif" fill="#e6a0ff" text-anchor="start">PWM5</text>
+<rect x="4.28" y="39.68" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="18.5" y="81.6" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">AN</text>
+<rect x="16.5" y="80.3" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="18.5" y="84.14" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">RST</text>
+<rect x="16.5" y="82.84" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="18.5" y="86.68" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">CS</text>
+<rect x="16.5" y="85.38" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="18.5" y="89.22" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">SCK</text>
+<rect x="16.5" y="87.92" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="18.5" y="91.76" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">MISO</text>
+<rect x="16.5" y="90.46" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="18.5" y="94.3" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">MOSI</text>
+<rect x="16.5" y="93" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="18.5" y="96.84" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">3V3</text>
+<rect x="16.5" y="95.54" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="18.5" y="99.38" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">GND</text>
+<rect x="16.5" y="98.08" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="38.8" y="81.6" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">PWM</text>
+<rect x="39.2" y="80.3" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="38.8" y="84.14" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">INT</text>
+<rect x="39.2" y="82.84" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="38.8" y="86.68" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">RX</text>
+<rect x="39.2" y="85.38" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="38.8" y="89.22" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">TX</text>
+<rect x="39.2" y="87.92" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="38.8" y="91.76" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">SCL</text>
+<rect x="39.2" y="90.46" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="38.8" y="94.3" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">SDA</text>
+<rect x="39.2" y="93" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="38.8" y="96.84" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">5V</text>
+<rect x="39.2" y="95.54" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="38.8" y="99.38" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">GND</text>
+<rect x="39.2" y="98.08" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+</g></g><text x="151.67" y="7.00" font-size="5.4" font-family="Helvetica,Arial,sans-serif" font-weight="bold" fill="#222222" text-anchor="middle">FRDM-MCXN947</text><rect x="164.70" y="79.90" width="2.80" height="2.80" rx="0.3" fill="#f4f4ee" stroke="#999" stroke-width="0.2"/><circle cx="166.10" cy="81.30" r="3.4" fill="none" stroke="#35d05c" stroke-width="1.2"/><rect x="161.02" y="71.42" width="10.16" height="5.76" rx="0.8" fill="#1f9d45" stroke="#fff" stroke-width="0.3"/><text x="166.10" y="75.74" font-size="4" font-family="Helvetica,Arial,sans-serif" font-weight="bold" fill="#fff" text-anchor="middle">LED</text><circle cx="173.70" cy="19.40" r="3.3" fill="none" stroke="#aab4bd" stroke-width="1.2"/><rect x="163.74" y="23.92" width="15.60" height="5.76" rx="0.8" fill="#5b6670" stroke="#fff" stroke-width="0.3"/><text x="171.54" y="28.24" font-size="4" font-family="Helvetica,Arial,sans-serif" font-weight="bold" fill="#fff" text-anchor="middle">RESET</text><circle cx="171.80" cy="117.50" r="3.3" fill="none" stroke="#4aa3ff" stroke-width="1.2"/><rect x="166.72" y="107.62" width="10.16" height="5.76" rx="0.8" fill="#1769aa" stroke="#fff" stroke-width="0.3"/><text x="171.80" y="111.94" font-size="4" font-family="Helvetica,Arial,sans-serif" font-weight="bold" fill="#fff" text-anchor="middle">SW2</text><g transform="translate(185 15)"><g>
+<rect x="0" y="0" width="53.34" height="112.7" rx="1.5" fill="#1d1d1f" stroke="#000" stroke-width="0.2"/>
+<circle cx="3" cy="3" r="1.3" fill="#c9a227"/><circle cx="3" cy="3" r="0.7" fill="#fff"/>
+<circle cx="50.34" cy="3" r="1.3" fill="#c9a227"/><circle cx="50.34" cy="3" r="0.7" fill="#fff"/>
+<circle cx="3" cy="109.7" r="1.3" fill="#c9a227"/><circle cx="3" cy="109.7" r="0.7" fill="#fff"/>
+<circle cx="50.34" cy="109.7" r="1.3" fill="#c9a227"/><circle cx="50.34" cy="109.7" r="0.7" fill="#fff"/>
+<rect x="16.2" y="-1" width="8.5" height="7.5" fill="#b8b8b8" stroke="#666" stroke-width="0.2"/><rect x="17.73" y="1" width="5.44" height="1.4" rx="0.7" fill="#333"/>
+<rect x="31" y="-1" width="8.5" height="7.5" fill="#b8b8b8" stroke="#666" stroke-width="0.2"/><rect x="32.53" y="1" width="5.44" height="1.4" rx="0.7" fill="#333"/>
+<rect x="22.7" y="55.4" width="11" height="11" fill="#2b2b2b" stroke="#555" stroke-width="0.2"/><circle cx="24.2" cy="56.9" r="0.6" fill="#777"/><text x="28.2" y="61.4" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#ddd" text-anchor="middle">MCX N236</text>
+<rect x="46.75" y="5.65" width="4.5" height="4.5" fill="#ccc" stroke="#555" stroke-width="0.2"/><circle cx="49" cy="7.9" r="1.3" fill="#333"/>
+<text x="49" y="12.1" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="middle">SW1</text>
+<text x="49" y="13.6" font-size="1.1" font-family="Helvetica,Arial,sans-serif" fill="#bbb" text-anchor="middle">RESET</text>
+<rect x="1.35" y="99.25" width="4.5" height="4.5" fill="#ccc" stroke="#555" stroke-width="0.2"/><circle cx="3.6" cy="101.5" r="1.3" fill="#333"/>
+<text x="3.6" y="105.7" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="middle">SW3</text>
+<text x="3.6" y="107.2" font-size="1.1" font-family="Helvetica,Arial,sans-serif" fill="#bbb" text-anchor="middle">ISP</text>
+<rect x="45.75" y="99.25" width="4.5" height="4.5" fill="#ccc" stroke="#555" stroke-width="0.2"/><circle cx="48" cy="101.5" r="1.3" fill="#333"/>
+<text x="48" y="105.7" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="middle">SW2</text>
+<text x="48" y="107.2" font-size="1.1" font-family="Helvetica,Arial,sans-serif" fill="#bbb" text-anchor="middle">WAKEUP</text>
+<rect x="46.86" y="10.7" width="5.34" height="25.66" fill="#111" stroke="#444" stroke-width="0.2"/>
+<rect x="46.86" y="37.6" width="5.34" height="20.58" fill="#111" stroke="#444" stroke-width="0.2"/>
+<rect x="1.14" y="20.2" width="5.34" height="20.58" fill="#111" stroke="#444" stroke-width="0.2"/>
+<rect x="1.14" y="42.7" width="5.34" height="15.5" fill="#111" stroke="#444" stroke-width="0.2"/>
+<rect x="13.9" y="75" width="2.8" height="20.58" fill="#111" stroke="#444" stroke-width="0.2"/>
+<rect x="36.6" y="75" width="2.8" height="20.58" fill="#111" stroke="#444" stroke-width="0.2"/>
+<text x="26.65" y="96.58" font-size="1.6" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="middle">mikroBUS</text>
+<text x="22" y="22" transform="rotate(90 22 22)" font-size="3.2" font-family="Helvetica,Arial,sans-serif" font-weight="bold" fill="#fff" text-anchor="middle">FRDM-MCXN236</text>
+<text x="27" y="22" transform="rotate(90 27 22)" font-size="2" font-family="Helvetica,Arial,sans-serif" fill="#bbb" text-anchor="middle">NXP</text>
+<text x="49.6" y="12.7" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D19/SCL</text>
+<rect x="50" y="11.3" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="15.24" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D18/SDA</text>
+<rect x="50" y="13.84" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="17.78" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">AREF</text>
+<rect x="50" y="16.38" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="20.32" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">GND</text>
+<rect x="50" y="18.92" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="22.86" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D13/SCK</text>
+<rect x="50" y="21.46" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="25.4" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D12/MISO</text>
+<rect x="50" y="24" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="27.94" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D11/MOSI</text>
+<rect x="50" y="26.54" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="30.48" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D10/CS</text>
+<rect x="50" y="29.08" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="33.02" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D9</text>
+<rect x="50" y="31.62" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="35.56" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D8</text>
+<rect x="50" y="34.16" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="39.6" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D7</text>
+<rect x="50" y="38.2" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="42.14" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D6</text>
+<rect x="50" y="40.74" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="44.68" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D5</text>
+<rect x="50" y="43.28" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="47.22" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D4</text>
+<rect x="50" y="45.82" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="49.76" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D3</text>
+<rect x="50" y="48.36" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="52.3" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D2</text>
+<rect x="50" y="50.9" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="54.84" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D1/TX</text>
+<rect x="50" y="53.44" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="57.38" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D0/RX</text>
+<rect x="50" y="55.98" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="6.38" y="22.15" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">NC</text>
+<rect x="1.74" y="20.8" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="6.38" y="24.69" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">IOREF</text>
+<rect x="1.74" y="23.34" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="6.38" y="27.23" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">RESET</text>
+<rect x="1.74" y="25.88" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="6.38" y="29.77" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">3V3</text>
+<rect x="1.74" y="28.42" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="6.38" y="32.31" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">5V</text>
+<rect x="1.74" y="30.96" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="6.38" y="34.85" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">GND</text>
+<rect x="1.74" y="33.5" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="6.38" y="37.39" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">GND</text>
+<rect x="1.74" y="36.04" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="6.38" y="39.93" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">VIN</text>
+<rect x="1.74" y="38.58" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="3.84" y="44.65" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">A0</text>
+<rect x="1.74" y="43.3" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="3.84" y="47.19" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">A1</text>
+<rect x="1.74" y="45.84" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="3.84" y="49.73" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">A2</text>
+<rect x="1.74" y="48.38" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="3.84" y="52.27" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">A3</text>
+<rect x="1.74" y="50.92" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="3.84" y="54.81" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">A4</text>
+<rect x="1.74" y="53.46" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="3.84" y="57.35" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">A5</text>
+<rect x="1.74" y="56" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="11.5" y="27.08" font-size="1.15" font-family="Helvetica,Arial,sans-serif" fill="#e6a0ff" text-anchor="start">PWM0</text>
+<rect x="4.28" y="25.88" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="11.5" y="29.62" font-size="1.15" font-family="Helvetica,Arial,sans-serif" fill="#e6a0ff" text-anchor="start">PWM1</text>
+<rect x="4.28" y="28.42" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="11.5" y="32.16" font-size="1.15" font-family="Helvetica,Arial,sans-serif" fill="#e6a0ff" text-anchor="start">PWM2</text>
+<rect x="4.28" y="30.96" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="11.5" y="34.7" font-size="1.15" font-family="Helvetica,Arial,sans-serif" fill="#e6a0ff" text-anchor="start">PWM3</text>
+<rect x="4.28" y="33.5" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="11.5" y="37.24" font-size="1.15" font-family="Helvetica,Arial,sans-serif" fill="#e6a0ff" text-anchor="start">PWM4</text>
+<rect x="4.28" y="36.04" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="11.5" y="39.78" font-size="1.15" font-family="Helvetica,Arial,sans-serif" fill="#e6a0ff" text-anchor="start">PWM5</text>
+<rect x="4.28" y="38.58" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="16.5" y="76.9" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">AN</text>
+<rect x="14.5" y="75.6" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="16.5" y="79.44" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">RST</text>
+<rect x="14.5" y="78.14" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="16.5" y="81.98" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">CS</text>
+<rect x="14.5" y="80.68" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="16.5" y="84.52" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">SCK</text>
+<rect x="14.5" y="83.22" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="16.5" y="87.06" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">MISO</text>
+<rect x="14.5" y="85.76" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="16.5" y="89.6" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">MOSI</text>
+<rect x="14.5" y="88.3" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="16.5" y="92.14" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">3V3</text>
+<rect x="14.5" y="90.84" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="16.5" y="94.68" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">GND</text>
+<rect x="14.5" y="93.38" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="36.8" y="76.9" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">PWM</text>
+<rect x="37.2" y="75.6" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="36.8" y="79.44" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">INT</text>
+<rect x="37.2" y="78.14" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="36.8" y="81.98" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">RX</text>
+<rect x="37.2" y="80.68" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="36.8" y="84.52" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">TX</text>
+<rect x="37.2" y="83.22" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="36.8" y="87.06" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">SCL</text>
+<rect x="37.2" y="85.76" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="36.8" y="89.6" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">SDA</text>
+<rect x="37.2" y="88.3" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="36.8" y="92.14" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">5V</text>
+<rect x="37.2" y="90.84" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="36.8" y="94.68" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">GND</text>
+<rect x="37.2" y="93.38" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+</g></g><text x="211.67" y="7.00" font-size="5.4" font-family="Helvetica,Arial,sans-serif" font-weight="bold" fill="#222222" text-anchor="middle">FRDM-MCXN236</text><rect x="192.50" y="105.70" width="2.80" height="2.80" rx="0.3" fill="#f4f4ee" stroke="#999" stroke-width="0.2"/><circle cx="193.90" cy="107.10" r="3.4" fill="none" stroke="#35d05c" stroke-width="1.2"/><rect x="188.82" y="97.22" width="10.16" height="5.76" rx="0.8" fill="#1f9d45" stroke="#fff" stroke-width="0.3"/><text x="193.90" y="101.54" font-size="4" font-family="Helvetica,Arial,sans-serif" font-weight="bold" fill="#fff" text-anchor="middle">LED</text><circle cx="234.00" cy="22.90" r="3.3" fill="none" stroke="#aab4bd" stroke-width="1.2"/><rect x="223.74" y="27.42" width="15.60" height="5.76" rx="0.8" fill="#5b6670" stroke="#fff" stroke-width="0.3"/><text x="231.54" y="31.74" font-size="4" font-family="Helvetica,Arial,sans-serif" font-weight="bold" fill="#fff" text-anchor="middle">RESET</text><circle cx="233.00" cy="116.50" r="3.3" fill="none" stroke="#4aa3ff" stroke-width="1.2"/><rect x="227.92" y="106.62" width="10.16" height="5.76" rx="0.8" fill="#1769aa" stroke="#fff" stroke-width="0.3"/><text x="233.00" y="110.94" font-size="4" font-family="Helvetica,Arial,sans-serif" font-weight="bold" fill="#fff" text-anchor="middle">SW2</text><g transform="translate(245 15)"><g>
+<rect x="0" y="0" width="53.34" height="87.3" rx="1.5" fill="#1d1d1f" stroke="#000" stroke-width="0.2"/>
+<circle cx="3" cy="3" r="1.3" fill="#c9a227"/><circle cx="3" cy="3" r="0.7" fill="#fff"/>
+<circle cx="50.34" cy="3" r="1.3" fill="#c9a227"/><circle cx="50.34" cy="3" r="0.7" fill="#fff"/>
+<circle cx="3" cy="84.3" r="1.3" fill="#c9a227"/><circle cx="3" cy="84.3" r="0.7" fill="#fff"/>
+<circle cx="50.34" cy="84.3" r="1.3" fill="#c9a227"/><circle cx="50.34" cy="84.3" r="0.7" fill="#fff"/>
+<rect x="19.3" y="-1" width="7.6" height="7.5" fill="#b8b8b8" stroke="#666" stroke-width="0.2"/><rect x="20.668" y="1" width="4.864" height="1.4" rx="0.7" fill="#333"/>
+<rect x="33.6" y="-1" width="8.5" height="7.5" fill="#b8b8b8" stroke="#666" stroke-width="0.2"/><rect x="35.13" y="1" width="5.44" height="1.4" rx="0.7" fill="#333"/>
+<rect x="21.8" y="53.5" width="9" height="9" fill="#2b2b2b" stroke="#555" stroke-width="0.2"/><circle cx="23.3" cy="55" r="0.6" fill="#777"/><text x="26.3" y="58.5" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#ddd" text-anchor="middle">MCX C444</text>
+<rect x="46.35" y="6.45" width="4.5" height="4.5" fill="#ccc" stroke="#555" stroke-width="0.2"/><circle cx="48.6" cy="8.7" r="1.3" fill="#333"/>
+<text x="48.6" y="12.9" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="middle">SW1</text>
+<text x="48.6" y="14.4" font-size="1.1" font-family="Helvetica,Arial,sans-serif" fill="#bbb" text-anchor="middle">RESET</text>
+<rect x="0.65" y="74.75" width="4.5" height="4.5" fill="#ccc" stroke="#555" stroke-width="0.2"/><circle cx="2.9" cy="77" r="1.3" fill="#333"/>
+<text x="2.9" y="81.2" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="middle">SW3</text>
+<text x="2.9" y="82.7" font-size="1.1" font-family="Helvetica,Arial,sans-serif" fill="#bbb" text-anchor="middle">ISP</text>
+<rect x="46.25" y="74.75" width="4.5" height="4.5" fill="#ccc" stroke="#555" stroke-width="0.2"/><circle cx="48.5" cy="77" r="1.3" fill="#333"/>
+<text x="48.5" y="81.2" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="middle">SW2</text>
+<text x="48.5" y="82.7" font-size="1.1" font-family="Helvetica,Arial,sans-serif" fill="#bbb" text-anchor="middle">WAKEUP</text>
+<rect x="46.86" y="23.9" width="5.34" height="25.66" fill="#111" stroke="#444" stroke-width="0.2"/>
+<rect x="46.86" y="50.8" width="5.34" height="20.58" fill="#111" stroke="#444" stroke-width="0.2"/>
+<rect x="1.14" y="33.4" width="5.34" height="20.58" fill="#111" stroke="#444" stroke-width="0.2"/>
+<rect x="1.14" y="55.9" width="5.34" height="15.5" fill="#111" stroke="#444" stroke-width="0.2"/>
+<rect x="13.9" y="49.2" width="2.8" height="20.58" fill="#111" stroke="#444" stroke-width="0.2"/>
+<rect x="36.6" y="49.2" width="2.8" height="20.58" fill="#111" stroke="#444" stroke-width="0.2"/>
+<text x="26.65" y="70.78" font-size="1.6" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="middle">mikroBUS</text>
+<text x="22" y="22" transform="rotate(90 22 22)" font-size="3.2" font-family="Helvetica,Arial,sans-serif" font-weight="bold" fill="#fff" text-anchor="middle">FRDM-MCXC444</text>
+<text x="27" y="22" transform="rotate(90 27 22)" font-size="2" font-family="Helvetica,Arial,sans-serif" fill="#bbb" text-anchor="middle">NXP</text>
+<text x="49.6" y="25.9" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D19/SCL</text>
+<rect x="50" y="24.5" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="28.44" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D18/SDA</text>
+<rect x="50" y="27.04" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="30.98" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">AREF</text>
+<rect x="50" y="29.58" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="33.52" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">GND</text>
+<rect x="50" y="32.12" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="36.06" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D13/SCK</text>
+<rect x="50" y="34.66" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="38.6" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D12/MISO</text>
+<rect x="50" y="37.2" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="41.14" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D11/MOSI</text>
+<rect x="50" y="39.74" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="43.68" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D10/CS</text>
+<rect x="50" y="42.28" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="46.22" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D9</text>
+<rect x="50" y="44.82" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="48.76" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D8</text>
+<rect x="50" y="47.36" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="52.8" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D7</text>
+<rect x="50" y="51.4" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="55.34" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D6</text>
+<rect x="50" y="53.94" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="57.88" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D5</text>
+<rect x="50" y="56.48" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="60.42" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D4</text>
+<rect x="50" y="59.02" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="62.96" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D3</text>
+<rect x="50" y="61.56" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="65.5" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D2</text>
+<rect x="50" y="64.1" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="68.04" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D1/TX</text>
+<rect x="50" y="66.64" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="49.6" y="70.58" font-size="1.7" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="end">D0/RX</text>
+<rect x="50" y="69.18" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="3.84" y="35.35" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">NC</text>
+<rect x="1.74" y="34" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="3.84" y="37.89" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">IOREF</text>
+<rect x="1.74" y="36.54" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="3.84" y="40.43" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">RESET</text>
+<rect x="1.74" y="39.08" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="3.84" y="42.97" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">3V3</text>
+<rect x="1.74" y="41.62" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="3.84" y="45.51" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">5V</text>
+<rect x="1.74" y="44.16" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="3.84" y="48.05" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">GND</text>
+<rect x="1.74" y="46.7" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="3.84" y="50.59" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">GND</text>
+<rect x="1.74" y="49.24" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="3.84" y="53.13" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">VIN</text>
+<rect x="1.74" y="51.78" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="3.84" y="57.85" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">A0</text>
+<rect x="1.74" y="56.5" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="3.84" y="60.39" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">A1</text>
+<rect x="1.74" y="59.04" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="3.84" y="62.93" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">A2</text>
+<rect x="1.74" y="61.58" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="3.84" y="65.47" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">A3</text>
+<rect x="1.74" y="64.12" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="3.84" y="68.01" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">A4</text>
+<rect x="1.74" y="66.66" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="3.84" y="70.55" font-size="1.4" font-family="Helvetica,Arial,sans-serif" fill="#fff" text-anchor="start">A5</text>
+<rect x="1.74" y="69.2" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="16.5" y="51.1" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">AN</text>
+<rect x="14.5" y="49.8" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="16.5" y="53.64" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">RST</text>
+<rect x="14.5" y="52.34" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="16.5" y="56.18" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">CS</text>
+<rect x="14.5" y="54.88" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="16.5" y="58.72" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">SCK</text>
+<rect x="14.5" y="57.42" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="16.5" y="61.26" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">MISO</text>
+<rect x="14.5" y="59.96" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="16.5" y="63.8" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">MOSI</text>
+<rect x="14.5" y="62.5" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="16.5" y="66.34" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">3V3</text>
+<rect x="14.5" y="65.04" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="16.5" y="68.88" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="start">GND</text>
+<rect x="14.5" y="67.58" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="36.8" y="51.1" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">PWM</text>
+<rect x="37.2" y="49.8" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="36.8" y="53.64" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">INT</text>
+<rect x="37.2" y="52.34" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="36.8" y="56.18" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">RX</text>
+<rect x="37.2" y="54.88" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="36.8" y="58.72" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">TX</text>
+<rect x="37.2" y="57.42" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="36.8" y="61.26" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">SCL</text>
+<rect x="37.2" y="59.96" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="36.8" y="63.8" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">SDA</text>
+<rect x="37.2" y="62.5" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="36.8" y="66.34" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">5V</text>
+<rect x="37.2" y="65.04" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+<text x="36.8" y="68.88" font-size="1.5" font-family="Helvetica,Arial,sans-serif" fill="#9be8ae" text-anchor="end">GND</text>
+<rect x="37.2" y="67.58" width="1.6" height="1.6" fill="#000" stroke="#d4a017" stroke-width="0.25"/>
+</g></g><text x="271.67" y="7.00" font-size="5.4" font-family="Helvetica,Arial,sans-serif" font-weight="bold" fill="#222222" text-anchor="middle">FRDM-MCXC444</text><rect x="263.50" y="56.30" width="2.80" height="2.80" rx="0.3" fill="#f4f4ee" stroke="#999" stroke-width="0.2"/><circle cx="264.90" cy="57.70" r="3.4" fill="none" stroke="#35d05c" stroke-width="1.2"/><rect x="259.82" y="47.82" width="10.16" height="5.76" rx="0.8" fill="#1f9d45" stroke="#fff" stroke-width="0.3"/><text x="264.90" y="52.14" font-size="4" font-family="Helvetica,Arial,sans-serif" font-weight="bold" fill="#fff" text-anchor="middle">LED</text><circle cx="293.60" cy="23.70" r="3.3" fill="none" stroke="#aab4bd" stroke-width="1.2"/><rect x="283.74" y="28.22" width="15.60" height="5.76" rx="0.8" fill="#5b6670" stroke="#fff" stroke-width="0.3"/><text x="291.54" y="32.54" font-size="4" font-family="Helvetica,Arial,sans-serif" font-weight="bold" fill="#fff" text-anchor="middle">RESET</text><circle cx="293.50" cy="92.00" r="3.3" fill="none" stroke="#4aa3ff" stroke-width="1.2"/><rect x="288.42" y="82.12" width="10.16" height="5.76" rx="0.8" fill="#1769aa" stroke="#fff" stroke-width="0.3"/><text x="293.50" y="86.44" font-size="4" font-family="Helvetica,Arial,sans-serif" font-weight="bold" fill="#fff" text-anchor="middle">SW2</text>
+</svg>
