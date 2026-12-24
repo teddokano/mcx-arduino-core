@@ -6,6 +6,11 @@ temperature.
 
 日本語版はこちら → [TUTORIAL.ja.md](TUTORIAL.ja.md)
 
+**Sections 1 to 4 are also a [video](https://youtu.be/LaySKRQh7mo)** (6 minutes). Copy the URL and the
+sketches from this page as you watch.
+
+<a href="https://youtu.be/LaySKRQh7mo"><img src="https://img.youtube.com/vi/LaySKRQh7mo/mqdefault.jpg" alt="Video: getting started with NXP FRDM boards in the Arduino IDE" width="320"></a>
+
 <a name="1-installation"></a><a name="11-what-you-need"></a><a name="12-get-the-arduino-ide"></a><a name="13-on-linux-let-the-ide-reach-the-board"></a><a name="14-which-usb-connector-to-use"></a><a name="15-install-the-board-package"></a><a name="16-a-quick-tour-of-the-arduino-ide-toolbar"></a><a name="17-using-another-board"></a><a name="2-try-it-out"></a><a name="21-your-first-sketch-blink-the-on-board-led"></a><a name="22-serial-output"></a>
 ## What you need
 

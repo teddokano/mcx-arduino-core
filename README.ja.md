@@ -9,7 +9,7 @@ NXP FRDM MCXシリーズボード向けのArduinoボードサポートパッケ�
 
 English version → [README.md](README.md)
 
-**初めての方は**[チュートリアル日本語版](TUTORIAL.ja.md)（[英語版もあります](TUTORIAL.md)）から始めてください。[![youtube](img/youtube.png) セットアップガイド動画](https://youtu.be/g_rDAxnVnro)もあります。
+**初めての方は**[チュートリアル日本語版](TUTORIAL.ja.md)（[英語版もあります](TUTORIAL.md)）から始めてください。インストールからLEDの点滅までを6分で見られる[![youtube](img/youtube.png) 入門の動画](https://youtu.be/ByjYE5n3A0k)（[英語版](https://youtu.be/LaySKRQh7mo)）もあります。
 
 > **注**: mcx-arduino-coreは独立したコミュニティプロジェクトで、Arduino公式の
 > [ArduinoCore-zephyr](https://github.com/arduino/ArduinoCore-zephyr)の一部ではありません。
