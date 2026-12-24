@@ -25,6 +25,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   `SPI`, for which there is `UsbDriveCard`; it and drives on a medium of your own (`UsbDriveMedium`) are experimental, and
   may change in 1.x. It is on TinyUSB's mass storage class and FatFs R0.16. TUTORIAL 2.20 has a first sketch, and the new
   [UsbDrive guide](docs/usb_drive_guide.md) the details
+- `USB_IDENTITY( vid, pid, "maker", "product" )`, at the top of a sketch, gives a product of your own its USB vendor and
+  product ID and names in place of the core's, for everything on the MCU's own USB connector
+- `BoardCheck` (**File → Examples → mcxBoardCheck**): a sketch that tries the board with no wiring, and prints the board, the
+  core's version and what it found, to paste when asking for help
+- Documents: [Coming from Arduino UNO](docs/coming_from_uno.md), in English and Japanese; the tutorial is now for all five
+  boards, with a table of what changes on each, and has five more entries under Troubleshooting. GitHub issues have a form
 - The package now carries the full texts of the licenses the NXP MCUXpresso SDK's files (`LICENSE.BSD-3-Clause`) and
   Arm's CMSIS-Core headers (`LICENSE.Apache-2.0`) are under, and THIRD_PARTY_NOTICES lists CMSIS. This project's own
   source files each start with a copyright notice and an SPDX license identifier
@@ -41,6 +47,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   (CTIMER2, CTIMER3 on FRDM-MCXN947, TPM2 on FRDM-MCXC444) are now the core's
 
 ### Fixed
+- With several boards connected, an upload with probe-rs looks for the selected board's probe up to three times before it
+  goes on without it, and says so when the port gave no serial number
 - Debugging in Arduino IDE 2 could fail to start ("Failed to launch OpenOCD GDB Server: Timeout") where LinkServer is
   slow to start and several versions of it are installed. The IDE waits 10 seconds, and is now answered in time. The
   versions are no longer asked one by one, so a session with LinkServer also starts a little sooner

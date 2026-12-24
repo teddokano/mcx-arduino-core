@@ -43,16 +43,27 @@ rem the port's VID and PID it makes the VID:PID:SERIAL that probe-rs's
 rem --probe takes, to pick the board when more than one is connected. Left
 rem out when no port was selected (the placeholder arrives unexpanded), when
 rem the port isn't an NXP probe, or when probe-rs doesn't list that serial
-rem number.
+rem number. A missing one is looked for twice more, a second apart: see
+rem upload_probe-rs.sh.
 set "PROBE_ARGS="
-if not defined PORT_SERIAL goto :probe_done
-if "%PORT_SERIAL:~0,1%"=="{" goto :probe_done
+if not defined PORT_SERIAL goto :no_serial
+if "%PORT_SERIAL:~0,1%"=="{" goto :no_serial
 if /i not "%PORT_VID%"=="0x1FC9" goto :probe_done
+set LOOK=1
+:look
 "%PROBE_RS%" list 2>nul | findstr /c:"%PORT_SERIAL%" >nul
-if errorlevel 1 (
+if not errorlevel 1 goto :listed
+if %LOOK% GEQ 3 (
     echo The port's serial number %PORT_SERIAL% is not among probe-rs's probes; uploading without --probe
     goto :probe_done
 )
+set /a LOOK+=1
+ping -n 2 127.0.0.1 >nul
+goto :look
+:no_serial
+echo The port gave no serial number; uploading without --probe
+goto :probe_done
+:listed
 set "PID=%PORT_PID:~2%"
 set "PROBE_ARGS=--probe 1fc9:%PID%:%PORT_SERIAL%"
 echo Probe: 1fc9:%PID%:%PORT_SERIAL%

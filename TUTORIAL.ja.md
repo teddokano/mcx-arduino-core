@@ -1,8 +1,8 @@
 # mcx-arduino-core 入門チュートリアル
 
-NXP FRDM-MCXA153ボードでArduino APIを使うためのハンズオンガイドです。インストールから、対応している各種ペリフェラルまで一通り扱います。各セクションはそのまま書き込んで動く完結したスケッチです。API対応表は[API_COMPATIBILITY.md](API_COMPATIBILITY.md)、概要は[README.ja.md](README.ja.md)、バージョン間の変更点は[CHANGELOG.md](CHANGELOG.md)を参照してください。
+NXPのFRDM-MCXA153・FRDM-MCXA156・FRDM-MCXN947・FRDM-MCXN236・FRDM-MCXC444でArduino APIを使うためのハンズオンガイドです。インストールから、対応している各種ペリフェラルまで一通り扱います。各セクションはそのまま書き込んで動く完結したスケッチです。API対応表は[API_COMPATIBILITY.md](API_COMPATIBILITY.md)、概要は[README.ja.md](README.ja.md)、バージョン間の変更点は[CHANGELOG.md](CHANGELOG.md)を参照してください。
 
-> **注**: このチュートリアルの例は**FRDM-MCXA153**を使用しています。ほかのボードで進めるときに変わる所は、[1.7](#17-ほかのボードで使う)にまとめてあります。
+> **注**: 写真と画面は**FRDM-MCXA153**のものです。スケッチは5つのボードのどれでも使えます。ボードによって手直しが要るときは、スケッチの直前に注意書きがあります。Arduino UNOを使ったことのある方は、**5Vの部品をつなぐ前に**、[Arduino UNOから来た方へ](docs/coming_from_uno.ja.md)も読んでください。
 
 English version → [TUTORIAL.md](TUTORIAL.md)
 
@@ -15,7 +15,7 @@ English version → [TUTORIAL.md](TUTORIAL.md)
   - [1.4. どちらのUSBコネクタを使うか](#14-どちらのusbコネクタを使うか)
   - [1.5. ボードパッケージのインストール](#15-ボードパッケージのインストール)
   - [1.6. Arduino IDEツールバーの基本](#16-arduino-ideツールバーの基本)
-  - [1.7. ほかのボードで使う](#17-ほかのボードで使う)
+  - [1.7. ボードが動くか確かめる](#17-ボードが動くか確かめる)
 - [2. 動作確認](#2-動作確認)
   - [2.1. 最初のスケッチ: オンボードLEDを点滅させる](#21-最初のスケッチ-オンボードledを点滅させる)
   - [2.2. シリアル出力](#22-シリアル出力)
@@ -46,6 +46,11 @@ English version → [TUTORIAL.md](TUTORIAL.md)
   - [3.6. 前はビルドできたスケッチがZephyrのエラーで失敗する](#36-前はビルドできたスケッチがzephyrのエラーで失敗する)
   - [3.7. 前の版向けのスケッチで`RED`などが見つからない](#37-前の版向けのスケッチでredなどが見つからない)
   - [3.8. Windowsで更新が「Access is denied」で失敗する](#38-windowsで更新がaccess-is-deniedで失敗する)
+  - [3.9. I2Cのセンサーやディスプレイが見つからない](#39-i2cのセンサーやディスプレイが見つからない)
+  - [3.10. `analogRead()`でスケッチが止まる](#310-analogreadでスケッチが止まる)
+  - [3.11. LEDの点き方が逆になる](#311-ledの点き方が逆になる)
+  - [3.12. MCU自身のUSBのポートやドライブが出ない](#312-mcu自身のusbのポートやドライブが出ない)
+  - [3.13. 質問する](#313-質問する)
 - [次に見るべきもの](#次に見るべきもの)
 
 ## 1. インストール
@@ -53,7 +58,7 @@ English version → [TUTORIAL.md](TUTORIAL.md)
 ### 1.1. 用意するもの
 
 - **macOS、Windows、またはLinux**のコンピュータ
-- [FRDM-MCXA153](https://www.nxp.com/design/design-center/development-boards-and-designs/FRDM-MCXA153)ボード
+- [下の表](#お使いのボード)のボードのどれか1枚
 - Arduino IDE 2.x。コンパイラやボードにスケッチを書き込む道具など、ほかに要るものはボードパッケージがまとめてインストールします
 - USB-Cの**データ通信対応**ケーブル（充電専用ケーブルは不可）。安価なUSB-Cケーブルには電源線しかなくデータ線が入っていないものが多く、**Tools → Port**にボードが表示されない場合、まずこれを疑って別のケーブルに交換してみてください
 
@@ -68,7 +73,25 @@ English version → [TUTORIAL.md](TUTORIAL.md)
 | 2枚目のボード | [2.15](#215-2枚のボードを1本のi2cバスで-ターゲットモード) |
 | WIZnet W5500のEthernetモジュール | [2.16](#216-ethernet) |
 
-> **ほかのボードをお持ちの場合**: FRDM-MCXA156、FRDM-MCXN947、FRDM-MCXN236、FRDM-MCXC444でも、このチュートリアルで進められます。ボードごとに変わる所は[1.7](#17-ほかのボードで使う)にまとめてあります。
+#### お使いのボード
+
+| ボード | MCU-Link USBのコネクタ（[1.4](#14-どちらのusbコネクタを使うか)） | MCU USBのコネクタ（[2.17](#217-mcu自身のusbのシリアルポート-serialusb)から使う） | ほかに入れるもの | ピン配置 |
+|---|---|---|---|---|
+| [FRDM-MCXA153](https://www.nxp.com/design/design-center/development-boards-and-designs/FRDM-MCXA153) | J15 | J8 | — | [PIN_MAPPING_A153.md](PIN_MAPPING_A153.md) |
+| FRDM-MCXA156 | J21 | J23 | — | [PIN_MAPPING_A156.md](PIN_MAPPING_A156.md) |
+| FRDM-MCXN947 | J17（表示は「MCU-LINK」） | J11 | — | [PIN_MAPPING_N947.md](PIN_MAPPING_N947.md) |
+| FRDM-MCXN236 | J10 | J11 | — | [PIN_MAPPING_N236.md](PIN_MAPPING_N236.md) |
+| FRDM-MCXC444 | J13 | J12 | [NXP LinkServer](README.ja.md#linkserverのインストール) | [PIN_MAPPING_C444.md](PIN_MAPPING_C444.md) |
+
+次の2つのボードは、一部のピンを使うのにはんだ付けが要ります。しなくても始められるので、そのピンが要るようになってからで構いません。
+
+| ボード | 改造 | 要る場面 |
+|---|---|---|
+| FRDM-MCXA156 | R59とR60を2-3側へ付け替える | `SPI`: [2.11](#211-spi)、[2.16](#216-ethernet)、SPIを使うシールド |
+| FRDM-MCXA156 | R75とR76を外す | `A4`と`A5`（このチュートリアルでは使いません） |
+| FRDM-MCXN236 | R25とR67を外す | `A1`と`A2`の`analogRead()`: [2.20](#220-スケッチのファイルをusbドライブで渡す)（代わりに`A0`も使えます） |
+
+抵抗の場所は、ボードのピン配置の文書にあります。
 
 ### 1.2. Arduino IDEの入手
 
@@ -90,11 +113,13 @@ sudo udevadm control --reload && sudo udevadm trigger
 
 ### 1.4. どちらのUSBコネクタを使うか
 
-このボードには**2つ**のUSB-Cコネクタがあり、間違った方に挿すとIDEに何も表示されません。**"MCU-Link USB"**とシルク印刷されたコネクタ（**J15**）を使ってください。このポートがオンボードのデバッグプローブで、スケッチの書き込み・ボードへの給電・`Serial`（USB経由のシリアルポート）の出力先すべてを兼ねています。
+このボードには**2つ**のUSB-Cコネクタがあり、間違った方に挿すとIDEに何も表示されません。使うのは**MCU-Link**のほうで、**"MCU-Link USB"**（または「MCU-LINK」）とシルク印刷されています。番号は[1.1の表](#お使いのボード)にあり、FRDM-MCXA153では**J15**です。このポートがオンボードのデバッグプローブで、スケッチの書き込み・ボードへの給電・`Serial`（USB経由のシリアルポート）の出力先すべてを兼ねています。
 
 ![tutorial_usb](img/tutorial_usb.png)
 
-もう一方の**"MCU USB"**（**J8**）というコネクタは、MCXA153自体のUSBペリフェラルに直結されています。ここからは書き込めません。使うのは[2.17](#217-mcu自身のusbのシリアルポート-serialusb)だけなので、それまでは何も挿さないでください。
+写真はFRDM-MCXA153です。ほかのボードでは、ピン配置の文書の冒頭の図で**Serial**と書いてあるコネクタです。
+
+もう一方の**"MCU USB"**（FRDM-MCXA153では**J8**）というコネクタは、MCU自体のUSBペリフェラルに直結されています。ここからは書き込めません。使うのは[2.17](#217-mcu自身のusbのシリアルポート-serialusb)から[2.20](#220-スケッチのファイルをusbドライブで渡す)だけなので、それまでは何も挿さないでください。
 
 ### 1.5. ボードパッケージのインストール
 
@@ -116,11 +141,11 @@ sudo udevadm control --reload && sudo udevadm trigger
    ![tutorial_open_board_manager](img/tutorial_open_board_manager.png)
 
    ![install](img/install.png)
-4. **Tools → Board**で**FRDM-MCXA153 (mcx-arduino-core)**を選択
+4. **Tools → Board**で、お使いのボード（名前が**(mcx-arduino-core)**で終わるもの）を選択。ここでは**FRDM-MCXA153 (mcx-arduino-core)**
 
    ![tutorial_selecting_board](img/tutorial_selecting_board.png)
 
-5. ボードを**MCU-Link USB（J15）**コネクタに接続し、**Tools → Port**でポートを選択。下図はmacOSでの例（`/dev/cu.usbmodem...`）。Windowsでは`COM3`のようなCOMポート、Linuxでは`/dev/ttyACM0`のような名前で表示されるので、それを選択
+5. ボードを**MCU-Link USB**のコネクタ（ここではJ15）に接続し、**Tools → Port**でポートを選択。下図はmacOSでの例（`/dev/cu.usbmodem...`）。Windowsでは`COM3`のようなCOMポート、Linuxでは`/dev/ttyACM0`のような名前で表示されるので、それを選択
 
    ![tutorial_selecting_port](img/tutorial_selecting_port.png)
 
@@ -144,27 +169,76 @@ sudo udevadm control --reload && sudo udevadm trigger
 
 うまくいかないときは、[3. トラブルシューティング](#3-トラブルシューティング)を見てください。
 
-### 1.7. ほかのボードで使う
+### 1.7. ボードが動くか確かめる
 
-このチュートリアルは、ボードパッケージが対応しているほかのボードでも、そのまま進められます。変わるのは次の所だけです。
+ボードパッケージには、何もつながずにボードを試すスケッチが付いています。
 
-| ボード | Tools → Board | MCU-LinkのUSBコネクタ | ほかに入れるもの | ピン配置 |
-|---|---|---|---|---|
-| FRDM-MCXA153 | FRDM-MCXA153 (mcx-arduino-core) | J15 | — | [PIN_MAPPING_A153.md](PIN_MAPPING_A153.md) |
-| FRDM-MCXA156 | FRDM-MCXA156 (mcx-arduino-core) | J21 | — | [PIN_MAPPING_A156.md](PIN_MAPPING_A156.md) |
-| FRDM-MCXN947 | FRDM-MCXN947 (mcx-arduino-core) | J17（「MCU-LINK」） | — | [PIN_MAPPING_N947.md](PIN_MAPPING_N947.md) |
-| FRDM-MCXN236 | FRDM-MCXN236 (mcx-arduino-core) | J10 | — | [PIN_MAPPING_N236.md](PIN_MAPPING_N236.md) |
-| FRDM-MCXC444 | FRDM-MCXC444 (mcx-arduino-core) | J13 | NXP LinkServer | [PIN_MAPPING_C444.md](PIN_MAPPING_C444.md) |
+1. シールドや配線が付いていれば外す
+2. **ファイル → スケッチ例 → mcxBoardCheck → BoardCheck**を開き、**Upload**をクリック
+3. シリアルモニタを115200で開き、ボードのRESETボタンを押す
 
-どのボードでも、MCU-LinkのUSBコネクタは、ピン配置の冒頭の図で**Serial**と書いてあるものです。FRDM-MCXC444で使うNXP LinkServerは、[README.ja.md](README.ja.md#linkserverのインストール)の説明に従って別にインストールします。
+```
+==== BoardCheck ====
+Board:   FRDM-MCXA153
+Core:    mcx-arduino-core 1.1.0
+Clock:   96 MHz
+Built:   Dec 24 2026 14:11:23
+Timing:  OK: delay(100) took 100002 us
+Sensor:  P3T1755 OK: 26.2 degrees C
+Analog:  A0 reads 153 (anything from 0 to 1023: nothing is connected)
+Button:  SW2 OK: not pressed
+Button:  SW3 OK: not pressed
+====================
+```
 
-第2章のスケッチにボードによって手直しが要るときは、その節のスケッチの直前に注意書きがあります。それ以外のスケッチは、どのボードでもそのまま動きます。
+LEDが赤・緑・青の順に光り、SW2かSW3を押すと1行表示されます。ここまで動けば、ボード・ケーブル・ボードパッケージ・書き込みのどれにも問題はありません。あとで何かがうまくいかなくなったら、もう一度流してみてください。これが動くなら、原因はスケッチか配線にあります。
 
 ## 2. 動作確認
 
-この章で使うピンを1枚にまとめた図です。
+この章で使うピンを、ボードごとに1枚の図にまとめてあります。FRDM-MCXA153はこちらです。
 
 ![pins-FRDM-MCXA153](img/pins-FRDM-MCXA153-ard.png)
+
+<details>
+<summary>FRDM-MCXA156</summary>
+
+![pins-FRDM-MCXA156](img/pins-FRDM-MCXA156-ard.png)
+
+</details>
+<details>
+<summary>FRDM-MCXN947</summary>
+
+![pins-FRDM-MCXN947](img/pins-FRDM-MCXN947.png)
+
+</details>
+<details>
+<summary>FRDM-MCXN236</summary>
+
+![pins-FRDM-MCXN236](img/pins-FRDM-MCXN236.png)
+
+</details>
+<details>
+<summary>FRDM-MCXC444</summary>
+
+![pins-FRDM-MCXC444](img/pins-FRDM-MCXC444-ard.png)
+
+</details>
+
+> **ピンは3.3Vです。** 5Vの信号をつながないでください。ボードが壊れることがあります。詳しくは[Arduino UNOから来た方へ](docs/coming_from_uno.ja.md#5vではなく33v)を参照してください。
+
+FRDM-MCXA153では、どのスケッチもそのまま動きます。ほかのボードで手直しが要るのは次の節で、内容は節の注意書きにあります。表にない節は、そのまま動きます。
+
+| 節 | FRDM-MCXA156 | FRDM-MCXN947 | FRDM-MCXN236 | FRDM-MCXC444 |
+|---|---|---|---|---|
+| [2.6](#26-アナログ入力-analogread) アナログ入力 | — | `A0`を`A2`に | — | — |
+| [2.7](#27-pwm出力-analogwrite) PWM出力 | — | `A0`を`A2`に | — | `PWM0`を`D3`に |
+| [2.10](#210-i2c-wireとオンボードセンサーwire1) I2Cのセンサー | `Wire1`を`Wire`に | — | センサーのモジュールが要る | センサーのモジュールが要る |
+| [2.11](#211-spi) SPI | R59・R60 | — | — | — |
+| [2.12](#212-2つ目のシリアルポート-serial1) `Serial1` | — | ピンが違う | — | `Serial1`が無い |
+| [2.16](#216-ethernet) Ethernet | R59・R60 | オンボードのEthernet | — | — |
+| [2.20](#220-スケッチのファイルをusbドライブで渡す) USBドライブ | — | — | R25・R67、または`A0`で | — |
+
+2.20は、この4つのボードではそのまま動き、FRDM-MCXA153ではSDカードのモジュールが要ります。
 
 ### 2.1. 最初のスケッチ: オンボードLEDを点滅させる
 
@@ -311,7 +385,7 @@ void loop() {
 
 **用意するもの**: 10kΩの可変抵抗（ボリューム）。両端を`3V3`と`GND`に、真ん中の端子を`A0`につなぎます（つながないと、`A0`はノイズを読むだけです）。
 
-`analogRead`は`A0`〜`A3`のピンを読み、0（0V）から1023（3.3V）の値を返します。従来のArduinoボードと同じ範囲です（このボードの`A4`/`A5`はアナログ値を読めません）。UNOと同じく、`analogRead(0)`も`A0`を読みます。
+`analogRead`は`A0`〜`A3`のピンを読み、0（0V）から1023（3.3V）の値を返します。従来のArduinoボードと同じ範囲です（FRDM-MCXA153の`A4`/`A5`はアナログ値を読めません。ほかのボードでは読めます）。UNOと同じく、`analogRead(0)`も`A0`を読みます。
 
 > **FRDM-MCXN947では**: `A0`と`A1`にはADCが無く、`analogRead()`するとスケッチが止まります。可変抵抗を`A2`につなぎ、下の例の`A0`を`A2`に変えてください。
 >
@@ -419,7 +493,7 @@ void loop() {
 
 ### 2.10. I2C: `Wire`とオンボードセンサー（`Wire1`）
 
-ボードには、2つ目のI2Cバス`Wire1`に、P3T1755温度センサーがつながっています。配線しなくてもI2Cを試せます。この例では、ライブラリの無いI2Cの機器と同じように、標準の`Wire`の関数で温度のレジスタを読みます。
+FRDM-MCXA153・FRDM-MCXA156・FRDM-MCXN947には、2つ目のI2Cバス`Wire1`（FRDM-MCXA156では`Wire`）に、P3T1755温度センサーがつながっています。配線しなくてもI2Cを試せます。この例では、ライブラリの無いI2Cの機器と同じように、標準の`Wire`の関数で温度のレジスタを読みます。
 
 > **FRDM-MCXA156では**: センサーは`Wire`にあります。下の例の`Wire1`を`Wire`に変えてください。
 >
@@ -805,6 +879,8 @@ void loop() {
 
 **用意するもの**: [2.17](#217-mcu自身のusbのシリアルポート-serialusb)と同じ2本目のケーブル（**"MCU USB"**のコネクタにつなぎます）。`UsbDrive`ライブラリはmcx-arduino-coreに付いています。FRDM-MCXA153にはドライブに使えるフラッシュの余りがないので、SDカードのモジュールが要ります。配線と、書き足す2行は、[UsbDriveガイド](docs/usb_drive_guide.ja.md#実験的-sdカード)にあります。
 
+> **FRDM-MCXN236では**: `A2`を使うにはR67を外す必要があります（[PIN_MAPPING_N236.md](PIN_MAPPING_N236.md)を参照）。外していないときは、下の例の`A2`を`A0`に変えてください。
+
 このスケッチは、`A2`を100回読んでボードのフラッシュの中のファイルに書き、それをUSBドライブとしてパソコンに見せます。
 
 ```cpp
@@ -843,9 +919,9 @@ void loop() {
 ### 3.1. Tools → Portに何も表示されない
 
 - 別のUSB-Cケーブルを試す — データ通信対応のケーブルであることを確認（[1.1](#11-用意するもの)参照）
-- **MCU-Link USB（J15）**に接続しているか確認、**MCU USB（J8）**ではない（[1.4](#14-どちらのusbコネクタを使うか)参照）
+- **MCU USB**ではなく**MCU-Link USB**のコネクタに接続しているか確認（FRDM-MCXA153ではJ8ではなくJ15。[1.4](#14-どちらのusbコネクタを使うか)参照）
 - ボードを抜き差しする、またはPC側の別のUSBポートを試す
-- 見つからないのが`SerialUSB`のポートなら、[2.17](#217-mcu自身のusbのシリアルポート-serialusb)を参照
+- 見つからないのが`SerialUSB`のポートなら、[3.12](#312-mcu自身のusbのポートやドライブが出ない)を参照
 
 ### 3.2. アップロードに失敗する
 
@@ -900,10 +976,42 @@ Boards Managerが「Cannot upgrade platform: ... mcx-discovery-windows-amd64.exe
 - 0.12.0〜1.0.0から1.0.0へ上げると起きます。代わりに、IDEを開いたまま1.0.1以降へ直接上げてください
 - それでも失敗するときは、READMEの[インストール](README.ja.md#インストール)の手順に従ってください
 
-これでも解決しない場合は[README.ja.md](README.ja.md)により詳しい情報があるほか、[GitHubリポジトリ](https://github.com/teddokano/mcx-arduino-core/issues)でIssueを立てていただいても構いません。
+### 3.9. I2Cのセンサーやディスプレイが見つからない
+
+ライブラリの`begin()`が失敗する、またはI2Cスキャナで何も見つからない場合です。
+
+- `A4`/`A5`ではなく、`AREF`の先の2本、`D18`（SDA）と`D19`（SCL）につないでいるか確認。`A4`/`A5`に配線されたシールドなら、[Arduino UNOから来た方へ](docs/coming_from_uno.ja.md#i2cはa4a5にない)を参照
+- `Wire`はヘッダーのバスです。オンボードのセンサーは、FRDM-MCXA156以外では`Wire1`にあるので、`Wire`をスキャンしても見つかりません
+- 部品の電源は`3V3`から取り、`GND`どうしもつなぐ
+- 部品のもう1つのアドレスを試す。ピンやジャンパーで2つから選べる部品が多くあります
+- 線が長いときは、2本とも4.7kΩで3.3Vにプルアップする
+
+### 3.10. `analogRead()`でスケッチが止まる
+
+シリアルモニタに`error:`で始まる行が出て、赤LEDがSOSで点滅する場合です。
+
+- そのピンには、このボードではアナログ入力がありません。FRDM-MCXA153の`A4`/`A5`と、FRDM-MCXN947の`A0`/`A1`です。別の`A`のピンを使ってください。使えるピンは、ボードのピン配置の文書にあります
+- FRDM-MCXN236の`analogRead(A3)`は、止まらずに`-1`を返します。`A3`は青のLEDのピンです
+
+### 3.11. LEDの点き方が逆になる
+
+`digitalWrite(LED_BUILTIN, HIGH)`で**消えます**。オンボードのLEDは、ピンが`LOW`のときに点きます。点滅させるだけなら違いは分かりませんが、「ボタンを押している間だけ点ける」のように状態を示すスケッチでは、`HIGH`と`LOW`を入れ替えてください。
+
+### 3.12. MCU自身のUSBのポートやドライブが出ない
+
+`SerialUSB`・キーボード・MIDI・USBドライブ（2.17〜2.20）の場合です。
+
+- **MCU USB**のコネクタにも、データ通信対応のケーブルが要ります（番号は[1.1の表](#お使いのボード)）
+- スケッチが動いていることが必要です。赤LEDがSOSで点滅していないか確認し、RESETを押す
+- 1台のパソコンに何枚もつないでいると、最後のボードのポートが出ないことがあります。パソコンが1台ごとにUSBの通信の枠を確保し、それに上限があるためです。ほかのボードを外すか、同じハブではなく、パソコンの別の側のUSBコネクタを使ってください
+
+### 3.13. 質問する
+
+これでも解決しない場合は、[GitHubリポジトリ](https://github.com/teddokano/mcx-arduino-core/issues/new/choose)でIssueを立ててください（日本語で構いません）。入力欄に従って、ボード、mcx-arduino-coreのバージョン、OS、エラーメッセージの全文、BoardCheckの表示（[1.7](#17-ボードが動くか確かめる)）を書いてください。[README.ja.md](README.ja.md)にも、より詳しい情報があります。
 
 ## 次に見るべきもの
 
+- [Arduino UNOから来た方へ](docs/coming_from_uno.ja.md) — UNOと違う所と、UNO向けのシールドやスケッチを使う前に確かめること
 - [同梱ライブラリ](docs/bundled_libraries.ja.md) — 12個の同梱ライブラリが何のためのものかと短いスケッチ: タイマー（`mcxTicker`、`MsTimer2`、`TimerOne`）、サーボ（`Servo`、`mcxRCServo`）、`EEPROM`、`MCXEthernet`、ウォッチドッグ（`WDT`）、USB（`HID`、`MIDIUSB`、`UsbDrive`）、`mcxPinState`
 - [API_COMPATIBILITY.md](API_COMPATIBILITY.md) — API対応表。このチュートリアルで省いた細かい点もここにあります
 - ピン配置: [FRDM-MCXA153](PIN_MAPPING_A153.md)、[FRDM-MCXA156](PIN_MAPPING_A156.md)、[FRDM-MCXN947](PIN_MAPPING_N947.md)、[FRDM-MCXN236](PIN_MAPPING_N236.md)、[FRDM-MCXC444](PIN_MAPPING_C444.md)

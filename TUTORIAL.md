@@ -1,12 +1,16 @@
 # Getting Started with mcx-arduino-core
 
-A hands-on walkthrough of the Arduino API on the NXP FRDM-MCXA153 board, from
+A hands-on walkthrough of the Arduino API on NXP's FRDM-MCXA153,
+FRDM-MCXA156, FRDM-MCXN947, FRDM-MCXN236 and FRDM-MCXC444 boards, from
 installation to every supported peripheral. Each section is a complete,
 runnable sketch. See [API_COMPATIBILITY.md](API_COMPATIBILITY.md) for the full API support table,
 [README.md](README.md) for the overview, and [CHANGELOG.md](CHANGELOG.md) for version history.
 
-> **Note**: This tutorial's examples target the **FRDM-MCXA153** board. With
-> another board, see [1.7](#17-using-another-board) for what changes.
+> **Note**: The photos and screenshots show **FRDM-MCXA153**. The sketches are for
+> all five boards: where one needs a change on yours, a note just before it says
+> so. If you know Arduino UNO, read
+> [Coming from Arduino UNO](docs/coming_from_uno.md) too, **before you connect
+> any 5V part**.
 
 日本語版はこちら → [TUTORIAL.ja.md](TUTORIAL.ja.md)
 
@@ -19,7 +23,7 @@ runnable sketch. See [API_COMPATIBILITY.md](API_COMPATIBILITY.md) for the full A
   - [1.4. Which USB connector to use](#14-which-usb-connector-to-use)
   - [1.5. Install the board package](#15-install-the-board-package)
   - [1.6. A quick tour of the Arduino IDE toolbar](#16-a-quick-tour-of-the-arduino-ide-toolbar)
-  - [1.7. Using another board](#17-using-another-board)
+  - [1.7. Check that the board works](#17-check-that-the-board-works)
 - [2. Try It Out](#2-try-it-out)
   - [2.1. Your first sketch: blink the on-board LED](#21-your-first-sketch-blink-the-on-board-led)
   - [2.2. Serial output](#22-serial-output)
@@ -50,6 +54,11 @@ runnable sketch. See [API_COMPATIBILITY.md](API_COMPATIBILITY.md) for the full A
   - [3.6. A sketch that built before fails with Zephyr errors](#36-a-sketch-that-built-before-fails-with-zephyr-errors)
   - [3.7. An older sketch fails with "'RED' was not declared in this scope"](#37-an-older-sketch-fails-with-red-was-not-declared-in-this-scope)
   - [3.8. Updating fails on Windows with "Access is denied"](#38-updating-fails-on-windows-with-access-is-denied)
+  - [3.9. An I2C sensor or display isn't found](#39-an-i2c-sensor-or-display-isnt-found)
+  - [3.10. The sketch stops at `analogRead()`](#310-the-sketch-stops-at-analogread)
+  - [3.11. The LED does the opposite of what it should](#311-the-led-does-the-opposite-of-what-it-should)
+  - [3.12. A port or a drive on the MCU's own USB doesn't show up](#312-a-port-or-a-drive-on-the-mcus-own-usb-doesnt-show-up)
+  - [3.13. Asking for help](#313-asking-for-help)
 - [Where to go next](#where-to-go-next)
 
 ## 1. Installation
@@ -57,7 +66,7 @@ runnable sketch. See [API_COMPATIBILITY.md](API_COMPATIBILITY.md) for the full A
 ### 1.1. What you need
 
 - A **macOS, Windows, or Linux** computer
-- An [FRDM-MCXA153](https://www.nxp.com/design/design-center/development-boards-and-designs/FRDM-MCXA153) board
+- One of the boards in the table [below](#your-board)
 - Arduino IDE 2.x. The board package installs everything else, the
   compiler and the tool that writes sketches to the board included
 - A USB-C **data** cable — not a charge-only one. Many cheap USB-C cables
@@ -77,9 +86,26 @@ have:
 | A second board | [2.15](#215-two-boards-on-one-i2c-bus-target-mode) |
 | A WIZnet W5500 Ethernet module | [2.16](#216-ethernet) |
 
-> **Another board?** FRDM-MCXA156, FRDM-MCXN947, FRDM-MCXN236 and
-> FRDM-MCXC444 work with this tutorial too: [1.7](#17-using-another-board)
-> lists what changes for each.
+#### Your board
+
+| Board | MCU-Link USB connector ([1.4](#14-which-usb-connector-to-use)) | MCU USB connector ([2.17](#217-a-serial-port-on-the-mcus-own-usb-serialusb) on) | Install as well | Pin mapping |
+|---|---|---|---|---|
+| [FRDM-MCXA153](https://www.nxp.com/design/design-center/development-boards-and-designs/FRDM-MCXA153) | J15 | J8 | — | [PIN_MAPPING_A153.md](PIN_MAPPING_A153.md) |
+| FRDM-MCXA156 | J21 | J23 | — | [PIN_MAPPING_A156.md](PIN_MAPPING_A156.md) |
+| FRDM-MCXN947 | J17 (marked "MCU-LINK") | J11 | — | [PIN_MAPPING_N947.md](PIN_MAPPING_N947.md) |
+| FRDM-MCXN236 | J10 | J11 | — | [PIN_MAPPING_N236.md](PIN_MAPPING_N236.md) |
+| FRDM-MCXC444 | J13 | J12 | [NXP LinkServer](README.md#installing-linkserver) | [PIN_MAPPING_C444.md](PIN_MAPPING_C444.md) |
+
+Two boards need soldering for some of their pins. You can start without it, and
+come back when you need those pins:
+
+| Board | Change | Needed for |
+|---|---|---|
+| FRDM-MCXA156 | Move R59 and R60 to 2-3 | `SPI`: [2.11](#211-spi) and [2.16](#216-ethernet), and any SPI shield |
+| FRDM-MCXA156 | Remove R75 and R76 | `A4` and `A5`, which no section here uses |
+| FRDM-MCXN236 | Remove R25 and R67 | `analogRead()` on `A1` and `A2`: [2.20](#220-a-usb-drive-for-the-sketchs-files), or use `A0` there |
+
+The board's pin mapping shows where these resistors are.
 
 ### 1.2. Get the Arduino IDE
 
@@ -108,17 +134,21 @@ sudo udevadm control --reload && sudo udevadm trigger
 ### 1.4. Which USB connector to use
 
 The board has **two** USB-C connectors — plugging into the wrong one means
-nothing will show up in the IDE. Use the one silkscreened **"MCU-Link
-USB"** (connector **J15**). That port is the on-board debug probe: it's what
+nothing will show up in the IDE. Use the **MCU-Link** one: it is silkscreened
+**"MCU-Link USB"** (or "MCU-LINK"), and the table in [1.1](#your-board) has its
+number, **J15** on FRDM-MCXA153. That port is the on-board debug probe: it's what
 sketches are uploaded through, it powers the board, and it's what `Serial`
 (the USB-bridged serial port) comes out of.
 
 ![tutorial_usb](img/tutorial_usb.png)
 
-The other connector, silkscreened **"MCU USB"** (**J8**), wires directly to
-the MCXA153's own USB peripheral. You can't upload through it, and only
-[2.17](#217-a-serial-port-on-the-mcus-own-usb-serialusb) uses it: leave it
-empty until then.
+This is FRDM-MCXA153. On the other boards, the connector is the one marked
+**Serial** in the picture at the top of the board's pin mapping.
+
+The other connector, silkscreened **"MCU USB"** (**J8** on FRDM-MCXA153), wires
+directly to the MCU's own USB peripheral. You can't upload through it, and only
+[2.17](#217-a-serial-port-on-the-mcus-own-usb-serialusb) to
+[2.20](#220-a-usb-drive-for-the-sketchs-files) use it: leave it empty until then.
 
 ### 1.5. Install the board package
 
@@ -141,11 +171,12 @@ empty until then.
    ![tutorial_open_board_manager](img/tutorial_open_board_manager.png)
 
    ![install](img/install.png)
-4. **Tools → Board**, select **FRDM-MCXA153 (mcx-arduino-core)**
+4. **Tools → Board**, select your board, the one ending in
+   **(mcx-arduino-core)**: here, **FRDM-MCXA153 (mcx-arduino-core)**
 
    ![tutorial_selecting_board](img/tutorial_selecting_board.png)
 
-5. Plug the board into the **MCU-Link USB (J15)** connector and select its
+5. Plug the board into the **MCU-Link USB** connector (J15 here) and select its
    port under **Tools → Port**. The picture below is from macOS
    (`/dev/cu.usbmodem...`); on Windows the port shows up as a COM port such
    as `COM3`, and on Linux as a name such as `/dev/ttyACM0`
@@ -178,33 +209,83 @@ garbled text or nothing at all.
 
 If something doesn't work, see [3. Troubleshooting](#3-troubleshooting).
 
-### 1.7. Using another board
+### 1.7. Check that the board works
 
-This tutorial also works on the other boards the package supports. Follow
-it as it is, with these changes:
+The board package has a sketch that tries the board, with nothing connected
+to it:
 
-| Board | Tools → Board | MCU-Link USB connector | Install as well | Pin mapping |
-|---|---|---|---|---|
-| FRDM-MCXA153 | FRDM-MCXA153 (mcx-arduino-core) | J15 | — | [PIN_MAPPING_A153.md](PIN_MAPPING_A153.md) |
-| FRDM-MCXA156 | FRDM-MCXA156 (mcx-arduino-core) | J21 | — | [PIN_MAPPING_A156.md](PIN_MAPPING_A156.md) |
-| FRDM-MCXN947 | FRDM-MCXN947 (mcx-arduino-core) | J17 ("MCU-LINK") | — | [PIN_MAPPING_N947.md](PIN_MAPPING_N947.md) |
-| FRDM-MCXN236 | FRDM-MCXN236 (mcx-arduino-core) | J10 | — | [PIN_MAPPING_N236.md](PIN_MAPPING_N236.md) |
-| FRDM-MCXC444 | FRDM-MCXC444 (mcx-arduino-core) | J13 | NXP LinkServer | [PIN_MAPPING_C444.md](PIN_MAPPING_C444.md) |
+1. Take off any shield and wires
+2. Open **File → Examples → mcxBoardCheck → BoardCheck**, and click **Upload**
+3. Open the Serial Monitor at 115200, and press the board's RESET button
 
-On every board, the MCU-Link USB connector is the one marked **Serial** in
-the picture at the top of the board's pin mapping. NXP LinkServer, for
-FRDM-MCXC444, is installed separately, as
-[README.md](README.md#installing-linkserver) describes.
+```
+==== BoardCheck ====
+Board:   FRDM-MCXA153
+Core:    mcx-arduino-core 1.1.0
+Clock:   96 MHz
+Built:   Dec 24 2026 14:11:23
+Timing:  OK: delay(100) took 100002 us
+Sensor:  P3T1755 OK: 26.2 degrees C
+Analog:  A0 reads 153 (anything from 0 to 1023: nothing is connected)
+Button:  SW2 OK: not pressed
+Button:  SW3 OK: not pressed
+====================
+```
 
-Where a sketch in chapter 2 needs a change on another board, the section
-says so in a note just before the sketch. The rest of chapter 2 runs as it
-is on every board.
+The LED lights red, green and blue in turn, and pressing SW2 or SW3 prints a
+line. If all that works, so do the board, the cable, the board package and the
+upload. When something goes wrong later, run it again: if it still works, the
+trouble is in the sketch or the wiring.
 
 ## 2. Try It Out
 
-The pins used throughout this chapter, all in one picture:
+The pins used throughout this chapter are in one picture for each board.
+FRDM-MCXA153:
 
 ![pins-FRDM-MCXA153](img/pins-FRDM-MCXA153-ard.png)
+
+<details>
+<summary>FRDM-MCXA156</summary>
+
+![pins-FRDM-MCXA156](img/pins-FRDM-MCXA156-ard.png)
+
+</details>
+<details>
+<summary>FRDM-MCXN947</summary>
+
+![pins-FRDM-MCXN947](img/pins-FRDM-MCXN947.png)
+
+</details>
+<details>
+<summary>FRDM-MCXN236</summary>
+
+![pins-FRDM-MCXN236](img/pins-FRDM-MCXN236.png)
+
+</details>
+<details>
+<summary>FRDM-MCXC444</summary>
+
+![pins-FRDM-MCXC444](img/pins-FRDM-MCXC444-ard.png)
+
+</details>
+
+> **The pins are 3.3V.** Don't connect a 5V signal to any of them: it can damage
+> the board. See [Coming from Arduino UNO](docs/coming_from_uno.md#33v-not-5v).
+
+The sketches run as they are on FRDM-MCXA153. On the other boards these need
+a change, and the note in the section says which. Those not listed run as they are.
+
+| Section | FRDM-MCXA156 | FRDM-MCXN947 | FRDM-MCXN236 | FRDM-MCXC444 |
+|---|---|---|---|---|
+| [2.6](#26-analog-input-analogread) Analog input | — | `A2` for `A0` | — | — |
+| [2.7](#27-pwm-output-analogwrite) PWM output | — | `A2` for `A0` | — | `D3` for `PWM0` |
+| [2.10](#210-i2c-wire-and-the-on-board-sensor-wire1) I2C sensor | `Wire` for `Wire1` | — | a sensor module | a sensor module |
+| [2.11](#211-spi) SPI | R59/R60 | — | — | — |
+| [2.12](#212-a-second-serial-port-serial1) `Serial1` | — | other pins | — | no `Serial1` |
+| [2.16](#216-ethernet) Ethernet | R59/R60 | on-board Ethernet | — | — |
+| [2.20](#220-a-usb-drive-for-the-sketchs-files) USB drive | — | — | R25/R67, or `A0` | — |
+
+2.20 runs as it is on these four, and needs an SD card module on FRDM-MCXA153.
 
 ### 2.1. Your first sketch: blink the on-board LED
 
@@ -374,7 +455,7 @@ and its middle pin to `A0`. (Without it, `A0` just reads noise.)
 
 `analogRead` reads pins `A0`-`A3` and returns a value from 0 (0V) to 1023
 (3.3V), as on classic Arduino boards. (`A4`/`A5` can't read analog values on
-this board.) `analogRead(0)` means `A0` too, as on UNO.
+FRDM-MCXA153; they can on the others.) `analogRead(0)` means `A0` too, as on UNO.
 
 > **On FRDM-MCXN947**: `A0` and `A1` have no ADC, and `analogRead()` of them
 > stops the sketch. Connect the potentiometer to `A2`, and use `A2` in place
@@ -498,8 +579,8 @@ for a melody.
 
 ### 2.10. I2C: `Wire` and the on-board sensor (`Wire1`)
 
-The board has a P3T1755 temperature sensor on its second I2C bus, `Wire1`,
-so you can try I2C without wiring anything. This example reads its
+FRDM-MCXA153, FRDM-MCXA156 and FRDM-MCXN947 have a P3T1755 temperature sensor
+on board, on the second I2C bus, `Wire1` (`Wire` on FRDM-MCXA156), so you can try I2C without wiring anything. This example reads its
 temperature register with the standard `Wire` calls, as you would with any
 I2C device that has no library:
 
@@ -994,6 +1075,10 @@ SD card module: the
 [UsbDrive guide](docs/usb_drive_guide.md#experimental-an-sd-card) has the
 wiring and the two lines to add.
 
+> **On FRDM-MCXN236**: `A2` needs R67 removed (see
+> [PIN_MAPPING_N236.md](PIN_MAPPING_N236.md)). Without that, use `A0` in place
+> of `A2` below.
+
 The sketch reads `A2` a hundred times into a file in the board's flash, then
 shows the file to the computer on a USB drive.
 
@@ -1041,12 +1126,12 @@ with `readings.csv` in it, which opens in a spreadsheet.
 
 - Try a different USB-C cable — make sure it's a data cable, not
   charge-only (see [1.1](#11-what-you-need))
-- Make sure you're plugged into **MCU-Link USB (J15)**, not **MCU USB
-  (J8)** (see [1.4](#14-which-usb-connector-to-use))
+- Make sure you're plugged into the **MCU-Link USB** connector, not **MCU USB**
+  (J15 and not J8 on FRDM-MCXA153; see [1.4](#14-which-usb-connector-to-use))
 - Unplug and replug the board, or try a different USB port on your
   computer
 - If it's `SerialUSB`'s port that is missing, see
-  [2.17](#217-a-serial-port-on-the-mcus-own-usb-serialusb)
+  [3.12](#312-a-port-or-a-drive-on-the-mcus-own-usb-doesnt-show-up)
 
 ### 3.2. Upload fails
 
@@ -1143,12 +1228,57 @@ mcx-discovery-windows-amd64.exe: Access is denied":
 - If that fails too, follow the steps in the README's
   [Installation](README.md#installation)
 
-If none of this helps, the [README.md](README.md) has more detail, or open
-an issue on the
-[GitHub repo](https://github.com/teddokano/mcx-arduino-core/issues).
+### 3.9. An I2C sensor or display isn't found
+
+The library's `begin()` fails, or the I2C scanner finds nothing:
+
+- Check that the part is on `D18` (SDA) and `D19` (SCL), the two pins past
+  `AREF`, not on `A4`/`A5`. Most boards for UNO R3 use either pair. If yours is a
+  shield wired to `A4`/`A5`, see
+  [Coming from Arduino UNO](docs/coming_from_uno.md#i2c-is-not-on-a4a5)
+- `Wire` is the header's bus. The on-board sensor is on `Wire1` on every board
+  but FRDM-MCXA156, so a scan of `Wire` doesn't find it
+- Power the part from `3V3`, and connect its `GND` to the board's
+- Try the part's other address: many have two, set by a pin or a jumper
+- Long wires need pull-up resistors, 4.7kΩ to 3.3V on both lines
+
+### 3.10. The sketch stops at `analogRead()`
+
+The Serial Monitor shows a line starting with `error:`, and the red LED blinks SOS:
+
+- That pin has no analog input on this board: `A4`/`A5` on FRDM-MCXA153, and
+  `A0`/`A1` on FRDM-MCXN947. Use another `A` pin: the board's pin mapping lists
+  those that work
+- On FRDM-MCXN236, `analogRead(A3)` returns `-1` instead: `A3` is the blue LED
+
+### 3.11. The LED does the opposite of what it should
+
+`digitalWrite(LED_BUILTIN, HIGH)` turns it **off**: the on-board LEDs light when
+the pin is `LOW`. A sketch that blinks looks the same either way; one that shows a
+state, such as "on while the button is pressed", needs `HIGH` and `LOW` swapped.
+
+### 3.12. A port or a drive on the MCU's own USB doesn't show up
+
+`SerialUSB`, the keyboard, MIDI and the USB drive (2.17 to 2.20):
+
+- There has to be a cable in the **MCU USB** connector as well (the table in
+  [1.1](#your-board) has its number), a data cable
+- The sketch has to be running. Check for a red SOS, and press RESET
+- With several boards on one computer, the last one may get no port: a computer
+  sets aside a limited share of USB for each. Unplug the others, or use a USB
+  connector on another side of the computer, not another one on the same hub
+
+### 3.13. Asking for help
+
+If none of this helps, open an issue on the
+[GitHub repo](https://github.com/teddokano/mcx-arduino-core/issues/new/choose). Its
+form asks for the board, the version of mcx-arduino-core, your OS, the whole error
+message, and what BoardCheck printed ([1.7](#17-check-that-the-board-works)). The
+[README.md](README.md) has more detail too.
 
 ## Where to go next
 
+- [Coming from Arduino UNO](docs/coming_from_uno.md) — what is different, and what to check before using a UNO shield or sketch
 - [Bundled libraries](docs/bundled_libraries.md) — what each of the twelve bundled libraries is for, with a short sketch: timers (`mcxTicker`, `MsTimer2`, `TimerOne`), servos (`Servo`, `mcxRCServo`), `EEPROM`, `MCXEthernet`, the watchdog (`WDT`), USB (`HID`, `MIDIUSB`, `UsbDrive`) and `mcxPinState`
 - [API_COMPATIBILITY.md](API_COMPATIBILITY.md) — full API support table, with the details this tutorial leaves out
 - Pin mapping: [FRDM-MCXA153](PIN_MAPPING_A153.md), [FRDM-MCXA156](PIN_MAPPING_A156.md), [FRDM-MCXN947](PIN_MAPPING_N947.md), [FRDM-MCXN236](PIN_MAPPING_N236.md), [FRDM-MCXC444](PIN_MAPPING_C444.md)

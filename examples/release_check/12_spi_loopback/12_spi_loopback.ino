@@ -81,6 +81,40 @@ void setup() {
     check("transfer after end()+begin()", b2 == 0x5A);
   }
 
+  // ---- a buffer right after a single byte, whose last bit may still be going
+  //      out. Up to 1.0.1 the buffer then came back as whatever was on the
+  //      stack, at 400kHz nearly every time ----
+  Serial.println("--- transfer(buf, count) right after transfer(byte) ---");
+  {
+    const uint32_t rates[] = { 400000, 1000000, 4000000, 12000000 };
+
+    for (uint32_t rate : rates) {
+      int bad = 0;
+
+      SPI.beginTransaction(SPISettings(rate, MSBFIRST, SPI_MODE0));
+      digitalWrite(SS, LOW);
+      for (int round = 0; round < 50; round++) {
+        uint8_t buf[16];
+
+        for (int i = 0; i < 16; i++)
+          buf[i] = (uint8_t)(round * 5 + i * 11 + 1);
+        uint8_t one = SPI.transfer((uint8_t)(round ^ 0xA5));
+        SPI.transfer(buf, sizeof(buf));
+
+        bool ok = one == (uint8_t)(round ^ 0xA5);
+        for (int i = 0; i < 16; i++)
+          ok = ok && buf[i] == (uint8_t)(round * 5 + i * 11 + 1);
+        bad += !ok;
+      }
+      digitalWrite(SS, HIGH);
+      SPI.endTransaction();
+
+      char label[48];
+      snprintf(label, sizeof(label), "50 times at %lukHz", (unsigned long)(rate / 1000));
+      check(label, bad == 0);
+    }
+  }
+
   // ---- transfer(buf, count) chunking, around the 128-byte boundary
   //      (was test_SPI_large_transfer) ----
   Serial.println("--- transfer(buf, count) chunking ---");

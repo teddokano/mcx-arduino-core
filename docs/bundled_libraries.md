@@ -8,7 +8,8 @@ guide picks up where the [tutorial](../TUTORIAL.md) ends. It says what each libr
 for, shows a short sketch, and lists what to know on these boards. The full API of
 each is in [API_COMPATIBILITY.md](../API_COMPATIBILITY.md) and the library's own README,
 and every library's examples are under **File → Examples** in the IDE, in the
-library's name.
+library's name. (`mcxBoardCheck`, listed there too, is only a sketch that
+[tries the board](../TUTORIAL.md#17-check-that-the-board-works).)
 
 `Servo`, `MsTimer2`, `TimerOne` and `WDT` have the same names and interfaces as the
 libraries sketches for UNO R3 and R4 already use, so those sketches build unchanged. If one of

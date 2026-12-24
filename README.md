@@ -34,6 +34,13 @@ peripheral pins. It also says why a board needs the changes above, and what
 works differently on it. For [Fritzing](https://fritzing.org/), parts for
 the five boards are in [fritzing/](fritzing/).
 
+The resistor changes are only for some pins (`SPI` and `A4`/`A5` on
+FRDM-MCXA156, `A1`/`A2` on FRDM-MCXN236): the board works without them
+otherwise.
+
+**The pins are 3.3V, not 5V.** Before you connect a 5V part or a UNO shield, see
+[Coming from Arduino UNO](docs/coming_from_uno.md).
+
 ## Installation
 
 1. Open [Arduino IDE](https://docs.arduino.cc/software/ide/) 2.x
@@ -185,6 +192,8 @@ in [API_COMPATIBILITY.md](API_COMPATIBILITY.md).
 
 - [Tutorial](TUTORIAL.md) ([日本語版](TUTORIAL.ja.md)) — from installation to
   every peripheral, one sketch at a time
+- [Coming from Arduino UNO](docs/coming_from_uno.md) — what is different, and
+  what to check before using a UNO shield or sketch
 - [API_COMPATIBILITY.md](API_COMPATIBILITY.md) — the full API support
   table, with each board's differences and limits
 - [Bundled libraries](docs/bundled_libraries.md) — what each bundled

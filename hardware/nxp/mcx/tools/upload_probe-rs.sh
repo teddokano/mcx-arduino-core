@@ -53,14 +53,23 @@ echo "Using: $PROBE_RS ($("$PROBE_RS" --version 2>/dev/null | head -1))"
 # --probe takes, to pick the board when more than one is connected. Left
 # out when no port was selected (the placeholder arrives unexpanded), when
 # the port isn't an NXP probe, or when probe-rs doesn't list that serial
-# number, as upload.sh does.
+# number, as upload.sh does. A connected probe can be missed while another
+# board's USB comes and goes, so a missing one is looked for twice more, a
+# second apart: without --probe the upload fails when several are connected.
+probe_listed() {
+    for WAIT in 1 1 0; do
+        "$PROBE_RS" list 2>/dev/null | grep -F -q -- "$PORT_SERIAL" && return 0
+        sleep $WAIT
+    done
+    return 1
+}
 PROBE_ARGS=""
 case "$PORT_SERIAL" in
-    ""|"{"*) ;;
+    ""|"{"*) echo "The port gave no serial number; uploading without --probe" ;;
     *)
         case "$PORT_VID" in
             0x1FC9|0x1fc9)
-                if "$PROBE_RS" list 2>/dev/null | grep -F -q -- "$PORT_SERIAL"; then
+                if probe_listed; then
                     PID=$(echo "$PORT_PID" | sed 's/^0[xX]//' | tr 'A-F' 'a-f')
                     PROBE_ARGS="--probe 1fc9:$PID:$PORT_SERIAL"
                     echo "Probe: 1fc9:$PID:$PORT_SERIAL"

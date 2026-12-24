@@ -44,6 +44,10 @@
 #define	USB_VID		0x1FC9
 #define	USB_PID		0x0094
 
+//	USB_IDENTITY() in a sketch takes its place
+extern const UsbIdentity	usb_identity __attribute__(( weak ))	= { USB_VID, USB_PID, "mcx-arduino-core", USB_PRODUCT };
+
+#define	NAME_MAX	63	// characters of a USB string
 #define	PACKET		64	// bytes moved at a time, whatever the USB packet size
 #define	BUFFER		CFG_TUD_CDC_TX_BUFSIZE	// TinyUSB's, one USB packet each way
 #define	DATA_IN		0x83	// endpoint
@@ -215,8 +219,8 @@ tusb_desc_device_t	device_descriptor	= {
 	.bDeviceSubClass	= MISC_SUBCLASS_COMMON,
 	.bDeviceProtocol	= MISC_PROTOCOL_IAD,
 	.bMaxPacketSize0	= CFG_TUD_ENDPOINT0_SIZE,
-	.idVendor		= USB_VID,
-	.idProduct		= USB_PID,
+	.idVendor		= 0,	// both from usb_identity, in begin()
+	.idProduct		= 0,
 	.bcdDevice		= 0x0100,
 	.iManufacturer		= 1,
 	.iProduct		= 2,
@@ -368,9 +372,9 @@ uint8_t const *tud_descriptor_other_speed_configuration_cb( uint8_t index )
 
 uint16_t const *tud_descriptor_string_cb( uint8_t index, uint16_t langid )
 {
-	static const char *const	text[]	= { "", "mcx-arduino-core", USB_PRODUCT, serial_number };
-	static uint16_t			desc[ 1 + sizeof( USB_PRODUCT ) ];
-	uint32_t			n	= 0;
+	const char *const	text[]	= { "", usb_identity.manufacturer, usb_identity.product, serial_number };
+	static uint16_t		desc[ 1 + NAME_MAX ];
+	uint32_t		n	= 0;
 
 	if ( index >= sizeof( text ) / sizeof( text[ 0 ] ) )
 		return NULL;
@@ -379,10 +383,11 @@ uint16_t const *tud_descriptor_string_cb( uint8_t index, uint16_t langid )
 		desc[ ++n ]	= 0x0409;	// English (US)
 
 	//	The board's name alone when it is more than SerialUSB: programs show
-	//	this as the MIDI port's name
-	bool	board_only	= index == 2 && usb_start_hook;
+	//	this as the MIDI port's name. A sketch's own name stays whole
+	const char	*s		= text[ index ];
+	bool		board_only	= index == 2 && usb_start_hook && !strcmp( s, USB_PRODUCT );
 
-	for ( const char *s = text[ index ]; *s && !( board_only && *s == ' ' ); s++ )
+	for ( ; *s && n < NAME_MAX && !( board_only && *s == ' ' ); s++ )
 		desc[ ++n ]	= *s;
 
 	desc[ 0 ]	= ( TUSB_DESC_STRING << 8 ) | ( 2 * n + 2 );
@@ -440,6 +445,8 @@ void USBSerialClass::begin( unsigned long baud )
 	started	= true;
 	usb_isr	= interrupt;
 	make_serial_number();
+	device_descriptor.idVendor	= usb_identity.vid;
+	device_descriptor.idProduct	= usb_identity.pid;
 
 #if defined( CPU_MCXC444VLH )
 	CLOCK_EnableUsbfs0Clock( kCLOCK_UsbSrcIrc48M, 48000000U );

@@ -68,7 +68,18 @@ void fillBig(Big &b, uint16_t runId) {
   b.check = runId * 2654435761u;
 }
 
+// How long some fixed work takes, in us
+uint32_t workTime() {
+  volatile uint32_t sum = 0;
+  uint32_t t = micros();
+  for (uint32_t i = 0; i < 20000; i++)
+    sum = sum + i;
+  return micros() - t;
+}
+
 void partOne() {
+  uint32_t before = workTime();  // before this run's first write
+
   Serial.println("--- part 1: API ---");
 
   check("length() is 1024, E2END 1023", EEPROM.length() == 1024 && E2END == 1023);
@@ -143,6 +154,16 @@ void partOne() {
   uint32_t k = 0;
   check("counter reads back", EEPROM.get(COUNTER_AT, k) == CHURN);
   check("pattern untouched by the churn", patternIntact(runId));
+
+  // Up to 1.0.1 a write left the code cache off, and everything several
+  // times slower until the next reset
+  uint32_t after = workTime();
+  Serial.print("  the same work took ");
+  Serial.print(before);
+  Serial.print("us before the writes, ");
+  Serial.print(after);
+  Serial.println("us after");
+  check("the sketch runs as fast after the writes", after < before + before / 5);
 
   EEPROM.put(RUN_ID_AT, runId);
   EEPROM.put(STATE_AT, STATE_RESET);

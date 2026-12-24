@@ -20,6 +20,29 @@
 
 #include	"Stream.h"
 
+/** What the board tells the PC it is, on the MCU's own USB */
+struct UsbIdentity
+{
+	uint16_t	vid;
+	uint16_t	pid;
+	const char	*manufacturer;
+	const char	*product;
+};
+
+/** The core's own, unless the sketch gives another with USB_IDENTITY() */
+extern const UsbIdentity	usb_identity;
+
+/** For a product of your own: its USB vendor and product ID and names, at the
+ *  top of the sketch, outside any function. The IDs have to be yours to use.
+ *
+ *      USB_IDENTITY( 0x1234, 0x5678, "Example Inc.", "Example Keypad" );
+ *
+ *  Names are plain ASCII, up to 63 characters. A sketch without it has the
+ *  core's IDs and the board's name.
+ */
+#define	USB_IDENTITY( vid, pid, manufacturer, product )	\
+	extern const UsbIdentity	usb_identity	= { vid, pid, manufacturer, product }
+
 /** Serial over the MCU's own USB (CDC ACM) */
 class USBSerialClass : public Stream
 {
