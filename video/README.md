@@ -9,6 +9,8 @@ python3 render.py en out/getting_started_en.mp4
 python3 render.py ja --at 12 60.5 /tmp                # single frames, for checking
 ```
 
+On YouTube: [Japanese](https://youtu.be/ByjYE5n3A0k), [English](https://youtu.be/LaySKRQh7mo).
+
 It needs macOS with Google Chrome (`CHROME` in `render.py`), ffmpeg and Python 3; no Python packages.
 
 | File | What it holds |

@@ -11,7 +11,8 @@ sketches for them in the Arduino IDE, with the Arduino API you already know.
 日本語版はこちら → [README.ja.md](README.ja.md)
 
 **New here?** Start with the [tutorial](TUTORIAL.md) ([日本語版](TUTORIAL.ja.md)),
-or watch the [![youtube](img/youtube.png) setup guide video](https://youtu.be/g_rDAxnVnro).
+or watch the [![youtube](img/youtube.png) getting-started video](https://youtu.be/LaySKRQh7mo)
+([日本語版](https://youtu.be/ByjYE5n3A0k)), which goes from installing to a blinking LED in six minutes.
 
 > **Note**: mcx-arduino-core is an independent, community project, not part
 > of Arduino's official
