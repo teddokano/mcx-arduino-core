@@ -31,6 +31,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - `analogWrite()` works on every digital pin. On the pins without PWM hardware (`D0`-`D13` on FRDM-MCXA153 and
   FRDM-MCXN947, for example, so the IDE's `Fade` on `D9`) a timer interrupt makes the PWM, at 1kHz.
   `analogWriteFrequency()` still needs a pin with PWM hardware. Example: `test_analogWrite_any_pin`
+- `MCXEthernet` examples: `NtpClock_N947` (a clock that sets itself from an NTP server), `WebTemperatureGraph_N947` (the
+  on-board sensor as a moving graph in a browser) and `WebColorPicker_N947` (the RGB LED's color from a phone or PC)
 
 ### Changed
 - `analogWrite()` with a value between 0 and the maximum, on a pin without PWM hardware, used to drive the pin steadily

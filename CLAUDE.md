@@ -11,7 +11,7 @@
   前の2つは別リポジトリが開発の本拠地で、`hardware/nxp/mcx/libraries/`配下はリリース時に同期する取り込みコピー。
   `EEPROM`はこのリポジトリが本体（フラッシュの配置がリンカスクリプトと一体なので）。`Servo`もこのリポジトリが本体で、コアの`analog_pwm_out()`（`arduino_analog.h`）でピンの`PwmOut`を受け取り、マイクロ秒でパルス幅を設定する（`analogWriteResolution()`に触らない）。PWMの無いピンはタイマーの割り込みでGPIOを上げ下げする（下の`Servo`の項目）
 - **現在のリリース**: **v1.0.1**（2026-12-22）。リリースzipはSHA-256 `c5b601d7afc870e23c404aced06c380beaf312820c432a15c255802dcda0a22d`、12608214 bytes（789項目）。タグ`1.0.1`は`d23bb81`、`main`の索引のエントリは`919fee8`。添付は`mcx-discovery`のアーカイブ5つと合わせて6つ。範囲は、Windowsで上げると失敗した件（#7）の対策と文書の直しだけで、全サンプル（578個）が1.0.0と同じバイナリになることを確かめて、実機の`release_check`は流さなかった。ステージングで、macOS・Linux・WindowsのUPDATE・書き込み・5ボード同時のDebugを確かめた。`update_package_index.yml`は成功し、追加のコミットは無かった。前の版は1.0.0（2026-12-06）。
-- **開発中**: `1.1.0-dev`（2026-12-22に`main`の`919fee8`から切り、`1.0.1-dev`の記録のコミットを写した）。**入ったもの**: PWMの無いピンへの`analogWrite()`（Pending 11）、USB（`SerialUSB`・`HID`・`MIDIUSB`・`UsbDrive`）とSPIの直し（`d467cbe`。2026-12-24に`usb-study`をマージ。経緯と確認の記録は`docs/dev_notes/usb_study.md`。`usb-study`ブランチは、Openmokoへの申請がリンクしているので残す）。**まだ**: gdb-bridgeの10秒の件（Pending 12）、OpenmokoのVID/PIDへの差し替え、SPIの直しを上流r01libへ（Pending 6）。IDEのsymlinkはまだ付けていない（付けたら`mcx_discovery_tool.py install`も）。
+- **開発中**: `1.1.0-dev`（2026-12-22に`main`の`919fee8`から切り、`1.0.1-dev`の記録のコミットを写した）。**入ったもの**: PWMの無いピンへの`analogWrite()`（Pending 11）、USB（`SerialUSB`・`HID`・`MIDIUSB`・`UsbDrive`）とSPIの直し（`d467cbe`。2026-12-24に`usb-study`をマージ。経緯と確認の記録は`docs/dev_notes/usb_study.md`。`usb-study`ブランチは、Openmokoへの申請がリンクしているので残す）。**まだ**: gdb-bridgeの10秒の件（Pending 12）、OpenmokoのVID/PIDへの差し替え、SPIの直しを上流r01libへ（Pending 6）。IDEのsymlink（`1.1.0-dev`）は付いている（2026-12-24に確認）。
 - **リリースごとの変更点**: [CHANGELOG.md](CHANGELOG.md)
 - **各リリースで何をやり、どこで詰まったかの詳細**: [docs/DEVELOPMENT_LOG.md](docs/DEVELOPMENT_LOG.md)
   （v0.1.5〜v1.0.0の全作業記録と、CLAUDE.mdから移した記述。自動では読み込まれないので、経緯が必要なときだけ開く）
@@ -105,7 +105,7 @@
   一方で`--build-path`を渡すと、arduino-cliはスケッチごとにコアをビルドし直す（2026-10-24に、並列のfullが逐次より遅かった原因）。
   `compile_examples.sh`・`compile_third_party.sh`は、走らせるごとに自分のキャッシュ（`.noindex`のフォルダー）を作り、スケッチごとに`sketches/`だけを消す。
   ローカルでは`.github/scripts/compile_all_boards.sh full --queue 10`が速い（全ボードのビルドを1つの一覧にして10本ずつ流す。fullで約8分。ボードごとの並列は約10.5分、third_partyは約11分）。
-  **IDEのsymlinkが無いときは、そのままだとBoards Managerで入れたリリース版のコアでビルドされ、エラーにもならない**（2026-12-24に、新しい機能の入っていない1.0.1で全部通った。気づいたのはサイズの差が小さすぎたため）。`hardware/nxp/mcx`がリポジトリへのsymlinkになったフォルダーを作り、`full`は`ARDUINO_DIRECTORIES_USER`、`third_party`は`TP_USER_DIR`で渡す。先に1本を`compile -v`してコアのパスを見る。
+  **IDEのsymlinkが無いときは、そのままだとBoards Managerで入れたリリース版のコアでビルドされ、エラーにもならない**（2026-12-24に、新しい機能の入っていない1.0.1で全部通った。気づいたのはサイズの差が小さすぎたため）。`hardware/nxp/mcx`がリポジトリへのsymlinkになったフォルダーを作り、`full`は`ARDUINO_DIRECTORIES_USER`、`third_party`は`TP_USER_DIR`で渡す。先に1本を`compile -v`してコアのパスを見る。IDEのsymlinkが付いているときは、そちらが`nxp:mcx`として優先されるので、別のworktreeのコアは試せない（2026-12-24に踏んだ）。フォルダーを`hardware/mcxusb/mcx`のように別の名前にして、FQBNも`mcxusb:mcx:<board>`にする。
   1つのボードの中も`SWEEP_JOBS=N`で並列にできる（`.github/scripts/run_builds.sh`。workerごとにキャッシュを分け、最初の1本で作ったコアのキャッシュを複製する。CIは`nproc`）
 - **arduino-cliのビルドキャッシュはスケッチのパスごとに1つで、ボードは区別されない**（0.7.0で2回踏んだ）。
   A153向けにビルドした直後に`arduino-cli upload -b ...:frdm_mcxn947`すると、**A153のバイナリがN947に書き込まれる**

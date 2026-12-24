@@ -225,8 +225,9 @@ official Ethernet library works with a WIZnet W5500 module instead. The tutorial
 [2.16](../TUTORIAL.md#216-ethernet) starts there, and the library's
 [README](../hardware/nxp/mcx/libraries/MCXEthernet/README.md) has what is supported
 and what is not (no TLS, IPv6 or Wi-Fi). Examples: `DhcpAddress_N947`,
-`WebServerLed_N947`, `UdpEcho_N947`, `HttpGet_N947`, `WebTemperature_N947`,
-`WebButtonsRgb_N947`.
+`WebServerLed_N947`, `UdpEcho_N947`, `HttpGet_N947`, `NtpClock_N947`,
+`WebTemperature_N947`, `WebButtonsRgb_N947`, `WebTemperatureGraph_N947`,
+`WebColorPicker_N947`.
 
 ## `WDT`: reset the board when the sketch stops
 

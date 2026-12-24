@@ -275,9 +275,12 @@ examples/release_check/33_usb_drive	85572	42608
 hardware/nxp/mcx/libraries/EEPROM/examples/EEPROM_settings	46064	22108
 hardware/nxp/mcx/libraries/MCXEthernet/examples/DhcpAddress_N947	98172	124772
 hardware/nxp/mcx/libraries/MCXEthernet/examples/HttpGet_N947	105820	124968
+hardware/nxp/mcx/libraries/MCXEthernet/examples/NtpClock_N947	111556	127788
 hardware/nxp/mcx/libraries/MCXEthernet/examples/UdpEcho_N947	102700	127816
 hardware/nxp/mcx/libraries/MCXEthernet/examples/WebButtonsRgb_N947	109092	126248
+hardware/nxp/mcx/libraries/MCXEthernet/examples/WebColorPicker_N947	115900	126348
 hardware/nxp/mcx/libraries/MCXEthernet/examples/WebServerLed_N947	108152	126244
+hardware/nxp/mcx/libraries/MCXEthernet/examples/WebTemperatureGraph_N947	128036	126288
 hardware/nxp/mcx/libraries/MCXEthernet/examples/WebTemperature_N947	126244	125796
 hardware/nxp/mcx/libraries/MIDIUSB/examples/PlayScale	54348	27732
 hardware/nxp/mcx/libraries/MIDIUSB/examples/ReceiveNotes	55360	27732
