@@ -35,6 +35,9 @@ You do this once.
    https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/package_nxp_mcx_index.json
    ```
 
+   If there is another URL already, **keep it and add this one**: the button at
+   the right of the field lets you write one on each line.
+
    <img src="img/tutorial_preference_dialog.png" alt="The Preferences window with the line in Additional boards manager URLs" width="450">
 3. Install the boards in the **Boards Manager**. The numbers are those in the
    picture.
@@ -48,13 +51,16 @@ You do this once.
       Leave the version next to it as it is: **the latest one is already
       chosen**.
 
-   It downloads a few hundred MB, which can take several minutes. When it says
-   **installed**, you are done.
+   It downloads 300 to 350 MB, which can take several minutes, and takes about
+   1 GB once installed. When it says **installed**, you are done.
+
+If the search doesn't find it, or installing fails, see
+[It isn't in the Boards Manager, or installing fails](docs/troubleshooting.md#it-isnt-in-the-boards-manager-or-installing-fails).
 
 > **One more step for FRDM-MCXC444**: this board is written with NXP's
 > LinkServer. Install it as in
-> [Installing LinkServer](README.md#installing-linkserver). The other boards
-> don't need it.
+> [Installing LinkServer](README.md#installing-linkserver): the download needs an
+> **NXP account**. The other boards don't need it.
 
 <details>
 <summary><b>On Linux</b>: let the IDE write to the board</summary>
@@ -119,7 +125,7 @@ Now write the sketch to the board. The numbers are those in the picture.
 1. Click the **→** button (Upload) at the top left.
 2. Wait until **Done uploading.** shows at the bottom right. The first time
    takes a little longer. The message **goes away after a few seconds**: if you
-   missed it, a blinking LED tells you the same.
+   missed it, check as below.
 
 **The board's green LED blinks once a second**. It is in a different place on
 each board: look for "LED" in the picture. The small green ones that are always
@@ -127,14 +133,20 @@ on are for power and MCU-Link.
 
 <img src="img/wiring/led_and_buttons.svg" alt="Where the LED, the RESET button and SW2 are on the five boards, with the USB connectors at the top. The LED is at the bottom left on FRDM-MCXA153, bottom right on FRDM-MCXA156, halfway down on the right on FRDM-MCXN947, bottom left on FRDM-MCXN236, and a little up and left of the middle on FRDM-MCXC444. RESET is at the top right on all of them. SW2 is at the bottom left on FRDM-MCXA153 and at the bottom right on the others" width="1000">
 
-**If it doesn't blink**, look for red text in the panel at the bottom of the IDE.
-If there is some, check the board and the port you chose in 2, and upload again.
+**A new board may blink before you upload anything**: that is a demo it comes
+with. To see that your own sketch is running, change both `500` to `100` and
+upload again. **If it blinks faster, it worked.**
+
+**If it doesn't blink, or not faster**, look for red text in the panel at the
+bottom of the IDE. If it says `redefinition of 'void setup()'`, some of the old
+text is still there: delete everything and paste again. If it says something
+else, check the board and the port you chose in 2, and upload again.
 If that doesn't help, see
 [Upload fails](docs/troubleshooting.md#upload-fails).
 
 Everything is set up. Now change it a little:
 
-- Change `500` to `100` and upload again: it blinks faster.
+- Change only the first `100` to `900`: it stays on for longer than it is off.
 - Change `LED_BUILTIN` to `LEDR` or `LEDB`: it blinks red or blue.
 
 On this board `LOW` turns an LED on, and `HIGH` turns it off.
@@ -243,7 +255,9 @@ void loop() {
 ```
 
 The Serial Monitor, opened as in [4](#4-print-some-text), shows the temperature
-once a second. Put a finger on the sensor, and it goes up.
+once a second. Put a finger on the sensor, and it goes up. The sensor is a small
+black part marked `P1755`; the board has `U8` printed next to it on
+FRDM-MCXA153, `U5` on FRDM-MCXA156 and `U6` on FRDM-MCXN947.
 
 ## If something doesn't work
 

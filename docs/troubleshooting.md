@@ -6,8 +6,9 @@
 
 | What happens | See |
 |---|---|
+| The boards can't be added | [Not found, or it fails](#it-isnt-in-the-boards-manager-or-installing-fails) |
 | No port | [Nothing shows up](#nothing-shows-up-under-tools--port), [no board name](#the-port-shows-no-board-name) |
-| It doesn't upload or build | [Upload fails](#upload-fails), [Zephyr errors](#a-sketch-that-built-before-fails-with-zephyr-errors), [`RED` not declared](#an-older-sketch-fails-with-red-was-not-declared-in-this-scope) |
+| It doesn't upload or build | [Upload fails](#upload-fails), [`redefinition`](#redefinition-of-void-setup), [Zephyr errors](#a-sketch-that-built-before-fails-with-zephyr-errors), [`RED` not declared](#an-older-sketch-fails-with-red-was-not-declared-in-this-scope) |
 | Wrong text | [Serial Monitor](#serial-monitor-shows-garbled-text-or-nothing) |
 | The sketch stops | [Red SOS](#the-red-led-blinks-sos), [`analogRead()`](#the-sketch-stops-at-analogread) |
 | A part doesn't work | [I2C part not found](#an-i2c-sensor-or-display-isnt-found), [LED the wrong way](#the-led-does-the-opposite-of-what-it-should) |
@@ -19,11 +20,36 @@
 Try the shortest sketch, with nothing connected:
 
 1. Take off any shield and wires
-2. Upload the sketch in [the tutorial's "Blink the LED"](../TUTORIAL.md#3-blink-the-led)
+2. Upload the sketch in [the tutorial's "Blink the LED"](../TUTORIAL.md#3-blink-the-led),
+   with both `500` changed to `100`
 
-If the LED blinks, the board, the cable, the board package and the upload all
-work. When something goes wrong later, try it again: if it still blinks, the
-trouble is in the sketch or the wiring.
+A new board may blink before you upload anything. If the LED blinks 5 times a
+second, the board, the cable, the board package and the upload all work. When
+something goes wrong later, try it again: if it still blinks, the trouble is in
+the sketch or the wiring.
+
+## It isn't in the Boards Manager, or installing fails
+
+If searching for `nxp mcx` doesn't find it:
+
+- Open **Additional boards manager URLs** in **Preferences**, and check that
+  [the tutorial's URL](../TUTORIAL.md#1-add-the-board-to-the-ide) is there up to
+  the `.json` at its end, with nothing extra around it. Click **OK** after
+  pasting
+- If you have other URLs too, check that each is on its own line (the button at
+  the right of the field opens them)
+- Quit the IDE and open it again: it reads the list again
+- An error such as "Download failed" at the bottom right means the list couldn't
+  be downloaded. Open the URL in a web browser: if a page of text shows up, the
+  URL and the network are fine. If not, a company's or a school's network may be
+  blocking it
+
+If installing stops halfway:
+
+- Click **INSTALL** again: it downloads 300 to 350 MB, and fails if the
+  connection drops
+- Check the free disk space: it takes about 1 GB once installed, and more while
+  installing
 
 ## Nothing shows up under Tools → Port
 
@@ -48,6 +74,13 @@ trouble is in the sketch or the wiring.
   warning icon) on the board's entry
 - Close any other program that might be holding the port open (another
   Serial Monitor instance, a terminal program, etc.)
+
+## `redefinition of 'void setup()'`
+
+The sketch has two of `setup()` and `loop()`. This happens when you paste a sketch
+without deleting what a new sketch starts with, or the one before. Select
+everything (⌘A on macOS, Ctrl+A on Windows and Linux), delete it, and paste
+again.
 
 ## Serial Monitor shows garbled text or nothing
 

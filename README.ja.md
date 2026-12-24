@@ -17,12 +17,12 @@ English version → [README.md](README.md)
 
 ## 対応ボード
 
-| ボード | MCU | 始める前に | ピン配置 |
+| ボード | MCU | 追加の準備 | ピン配置 |
 |-------|-----|-----------|---------|
 | FRDM-MCXA153 | MCXA153 (Cortex-M33) | — | [PIN_MAPPING_A153.md](PIN_MAPPING_A153.md) |
-| FRDM-MCXA156 | MCXA156 (Cortex-M33) | R59とR60を2-3側へ付け替え、R75とR76を外す | [PIN_MAPPING_A156.md](PIN_MAPPING_A156.md) |
+| FRDM-MCXA156 | MCXA156 (Cortex-M33) | `SPI`と`A4`/`A5`を使うときだけ: R59とR60を2-3側へ付け替え、R75とR76を外す | [PIN_MAPPING_A156.md](PIN_MAPPING_A156.md) |
 | FRDM-MCXN947 | MCXN947 (Cortex-M33) | — | [PIN_MAPPING_N947.md](PIN_MAPPING_N947.md) |
-| FRDM-MCXN236 | MCXN236 (Cortex-M33) | R25とR67を外す | [PIN_MAPPING_N236.md](PIN_MAPPING_N236.md) |
+| FRDM-MCXN236 | MCXN236 (Cortex-M33) | `A1`/`A2`を使うときだけ: R25とR67を外す | [PIN_MAPPING_N236.md](PIN_MAPPING_N236.md) |
 | FRDM-MCXC444 | MCXC444 (Cortex-M0+) | NXP LinkServerを入れる | [PIN_MAPPING_C444.md](PIN_MAPPING_C444.md) |
 
 ピン配置の文書には、ボードのピンの図と、Arduinoのピン↔MCUのピンの対応表（オンボードのLED・ボタン・ペリフェラルのピンを含む）があります（英語のみ）。
@@ -105,7 +105,7 @@ LinkServerのインストーラーは自分のルールを入れるので、Link
 
 LinkServerが要るのは、FRDM-MCXC444と、FRDM-MCXN236のデバッグだけです。それ以外（FRDM-MCXN236への書き込みも含めて）はprobe-rsでできるので、LinkServerは入れなくてもかまいません（代わりに使うこともできます）。
 
-👉 ダウンロード: https://www.nxp.com/linkserver
+👉 ダウンロード: https://www.nxp.com/linkserver （**NXPのアカウント**が要ります。サインインを求められたら、アカウントを作ってください）
 
 | OS | インストーラー |
 |----|-----------|
