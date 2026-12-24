@@ -30,7 +30,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - `BoardCheck` (**File → Examples → mcxBoardCheck**): a sketch that tries the board with no wiring, and prints the board, the
   core's version and what it found, to paste when asking for help
 - Documents: [Coming from Arduino UNO](docs/coming_from_uno.md), in English and Japanese; the tutorial is now for all five
-  boards, with a table of what changes on each, and has five more entries under Troubleshooting. GitHub issues have a form
+  boards, with a table of what changes on each, a wiring figure for every circuit and five more entries under
+  Troubleshooting. GitHub issues have a form
 - The package now carries the full texts of the licenses the NXP MCUXpresso SDK's files (`LICENSE.BSD-3-Clause`) and
   Arm's CMSIS-Core headers (`LICENSE.Apache-2.0`) are under, and THIRD_PARTY_NOTICES lists CMSIS. This project's own
   source files each start with a copyright notice and an SPDX license identifier

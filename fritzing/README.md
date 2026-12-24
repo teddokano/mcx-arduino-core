@@ -36,6 +36,12 @@ Drag the `.fzpz` onto a Fritzing window (tested with Fritzing 1.0.1 on macOS), t
 board name, for example `MCXA153`. Importing the same part twice fails with "There is already a part with id ...":
 delete the earlier copy first.
 
+## The tutorial's figures
+
+`python3 generate_tutorial_figures.py` draws the wiring figures of the tutorial (`img/wiring/*.svg`) from the
+breadboard views of these parts, without Fritzing. Run it again after changing a board here, and edit the script, not
+the figures.
+
 ## Rebuilding
 
 `python3 generate_fritzing_parts.py [A153 A156 N236 N947 C444]` writes one directory and one `.fzpz` per board.

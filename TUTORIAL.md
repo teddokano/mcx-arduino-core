@@ -82,7 +82,7 @@ have:
 | A breadboard and jumper wires | 2.6, 2.7, 2.9, 2.12, 2.15, 2.16 |
 | A 10kΩ potentiometer | [2.6](#26-analog-input-analogread), [2.7](#27-pwm-output-analogwrite) |
 | An LED and a 1kΩ resistor | [2.7](#27-pwm-output-analogwrite) |
-| A piezo buzzer | [2.9](#29-sound-tone--notone) |
+| A passive piezo buzzer (no oscillator inside) | [2.9](#29-sound-tone--notone) |
 | A second board | [2.15](#215-two-boards-on-one-i2c-bus-target-mode) |
 | A WIZnet W5500 Ethernet module | [2.16](#216-ethernet) |
 
@@ -140,10 +140,14 @@ number, **J15** on FRDM-MCXA153. That port is the on-board debug probe: it's wha
 sketches are uploaded through, it powers the board, and it's what `Serial`
 (the USB-bridged serial port) comes out of.
 
-![tutorial_usb](img/tutorial_usb.png)
+Hold the board with the USB connectors at the top: on all five boards, the
+MCU-Link is the one on the **right**.
 
-This is FRDM-MCXA153. On the other boards, the connector is the one marked
-**Serial** in the picture at the top of the board's pin mapping.
+<img src="img/wiring/usb_connectors.svg" alt="The five boards with a cable in the MCU-Link connector: J15 on FRDM-MCXA153, J21 on FRDM-MCXA156, J17 on FRDM-MCXN947, J10 on FRDM-MCXN236 and J13 on FRDM-MCXC444" width="1000">
+
+On a real board, FRDM-MCXA153 here, it looks like this:
+
+![tutorial_usb](img/tutorial_usb.png)
 
 The other connector, silkscreened **"MCU USB"** (**J8** on FRDM-MCXA153), wires
 directly to the MCU's own USB peripheral. You can't upload through it, and only
@@ -451,7 +455,22 @@ around (reads `HIGH` when pressed).
 ### 2.6. Analog input: `analogRead`
 
 **You need**: a 10kΩ potentiometer. Connect its ends to `3V3` and `GND`,
-and its middle pin to `A0`. (Without it, `A0` just reads noise.)
+and its middle pin to `A0`. (Without it, `A0` just reads noise.) It doesn't
+matter which end goes where: swapping them only reverses the direction of the
+knob.
+
+<img src="img/wiring/analog_read_A153.svg" alt="A potentiometer on a breadboard, wired to 3V3, A0 and GND of an FRDM-MCXA153" width="650">
+
+The pictures in this chapter show FRDM-MCXA153. The sockets on the other boards
+have the same pins in the same order; where the wiring differs, there is another
+picture.
+
+<details>
+<summary>Wiring on FRDM-MCXN947</summary>
+
+<img src="img/wiring/analog_read_N947.svg" alt="A potentiometer on a breadboard, wired to 3V3, A2 and GND of an FRDM-MCXN947" width="650">
+
+</details>
 
 `analogRead` reads pins `A0`-`A3` and returns a value from 0 (0V) to 1023
 (3.3V), as on classic Arduino boards. (`A4`/`A5` can't read analog values on
@@ -489,7 +508,27 @@ A0 = 517
 ### 2.7. PWM output: `analogWrite`
 
 **You need**: the potentiometer from 2.6, and an LED with a 1kΩ resistor in
-series between `PWM0` and `GND` (the LED's longer leg toward `PWM0`).
+series between `PWM0` and `GND`.
+
+An LED works one way round only. Its **long leg is +** and goes to `PWM0`; its
+short leg, on the flat side of the case, is − and goes through the resistor to
+`GND`. The other way round it stays dark: turn it. The resistor has no direction.
+
+<img src="img/wiring/analog_write_A153.svg" alt="An LED, a resistor and a potentiometer on a breadboard, wired to an FRDM-MCXA153; the LED's long leg goes to PWM0, its short leg through the resistor to GND" width="750">
+
+<details>
+<summary>Wiring on FRDM-MCXN947</summary>
+
+<img src="img/wiring/analog_write_N947.svg" alt="The same circuit on an FRDM-MCXN947, with the potentiometer on A2" width="750">
+
+</details>
+
+<details>
+<summary>Wiring on FRDM-MCXC444</summary>
+
+<img src="img/wiring/analog_write_C444.svg" alt="The same circuit on an FRDM-MCXC444, with the LED on D3" width="750">
+
+</details>
 
 `analogWrite` sets how much of the time a pin is high, from 0 (never) to
 255 (always), as on classic Arduino. It works on every digital pin. The pins
@@ -552,7 +591,17 @@ millis = 2000  micros = 2000245
 
 ### 2.9. Sound: `tone` / `noTone`
 
-**You need**: a piezo buzzer between `D13` and `GND`.
+**You need**: a **passive** piezo buzzer (one with no oscillator inside, also
+sold as a piezo sounder) between `D13` and `GND`. It works either way round; if
+yours has a leg marked **+**, connect that one to `D13`.
+
+<img src="img/wiring/tone.svg" alt="A piezo buzzer on a breadboard, one leg wired to D13 and the other one to GND" width="560">
+
+> **Two other kinds look much the same.** An *active* buzzer has an oscillator
+> inside and beeps at its own pitch as soon as it gets power, so `tone()` can't
+> play notes on it; it does have a + and a −. A *magnetic* one (with a coil)
+> can draw more current than a pin can give: don't connect it to a pin without
+> a transistor.
 
 `tone()` plays a square wave on **any** digital pin.
 One tone plays at a time.
@@ -589,7 +638,22 @@ I2C device that has no library:
 >
 > **On FRDM-MCXN236 and FRDM-MCXC444**: there's no P3T1755 on the board.
 > Connect a P3T1755 module to `D18`/`D19` and use `Wire` in place of
-> `Wire1` below.
+> `Wire1` below. Take its power from `3V3`, and check `VCC` and `GND` before
+> you plug in the USB cable: swapping them can damage the module.
+
+<details>
+<summary>Wiring on FRDM-MCXN236</summary>
+
+<img src="img/wiring/i2c_sensor_N236.svg" alt="A P3T1755 module wired to an FRDM-MCXN236: SCL to D19, SDA to D18, GND to GND, VCC to 3V3" width="700">
+
+</details>
+
+<details>
+<summary>Wiring on FRDM-MCXC444</summary>
+
+<img src="img/wiring/i2c_sensor_C444.svg" alt="A P3T1755 module wired to an FRDM-MCXC444: SCL to D19, SDA to D18, GND to GND, VCC to 3V3" width="700">
+
+</details>
 
 ```cpp
 #include <Arduino.h>
@@ -675,11 +739,21 @@ to `D12` with a wire, and try
 ### 2.12. A second serial port: `Serial1`
 
 `Serial1` is a second serial port on `D0` (RX) and `D1` (TX), for talking
-to a serial device while `Serial` stays on USB:
+to a serial device while `Serial` stays on USB. To try it without one, connect
+`D1` to `D0` with a wire:
+
+<img src="img/wiring/serial1_A153.svg" alt="A wire from D1 to D0 on an FRDM-MCXA153" width="500">
 
 > **On FRDM-MCXN947**: `Serial1` is on the MikroBus header's `MB_TX` and
 > `MB_RX`, not on `D0`/`D1`. Run the sketch below as it is, and put the wire
 > between `MB_TX` and `MB_RX`. `Wire1` uses the same two pins.
+
+<details>
+<summary>Wiring on FRDM-MCXN947</summary>
+
+<img src="img/wiring/serial1_N947.svg" alt="A wire from MB_TX to MB_RX on the MikroBus header of an FRDM-MCXN947" width="550">
+
+</details>
 
 > **On FRDM-MCXC444**: there's no `Serial1`. As on UNO R3, `Serial` itself
 > is on `D0`/`D1` as well as the USB.
@@ -774,7 +848,10 @@ EEPROM → None** gives it all 128KB (what EEPROM kept is lost then).
 ### 2.15. Two boards on one I2C bus: target mode
 
 **You need**: a second board. Connect `D18` to `D18`, `D19` to `D19` and
-`GND` to `GND`.
+`GND` to `GND`. Each board gets its power from its own USB cable: don't connect
+`3V3` or `5V` between them.
+
+<img src="img/wiring/i2c_two_boards.svg" alt="Two FRDM-MCXA153 boards with D19, D18 and GND connected" width="800">
 
 `Wire.begin(address)` makes the board an I2C *target* at that address, as
 on AVR: the other board, the controller, then writes to it and reads from

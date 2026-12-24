@@ -69,7 +69,7 @@ English version → [TUTORIAL.md](TUTORIAL.md)
 | ブレッドボードとジャンパー線 | 2.6、2.7、2.9、2.12、2.15、2.16 |
 | 10kΩの可変抵抗（ボリューム） | [2.6](#26-アナログ入力-analogread)、[2.7](#27-pwm出力-analogwrite) |
 | LEDと1kΩの抵抗 | [2.7](#27-pwm出力-analogwrite) |
-| 圧電ブザー | [2.9](#29-音-tone--notone) |
+| 圧電ブザー（発振回路の入っていないもの） | [2.9](#29-音-tone--notone) |
 | 2枚目のボード | [2.15](#215-2枚のボードを1本のi2cバスで-ターゲットモード) |
 | WIZnet W5500のEthernetモジュール | [2.16](#216-ethernet) |
 
@@ -115,9 +115,13 @@ sudo udevadm control --reload && sudo udevadm trigger
 
 このボードには**2つ**のUSB-Cコネクタがあり、間違った方に挿すとIDEに何も表示されません。使うのは**MCU-Link**のほうで、**"MCU-Link USB"**（または「MCU-LINK」）とシルク印刷されています。番号は[1.1の表](#お使いのボード)にあり、FRDM-MCXA153では**J15**です。このポートがオンボードのデバッグプローブで、スケッチの書き込み・ボードへの給電・`Serial`（USB経由のシリアルポート）の出力先すべてを兼ねています。
 
-![tutorial_usb](img/tutorial_usb.png)
+USBコネクタを上にしてボードを置くと、5つのボードのどれでも、**右側**がMCU-Linkです。
 
-写真はFRDM-MCXA153です。ほかのボードでは、ピン配置の文書の冒頭の図で**Serial**と書いてあるコネクタです。
+<img src="img/wiring/usb_connectors.svg" alt="MCU-Linkのコネクタにケーブルを挿した5つのボード。FRDM-MCXA153はJ15、FRDM-MCXA156はJ21、FRDM-MCXN947はJ17、FRDM-MCXN236はJ10、FRDM-MCXC444はJ13" width="1000">
+
+実物はこう見えます（写真はFRDM-MCXA153）。
+
+![tutorial_usb](img/tutorial_usb.png)
 
 もう一方の**"MCU USB"**（FRDM-MCXA153では**J8**）というコネクタは、MCU自体のUSBペリフェラルに直結されています。ここからは書き込めません。使うのは[2.17](#217-mcu自身のusbのシリアルポート-serialusb)から[2.20](#220-スケッチのファイルをusbドライブで渡す)だけなので、それまでは何も挿さないでください。
 
@@ -383,7 +387,18 @@ void loop() {
 
 ### 2.6. アナログ入力: `analogRead`
 
-**用意するもの**: 10kΩの可変抵抗（ボリューム）。両端を`3V3`と`GND`に、真ん中の端子を`A0`につなぎます（つながないと、`A0`はノイズを読むだけです）。
+**用意するもの**: 10kΩの可変抵抗（ボリューム）。両端を`3V3`と`GND`に、真ん中の端子を`A0`につなぎます（つながないと、`A0`はノイズを読むだけです）。両端はどちら向きでも構いません。逆にすると、つまみを回す向きが逆になるだけです。
+
+<img src="img/wiring/analog_read_A153.svg" alt="ブレッドボードの可変抵抗を、FRDM-MCXA153の3V3・A0・GNDにつないだ図" width="650">
+
+この章の図はFRDM-MCXA153のものです。ほかのボードのソケットも、ピンの並びは同じです。配線が違うボードには、別の図を付けてあります。
+
+<details>
+<summary>FRDM-MCXN947の配線</summary>
+
+<img src="img/wiring/analog_read_N947.svg" alt="ブレッドボードの可変抵抗を、FRDM-MCXN947の3V3・A2・GNDにつないだ図" width="650">
+
+</details>
 
 `analogRead`は`A0`〜`A3`のピンを読み、0（0V）から1023（3.3V）の値を返します。従来のArduinoボードと同じ範囲です（FRDM-MCXA153の`A4`/`A5`はアナログ値を読めません。ほかのボードでは読めます）。UNOと同じく、`analogRead(0)`も`A0`を読みます。
 
@@ -415,7 +430,25 @@ A0 = 517
 
 ### 2.7. PWM出力: `analogWrite`
 
-**用意するもの**: 2.6の可変抵抗と、LEDと1kΩの抵抗。LEDと抵抗を直列にして`PWM0`と`GND`の間につなぎます（LEDの長い足を`PWM0`側に）。
+**用意するもの**: 2.6の可変抵抗と、LEDと1kΩの抵抗。LEDと抵抗を直列にして`PWM0`と`GND`の間につなぎます。
+
+LEDには向きがあります。**長い足が＋**で、`PWM0`につなぎます。短い足（ケースの縁が平らな側）が−で、抵抗を通して`GND`につなぎます。逆向きだと光らないので、そのときは向きを変えてください。抵抗に向きはありません。
+
+<img src="img/wiring/analog_write_A153.svg" alt="ブレッドボードのLED・抵抗・可変抵抗をFRDM-MCXA153につないだ図。LEDの長い足はPWM0へ、短い足は抵抗を通してGNDへ" width="750">
+
+<details>
+<summary>FRDM-MCXN947の配線</summary>
+
+<img src="img/wiring/analog_write_N947.svg" alt="同じ回路をFRDM-MCXN947につないだ図。可変抵抗はA2へ" width="750">
+
+</details>
+
+<details>
+<summary>FRDM-MCXC444の配線</summary>
+
+<img src="img/wiring/analog_write_C444.svg" alt="同じ回路をFRDM-MCXC444につないだ図。LEDはD3へ" width="750">
+
+</details>
 
 `analogWrite`は、ピンがHighになっている時間の割合を、0（ずっとLow）から255（ずっとHigh）で決めます。従来のArduinoと同じです。どのデジタルピンでも使えます。`PWM0`〜`PWM5`にはPWMのハードウェアがあり、最も正確です。ほかのピンではタイマーの割り込みでPWMを作ります。LEDの明るさを変えるにはこれで十分です。この例では、可変抵抗でLEDの明るさを変えます。
 
@@ -469,7 +502,11 @@ millis = 2000  micros = 2000245
 
 ### 2.9. 音: `tone` / `noTone`
 
-**用意するもの**: 圧電ブザー。`D13`と`GND`の間につなぎます。
+**用意するもの**: 発振回路の入っていない圧電ブザー（「圧電サウンダ」「他励式」「パッシブ」とも呼ばれます）。`D13`と`GND`の間につなぎます。向きはありません。**＋**の印が付いた製品なら、そちらを`D13`につなぎます。
+
+<img src="img/wiring/tone.svg" alt="ブレッドボードの圧電ブザーの片方の足をD13に、もう一方をGNDにつないだ図" width="560">
+
+> **見た目のよく似た、別の種類が2つあります。** *発振回路入り*（電子ブザー、自励式、アクティブ）は、電源をつなぐと決まった高さの音で鳴るので、`tone()`で音程を変えられません。こちらには＋と−があります。*電磁式*（コイルを使うもの）は、ピンが出せるより大きな電流が流れることがあります。トランジスタを通さずにピンへつながないでください。
 
 `tone()`は、**どの**デジタルピンにも方形波を出せます。同時に鳴らせる音は1つです。
 
@@ -497,7 +534,21 @@ FRDM-MCXA153・FRDM-MCXA156・FRDM-MCXN947には、2つ目のI2Cバス`Wire1`（
 
 > **FRDM-MCXA156では**: センサーは`Wire`にあります。下の例の`Wire1`を`Wire`に変えてください。
 >
-> **FRDM-MCXN236とFRDM-MCXC444では**: ボードにP3T1755が載っていません。P3T1755のモジュールを`D18`/`D19`につなぎ、下の例の`Wire1`を`Wire`に変えてください。
+> **FRDM-MCXN236とFRDM-MCXC444では**: ボードにP3T1755が載っていません。P3T1755のモジュールを`D18`/`D19`につなぎ、下の例の`Wire1`を`Wire`に変えてください。電源は`3V3`から取ります。`VCC`と`GND`を逆につなぐとモジュールが壊れることがあるので、USBケーブルを挿す前に確かめてください。
+
+<details>
+<summary>FRDM-MCXN236の配線</summary>
+
+<img src="img/wiring/i2c_sensor_N236.svg" alt="P3T1755のモジュールをFRDM-MCXN236につないだ図。SCLはD19、SDAはD18、GNDはGND、VCCは3V3へ" width="700">
+
+</details>
+
+<details>
+<summary>FRDM-MCXC444の配線</summary>
+
+<img src="img/wiring/i2c_sensor_C444.svg" alt="P3T1755のモジュールをFRDM-MCXC444につないだ図。SCLはD19、SDAはD18、GNDはGND、VCCは3V3へ" width="700">
+
+</details>
 
 ```cpp
 #include <Arduino.h>
@@ -569,9 +620,18 @@ void loop() {
 
 ### 2.12. 2つ目のシリアルポート: `Serial1`
 
-`Serial1`は`D0`（RX）・`D1`（TX）にある2つ目のシリアルポートです。`Serial`をUSBに使ったまま、シリアルの機器とやり取りできます。
+`Serial1`は`D0`（RX）・`D1`（TX）にある2つ目のシリアルポートです。`Serial`をUSBに使ったまま、シリアルの機器とやり取りできます。機器なしで試すには、`D1`と`D0`を線でつなぎます。
+
+<img src="img/wiring/serial1_A153.svg" alt="FRDM-MCXA153のD1とD0を線でつないだ図" width="500">
 
 > **FRDM-MCXN947では**: `Serial1`は`D0`/`D1`ではなく、MikroBusヘッダの`MB_TX`と`MB_RX`にあります。下のスケッチはそのまま使い、線は`MB_TX`と`MB_RX`の間につないでください。この2本は`Wire1`も使います。
+
+<details>
+<summary>FRDM-MCXN947の配線</summary>
+
+<img src="img/wiring/serial1_N947.svg" alt="FRDM-MCXN947のMikroBusヘッダのMB_TXとMB_RXを線でつないだ図" width="550">
+
+</details>
 
 > **FRDM-MCXC444では**: `Serial1`がありません。UNO R3と同じく、`Serial`がUSBと`D0`/`D1`の両方に出ています。
 
@@ -651,7 +711,9 @@ FRDM-MCXA153では、EEPROMがフラッシュの16KBを使うので、スケッ�
 
 ### 2.15. 2枚のボードを1本のI2Cバスで: ターゲットモード
 
-**用意するもの**: 2枚目のボード。`D18`同士、`D19`同士、`GND`同士をつなぎます。
+**用意するもの**: 2枚目のボード。`D18`同士、`D19`同士、`GND`同士をつなぎます。電源は、それぞれのボードのUSBケーブルから取ります。`3V3`や`5V`同士はつながないでください。
+
+<img src="img/wiring/i2c_two_boards.svg" alt="2枚のFRDM-MCXA153のD19・D18・GNDをつないだ図" width="800">
 
 `Wire.begin(address)`で、ボードはそのアドレスのI2Cの*ターゲット*になります。AVRと同じです。もう1枚のボード（コントローラ）が、そこへ書き込んだり読み出したりします。ターゲット側のスケッチ:
 
