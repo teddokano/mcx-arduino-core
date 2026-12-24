@@ -122,7 +122,12 @@ void clear_cache( void )
 #if defined( EEPROM_KINETIS_FTFA )
 	MCM->PLACR	|= MCM_PLACR_CFCC_MASK;
 #else
+	//	The bit stays as written, and while it is 1 nothing is cached: the
+	//	whole sketch ran 4 to 6 times slower after a write, up to 1.0.1
 	SYSCON->LPCAC_CTRL	|= SYSCON_LPCAC_CTRL_CLR_LPCAC_MASK;
+	__DSB();
+	SYSCON->LPCAC_CTRL	&= ~SYSCON_LPCAC_CTRL_CLR_LPCAC_MASK;
+	__ISB();
 #endif
 }
 

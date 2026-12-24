@@ -41,6 +41,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   (CTIMER2, CTIMER3 on FRDM-MCXN947, TPM2 on FRDM-MCXC444) are now the core's
 
 ### Fixed
+- After any `EEPROM` write the whole sketch ran slower until the next reset, some 6.5 times on FRDM-MCXA153 and
+  FRDM-MCXA156 and 3.8 times on FRDM-MCXN947 and FRDM-MCXN236: the code cache was cleared after the write, and never
+  turned on again. In every version with `EEPROM` up to 1.0.1. FRDM-MCXC444 was not affected
 - `SPI.transfer(buffer, size)` sent and received nothing when it came right after a one-byte
   `SPI.transfer()`, or after a transfer at a low rate, while the last frame was still going out (at 400kHz the
   next transfer had to wait some 20us; at 4MHz, rarely; at 12MHz, never seen). The buffer was filled with whatever
