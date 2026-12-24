@@ -32,7 +32,7 @@
 // GDB port and passes it as `-c "gdb_port N"`, then waits for a log line
 // matching `Listening on port N for gdb connections` before it will
 // connect. So in that mode we must bind exactly the port it chose and
-// print a matching line -- see run() below. arduino-cli's own `debug` CLI
+// print a matching line -- see announceAfter and runServerMode() below. arduino-cli's own `debug` CLI
 // command works differently: it pipes gdb directly to our stdin/stdout
 // instead of dialing a port, which needs no such announcement (see
 // relayPiped()).
@@ -52,6 +52,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"sync"
 	"syscall"
 	"time"
 )
@@ -149,6 +150,7 @@ func main() {
 	// the invoking tool named -- see the usage comment above.
 	var device string
 	toolArgs := os.Args[1:]
+	announceInTime(toolArgs)
 	if len(toolArgs) > 0 && !strings.HasPrefix(toolArgs[0], "-") {
 		device = toolArgs[0]
 		toolArgs = toolArgs[1:]
@@ -488,6 +490,42 @@ func findGdbPortArg(args []string) (int, bool) {
 	return 0, false
 }
 
+// announceAfter is how long gdb-bridge prepares in silence before it tells
+// cortex-debug that it is listening, ready or not.
+//
+// cortex-debug gives up 10 seconds after starting us unless it has seen the
+// line, and finding LinkServer, the probe and starting the gdbserver can
+// take longer: every start of LinkServer takes seconds on some machines.
+// Up to here nothing is said, so that an error found by then ends the
+// session with its own message, as an error at launch.
+//
+// The port stays closed until the gdbserver is up: gdb, which connects as
+// soon as cortex-debug sees the line, tries a closed port again for 15
+// seconds. Opening the port and letting gdb wait for an answer doesn't work:
+// it waits 2 seconds, then sends its first packet again, and the late
+// answers no longer match (tried with the package's gdb, 14.2).
+const announceAfter = 6 * time.Second
+
+var announced sync.Once
+
+// announce prints the line cortex-debug waits for, once. It matches its
+// OpenOCDServerController.initMatch():
+// /Info\s:[^\n]*Listening on port \d+ for gdb connection/i
+func announce(ideGdbPort int) {
+	announced.Do(func() {
+		fmt.Printf("Info : Listening on port %d for gdb connections\n", ideGdbPort)
+		os.Stdout.Sync()
+	})
+}
+
+// announceInTime has the line printed after announceAfter if nothing has
+// printed it by then. Without a port from cortex-debug it does nothing.
+func announceInTime(toolArgs []string) {
+	if idePort, ok := findGdbPortArg(toolArgs); ok {
+		time.AfterFunc(announceAfter, func() { announce(idePort) })
+	}
+}
+
 // runServerMode binds ideGdbPort (the port cortex-debug already decided on
 // and told gdb about), announces readiness the way it's watching for, then
 // relays every client connection to a fresh connection to LinkServer's
@@ -500,10 +538,7 @@ func runServerMode(ideGdbPort int, lsPort int) {
 	}
 	defer l.Close()
 
-	// Matches cortex-debug's OpenOCDServerController.initMatch():
-	// /Info\s:[^\n]*Listening on port \d+ for gdb connection/i
-	fmt.Printf("Info : Listening on port %d for gdb connections\n", ideGdbPort)
-	os.Stdout.Sync()
+	announce(ideGdbPort)
 
 	for {
 		client, err := l.Accept()
@@ -653,12 +688,35 @@ func pickLinkServer(installs []string, device string) string {
 	return installs[0]
 }
 
+var folderVersionRe = regexp.MustCompile(`^LinkServer_(\d+(?:\.\d+)+)$`)
+
+// linkServerVersion is the version of a LinkServer executable: the one in
+// the name of its folder, with symlinks resolved ("LinkServer_26.9.130" ->
+// "26.9.130"), or else what it reports itself. Asking it takes a second or
+// more each time.
+func linkServerVersion(linkserver string) string {
+	for _, p := range []string{linkserver, resolved(linkserver)} {
+		if m := folderVersionRe.FindStringSubmatch(filepath.Base(filepath.Dir(p))); m != nil {
+			return m[1]
+		}
+	}
+	return reportedVersion(linkserver)
+}
+
+// resolved is path with its symlinks resolved, or path itself.
+func resolved(path string) string {
+	if r, err := filepath.EvalSymlinks(path); err == nil {
+		return r
+	}
+	return path
+}
+
 var versionRe = regexp.MustCompile(`LinkServer v(\d+(?:\.\d+)+)`)
 
-// linkServerVersion is the version `LinkServer --version` reports
+// reportedVersion is the version `LinkServer --version` reports
 // ("LinkServer v26.9.130 [Build 130] ..." -> "26.9.130"), or "" if it
 // can't be read.
-func linkServerVersion(linkserver string) string {
+func reportedVersion(linkserver string) string {
 	out, err := exec.Command(linkserver, "--version").CombinedOutput()
 	if err != nil {
 		return ""

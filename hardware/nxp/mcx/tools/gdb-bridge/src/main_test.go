@@ -141,3 +141,28 @@ func TestProbeFor(t *testing.T) {
 		})
 	}
 }
+
+// The version comes from the folder's name, through a symlink too, and the
+// executable (which here would answer something else) is not started.
+func TestLinkServerVersionFromFolder(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("symlinks need a privilege on Windows")
+	}
+	root := t.TempDir()
+	dir := filepath.Join(root, "LinkServer_26.9.130")
+	if err := os.Rename(filepath.Dir(fakeVersion(t, "1.2.3")), dir); err != nil {
+		t.Fatal(err)
+	}
+	link := filepath.Join(root, "LinkServer")
+	if err := os.Symlink(dir, link); err != nil {
+		t.Fatal(err)
+	}
+	for _, d := range []string{dir, link} {
+		if v := linkServerVersion(filepath.Join(d, "LinkServer")); v != "26.9.130" {
+			t.Errorf("%s: got %q", d, v)
+		}
+	}
+	if v := linkServerVersion(fakeVersion(t, "26.6.137")); v != "26.6.137" {
+		t.Errorf("no version in the folder's name: got %q", v)
+	}
+}

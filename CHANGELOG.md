@@ -41,6 +41,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   (CTIMER2, CTIMER3 on FRDM-MCXN947, TPM2 on FRDM-MCXC444) are now the core's
 
 ### Fixed
+- Debugging in Arduino IDE 2 could fail to start ("Failed to launch OpenOCD GDB Server: Timeout") where LinkServer is
+  slow to start and several versions of it are installed. The IDE waits 10 seconds, and is now answered in time. The
+  versions are no longer asked one by one, so a session with LinkServer also starts a little sooner
 - After any `EEPROM` write the whole sketch ran slower until the next reset, some 6.5 times on FRDM-MCXA153 and
   FRDM-MCXA156 and 3.8 times on FRDM-MCXN947 and FRDM-MCXN236: the code cache was cleared after the write, and never
   turned on again. In every version with `EEPROM` up to 1.0.1. FRDM-MCXC444 was not affected
