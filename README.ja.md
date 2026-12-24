@@ -218,7 +218,7 @@ mcx-arduino-core/
 - `main`は最新のリリースです。Boards Managerは、ここにある索引（`package_nxp_mcx_index.json`）を読みます
 - 開発は`<version>-dev`ブランチ（[ブランチの一覧](https://github.com/teddokano/mcx-arduino-core/branches)の一番新しいもの）で進め、次のリリースのときに`main`へ入れます
 - リリースは、先にタグを打ち、索引のステージング用の写しを使ってmacOS・Windows・Linuxで確かめます。
-  そのあとで`main`の索引にリリースのエントリを入れるので、`main`はいつもリリースのタグより1コミット（索引のエントリ）先にあります
+  そのあとで`main`の索引にリリースのエントリを入れるので、`main`はリリースのタグより少し先（索引のエントリと、文書の直しの分）にあります
 
 ## ライセンス
 

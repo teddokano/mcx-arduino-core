@@ -28,7 +28,7 @@
 | ピン配置（ボード別） | [PIN_MAPPING_A153.md](PIN_MAPPING_A153.md) / [PIN_MAPPING_N947.md](PIN_MAPPING_N947.md) / [PIN_MAPPING_A156.md](PIN_MAPPING_A156.md) / [PIN_MAPPING_N236.md](PIN_MAPPING_N236.md) / [PIN_MAPPING_C444.md](PIN_MAPPING_C444.md) |
 | リリースごとの変更点 | [CHANGELOG.md](CHANGELOG.md) |
 | 使い方の入門（短く保つ。ボードとケーブル1本だけで進む範囲） | [TUTORIAL.md](TUTORIAL.md) / [TUTORIAL.ja.md](TUTORIAL.ja.md) |
-| 入門の動画の作り方（公開は1.1.0のあと） | [video/README.md](video/README.md) |
+| 入門の動画の作り方 | [video/README.md](video/README.md) |
 | 機能ごとの作例・配線図、USB、症状別の困ったとき（2026-12-24にTUTORIALから分けた。どれも`.ja.md`と対） | [docs/more_sketches.md](docs/more_sketches.md) / [docs/usb_guide.md](docs/usb_guide.md) / [docs/troubleshooting.md](docs/troubleshooting.md) |
 | UNOから来た人向けの違い（3.3Vなど） | [docs/coming_from_uno.md](docs/coming_from_uno.md) / [docs/coming_from_uno.ja.md](docs/coming_from_uno.ja.md) |
 | クラス・関数のリファレンス | `docs/api/`（Doxygen生成、リリース前に再生成する） |
@@ -169,7 +169,7 @@
 - **C444**: Cortex-M0+でFPU・MPU・`MSPLIM`無し。`Serial`はUSBとD0/D1の両方（`Serial1`なし）、`Wire`=D18/D19、`Wire1`=加速度センサー、FOPTは`0x3B`、D5・D6・D9はTPM0_CH2を共有、スタックはRAMの下端。
 
 ## 開発の進め方（要点。詳細は`docs/dev_notes/workflow.md`）
-- 開発は`<version>-dev`ブランチで行い、ドキュメントとCLAUDE.mdもそのブランチに入れる。`main`にはリリース時にまとめてマージする。
+- 開発は`<version>-dev`ブランチで行い、ドキュメントとCLAUDE.mdもそのブランチに入れる。`main`にはリリース時にまとめてマージする（例外: 2026-12-25に、入門などの文書だけを1.0.1向けに直して`main`へ出した。`pending_tasks.md`の13）。
 - IDEとの連携は`~/Library/Arduino15/packages/nxp/hardware/mcx/<version>-dev`（symlink。ブランチ名と同じにする）。Boards Managerで入れたリリース版が並ぶとそちらが選ばれるので、実機確認の前に`arduino-cli compile -v`の`Using core ... from platform in folder:`を見る。退避と復帰は`script/dev_env_*.command`。
 - リリース前は`staging-<version>`ブランチで3OSのインストールと動作を確かめてから、`main`に索引のエントリを入れる。
 
