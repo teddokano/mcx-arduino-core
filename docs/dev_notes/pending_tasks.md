@@ -18,6 +18,7 @@ CLAUDE.mdが大きくなったので、読むときだけ開くようにここ�
    MCUXpresso IDE 25.6のコマンドラインで5ボードのライブラリと`general_tests`（80本中74本。残りの6本は作例が意図して止める）をビルドし、実機で`Hello_world`・`I3C`・`DigitalInOut_pin_mode`・`AnalogIn`・`PwmOut`・`Ticker`・`LED_blink`・`InterruptIn`（SW2）・`SPI`（D11-D12のループバック）を確かめた。`I2C`（センサー無し）は上流の`main`と同じふるまい。
    Arduinoのコアのバイナリの違いは、C444の`PwmOut`（フック）と、`semihost_hardfault.c`を`sdk/`から`r01lib/`に移したことによるリンクの順番だけ（代表のスケッチ9本×5ボードで確かめた）。
    どちらのブランチも2026-11-26にGitHubへpushした（r01libを先に。サブモジュールの`cf21946`が見えるように）。**2026-12-05に、上流r01libの`main`へマージした（早送り、`d59ebed`。READMEの説明を1コミット足した）。版は`v0.42.0`で、`main`とタグをpush済み**（`Doxyfile`の`PROJECT_NUMBER`はもともと`0.42.0`）。**2026-12-06に、`r01lib_prj_generator`の`main`へもマージしてpushした**（早送り、`cbc7810`。ブランチにはサブモジュールを`v0.42.0`（`d59ebed`）にする`d39da94`、`general_tests`の`AnalogIn`・`PwmOut`のテスト、`script/compile_check.py`も入っていた）。**これでPending 6は完了**
+   **2026-12-24**: コアで直したSPI（`d467cbe`、前の転送の最後の1バイトを待つ）を、上流の`main`へ`9f42beb`で入れた。`r01lib/`はまたバイト単位で同じ。`compile_check.py`で5ボードのライブラリと`general_tests`が通った（上流のプロジェクトとしての実機確認はしていない）。タグは付けず、`r01lib_prj_generator`のサブモジュールは`v0.42.0`のまま
    メモ: デバッガを外した状態（`LinkServer flash`で書いただけ）で、semihostingの`printf`を使う作例は最初の`printf`で止まる（`LinkServer flash`のあともDHCSRのC_DEBUGENが立ったまま）。r01libとは関係ない、もともとのふるまい
 7. **GPIO治具は作らない**（2026-10-02、ユーザー判断）。0.7.0で保留にしていたが、0.8.0の検討で
    「リリース作業の自動化が大きく進んでいて、治具による改善は手間の削減にそれほど効かない」として見送った。
