@@ -17,8 +17,11 @@ sketches from this page as you watch.
 - **A board**: FRDM-MCXA153, FRDM-MCXA156, FRDM-MCXN947, FRDM-MCXN236 or
   FRDM-MCXC444
 - **A USB-C cable** that carries **data**. A charge-only one doesn't work
-- **A computer** (macOS, Windows or Linux) with
-  **[Arduino IDE 2.x](https://www.arduino.cc/en/software)**
+- **A computer** with macOS, Windows or Linux
+- **Arduino IDE 2.x**: if you don't have it yet, download the one for your
+  computer from [arduino.cc/en/software](https://www.arduino.cc/en/software) and
+  install it. It is free. If you have it, any 2.x will do (the old 1.8.x looks
+  different, and the steps here don't fit it)
 
 ## 1. Add the board to the IDE
 

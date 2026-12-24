@@ -13,7 +13,8 @@ English version → [TUTORIAL.md](TUTORIAL.md)
 
 - **ボード**: FRDM-MCXA153、FRDM-MCXA156、FRDM-MCXN947、FRDM-MCXN236、FRDM-MCXC444のどれか1枚
 - **USB-Cケーブル**: **データ通信対応**のもの。充電専用のケーブルでは動きません
-- **パソコン**（macOS、Windows、Linux）と、**[Arduino IDE 2.x](https://www.arduino.cc/en/software)**
+- **パソコン**（macOS、Windows、Linux）
+- **Arduino IDE 2.x**: まだ入っていなければ、[arduino.cc/en/software](https://www.arduino.cc/en/software)から、お使いのOS用のものをダウンロードしてインストールします。無料です。すでに入っている方は、2.x系ならそのままで使えます（古い1.8.x系では、このページの手順どおりに進めません）
 
 ## 1. IDEにボードを追加する
 
