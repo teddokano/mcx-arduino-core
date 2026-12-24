@@ -33,10 +33,10 @@ You do this once.
 
    <img src="img/wiring/install.svg" alt="The Arduino IDE's Boards Manager: 1 is the board icon, second from the top on the left, 2 the search box, 3 NXP FRDM MCX Series by Tedd OKANO" width="700">
 
-   1. Click the board icon, second from the top on the left (or
+   - **1**: Click the board icon, second from the top on the left (or
       **Tools → Board → Boards Manager** in the menu).
-   2. Type `nxp mcx` in the search box.
-   3. Click **INSTALL** on **NXP FRDM MCX Series**, the one **by Tedd OKANO**.
+   - **2**: Type `nxp mcx` in the search box.
+   - **3**: Click **INSTALL** on **NXP FRDM MCX Series**, the one **by Tedd OKANO**.
       Leave the version next to it as it is: **the latest one is already
       chosen**.
 

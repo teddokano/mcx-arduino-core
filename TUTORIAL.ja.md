@@ -27,9 +27,9 @@ English version → [TUTORIAL.md](TUTORIAL.md)
 
    <img src="img/wiring/install.svg" alt="Arduino IDEのBoards Manager。1は左の上から2番目の基板のアイコン、2は検索の欄、3はby Tedd OKANOと書かれたNXP FRDM MCX Series" width="700">
 
-   1. 左の上から2番目の、基板のアイコンを押します（メニューの**Tools → Board → Boards Manager**でも開けます）。
-   2. 検索の欄に`nxp mcx`と入れます。
-   3. **by Tedd OKANO**と書かれた**NXP FRDM MCX Series**の**INSTALL**を押します。左のバージョンは、**一番新しいものがはじめから選ばれている**ので、そのままにします。
+   - **1**: 左の上から2番目の、基板のアイコンを押します（メニューの**Tools → Board → Boards Manager**でも開けます）。
+   - **2**: 検索の欄に`nxp mcx`と入れます。
+   - **3**: **by Tedd OKANO**と書かれた**NXP FRDM MCX Series**の**INSTALL**を押します。左のバージョンは、**一番新しいものがはじめから選ばれている**ので、そのままにします。
 
    数百MBをダウンロードするので、数分かかることがあります。**installed**と出たら完了です。
 
