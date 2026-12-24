@@ -1,0 +1,39 @@
+How to use an NXP FRDM board with the Arduino IDE: from installing the boards to a blinking LED and text on the Serial Monitor.
+
+Tutorial (it has the URL and the sketches to paste)
+https://github.com/teddokano/mcx-arduino-core/blob/main/TUTORIAL.md
+
+URL for "Additional boards manager URLs"
+https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/package_nxp_mcx_index.json
+
+The sketch in section 3: blink the LED
+void setup() {
+  pinMode(LED_BUILTIN, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(LED_BUILTIN, LOW);   // on
+  delay(500);
+  digitalWrite(LED_BUILTIN, HIGH);  // off
+  delay(500);
+}
+
+The sketch in section 4: show some text
+int count = 0;
+
+void setup() {
+  Serial.begin(115200);
+}
+
+void loop() {
+  Serial.print("Hello! ");
+  Serial.println(count);
+  count++;
+  delay(1000);
+}
+
+Boards
+FRDM-MCXA153 / FRDM-MCXA156 / FRDM-MCXN947 / FRDM-MCXN236 / FRDM-MCXC444
+
+Contents
+{chapters}

@@ -165,10 +165,10 @@ rearranges them.
   `analogRead`, `analogWrite` (PWM), `shiftOut`/`shiftIn`/`pulseIn`
 - **Serial ports**: `Serial` through the MCU-Link's USB serial port, and
   hardware UARTs (`Serial1`, ...). `SerialUSB` is one more port, on the
-  MCU's own USB connector ([how to use it](TUTORIAL.md#217-a-serial-port-on-the-mcus-own-usb-serialusb)).
+  MCU's own USB connector ([how to use it](docs/usb_guide.md#a-serial-port-on-the-mcus-own-usb-serialusb)).
   The official `Keyboard` and `Mouse` libraries work there too
-  ([how to use them](TUTORIAL.md#218-the-board-as-a-usb-keyboard-or-mouse)), and so does MIDI
-  ([how to use it](TUTORIAL.md#219-the-board-as-a-usb-midi-device))
+  ([how to use them](docs/usb_guide.md#the-board-as-a-usb-keyboard-or-mouse)), and so does MIDI
+  ([how to use it](docs/usb_guide.md#the-board-as-a-usb-midi-device))
 - **I2C and SPI**: `Wire` (controller and target), `SPI`, and the on-board
   sensors on `Wire1`
 - **Time and sound**: `millis`/`micros`/`delay`, `tone`/`noTone`
@@ -191,7 +191,12 @@ in [API_COMPATIBILITY.md](API_COMPATIBILITY.md).
 ## Documentation
 
 - [Tutorial](TUTORIAL.md) ([日本語版](TUTORIAL.ja.md)) — from installation to
-  every peripheral, one sketch at a time
+  the first sketches, with the board and one USB cable
+- [More sketches](docs/more_sketches.md) — one for each feature, with wiring
+  figures
+- [USB guide](docs/usb_guide.md) — the board as a serial port, a keyboard, a
+  MIDI device or a USB drive
+- [Troubleshooting](docs/troubleshooting.md) — what to do, by what you see
 - [Coming from Arduino UNO](docs/coming_from_uno.md) — what is different, and
   what to check before using a UNO shield or sketch
 - [API_COMPATIBILITY.md](API_COMPATIBILITY.md) — the full API support
@@ -214,7 +219,7 @@ in [API_COMPATIBILITY.md](API_COMPATIBILITY.md).
 - [Porting a new board](docs/porting_a_new_board.md) — adding another
   FRDM-MCX board to this core
 - [`examples/Arduino_compatible_API/`](examples/Arduino_compatible_API) —
-  one focused sketch per feature (what the tutorial walks through), and
+  one focused sketch per feature (more of them than the documents show), and
   [`examples/release_check/`](examples/release_check) for a quick pass over
   most of them in a handful of uploads
 
@@ -295,7 +300,7 @@ Arduino's own [ArduinoCore-zephyr](https://github.com/arduino/ArduinoCore-zephyr
 FRDM-MCXN947 among them, but not FRDM-MCXA153: its design needs far more RAM than the FRDM-MCXA153's 24KB.
 mcx-arduino-core is independent of Arduino, and exists to cover boards such as FRDM-MCXA153.
 
-Both cores can be installed in one Arduino IDE, but the boards of ArduinoCore-zephyr's Zephyr Community Boards match every MCU-Link port by its USB ID alone, so with it installed the IDE doesn't select the board by itself. See [TUTORIAL.md's troubleshooting](TUTORIAL.md#3-troubleshooting).
+Both cores can be installed in one Arduino IDE, but the boards of ArduinoCore-zephyr's Zephyr Community Boards match every MCU-Link port by its USB ID alone, so with it installed the IDE doesn't select the board by itself. See [Troubleshooting](docs/troubleshooting.md).
 
 <details>
 <summary>Why ArduinoCore-zephyr doesn't fit on FRDM-MCXA153</summary>

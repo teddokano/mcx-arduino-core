@@ -7,8 +7,8 @@ mcx-arduino-coreには12個のライブラリが付いています。ボード�
 案内は[チュートリアル](../TUTORIAL.ja.md)の続きです。それぞれのライブラリが何のためのもの
 かと、短いスケッチ、このボードで知っておくことを書きます。APIの全体は
 [API_COMPATIBILITY.md](../API_COMPATIBILITY.md)と各ライブラリのREADMEにあり、作例はどれも
-IDEの**ファイル → スケッチ例**の、ライブラリの名前の下にあります（そこに並ぶ`mcxBoardCheck`は、
-[ボードを試すスケッチ](../TUTORIAL.ja.md#17-ボードが動くか確かめる)だけのものです）。
+IDEの**File → Examples**の、ライブラリの名前の下にあります（そこに並ぶ`mcxBoardCheck`は、
+[ボードを試すスケッチ](troubleshooting.ja.md#ボードが動くか確かめる)だけのものです）。
 
 `Servo`・`MsTimer2`・`TimerOne`・`WDT`は、UNO R3・R4向けのスケッチが使っているライブラリと同じ名前・
 同じインターフェースなので、そのスケッチはそのままビルドできます。同じ名前のライブラリを
@@ -206,8 +206,8 @@ FlexPWMのサブモジュール（FRDM-MCXC444ではTPM）を50Hzにします。
 
 AVRのEEPROMライブラリと同じインターフェース（`read()`、`write()`、`update()`、`get()`、
 `put()`、`EEPROM[i]`）の1024バイトで、オンチップのフラッシュの最後に置かれ、リセット・
-電源の入れ直し・書き込みをまたいで残ります。チュートリアルの
-[2.14](../TUTORIAL.ja.md#214-リセットしても消えないデータ-eeprom)に、ボードが起動した回数を
+電源の入れ直し・書き込みをまたいで残ります。
+[作例集](more_sketches.ja.md#リセットしても消えないデータ-eeprom)に、ボードが起動した回数を
 数えるスケッチがあります。書き込みにかかる時間は
 [API_COMPATIBILITY](../API_COMPATIBILITY.md#eeprom)（英語）にあります。書くのは何かが変わったときにして、
 `loop()`のたびには書きません。作例: `EEPROM_settings`。
@@ -218,8 +218,8 @@ AVRのEEPROMライブラリと同じインターフェース（`read()`、`write
 `EthernetUDP`）を、ボードのRJ45のコネクタでlwIPを通して使います。`<Ethernet.h>`の代わりに
 `#include <MCXEthernet.h>`と書けば、公式のライブラリ向けのスケッチの残りはそのままです。
 FRDM-MCXN947だけです。5つのどのボードでも、公式のEthernetライブラリとWIZnetのW5500の
-モジュールでもEthernetを使えます。チュートリアルの
-[2.16](../TUTORIAL.ja.md#216-ethernet)から始め、対応していること・いないこと（TLS、IPv6、
+モジュールでもEthernetを使えます。
+[作例集](more_sketches.ja.md#ethernet)から始め、対応していること・いないこと（TLS、IPv6、
 Wi-Fiは無い）はライブラリの[README](../hardware/nxp/mcx/libraries/MCXEthernet/README.md)
 （英語）にあります。作例: `DhcpAddress_N947`、`WebServerLed_N947`、`UdpEcho_N947`、
 `HttpGet_N947`、`NtpClock_N947`、`WebTemperature_N947`、`WebButtonsRgb_N947`、
@@ -288,7 +288,7 @@ Arduinoの`Keyboard`・`Mouse`ライブラリが、コアに必要とするも�
 必要はありません。ライブラリマネージャーで`Keyboard`か`Mouse`を入れれば、ビルドのときに
 自動で使われます。ボードは、MCU USBのコネクタで、`SerialUSB`と同時にキーボードやマウスに
 なります。スケッチと知っておくことは
-[チュートリアル](../TUTORIAL.ja.md#218-usbのキーボードやマウスにする)にあります。
+[USBガイド](usb_guide.ja.md#usbのキーボードやマウスにする)にあります。
 
 ## `MIDIUSB`: USBのMIDI
 
@@ -296,7 +296,7 @@ Arduinoの`MIDIUSB`ライブラリと同じインターフェースで、音や�
 ソフトウェアとやり取りします。ボードは、MCU USBのコネクタで、`SerialUSB`と同時にMIDI機器に
 なります（`Keyboard`・`Mouse`も同じスケッチで使えます）。公式のライブラリを入れる必要は
 ありません。入っていても、ビルドではこちらが使われます。スケッチは
-[チュートリアル](../TUTORIAL.ja.md#219-usbのmidi機器にする)にあります。作例: `PlayScale`、
+[USBガイド](usb_guide.ja.md#usbのmidi機器にする)にあります。作例: `PlayScale`、
 `ReceiveNotes`。
 
 ## `UsbDrive`: ファイルと、USBドライブ
@@ -305,7 +305,7 @@ Arduinoの`MIDIUSB`ライブラリと同じインターフェースで、音や�
 （`UsbDrive.open("/log.csv", "a")`で`Stream`が返ります）、`UsbDrive.begin()`を呼ぶと、MCU USBの
 コネクタで、`SerialUSB`と同時にUSBドライブとしてパソコンに見えます。書けるのは片方ずつで、
 パソコンが取り出すまではパソコンのものです。FRDM-MCXA153には場所が無いので、SDカードを使います。
-最初のスケッチは[チュートリアル](../TUTORIAL.ja.md#220-スケッチのファイルをusbドライブで渡す)に、
+最初のスケッチは[USBガイド](usb_guide.ja.md#スケッチのファイルをusbドライブで渡す)に、
 残りは全部[UsbDriveガイド](usb_drive_guide.ja.md)にあります。SDカードと自作のメディアは実験的な
 機能です。作例: `FileForPC`、`LogAndShow`、`SDCard`、`OwnMedium`。
 

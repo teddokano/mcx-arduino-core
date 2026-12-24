@@ -24,6 +24,9 @@ Points to keep in mind when writing a sketch for this core:
 
 - [README](https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/README.md): supported boards, installation, and an overview of the package
 - [Tutorial](https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/TUTORIAL.md): from installation to the first sketches, step by step
+- [More sketches](https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/docs/more_sketches.md): one short sketch for each feature (analog, PWM, I2C, SPI, `Serial1`, Ethernet, EEPROM and so on), with what changes on each board
+- [USB guide](https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/docs/usb_guide.md): the MCU's own USB as a serial port, keyboard, mouse, MIDI device or USB drive
+- [Troubleshooting](https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/docs/troubleshooting.md): by symptom
 - [Coming from Arduino UNO](https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/docs/coming_from_uno.md): what differs from UNO, starting with 3.3V pins, and what each board has
 - [API compatibility](https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/API_COMPATIBILITY.md): every Arduino API and its status on each board, instance names by board, and what is not supported
 - [Pin mapping: FRDM-MCXA153](https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/PIN_MAPPING_A153.md)

@@ -1,0 +1,39 @@
+NXPのFRDMボードをArduino IDEで使う手順を、インストールからLEDの点滅、文字の表示まで紹介します。
+
+■ チュートリアル（動画で貼り付けるURLとスケッチも、ここにあります）
+https://github.com/teddokano/mcx-arduino-core/blob/main/TUTORIAL.ja.md
+
+■ Additional boards manager URLs に貼り付けるURL
+https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/package_nxp_mcx_index.json
+
+■ 3節のスケッチ（LEDの点滅）
+void setup() {
+  pinMode(LED_BUILTIN, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(LED_BUILTIN, LOW);   // 点灯
+  delay(500);
+  digitalWrite(LED_BUILTIN, HIGH);  // 消灯
+  delay(500);
+}
+
+■ 4節のスケッチ（文字の表示）
+int count = 0;
+
+void setup() {
+  Serial.begin(115200);
+}
+
+void loop() {
+  Serial.print("Hello! ");
+  Serial.println(count);
+  count++;
+  delay(1000);
+}
+
+■ 対応ボード
+FRDM-MCXA153 / FRDM-MCXA156 / FRDM-MCXN947 / FRDM-MCXN236 / FRDM-MCXC444
+
+■ 目次
+{chapters}

@@ -38,7 +38,7 @@ delete the earlier copy first.
 
 ## The tutorial's figures
 
-`python3 generate_tutorial_figures.py` draws the wiring figures of the tutorial (`img/wiring/*.svg`) from the
+`python3 generate_tutorial_figures.py` draws the wiring figures of the tutorial and of `docs/more_sketches.md` (`img/wiring/*.svg`) from the
 breadboard views of these parts, without Fritzing. Run it again after changing a board here, and edit the script, not
 the figures.
 

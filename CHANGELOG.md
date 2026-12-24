@@ -12,26 +12,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   FRDM-MCXA156, J12 on FRDM-MCXC444, and J11, at high speed (480Mbps), on FRDM-MCXN947 and FRDM-MCXN236.
   `Serial` stays on the MCU-Link USB, and sketches are still uploaded through it. `SERIAL_PORT_USBVIRTUAL` is now
   defined. It runs on TinyUSB 0.21.0 (MIT License), which is linked only into sketches that use it. Each
-  board has a USB serial number of its own, made from the chip's unique ID. TUTORIAL 2.17 shows how to use it
+  board has a USB serial number of its own, made from the chip's unique ID. The new
+  [USB guide](docs/usb_guide.md) shows how to use it, and the three features below
 - The official `Keyboard` and `Mouse` libraries, from the Library Manager, work unchanged on every board, on the
   MCU's own USB connector and together with `SerialUSB`. What they need of a core is the new bundled library `HID`,
-  with the interface of the other cores', on TinyUSB's HID class. TUTORIAL 2.18 shows how to use them
+  with the interface of the other cores', on TinyUSB's HID class.
 - `MIDIUSB`, a bundled library with the interface of Arduino's: the board is a USB MIDI device on every board, on the
-  MCU's own USB connector, together with `SerialUSB`, `Keyboard` and `Mouse`. It is on TinyUSB's MIDI class. TUTORIAL
-  2.19 shows how to use it, with a page that plays what the board sends, for Chrome and Edge
+  MCU's own USB connector, together with `SerialUSB`, `Keyboard` and `Mouse`. It is on TinyUSB's MIDI class. An
+  example comes with a page that plays what the board sends, for Chrome and Edge
 - `UsbDrive`, a bundled library: files in the MCU's flash for the sketch, which `UsbDrive.begin()` shows to the PC as a
   USB drive, next to `SerialUSB`: 912KB on FRDM-MCXN947, 448KB on FRDM-MCXA156, 400KB on FRDM-MCXN236, 114KB on
   FRDM-MCXC444. A reset or a pulled cable during a write leaves the other files whole. FRDM-MCXA153 needs an SD card on
   `SPI`, for which there is `UsbDriveCard`; it and drives on a medium of your own (`UsbDriveMedium`) are experimental, and
-  may change in 1.x. It is on TinyUSB's mass storage class and FatFs R0.16. TUTORIAL 2.20 has a first sketch, and the new
-  [UsbDrive guide](docs/usb_drive_guide.md) the details
+  may change in 1.x. It is on TinyUSB's mass storage class and FatFs R0.16. The new
+  [UsbDrive guide](docs/usb_drive_guide.md) has the details
 - `USB_IDENTITY( vid, pid, "maker", "product" )`, at the top of a sketch, gives a product of your own its USB vendor and
   product ID and names in place of the core's, for everything on the MCU's own USB connector
 - `BoardCheck` (**File → Examples → mcxBoardCheck**): a sketch that tries the board with no wiring, and prints the board, the
   core's version and what it found, to paste when asking for help
-- Documents: [Coming from Arduino UNO](docs/coming_from_uno.md), in English and Japanese; the tutorial is now for all five
-  boards, with a table of what changes on each, a wiring figure for every circuit and five more entries under
-  Troubleshooting. GitHub issues have a form
+- Documents: [Coming from Arduino UNO](docs/coming_from_uno.md), in English and Japanese; the tutorial is now short,
+  for all five boards, and needs only the board and one USB cable. The rest of it is in
+  [More sketches](docs/more_sketches.md), which has wiring figures and a table of what changes on each board, the
+  USB guide and [Troubleshooting](docs/troubleshooting.md), which has five more entries. GitHub issues have a form
 - The package now carries the full texts of the licenses the NXP MCUXpresso SDK's files (`LICENSE.BSD-3-Clause`) and
   Arm's CMSIS-Core headers (`LICENSE.Apache-2.0`) are under, and THIRD_PARTY_NOTICES lists CMSIS. This project's own
   source files each start with a copyright notice and an SPDX license identifier

@@ -27,7 +27,9 @@
 | 対応APIの一覧・未対応項目 | [API_COMPATIBILITY.md](API_COMPATIBILITY.md) |
 | ピン配置（ボード別） | [PIN_MAPPING_A153.md](PIN_MAPPING_A153.md) / [PIN_MAPPING_N947.md](PIN_MAPPING_N947.md) / [PIN_MAPPING_A156.md](PIN_MAPPING_A156.md) / [PIN_MAPPING_N236.md](PIN_MAPPING_N236.md) / [PIN_MAPPING_C444.md](PIN_MAPPING_C444.md) |
 | リリースごとの変更点 | [CHANGELOG.md](CHANGELOG.md) |
-| 使い方の入門 | [TUTORIAL.md](TUTORIAL.md) / [TUTORIAL.ja.md](TUTORIAL.ja.md) |
+| 使い方の入門（短く保つ。ボードとケーブル1本だけで進む範囲） | [TUTORIAL.md](TUTORIAL.md) / [TUTORIAL.ja.md](TUTORIAL.ja.md) |
+| 入門の動画の作り方（公開は1.1.0のあと） | [video/README.md](video/README.md) |
+| 機能ごとの作例・配線図、USB、症状別の困ったとき（2026-12-24にTUTORIALから分けた。どれも`.ja.md`と対） | [docs/more_sketches.md](docs/more_sketches.md) / [docs/usb_guide.md](docs/usb_guide.md) / [docs/troubleshooting.md](docs/troubleshooting.md) |
 | UNOから来た人向けの違い（3.3Vなど） | [docs/coming_from_uno.md](docs/coming_from_uno.md) / [docs/coming_from_uno.ja.md](docs/coming_from_uno.ja.md) |
 | クラス・関数のリファレンス | `docs/api/`（Doxygen生成、リリース前に再生成する） |
 | LLM・AIのツール向けの案内 | [docs/llms.txt](docs/llms.txt)（Pagesで`https://teddokano.github.io/mcx-arduino-core/llms.txt`。0.12.0から） |
@@ -181,4 +183,4 @@
 - **10**: A4/A5の`Wire.setPins()`は0.12.0で入れた（解消）。
 - **11**: PWMの無いピンへの`analogWrite()`をタイマーの割り込みのPWMにする。1.1.0に入れる（2026-12-23、ユーザーが決定: 全デジタルピン、1kHz固定、`analogWriteFrequency()`はpanicのまま）。タイマーはコアの`arduino_shared_timer.*`で`Servo`と共用。2026-12-24に5ボードの実機で確かめた（`test_analogWrite_any_pin`・`release_check`の`01`・`13`）。1/255と254/255のパルスは、A153とC444をロジックアナライザで確かめた（ほかの3枚は見ていない）。
 - **12**: gdb-bridgeが、cortex-debugの待つ10秒に間に合わないことがあった件。2026-12-24に直した（準備が6秒で終わらなければ「Listening」の行を先に出し、ポートは準備ができてから開ける）。症状の出たLinuxのIDEで直ったことを確かめ、MacのIDEでも動いた。WindowsのIDEでの確認はまだ（ステージングで試す）。
-- **13**: 1.1.0の準備に入る前にやること。複数ボードでの書き込み失敗の対策、`USB_IDENTITY()`、自己診断`mcxBoardCheck`、UNOから来た人のページ、5ボード共通のチュートリアルとその配線図、Issueの書式、`release_check`06・12の追加を入れた（2026-12-24）。**まだ**: 12の実機（ジャンパー）、`USB_IDENTITY()`のパソコンからの見え方、N947のEEPROMの引き継ぎ、大きいスケッチと`UsbDrive`、スリープからの復帰、`upload_probe-rs.bat`のWindowsでの確認。
+- **13**: 1.1.0の準備に入る前にやること。複数ボードでの書き込み失敗の対策、`USB_IDENTITY()`、自己診断`mcxBoardCheck`、UNOから来た人のページ、5ボード共通のチュートリアル（短い入門・作例集・USBガイド・困ったときの4つに分けた）とその配線図、Issueの書式、`release_check`06・12の追加を入れた（2026-12-24）。**まだ**: 12の実機（ジャンパー）、`USB_IDENTITY()`のパソコンからの見え方、N947のEEPROMの引き継ぎ、大きいスケッチと`UsbDrive`、スリープからの復帰、`upload_probe-rs.bat`のWindowsでの確認。

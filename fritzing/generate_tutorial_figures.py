@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the figures of TUTORIAL.md / TUTORIAL.ja.md into img/wiring/.
+"""Draw the figures of the tutorial and docs/more_sketches (both languages) into img/wiring/.
 
 Usage: python3 generate_tutorial_figures.py
 
@@ -178,6 +178,32 @@ def usb():
     save("usb_connectors", 0, 0, 303, 159, s, 4)
 
 
+# The RGB LED, in mm from the top left corner with the USB connectors at the top. Measured on the
+# photos of the boards in Zephyr's documentation, scaled by the known places of the buttons.
+LED = {"A153": (17.4, 85.9), "A156": (42.6, 80.4), "N947": (41.1, 66.3), "N236": (8.9, 92.1), "C444": (19.9, 42.7)}
+
+
+def led_and_buttons():
+    """Where the LED that a sketch controls is, and the buttons SW1 (RESET) and SW2."""
+    s = ""
+    for i, (name, (lx, ly)) in enumerate(LED.items()):
+        b, x0, y0 = Board(name), 5 + i * 60, 15
+        s += b.at(x0, y0) + text(x0 + parts.BOARD_W / 2, 7, 5.4, "FRDM-MCX" + name)
+        s += rect(x0 + lx - 1.4, y0 + ly - 1.4, 2.8, 2.8, "#f4f4ee", "#999", 0.2, 0.3)
+        s += '<circle cx="%.2f" cy="%.2f" r="3.4" fill="none" stroke="#35d05c" stroke-width="1.2"/>' % (x0 + lx, y0 + ly)
+        beside = name == "A156"  # SW2 is right next to it
+        s += tag(x0 + lx - (9.5 if beside else 0), y0 + ly - (0 if beside else 7), "LED", "#1f9d45", 4)
+        for x, y, n, _ in b.cfg["buttons"]:
+            if n == "SW3":
+                continue
+            c, word = (("#5b6670", "RESET") if n == "SW1" else (BLUE, "SW2"))
+            s += '<circle cx="%.2f" cy="%.2f" r="3.3" fill="none" stroke="%s" stroke-width="1.2"/>' % (x0 + x, y0 + y, "#aab4bd" if n == "SW1" else "#4aa3ff")
+            w = len(word) * 4 * 0.68 + 2
+            tx = min(max(x0 + x, x0 + w / 2 - 1), x0 + parts.BOARD_W - w / 2 + 1)
+            s += tag(tx, y0 + y + 7.4 if n == "SW1" else y0 + y - 7, word, c, 4)
+    save("led_and_buttons", 0, 0, 303, 131, s, 4)
+
+
 def knob(name, analog, pwm=None):
     """2.6 (the potentiometer alone) and 2.7 (with an LED on `pwm`)."""
     b = Board(name)
@@ -307,9 +333,149 @@ def two_boards():
     save("i2c_two_boards", -3, -4, 160, 102, s)
 
 
+# The IDE's window, in pixels
+def badge(x, y, n):
+    return ('<circle cx="%d" cy="%d" r="17" fill="%s" stroke="#fff" stroke-width="3"/>' % (x, y, RED)
+            + text(x, y + 7.5, 21, str(n), "#fff"))
+
+
+def code(x, y, t, size=15, color="#444"):
+    return ('<text x="%d" y="%d" font-size="%d" font-family="Menlo,Consolas,monospace" fill="%s" xml:space="preserve">%s</text>'
+            % (x, y, size, color, t))
+
+
+def frame(x, y, w, h):
+    return rect(x, y, w, h, "none", RED, 4, 8)
+
+
+def ide_toolbar(board="FRDM-MCXA153"):
+    s = rect(20, 20, 860, 560, "#fff", "#9aa5a6", 2, 12)
+    s += '<path d="M20 86 V32 a12 12 0 0 1 12 -12 H868 a12 12 0 0 1 12 12 V86 z" fill="#00878f"/>'
+    for x in (56, 104):
+        s += '<circle cx="%d" cy="53" r="18" fill="#7fcbcd"/>' % x
+    s += line("M48 53 l6 6 l11 -12", "#004f54", 3) + line("M95 53 h17 m-7 -7 l7 7 l-7 7", "#004f54", 3)
+    s += rect(140, 36, 300, 34, "#fff", rx=3) + text(156, 58, 16, board, "#444", "start")
+    s += line("M418 50 l6 6 l6 -6", "#444", 2.5)
+    s += line("M748 54 h6 l5 -11 l7 21 l5 -10 h6", "#fff", 2.5)  # the Serial Plotter
+    s += '<circle cx="836" cy="51" r="9" fill="none" stroke="#fff" stroke-width="3"/><circle cx="836" cy="51" r="2.5" fill="#fff"/>'
+    s += line("M829 58 l-6 7", "#fff", 3)
+    for x in (820, 852, 859):
+        s += '<circle cx="%d" cy="51" r="1.8" fill="#fff"/>' % x
+    return s
+
+
+def ide_window(first, lines, split, top=122):
+    """The toolbar, the sketch's `lines` numbered from `first`, and an empty panel from y = `split` down."""
+    s = ide_toolbar()
+    for i, t in enumerate(lines):
+        t = t.replace('"', "&quot;")
+        s += code(50, top + i * 25, str(i + first), color="#8aa") + code(84, top + i * 25, t)
+    return s + rect(21, split, 858, 40, "#ecf1f1") + line("M21 %d H879" % split, "#c5cfd0", 2)
+
+
+def install():
+    """The tutorial's step 1: the Boards Manager. It shows no version number, so that it stays right after a release."""
+    s = ide_toolbar("Select Board") + '<path d="M21 86 H83 V579 H32 a11 11 0 0 1 -11 -11 z" fill="#ecf1f1"/>' + rect(83, 86, 397, 493, "#f7f9f9")
+    s += line("M83 86 V579 M480 86 V579", "#c5cfd0", 1.5)
+    s += line("M39 109 h9 l4 5 h13 v17 h-26 z", "#7f8c8d", 2.5)                                    # the sketchbook
+    s += line("M41 160 h24 v24 h-24 z M41 167 h-6 M41 177 h-6 M48 184 v5 M58 184 v5", "#00878f", 3)  # the boards
+    s += rect(49, 168, 8, 8, "none", "#00878f", 2)
+    s += line("M40 250 v24 M47 250 v24 M54 252 l8 22", "#7f8c8d", 3)                                # the libraries
+    s += text(104, 114, 15, "BOARDS MANAGER", "#444", "start", "normal")
+    s += rect(104, 126, 354, 36, "#fff", "#00979d", 2) + text(118, 150, 18, "nxp mcx", "#222", "start", "normal")
+    for y, title, by, a, b in ((180, "Zephyr Community Boards", "by Arduino", "NXP FRDM MCXN947, NXP FRDM", "RW612, Renesas RA8D1 EK"),
+                               (378, "NXP FRDM MCX Series", "by Tedd OKANO", "FRDM-MCXA153 (mcx-arduino-core),", "FRDM-MCXN947 (mcx-arduino-core)...")):
+        s += line("M84 %d H480" % y, "#c5cfd0", 1.5) + text(104, y + 32, 19, title, "#33474a", "start") + text(104, y + 56, 16, by, "#556", "start", "normal")
+        for i, t in enumerate(("Boards included in this package:", a, b)):
+            s += text(104, y + 82 + i * 20, 14.5, t, "#667", "start", "normal")
+        s += rect(104, y + 140, 92, 36, "#fff", "#b9c5c5", 1.5)
+        s += "".join('<circle cx="%d" cy="%d" r="4" fill="#667"/>' % (122 + i * 15, y + 158) for i in range(3)) + line("M176 %d l5 5 l5 -5" % (y + 155), "#667", 2)
+        s += rect(208, y + 140, 118, 36, "#00878f", rx=18) + text(267, y + 163.5, 15, "INSTALL", "#fff")
+    s += frame(29, 150, 46, 46) + badge(52, 214, 1)
+    s += frame(98, 120, 366, 48) + badge(492, 144, 2) + text(518, 151, 19, "Type nxp mcx", RED, "start")
+    s += frame(94, 384, 376, 184) + badge(492, 440, 3) + text(518, 447, 19, "This one, by Tedd OKANO", RED, "start")
+    s += line("M150 555 V561 H500", "#00878f", 2) + text(508, 543, 16, "The version: leave it as it is,", "#00737a", "start")
+    s += text(508, 565, 16, "the latest one is already chosen", "#00737a", "start")
+    save("install", 0, 0, 900, 600, s, 1)
+
+
+def menu(x, y, w, rows, hot=None):
+    s = rect(x + 3, y + 4, w, len(rows) * 30 + 12, "#d5dcdc", rx=4) + rect(x, y, w, len(rows) * 30 + 12, "#fff", "#9aa5a6", 1.5, 4)
+    for i, (t, sub) in enumerate(rows):
+        ry = y + 6 + i * 30
+        if i == hot:
+            s += rect(x + 2, ry, w - 4, 30, "#1b73d1")
+        c = "#fff" if i == hot else "#333"
+        s += text(x + 14, ry + 21, 16, t, c, "start", "normal")
+        if sub:
+            s += line("M%d %d l5 5 l-5 5" % (x + w - 18, ry + 10), c, 2)
+    return s
+
+
+def board_and_port():
+    """The tutorial's step 2: the two choices in the Tools menu."""
+    s = ""
+    for y, n, hot, title in ((8, 1, 1, "The board"), (278, 2, 2, "The port")):
+        s += rect(20, y, 960, 42, "#ecf1f1", rx=6)
+        for x, t in ((40, "File"), (92, "Edit"), (146, "Sketch"), (290, "Help")):
+            s += text(x, y + 27, 16, t, "#666", "start", "normal")
+        s += rect(214, y + 5, 62, 32, "#cfe6e7", rx=4) + text(245, y + 27, 16, "Tools", "#222")
+        s += menu(214, y + 42, 200, [("Serial Monitor", 0), ("Board", 1), ("Port", 1)], hot)
+        s += badge(178, y + 63 + hot * 30, n) + text(150, y + 70 + hot * 30, 19, title, RED, "end")
+    y = 50 + 36
+    s += menu(414, y, 236, [("Boards Manager...", 0), ("Arduino AVR Boards", 1), ("NXP FRDM MCX Series", 1)], 2)
+    names = ("A153", "N947", "A156", "N236", "C444")
+    s += menu(650, y + 30, 320, [("FRDM-MCX%s (mcx-arduino-core)" % n, 0) for n in names], 0)
+    s += frame(646, y + 26, 328, 170)
+    s += text(640, y + 150, 17, "Choose yours", RED, "end")
+    y = 320 + 66
+    s += menu(414, y, 400, [("COM3 (FRDM-MCXA153 (mcx-arduino-core))", 0)], 0)
+    s += frame(410, y - 4, 408, 50)
+    s += text(414, y + 74, 16, "macOS: /dev/cu.usbmodem...    Windows: COM3    Linux: /dev/ttyACM0", "#444", "start", "normal")
+    save("board_and_port", 0, 0, 1000, 480, s, 1)
+
+
+def upload():
+    """The tutorial's step 3: where to click, and how to tell that it is done."""
+    s = ide_window(1, ("void setup() {", "  pinMode(LED_BUILTIN, OUTPUT);", "}", "", "void loop() {",
+                       "  digitalWrite(LED_BUILTIN, LOW);   // on", "  delay(500);",
+                       "  digitalWrite(LED_BUILTIN, HIGH);  // off", "  delay(500);", "}"), 405, 156)
+    s += text(46, 433, 16, "Output", "#222", "start") + line("M46 442 h54", "#00878f", 3)
+    s += rect(600, 506, 256, 50, "#fff", "#9aa5a6", 1.5, 4)
+    s += '<circle cx="626" cy="531" r="10" fill="#00878f"/>' + text(626, 537, 15, "i", "#fff")
+    s += text(648, 537, 17, "Done uploading.", "#222", "start", "normal")
+    s += frame(80, 29, 48, 48) + badge(104, 104, 1) + text(130, 111, 19, "Click here", RED, "start")
+    s += frame(592, 498, 272, 66) + badge(562, 531, 2) + text(536, 538, 19, "Wait for this", RED, "end")
+    save("upload", 0, 0, 900, 600, s, 1)
+
+
+def serial_monitor():
+    """The tutorial's step 4: where to click, and where the text comes out."""
+    s = ide_window(7, ("void loop() {", '  Serial.print("Hello! ");', "  Serial.println(count);", "  count++;",
+                       "  delay(1000);", "}"), 285)
+    s += rect(21, 320, 858, 55, "#ecf1f1")
+    s += text(46, 313, 16, "Output", "#667", "start", "normal") + text(124, 313, 16, "Serial Monitor", "#222", "start")
+    s += line("M124 322 h118", "#00878f", 3)
+    s += rect(40, 332, 500, 34, "#fff", "#c5cfd0", 1.5) + text(52, 354, 14, "Message (Enter to send message to ...)", "#999", "start", "normal")
+    s += rect(552, 332, 130, 34, "#fff", "#c5cfd0", 1.5) + text(564, 355, 15, "New Line", "#444", "start", "normal")
+    s += rect(694, 332, 166, 34, "#fff", "#c5cfd0", 1.5) + text(706, 355, 15, "115200 baud", "#222", "start")
+    s += line("M664 346 l5 5 l5 -5 M840 346 l5 5 l5 -5", "#444", 2)
+    for i in range(6):
+        s += code(46, 408 + i * 27, "Hello! %d" % i, 18, "#222")
+    s += frame(808, 28, 62, 48) + badge(800, 100, 1) + text(776, 107, 19, "Click here", RED, "end")
+    s += frame(688, 326, 178, 46) + badge(710, 400, 2) + text(736, 407, 19, "115200", RED, "start")
+    s += frame(34, 384, 160, 180) + badge(222, 474, 3) + text(248, 481, 19, "The text from the board", RED, "start")
+    save("serial_monitor", 0, 0, 900, 600, s, 1)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     usb()
+    install()
+    board_and_port()
+    led_and_buttons()
+    upload()
+    serial_monitor()
     knob("A153", "A0")
     knob("N947", "A2")
     knob("A153", "A0", "PWM0")

@@ -65,7 +65,7 @@ FRDM-MCXA153, for example), so they may light when a shield uses those pins.
 | On-board I2C sensor | temperature, `Wire1` | temperature, `Wire` | temperature, `Wire1` | accelerometer, `Wire1` | accelerometer, `Wire1` |
 
 (1) With R75 and R76 removed. (2) With R25 and R67 removed. The
-[tutorial](../TUTORIAL.md#your-board) lists these changes, and each board's pin mapping
+[More sketches](more_sketches.md#what-differs-by-board) lists these changes, and each board's pin mapping
 shows where the resistors are.
 
 `analogRead()` on another pin stops the sketch, with a message on the Serial Monitor.
@@ -101,5 +101,5 @@ The whole list, function by function, is in
 ## Next
 
 - Try the board with nothing connected:
-  [Check that the board works](../TUTORIAL.md#17-check-that-the-board-works)
-- [Tutorial](../TUTORIAL.md), and its [Troubleshooting](../TUTORIAL.md#3-troubleshooting)
+  [Check that the board works](troubleshooting.md#check-that-the-board-works)
+- [Tutorial](../TUTORIAL.md), [More sketches](more_sketches.md) and [Troubleshooting](troubleshooting.md)

@@ -3,8 +3,8 @@
 English | [日本語](usb_drive_guide.ja.md)
 
 `UsbDrive` keeps files in the board's own flash. The sketch reads and writes them, and
-the computer opens them from a USB drive. This guide picks up where the tutorial's
-[2.20](../TUTORIAL.md#220-a-usb-drive-for-the-sketchs-files) ends: how big and how fast
+the computer opens them from a USB drive. This guide picks up where the
+[USB guide](usb_guide.md#a-usb-drive-for-the-sketchs-files) ends: how big and how fast
 the drive is, how the sketch and the computer share it, and what to do when something
 goes wrong. SD cards and drives of your own are at the end, and are experimental.
 

@@ -4,8 +4,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        The [Troubleshooting](https://github.com/teddokano/mcx-arduino-core/blob/main/TUTORIAL.md#3-troubleshooting) section may already have the answer.
-        先に[トラブルシューティング](https://github.com/teddokano/mcx-arduino-core/blob/main/TUTORIAL.ja.md#3-トラブルシューティング)もご覧ください。
+        The [Troubleshooting](https://github.com/teddokano/mcx-arduino-core/blob/main/docs/troubleshooting.md) page may already have the answer.
+        先に[困ったとき](https://github.com/teddokano/mcx-arduino-core/blob/main/docs/troubleshooting.ja.md)もご覧ください。
   - type: dropdown
     id: board
     attributes:

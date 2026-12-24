@@ -9,7 +9,7 @@ for, shows a short sketch, and lists what to know on these boards. The full API 
 each is in [API_COMPATIBILITY.md](../API_COMPATIBILITY.md) and the library's own README,
 and every library's examples are under **File → Examples** in the IDE, in the
 library's name. (`mcxBoardCheck`, listed there too, is only a sketch that
-[tries the board](../TUTORIAL.md#17-check-that-the-board-works).)
+[tries the board](troubleshooting.md#check-that-the-board-works).)
 
 `Servo`, `MsTimer2`, `TimerOne` and `WDT` have the same names and interfaces as the
 libraries sketches for UNO R3 and R4 already use, so those sketches build unchanged. If one of
@@ -210,8 +210,8 @@ pins on each board. Examples: `SG90_basic`, `SG90_moves`, `FS90R_rotate`.
 
 1024 bytes with the interface of the AVR EEPROM library (`read()`, `write()`,
 `update()`, `get()`, `put()`, `EEPROM[i]`), kept in the top of the on-chip flash
-across resets, power cycles and uploads. The tutorial's
-[2.14](../TUTORIAL.md#214-keeping-data-across-resets-eeprom) has a sketch that counts
+across resets, power cycles and uploads.
+[More sketches](more_sketches.md#keeping-data-across-resets-eeprom) has a sketch that counts
 how many times the board has started; what a write costs is in
 [API_COMPATIBILITY](../API_COMPATIBILITY.md#eeprom). Write when something
 changes, not on every pass through `loop()`. Example: `EEPROM_settings`.
@@ -222,8 +222,8 @@ The official Ethernet library's classes (`Ethernet`, `EthernetClient`,
 `EthernetServer`, `EthernetUDP`) on the board's own RJ45 port, through lwIP:
 `#include <MCXEthernet.h>` in place of `<Ethernet.h>`, and the rest of a sketch for the
 official library stays as it is. FRDM-MCXN947 only. On any of the five boards, the
-official Ethernet library works with a WIZnet W5500 module instead. The tutorial's
-[2.16](../TUTORIAL.md#216-ethernet) starts there, and the library's
+official Ethernet library works with a WIZnet W5500 module instead.
+[More sketches](more_sketches.md#ethernet) starts there, and the library's
 [README](../hardware/nxp/mcx/libraries/MCXEthernet/README.md) has what is supported
 and what is not (no TLS, IPv6 or Wi-Fi). Examples: `DhcpAddress_N947`,
 `WebServerLed_N947`, `UdpEcho_N947`, `HttpGet_N947`, `NtpClock_N947`,
@@ -293,7 +293,7 @@ conflict. Examples: `BasicPinDump`, `ConflictDemo`, `PullModeCheck`,
 What Arduino's `Keyboard` and `Mouse` libraries need of a core. There is nothing to
 `#include` from it: install `Keyboard` or `Mouse` in the Library Manager, and the build
 picks `HID` up by itself. The board is then a keyboard or mouse on the MCU USB
-connector, next to `SerialUSB`. The [tutorial](../TUTORIAL.md#218-the-board-as-a-usb-keyboard-or-mouse)
+connector, next to `SerialUSB`. The [USB guide](usb_guide.md#the-board-as-a-usb-keyboard-or-mouse)
 has a sketch and what to know.
 
 ## `MIDIUSB`: USB MIDI
@@ -302,7 +302,7 @@ The interface of Arduino's `MIDIUSB` library, for notes and controls to and from
 program on the computer. The board is a MIDI device on the MCU USB connector, next to
 `SerialUSB`, and to `Keyboard` and `Mouse` if the sketch has them. Arduino's own library
 isn't needed; if it is installed, the build picks this one. The
-[tutorial](../TUTORIAL.md#219-the-board-as-a-usb-midi-device) has a sketch. Examples:
+[USB guide](usb_guide.md#the-board-as-a-usb-midi-device) has a sketch. Examples:
 `PlayScale`, `ReceiveNotes`.
 
 ## `UsbDrive`: files, on a USB drive
@@ -311,7 +311,7 @@ Files in the board's flash, 114 to 912 KB, for the sketch to read and write
 (`UsbDrive.open("/log.csv", "a")` gives a `Stream`). `UsbDrive.begin()` shows them to the
 computer as a drive on the MCU USB connector, next to `SerialUSB`. One side writes at a
 time: the computer has the drive until it ejects it. FRDM-MCXA153 has no room for it, and
-uses an SD card. The [tutorial](../TUTORIAL.md#220-a-usb-drive-for-the-sketchs-files) has a
+uses an SD card. The [USB guide](usb_guide.md#a-usb-drive-for-the-sketchs-files) has a
 first sketch, and the [UsbDrive guide](usb_drive_guide.md) everything else. SD cards and
 drives on a medium of your own are experimental. Examples: `FileForPC`, `LogAndShow`,
 `SDCard`, `OwnMedium`.

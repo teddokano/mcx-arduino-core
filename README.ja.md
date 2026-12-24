@@ -129,7 +129,7 @@ LinkServerが要るのは、FRDM-MCXC444と、FRDM-MCXN236のデバッグだけ�
 ## 対応Arduino API
 
 - **ピン**: `pinMode`/`digitalWrite`/`digitalRead`、`attachInterrupt`、`analogRead`、`analogWrite`（PWM）、`shiftOut`/`shiftIn`/`pulseIn`
-- **シリアル**: MCU-LinkのUSBシリアル経由の`Serial`と、ハードウェアのUART（`Serial1`など）。MCU自身のUSBコネクタに出る`SerialUSB`も使えます（[使い方](TUTORIAL.ja.md#217-mcu自身のusbのシリアルポート-serialusb)）。公式の`Keyboard`・`Mouse`ライブラリも、同じコネクタで使えます（[使い方](TUTORIAL.ja.md#218-usbのキーボードやマウスにする)）。USBのMIDIも使えます（[使い方](TUTORIAL.ja.md#219-usbのmidi機器にする)）
+- **シリアル**: MCU-LinkのUSBシリアル経由の`Serial`と、ハードウェアのUART（`Serial1`など）。MCU自身のUSBコネクタに出る`SerialUSB`も使えます（[使い方](docs/usb_guide.ja.md#mcu自身のusbのシリアルポート-serialusb)）。公式の`Keyboard`・`Mouse`ライブラリも、同じコネクタで使えます（[使い方](docs/usb_guide.ja.md#usbのキーボードやマウスにする)）。USBのMIDIも使えます（[使い方](docs/usb_guide.ja.md#usbのmidi機器にする)）
 - **I2CとSPI**: `Wire`（コントローラとターゲット）、`SPI`、`Wire1`のオンボードのセンサー
 - **時間と音**: `millis`/`micros`/`delay`、`tone`/`noTone`
 - **文字列と出力**: `String`、`Print`/`Stream`/`Printable`の基底クラス、`F()`/`PROGMEM`、UNO R3/R4の関数とマクロ
@@ -141,7 +141,10 @@ LinkServerが要るのは、FRDM-MCXC444と、FRDM-MCXN236のデバッグだけ�
 
 ## ドキュメント
 
-- [チュートリアル](TUTORIAL.ja.md)（[英語版](TUTORIAL.md)）— インストールから各ペリフェラルまで、1つずつスケッチで
+- [チュートリアル](TUTORIAL.ja.md)（[英語版](TUTORIAL.md)）— インストールから最初のスケッチまで。ボードとUSBケーブル1本で
+- [作例集](docs/more_sketches.ja.md) — 機能ごとの短いスケッチと配線図
+- [USBガイド](docs/usb_guide.ja.md) — ボードをシリアルポート・キーボード・MIDI機器・USBドライブにする
+- [困ったとき](docs/troubleshooting.ja.md) — 症状ごとの直し方
 - [Arduino UNOから来た方へ](docs/coming_from_uno.ja.md) — UNOと違う所と、UNO向けのシールドやスケッチを使う前に確かめること
 - [API_COMPATIBILITY.md](API_COMPATIBILITY.md) — APIの対応表。ボードごとの違いと制限も（英語のみ）
 - [同梱ライブラリ](docs/bundled_libraries.ja.md) — 同梱ライブラリそれぞれが何のためのものかと、短いスケッチ
@@ -154,7 +157,7 @@ LinkServerが要るのは、FRDM-MCXC444と、FRDM-MCXN236のデバッグだけ�
   [r01libによるネイティブI3C](docs/advanced_r01lib_i3c.md)、
   [mcxPinStateによるピン所有状況のデバッグ](docs/mcxpinstate_guide.md)
 - [新しいボードの移植](docs/porting_a_new_board.md) — このコアにFRDM-MCXボードを追加する手順（英語のみ）
-- [`examples/Arduino_compatible_API/`](examples/Arduino_compatible_API) — 機能ごとの単体のサンプル（チュートリアルで辿るもの）。少ない書き込み回数でひと通り確かめるなら[`examples/release_check/`](examples/release_check)
+- [`examples/Arduino_compatible_API/`](examples/Arduino_compatible_API) — 機能ごとの単体のサンプル（作例集より多くあります）。少ない書き込み回数でひと通り確かめるなら[`examples/release_check/`](examples/release_check)
 
 ## アーキテクチャ
 
@@ -227,7 +230,7 @@ MIT License — [LICENSE](LICENSE)を参照。ほかのプロジェクトから�
 Arduino公式の[ArduinoCore-zephyr](https://github.com/arduino/ArduinoCore-zephyr)は、FRDM-MCXN947を含む一部のNXP MCXボードに対応していますが、FRDM-MCXA153には対応していません。
 その作りには、FRDM-MCXA153の24KBよりずっと多くのRAMが要るためです。mcx-arduino-coreはArduinoとは無関係の独立プロジェクトで、FRDM-MCXA153のようなボードをカバーするためにあります。
 
-2つのコアは1つのArduino IDEに一緒に入れられます。ただし、ArduinoCore-zephyrのZephyr Community BoardsのボードはUSBのIDだけでどのMCU-Linkのポートにも当てはまるので、入っているとIDEがボードを自動で選びません。[TUTORIAL.ja.mdのトラブルシューティング](TUTORIAL.ja.md#3-トラブルシューティング)を参照してください。
+2つのコアは1つのArduino IDEに一緒に入れられます。ただし、ArduinoCore-zephyrのZephyr Community BoardsのボードはUSBのIDだけでどのMCU-Linkのポートにも当てはまるので、入っているとIDEがボードを自動で選びません。[困ったとき](docs/troubleshooting.ja.md)を参照してください。
 
 <details>
 <summary>ArduinoCore-zephyrがFRDM-MCXA153に収まらない理由</summary>

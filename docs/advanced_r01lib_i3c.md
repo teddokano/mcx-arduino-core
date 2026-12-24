@@ -1,6 +1,6 @@
 # Advanced: Native I3C via r01lib (`Arduino_incompatible_API`)
 
-On FRDM-MCXA153 and FRDM-MCXN947, `Wire1` (see [TUTORIAL.md](../TUTORIAL.md))
+On FRDM-MCXA153 and FRDM-MCXN947, `Wire1` (see [More sketches](more_sketches.md#i2c-wire-and-the-on-board-sensor-wire1))
 gives you the on-board I3C bus as a plain I2C-shaped `TwoWire` object — it
 puts the I3C peripheral into `I2C_MODE` and never touches anything
 I3C-specific. That covers most uses
@@ -167,7 +167,7 @@ analyzer.
 
 ## See also
 
-- [TUTORIAL.md](../TUTORIAL.md#210-i2c-wire-and-the-on-board-sensor-wire1), §2.10 — `Wire1`, the Arduino-compatible
+- [More sketches](more_sketches.md#i2c-wire-and-the-on-board-sensor-wire1), the I2C section — `Wire1`, the Arduino-compatible
   I2C-mode wrapper around this same peripheral on FRDM-MCXA153 and
   FRDM-MCXN947, for the common case
 - [advanced_sdk_tuning.md](advanced_sdk_tuning.md) — the same
