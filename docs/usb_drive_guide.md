@@ -22,10 +22,10 @@ goes wrong. SD cards and drives of your own are at the end, and are experimental
 
 | Board | Size | Sketch up to | The computer writes / reads |
 |---|---|---|---|
-| FRDM-MCXN947 | 912 KB | 1 MB | 90 / 1,900 KB/s |
-| FRDM-MCXA156 | 448 KB | 512 KB | 54 / 210 KB/s |
-| FRDM-MCXN236 | 400 KB | 512 KB | 76 / 3,800 KB/s |
-| FRDM-MCXC444 | 114 KB | 128 KB | 15 / 470 KB/s |
+| FRDM-MCXN947 | 912 KB | 1 MB | 200 / 12,000 KB/s |
+| FRDM-MCXA156 | 448 KB | 512 KB | 90 / 850 KB/s |
+| FRDM-MCXN236 | 400 KB | 512 KB | 100 / 11,000 KB/s |
+| FRDM-MCXC444 | 114 KB | 128 KB | 20 / 640 KB/s |
 | FRDM-MCXA153 | none: [an SD card](#experimental-an-sd-card) | | |
 
 - The drive takes the flash above the sketch, below `EEPROM`'s. With a sketch larger than
@@ -35,7 +35,8 @@ goes wrong. SD cards and drives of your own are at the end, and are experimental
 - The speeds were measured on a Mac with one large file, and are only a guide. Many small
   files take longer.
 - A sketch with `UsbDrive` takes about 75 to 80 KB of flash. Its global variables come to
-  35 to 40 KB of RAM, 19 KB on FRDM-MCXC444 and FRDM-MCXA153.
+  35 to 40 KB of RAM, 19 KB on FRDM-MCXC444 and FRDM-MCXA153. Each open file takes
+  another 0.6 KB or so.
 
 ## Files in the sketch
 
@@ -136,9 +137,9 @@ less than 512 bytes. A log that has to be saved all the time belongs on an SD ca
 
 ## What it does to the rest of the sketch
 
-- **`loop()` stops for a few milliseconds at a time** while the computer reads and writes,
-  up to about 25 ms with `SerialUSB` in use too. (On FRDM-MCXA156
-  up to about 80 ms, with `SerialUSB` or `EEPROM` in use too.)
+- **`loop()` stops for 2 to 3 ms at a time** while the computer reads and writes, 8 ms on
+  FRDM-MCXC444, with `SerialUSB` in use too. With the sketch writing `EEPROM` at the same
+  time, up to about 20 ms.
 - **`millis()` stays right**, and `Serial` and other interrupts go on. On FRDM-MCXA156 and
   FRDM-MCXC444 the program is in the same flash as the drive, so there everything, interrupts
   included, waits while a place is erased: 2 ms on FRDM-MCXA156, 6 ms on FRDM-MCXC444. A
