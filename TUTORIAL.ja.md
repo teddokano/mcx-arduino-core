@@ -27,6 +27,8 @@ English version → [TUTORIAL.md](TUTORIAL.md)
    https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/package_nxp_mcx_index.json
    ```
 
+   ほかのURLがすでに入っているときは、**消さずに足します**。欄の右のボタンを押すと、1行に1つずつ書けます。
+
    <img src="img/tutorial_preference_dialog.png" alt="Preferencesの画面で、Additional boards manager URLsに貼り付けたところ" width="450">
 3. **Boards Manager**でボードを入れます。番号は図と同じです。
 
@@ -36,9 +38,11 @@ English version → [TUTORIAL.md](TUTORIAL.md)
    - **2**: 検索の欄に`nxp mcx`と入れます。
    - **3**: **by Tedd OKANO**と書かれた**NXP FRDM MCX Series**の**INSTALL**を押します。左のバージョンは、**一番新しいものがはじめから選ばれている**ので、そのままにします。
 
-   数百MBをダウンロードするので、数分かかることがあります。**installed**と出たら完了です。
+   300〜350MBをダウンロードするので、数分かかることがあります。入れたあとは、約1GBを使います。**installed**と出たら完了です。
 
-> **FRDM-MCXC444の方は、もう1つ**: このボードへの書き込みには、NXPのLinkServerが要ります。[LinkServerのインストール](README.ja.md#linkserverのインストール)のとおりに入れてください。ほかのボードには要りません。
+検索しても出てこないときや、途中で失敗したときは、[Boards Managerに出てこない、インストールに失敗する](docs/troubleshooting.ja.md#boards-managerに出てこないインストールに失敗する)を見てください。
+
+> **FRDM-MCXC444の方は、もう1つ**: このボードへの書き込みには、NXPのLinkServerが要ります。ダウンロードには、**NXPのアカウント**が要ります。[LinkServerのインストール](README.ja.md#linkserverのインストール)のとおりに入れてください。ほかのボードには要りません。
 
 <details>
 <summary><b>Linuxの方</b>: ボードに書き込めるようにする</summary>
@@ -94,17 +98,19 @@ void loop() {
 <img src="img/wiring/upload.svg" alt="Arduino IDEの画面。1は左上の2つ目の丸いボタン（右向きの矢印）、2は右下に出るDone uploading.の表示" width="700">
 
 1. 左上の<b>→</b>のボタン（Upload）を押します。
-2. 右下に<b>Done uploading.</b>と出るまで待ちます。初めてのときは、少し時間がかかります。この表示は**数秒で消えます**。見逃しても、LEDが点滅していれば成功です。
+2. 右下に<b>Done uploading.</b>と出るまで待ちます。初めてのときは、少し時間がかかります。この表示は**数秒で消えます**。見逃しても、次のように確かめられます。
 
 **ボードの緑のLEDが1秒に1回点滅します**。場所はボードごとに違います。図の「LED」のところを見てください。いつも点いている小さな緑は電源とMCU-LinkのLEDで、これとは別のものです。
 
 <img src="img/wiring/led_and_buttons.svg" alt="5つのボードの、LEDとRESETボタンとSW2の場所。USBコネクタを上にして、LEDはFRDM-MCXA153では左下、FRDM-MCXA156では右下、FRDM-MCXN947では右の中ほど、FRDM-MCXN236では左下、FRDM-MCXC444では中央の少し左上。RESETはどれも右上。SW2はFRDM-MCXA153だけ左下で、ほかは右下" width="1000">
 
-**点滅しないときは**、IDEの下の欄に赤い文字が出ていないかを見てください。出ていれば、2で選んだボードとポートを確かめて、もう一度Uploadします。それでもだめなら、[アップロードに失敗する](docs/troubleshooting.ja.md#アップロードに失敗する)を見てください。
+**新品のボードは、書き込む前からLEDが点滅していることがあります**。はじめから入っている、お試しのプログラムです。自分のスケッチが動いていることは、次のようにすると分かります。2か所の`500`を`100`に変えて、もう一度Uploadします。**点滅が速くなれば、成功です**。
+
+**点滅しない、速くならないときは**、IDEの下の欄に赤い文字が出ていないかを見てください。`redefinition of 'void setup()'`とあれば、前の文字が残っています。全部消してから貼り直します。ほかの文字なら、2で選んだボードとポートを確かめて、もう一度Uploadします。それでもだめなら、[アップロードに失敗する](docs/troubleshooting.ja.md#アップロードに失敗する)を見てください。
 
 これで準備は完了です。次は、少し変えて遊んでみましょう。
 
-- `500`を`100`に変えて、もう一度Uploadすると、点滅が速くなります。
+- 上の`100`だけを`900`に変えると、長く点いて、短く消えます。
 - `LED_BUILTIN`を`LEDR`や`LEDB`に変えると、赤や青で光ります。
 
 このボードのLEDは、`LOW`で点き、`HIGH`で消えます。
@@ -197,7 +203,7 @@ void loop() {
 }
 ```
 
-シリアルモニタに、1秒ごとに温度が出ます（開き方は[4](#4-文字を表示する)と同じです）。センサーに指を当てると上がります。
+シリアルモニタに、1秒ごとに温度が出ます（開き方は[4](#4-文字を表示する)と同じです）。センサーに指を当てると上がります。センサーは、`P1755`と書かれた小さな黒い部品です。そばに、FRDM-MCXA153では`U8`、FRDM-MCXA156では`U5`、FRDM-MCXN947では`U6`と印刷してあります。
 
 ## うまくいかないときは
 

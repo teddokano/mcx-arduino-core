@@ -18,6 +18,9 @@ void loop() {
   delay(500);
 }
 
+A new board may blink before you upload anything
+Change both 500 to 100 and upload again. If it blinks faster, the upload worked.
+
 The sketch in section 4: show some text
 int count = 0;
 

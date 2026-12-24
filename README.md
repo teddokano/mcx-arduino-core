@@ -21,12 +21,12 @@ or watch the [![youtube](img/youtube.png) getting-started video](https://youtu.b
 
 ## Supported Boards
 
-| Board | MCU | Before you start | Pin mapping |
+| Board | MCU | Extra setup | Pin mapping |
 |-------|-----|------------------|-------------|
 | FRDM-MCXA153 | MCXA153 (Cortex-M33) | — | [PIN_MAPPING_A153.md](PIN_MAPPING_A153.md) |
-| FRDM-MCXA156 | MCXA156 (Cortex-M33) | Move R59 and R60 to 2-3, and remove R75 and R76 | [PIN_MAPPING_A156.md](PIN_MAPPING_A156.md) |
+| FRDM-MCXA156 | MCXA156 (Cortex-M33) | Only to use `SPI` and `A4`/`A5`: move R59 and R60 to 2-3, and remove R75 and R76 | [PIN_MAPPING_A156.md](PIN_MAPPING_A156.md) |
 | FRDM-MCXN947 | MCXN947 (Cortex-M33) | — | [PIN_MAPPING_N947.md](PIN_MAPPING_N947.md) |
-| FRDM-MCXN236 | MCXN236 (Cortex-M33) | Remove R25 and R67 | [PIN_MAPPING_N236.md](PIN_MAPPING_N236.md) |
+| FRDM-MCXN236 | MCXN236 (Cortex-M33) | Only to use `A1`/`A2`: remove R25 and R67 | [PIN_MAPPING_N236.md](PIN_MAPPING_N236.md) |
 | FRDM-MCXC444 | MCXC444 (Cortex-M0+) | Install NXP LinkServer | [PIN_MAPPING_C444.md](PIN_MAPPING_C444.md) |
 
 Each pin mapping has a picture of the board's pins and the full
@@ -135,7 +135,8 @@ FRDM-MCXN236. probe-rs does everything else, uploading to FRDM-MCXN236
 included, so otherwise you don't have to install it; it is there as an
 alternative.
 
-👉 Download: https://www.nxp.com/linkserver
+👉 Download: https://www.nxp.com/linkserver (it needs an **NXP account**: create
+one if it asks you to sign in)
 
 | OS | Installer |
 |----|-----------|
