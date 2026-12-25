@@ -341,7 +341,7 @@ void loop() {
 
 </details>
 
-> **FRDM-MCXC444では**: `Serial1`がありません。UNO R3と同じく、`Serial`がUSBと`D0`/`D1`の両方に出ています。
+> **FRDM-MCXC444では**: `Serial1`がありません。UNO R3と同じく、`Serial`がUSBと`D0`/`D1`の両方に出ています。シリアルの機器は、ほかの2本のピンで[`SoftwareSerial`](bundled_libraries.ja.md#softwareserial-好きな2本のピンでシリアル通信)を使ってつなぎます。
 
 ```cpp
 #include <Arduino.h>

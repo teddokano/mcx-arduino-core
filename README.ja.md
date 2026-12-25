@@ -133,7 +133,7 @@ LinkServerが要るのは、FRDM-MCXC444と、FRDM-MCXN236のデバッグだけ�
 - **I2CとSPI**: `Wire`（コントローラとターゲット）、`SPI`、`Wire1`のオンボードのセンサー
 - **時間と音**: `millis`/`micros`/`delay`、`tone`/`noTone`
 - **文字列と出力**: `String`、`Print`/`Stream`/`Printable`の基底クラス、`F()`/`PROGMEM`、UNO R3/R4の関数とマクロ
-- **同梱ライブラリ**: `EEPROM`、`Servo`、タイマー割り込みの`MsTimer2`・`TimerOne`・`mcxTicker`、ウォッチドッグ（`<avr/wdt.h>`と`WDT`）、`Keyboard`・`Mouse`のための`HID`、`MIDIUSB`、`UsbDrive`（ファイルとUSBドライブ）、`mcxRCServo`と`mcxPinState`（[それぞれ何のためのものか](docs/bundled_libraries.ja.md)）
+- **同梱ライブラリ**: `EEPROM`、`Servo`、`SoftwareSerial`、タイマー割り込みの`MsTimer2`・`TimerOne`・`mcxTicker`、ウォッチドッグ（`<avr/wdt.h>`と`WDT`）、`Keyboard`・`Mouse`のための`HID`、`MIDIUSB`、`UsbDrive`（ファイルとUSBドライブ）、`mcxRCServo`と`mcxPinState`（[それぞれ何のためのものか](docs/bundled_libraries.ja.md)）
 - **Ethernet**: どのボードでも公式のEthernetライブラリとWIZnetのW5500のモジュールで、FRDM-MCXN947ではオンボードのEthernetを同梱の`MCXEthernet`で（TLS・IPv6・Wi-Fiは非対応）
 - **サードパーティのライブラリ**: `Print`・`Stream`・`Wire`を使うもの（ArduinoJson、LiquidCrystal、Adafruitのセンサーのライブラリなど）
 
@@ -185,6 +185,7 @@ mcx-arduino-core/
 │   │   ├── MCXEthernet/       #   FRDM-MCXN947のオンボードのEthernet、公式のEthernetと同じAPI（本体はここ）
 │   │   ├── MsTimer2/          #   MsTimer2と同じAPI、1msの割り込みでNミリ秒ごとに関数を呼ぶ（本体はここ）
 │   │   ├── Servo/             #   公式のServoライブラリと同じAPI、どのピンでも（本体はここ）
+│   │   ├── SoftwareSerial/    #   AVRのコアのSoftwareSerialと同じAPI、好きな2本のピンでシリアル通信（本体はここ）
 │   │   ├── TimerOne/          #   TimerOneと同じAPI、Nマイクロ秒ごとに関数を呼ぶ。PWMの関数は無し（本体はここ）
 │   │   ├── UsbDrive/          #   フラッシュに置くファイル、PCにはUSBドライブ。TinyUSBとFatFsの上にある（本体はここ）
 │   │   ├── WDT/               #   UNO R4のWDTと同じAPI、ウォッチドッグ（本体はここ。<avr/wdt.h>はコアにある）

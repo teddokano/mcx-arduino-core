@@ -2,7 +2,7 @@
 
 [English](bundled_libraries.md) | 日本語
 
-mcx-arduino-coreには12個のライブラリが付いています。ボードのパッケージと一緒に入るので、
+mcx-arduino-coreには13個のライブラリが付いています。ボードのパッケージと一緒に入るので、
 ライブラリマネージャーで足すものはありません。ヘッダーを`#include`すれば使えます。この
 案内は[チュートリアル](../TUTORIAL.ja.md)の続きです。それぞれのライブラリが何のためのもの
 かと、短いスケッチ、このボードで知っておくことを書きます。APIの全体は
@@ -10,7 +10,7 @@ mcx-arduino-coreには12個のライブラリが付いています。ボード�
 IDEの**File → Examples**の、ライブラリの名前の下にあります（そこに並ぶ`mcxBoardCheck`は、
 [ボードを試すスケッチ](troubleshooting.ja.md#ボードが動くか確かめる)だけのものです）。
 
-`Servo`・`MsTimer2`・`TimerOne`・`WDT`は、UNO R3・R4向けのスケッチが使っているライブラリと同じ名前・
+`Servo`・`SoftwareSerial`・`MsTimer2`・`TimerOne`・`WDT`は、UNO R3・R4向けのスケッチが使っているライブラリと同じ名前・
 同じインターフェースなので、そのスケッチはそのままビルドできます。同じ名前のライブラリを
 ライブラリマネージャーで入れていても、ビルドはこのボード向けに書いた同梱のほうを選びます。
 
@@ -24,6 +24,7 @@ IDEの**File → Examples**の、ライブラリの名前の下にあります�
 | ホビー用のRCサーボを、どのデジタルピンからでも動かす | `Servo` | `<Servo.h>` |
 | SG90や連続回転のFS90Rを、角度や速さで動かす | `mcxRCServo` | `<SG90.h>`、`<FS90R.h>` |
 | 設定や回数を、リセットや書き込みをまたいで残す | `EEPROM` | `<EEPROM.h>` |
+| シリアルの機器を、好きな2本のピンでつなぐ（UNO R3と同じ） | `SoftwareSerial` | `<SoftwareSerial.h>` |
 | FRDM-MCXN947のオンボードのEthernetを使う | `MCXEthernet` | `<MCXEthernet.h>` |
 | スケッチが止まったらボードをリセットする（UNO R4のWDTライブラリと同じ） | `WDT` | `<WDT.h>` |
 | ボードをUSBのキーボードやマウスにする（公式の`Keyboard`・`Mouse`ライブラリで） | `HID` | `<Keyboard.h>`、`<Mouse.h>` |
@@ -212,6 +213,47 @@ AVRのEEPROMライブラリと同じインターフェース（`read()`、`write
 [API_COMPATIBILITY](../API_COMPATIBILITY.md#eeprom)（英語）にあります。書くのは何かが変わったときにして、
 `loop()`のたびには書きません。作例: `EEPROM_settings`。
 
+## `SoftwareSerial`: 好きな2本のピンでシリアル通信
+
+AVRのボードに付いてくるライブラリと同じインターフェースです。それを使って書かれたスケッチを
+動かすときや、シリアルの機器をボードのポートの数より多くつなぐときに使います。`Serial1`が
+空いていれば、そちらを使ってください。ハードウェアなので、スケッチが忙しくても取りこぼしません。
+
+```cpp
+#include <Arduino.h>
+#include <SoftwareSerial.h>
+
+SoftwareSerial device(10, 11);  // RX, TX
+
+void setup() {
+  Serial.begin(115200);
+  device.begin(9600);
+}
+
+void loop() {
+  if (device.available())
+    Serial.write(device.read());
+  if (Serial.available())
+    device.write(Serial.read());
+}
+```
+
+機器のTXを`D10`に、RXを`D11`に、GNDをGNDにつなぎます。**ピンに入れてよいのは3.3Vまで**です。
+5Vで送ってくる機器には、`D10`にレベル変換か分圧が要ります。
+
+- **速さ**: 19200までは、どのボードでも、`Servo`、`tone()`、PWMの無いピンの`analogWrite()`と同時に使えます。
+  38400も、それらを同時に使わなければ使えます。それより速いときは`Serial1`を使ってください
+- **RXのピン**: どのデジタルピンでも使えます。ただしFRDM-MCXC444の`D6`・`D7`・`D18`・`D19`・`A0`〜`A3`には
+  割り込みが無く、`begin()`がメッセージを出してスケッチを止めます
+- UNO R3と同じく、受信できるのは一度に1つの`SoftwareSerial`だけで、最後に`begin()`か`listen()`を
+  呼んだものです。読むまでに63バイトまでたまり、それより多く来たことは`overflow()`で分かります
+- UNO R3と違い、送信中も割り込みは止まりません。`millis()`は遅れず、送りながら受信もできます
+- 割り込みが止まっている間に届いたものは、消えたり化けたりします。`EEPROM`や`UsbDrive`に書いている間、
+  NeoPixelのテープに送っている間などです
+- データ8ビット、パリティなし、ストップ1ビットだけです
+
+作例: `SoftwareSerialExample`。
+
 ## `MCXEthernet`: FRDM-MCXN947のオンボードのEthernet
 
 公式のEthernetライブラリのクラス（`Ethernet`、`EthernetClient`、`EthernetServer`、
@@ -316,7 +358,7 @@ Arduinoの`MIDIUSB`ライブラリと同じインターフェースで、音や�
 
 | 機能 | MCXのボード | FRDM-MCXC444 |
 |---|---|---|
-| `millis()`、`delay()`、`MsTimer2`、`mcxTicker`、`UsbDrive` | SysTick | SysTick |
+| `millis()`、`delay()`、`MsTimer2`、`mcxTicker`、`UsbDrive`、`SoftwareSerial` | SysTick | SysTick |
 | `tone()` | CTIMER0 | PITのチャネル0 |
 | `TimerOne` | CTIMER1 | PITのチャネル1 |
 | PWMの無いピンの`analogWrite()`と`Servo`（同時に使える） | CTIMER2（FRDM-MCXN947はCTIMER3） | TPM2 |

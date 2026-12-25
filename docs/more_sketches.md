@@ -406,7 +406,8 @@ to a serial device while `Serial` stays on USB. To try it without one, connect
 </details>
 
 > **On FRDM-MCXC444**: there's no `Serial1`. As on UNO R3, `Serial` itself
-> is on `D0`/`D1` as well as the USB.
+> is on `D0`/`D1` as well as the USB. For a serial device, use
+> [`SoftwareSerial`](bundled_libraries.md#softwareserial-a-serial-port-on-any-two-pins) on two other pins.
 
 ```cpp
 #include <Arduino.h>

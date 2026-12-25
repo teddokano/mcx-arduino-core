@@ -2,7 +2,7 @@
 
 English | [日本語](bundled_libraries.ja.md)
 
-mcx-arduino-core comes with twelve libraries. They install with the board package, so
+mcx-arduino-core comes with thirteen libraries. They install with the board package, so
 there is nothing to add in the Library Manager: `#include` the header and use it. This
 guide picks up where the [tutorial](../TUTORIAL.md) ends. It says what each library is
 for, shows a short sketch, and lists what to know on these boards. The full API of
@@ -11,7 +11,7 @@ and every library's examples are under **File → Examples** in the IDE, in the
 library's name. (`mcxBoardCheck`, listed there too, is only a sketch that
 [tries the board](troubleshooting.md#check-that-the-board-works).)
 
-`Servo`, `MsTimer2`, `TimerOne` and `WDT` have the same names and interfaces as the
+`Servo`, `SoftwareSerial`, `MsTimer2`, `TimerOne` and `WDT` have the same names and interfaces as the
 libraries sketches for UNO R3 and R4 already use, so those sketches build unchanged. If one of
 those libraries is installed from the Library Manager too, the build picks the
 bundled one, which is the one written for these boards.
@@ -26,6 +26,7 @@ bundled one, which is the one written for these boards.
 | Turn a hobby RC servo, from any digital pin | `Servo` | `<Servo.h>` |
 | Turn an SG90 or a continuous-rotation FS90R, in degrees or speed | `mcxRCServo` | `<SG90.h>`, `<FS90R.h>` |
 | Keep settings or counts across resets and uploads | `EEPROM` | `<EEPROM.h>` |
+| Talk to a serial device on any two pins, as on UNO R3 | `SoftwareSerial` | `<SoftwareSerial.h>` |
 | Use FRDM-MCXN947's on-board Ethernet | `MCXEthernet` | `<MCXEthernet.h>` |
 | Reset the board when the sketch stops, as the UNO R4's WDT library does | `WDT` | `<WDT.h>` |
 | Make the board a USB keyboard or mouse, with the official `Keyboard` and `Mouse` libraries | `HID` | `<Keyboard.h>`, `<Mouse.h>` |
@@ -216,6 +217,49 @@ how many times the board has started; what a write costs is in
 [API_COMPATIBILITY](../API_COMPATIBILITY.md#eeprom). Write when something
 changes, not on every pass through `loop()`. Example: `EEPROM_settings`.
 
+## `SoftwareSerial`: a serial port on any two pins
+
+The interface of the library that comes with the AVR boards, for a sketch written with it,
+or for one serial device more than the board has ports for. Where `Serial1` is free, use
+that: it is hardware, and loses nothing however busy the sketch is.
+
+```cpp
+#include <Arduino.h>
+#include <SoftwareSerial.h>
+
+SoftwareSerial device(10, 11);  // RX, TX
+
+void setup() {
+  Serial.begin(115200);
+  device.begin(9600);
+}
+
+void loop() {
+  if (device.available())
+    Serial.write(device.read());
+  if (Serial.available())
+    device.write(Serial.read());
+}
+```
+
+Connect the device's TX to `D10` and its RX to `D11`, and GND to GND. **The pins take 3.3V
+only**: a device that sends at 5V needs a level shifter or a voltage divider on `D10`.
+
+- **Speed**: up to 19200 on every board, also while `Servo`, `tone()` and `analogWrite()` on
+  pins without PWM run. 38400 works too, as long as none of those runs at the same time.
+  Faster than that, use `Serial1`
+- **RX pin**: any digital pin, except that FRDM-MCXC444 has no interrupt on `D6`, `D7`, `D18`, `D19`
+  and `A0`-`A3`. `begin()` stops the sketch with a message there
+- As on UNO R3, only one `SoftwareSerial` receives at a time: the last one that `begin()` or
+  `listen()` was called for. 63 bytes wait to be read; `overflow()` says that more came
+- Unlike on UNO R3, interrupts stay on while it sends, so `millis()` keeps time, and it can
+  receive and send at once
+- What arrives while interrupts are off is lost or garbled: during an `EEPROM` or `UsbDrive`
+  write, or while a NeoPixel strip is set
+- 8 data bits, no parity, 1 stop bit
+
+Example: `SoftwareSerialExample`.
+
 ## `MCXEthernet`: FRDM-MCXN947's on-board Ethernet
 
 The official Ethernet library's classes (`Ethernet`, `EthernetClient`,
@@ -323,7 +367,7 @@ core are set up so that all of these can run at once:
 
 | Feature | MCX boards | FRDM-MCXC444 |
 |---|---|---|
-| `millis()`, `delay()`, `MsTimer2`, `mcxTicker`, `UsbDrive` | SysTick | SysTick |
+| `millis()`, `delay()`, `MsTimer2`, `mcxTicker`, `UsbDrive`, `SoftwareSerial` | SysTick | SysTick |
 | `tone()` | CTIMER0 | PIT channel 0 |
 | `TimerOne` | CTIMER1 | PIT channel 1 |
 | `analogWrite()` and `Servo` on a pin without PWM, together | CTIMER2 (CTIMER3 on FRDM-MCXN947) | TPM2 |

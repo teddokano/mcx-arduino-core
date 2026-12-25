@@ -26,6 +26,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   `SPI`, for which there is `UsbDriveCard`; it and drives on a medium of your own (`UsbDriveMedium`) are experimental, and
   may change in 1.x. It is on TinyUSB's mass storage class and FatFs R0.16. The new
   [UsbDrive guide](docs/usb_drive_guide.md) has the details
+- `SoftwareSerial`, a bundled library with the interface of the AVR core's: a serial port on any two digital pins (on
+  FRDM-MCXC444, RX on any with an interrupt). Dependable up to 19200 baud, and at 38400 without `Servo`, `tone()` or
+  `analogWrite()` on a pin without PWM running too. It takes no timer and no UART, and interrupts stay on while it sends.
+  An original implementation, not a port. Example: `test_SoftwareSerial`
 - `USB_IDENTITY( vid, pid, "maker", "product" )`, at the top of a sketch, gives a product of your own its USB vendor and
   product ID and names in place of the core's, for everything on the MCU's own USB connector
 - `BoardCheck` (**File → Examples → mcxBoardCheck**): a sketch that tries the board with no wiring, and prints the board, the
@@ -58,6 +62,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - After any `EEPROM` write the whole sketch ran slower until the next reset, some 6.5 times on FRDM-MCXA153 and
   FRDM-MCXA156 and 3.8 times on FRDM-MCXN947 and FRDM-MCXN236: the code cache was cleared after the write, and never
   turned on again. In every version with `EEPROM` up to 1.0.1. FRDM-MCXC444 was not affected
+- `micros()` called in an interrupt could rarely read 1ms short, when that interrupt cut into the core's own 1ms
+  interrupt just as it started (47 to 165 times in 540,000 calls from a timer interrupt every 37us). In 0.14.0 to 1.0.1
 - `SPI.transfer(buffer, size)` sent and received nothing when it came right after a one-byte
   `SPI.transfer()`, or after a transfer at a low rate, while the last frame was still going out (at 400kHz the
   next transfer had to wait some 20us; at 4MHz, rarely; at 12MHz, never seen). The buffer was filled with whatever

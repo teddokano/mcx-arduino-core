@@ -176,7 +176,7 @@ rearranges them.
 - **Time and sound**: `millis`/`micros`/`delay`, `tone`/`noTone`
 - **Text**: `String`, the `Print`/`Stream`/`Printable` base classes,
   `F()`/`PROGMEM`, and the UNO R3/R4 helpers and macros
-- **Bundled libraries**: `EEPROM`, `Servo`, the timer-interrupt libraries
+- **Bundled libraries**: `EEPROM`, `Servo`, `SoftwareSerial`, the timer-interrupt libraries
   `MsTimer2`, `TimerOne` and `mcxTicker`, the watchdog (`<avr/wdt.h>` and
   `WDT`), `HID` (for `Keyboard` and `Mouse`), `MIDIUSB`, `UsbDrive` (files, on a USB
   drive), and `mcxRCServo` and `mcxPinState`
@@ -254,6 +254,7 @@ mcx-arduino-core/
 │   │   ├── MCXEthernet/       #   FRDM-MCXN947's on-board Ethernet, with the official Ethernet API (lives here)
 │   │   ├── MsTimer2/          #   MsTimer2's API: a function every N ms, on the 1 ms tick (lives here)
 │   │   ├── Servo/             #   The official Servo library's API, on any pin (lives here)
+│   │   ├── SoftwareSerial/    #   The AVR core's SoftwareSerial API: a serial port on any two pins (lives here)
 │   │   ├── TimerOne/          #   TimerOne's API: a function every N us, without its PWM (lives here)
 │   │   ├── UsbDrive/          #   Files in the flash, as a USB drive for the PC, on TinyUSB and FatFs (lives here)
 │   │   ├── WDT/               #   The UNO R4's WDT API: the watchdog (lives here; <avr/wdt.h> is in the core)

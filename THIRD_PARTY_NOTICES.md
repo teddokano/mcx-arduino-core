@@ -20,8 +20,8 @@ No source code was copied from either project.
 The same holds for the rest of the Arduino API layer in
 `hardware/nxp/mcx/cores/arduino/arduino_api/` and for the bundled
 `hardware/nxp/mcx/libraries/EEPROM/`, `hardware/nxp/mcx/libraries/Servo/`,
-`hardware/nxp/mcx/libraries/MsTimer2/`, `hardware/nxp/mcx/libraries/TimerOne/` and
-`hardware/nxp/mcx/libraries/mcxTicker/`:
+`hardware/nxp/mcx/libraries/MsTimer2/`, `hardware/nxp/mcx/libraries/TimerOne/`,
+`hardware/nxp/mcx/libraries/SoftwareSerial/` and `hardware/nxp/mcx/libraries/mcxTicker/`:
 they are written from scratch to
 the interfaces those projects define, so that sketches and libraries
 written for them build and behave the same. That covers names,
@@ -30,7 +30,7 @@ signatures, default values and constant values (for example
 `onRequest()`, the `SERIAL_8N1` family, `BitOrder`, `SDA`/`SCL`, the
 network base classes `Client`/`Server`/`UDP`/`IPAddress`, the AVR EEPROM
 library's API, avr-libc's `<avr/wdt.h>` and the UNO R4 core's `WDT` library's
-APIs (the watchdog, 0.13.0), the official Servo library's API, the MsTimer2 and
+APIs (the watchdog, 0.13.0), the official Servo library's API, the AVR core's SoftwareSerial library's API, the MsTimer2 and
 TimerOne libraries' APIs, the API of the Ticker in the ESP32 and
 ESP8266 Arduino cores, which mcxTicker takes under its own class name, and
 the ESP32 core's `Wire.setPins()`, whose signature `TwoWire::setPins()` takes),

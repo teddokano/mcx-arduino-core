@@ -89,7 +89,8 @@ UNO R3より良くなる、または簡単になること:
 - **AVRのレジスタ**（`PORTB`・`DDRD`・`TCCR1A`など）はありません。それだけで書かれたライブラリも
   使えません。タイマーには`MsTimer2`・`TimerOne`・`mcxTicker`があります
   （[同梱ライブラリ](bundled_libraries.ja.md)）
-- **`SoftwareSerial`はありません**。`Serial1`を使ってください
+- **`SoftwareSerial`は19200まで**使えます（`Servo`や`tone()`を使わないスケッチなら38400まで）。`Serial1`が
+  空いていれば、そちらがおすすめです（[同梱ライブラリ](bundled_libraries.ja.md#softwareserial-好きな2本のピンでシリアル通信)）
 - **シリアルモニタを開いてもスケッチは再起動しません**（UNO R3では再起動します）。`setup()`の
   表示を見るには、RESETを押してください
 - **ピンの名前は使えません**。自分の変数に`SW2`・`PWM0`・`LEDR`などの名前は付けられません
