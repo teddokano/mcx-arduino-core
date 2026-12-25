@@ -85,6 +85,7 @@ int main( void )
 namespace {
 
 volatile uint32_t	ms_ticks		= 0;
+volatile bool		wrapped			= false;	// SysTick has, and ms_ticks doesn't have it yet
 uint32_t			cycles_per_us	= 1;
 uint32_t			cycles_per_ms	= 1000;
 bool				millis_ready	= false;
@@ -163,7 +164,13 @@ extern "C" void SysTick_Handler( void )
 	// lowest priority, and waits behind MCXEthernet's tick, for one):
 	// SysTick reloads by itself, so the next millisecond has already
 	// started on time, and micros() reads it from SysTick->VAL
+	uint32_t	primask	= __get_PRIMASK();
+
+	__disable_irq();
 	ms_ticks	= ms_ticks + 1;
+	(void)SysTick->CTRL;	// clears COUNTFLAG
+	wrapped		= false;
+	__set_PRIMASK( primask );
 #if defined( CPU_MCXC444VLH )
 	pwm_tpm_service( ms_ticks * 1000u );	// micros() at this tick
 #endif
@@ -220,7 +227,12 @@ unsigned long micros( void )
 	__disable_irq();
 	ms	= ms_ticks;
 	val	= SysTick->VAL;
-	if ( SCB->ICSR & SCB_ICSR_PENDSTSET_Msk )
+	//	Its handler may have started, so that the tick isn't pending any more,
+	//	and been interrupted before it counted: COUNTFLAG tells, once, as
+	//	reading it clears it
+	if ( SysTick->CTRL & SysTick_CTRL_COUNTFLAG_Msk )
+		wrapped	= true;
+	if ( wrapped || ( SCB->ICSR & SCB_ICSR_PENDSTSET_Msk ) )
 	{
 		ms++;
 		val	= SysTick->VAL;

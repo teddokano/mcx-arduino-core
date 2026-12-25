@@ -28,14 +28,36 @@
  *  half a millisecond late (on FRDM-MCXC444; from 0.14.0 every board
  *  reads micros() the same way).
  *
+ *  And micros() in an interrupt that cuts into the core's 1ms interrupt:
+ *  until 1.0.1 it could read a millisecond short there, so it went back
+ *  against the call before it (some 50 to 160 times in 540,000 calls).
+ *
  *  Wiring: none.
  *
  *  Automatic: reads "ALL OK" or "N FAILED" at the end.
  */
 
 #include <Arduino.h>
+#include <TimerOne.h>
+
+#if defined(FRDM_MCXC444)
+const IRQn_Type TIMER_IRQ = PIT_IRQn;  // TimerOne's
+#else
+const IRQn_Type TIMER_IRQ = CTIMER1_IRQn;
+#endif
 
 int failures = 0;
+
+volatile unsigned long calls = 0, wentBack = 0;
+unsigned long lastCall;
+
+void readMicros() {
+  unsigned long now = micros();
+  if ((long)(now - lastCall) < 0)
+    wentBack = wentBack + 1;
+  lastCall = now;
+  calls = calls + 1;
+}
 
 void check(const char *name, bool ok) {
   Serial.print(ok ? "  OK    " : "  FAIL  ");
@@ -62,10 +84,10 @@ void setup() {
   //  2: 3ms of micros() with interrupts off: no SysTick, so millis() stands
   noInterrupts();
   unsigned long ms_before = millis();
-  unsigned long calls = 0;
+  unsigned long reads = 0;
   for (int i = 0; i < 300; i++) {
     (void)micros();
-    calls++;
+    reads++;
     delayMicroseconds(10);
   }
   unsigned long ms_after = millis();
@@ -76,7 +98,7 @@ void setup() {
   Serial.print(", after ");
   Serial.print(ms_after);
   Serial.print(" (");
-  Serial.print(calls);
+  Serial.print(reads);
   Serial.println(" calls)");
   check("millis() stands still through 3ms of micros() with interrupts off",
         ms_after == ms_before && off_after_loop);
@@ -175,7 +197,29 @@ void setup() {
         m1 - m0 >= 19 && m1 - m0 <= 22 && m2 - m1 >= 19 && m2 - m1 <= 22);
 #endif
 
-  //  8: interrupts on again after all of it
+  //  8: in an interrupt every 37us, above the 1ms one in priority: micros()
+  //     never goes back, wherever in the 1ms interrupt it falls
+  Timer1.initialize(37);
+  for (int i = 0; i < 100; i++) {
+    volatile int spin = random(400);  // another phase against the tick,
+    while (spin > 0)                  // in steps finer than 1us
+      spin = spin - 1;
+    lastCall = micros();
+    Timer1.attachInterrupt(readMicros);
+    NVIC_SetPriority(TIMER_IRQ, 0);
+    Timer1.restart();
+    delay(50);
+    Timer1.stop();
+    Timer1.detachInterrupt();
+  }
+  Serial.print("        went back ");
+  Serial.print(wentBack);
+  Serial.print(" times in ");
+  Serial.print(calls);
+  Serial.println(" calls from an interrupt");
+  check("micros() in an interrupt never goes back", wentBack == 0 && calls > 100000);
+
+  //  9: interrupts on again after all of it
   check("interrupts are on at the end", (__get_PRIMASK() & 1) == 0);
 
   Serial.println();
