@@ -52,6 +52,7 @@ extern const UsbIdentity	usb_identity __attribute__(( weak ))	= { USB_VID, USB_P
 #define	BUFFER		CFG_TUD_CDC_TX_BUFSIZE	// TinyUSB's, one USB packet each way
 #define	DATA_IN		0x83	// endpoint
 #define	WRITE_GIVE_UP	100	// ms with no progress
+#define	AT_ONCE		16	// bytes write() copies with interrupts off
 
 namespace
 {
@@ -85,7 +86,23 @@ struct InterruptLock
 	~InterruptLock( void )					{ EnableGlobalIRQ( primask ); }
 };
 
-//	Each of these runs in the USB interrupt or with interrupts off
+//	read() and write() leave pull() and push() to the USB interrupt. With
+//	interrupts off in the sketch they held up its other interrupts for 100us
+//	and more, which SoftwareSerial, for one, can't have
+volatile bool	kicked;
+volatile bool	sof_on;		// at high speed: push() comes at the next frame
+
+void kick( void )
+{
+	kicked	= true;
+#if TUD_OPT_HIGH_SPEED
+	NVIC_SetPendingIRQ( USB1_HS_IRQn );
+#else
+	NVIC_SetPendingIRQ( USB0_IRQn );
+#endif
+}
+
+//	Each of these runs in the USB interrupt
 
 void pull( void )
 {
@@ -118,6 +135,24 @@ void push( void )
 	} while ( n == sizeof( packet ) );
 
 	tud_cdc_write_flush();
+}
+
+void kick_service( void )
+{
+	if ( !kicked )
+		return;
+	kicked	= false;
+
+	pull();
+	if ( tx.used() >= PACKET && tud_cdc_write_available() == BUFFER )
+		push();
+#if TUD_OPT_HIGH_SPEED
+	if ( tx.used() )
+	{
+		dcd_sof_enable( 0, true );
+		sof_on	= true;
+	}
+#endif
 }
 
 #if !TUD_OPT_HIGH_SPEED
@@ -172,6 +207,7 @@ void interrupt( void )
 
 	tud_int_handler( 0 );
 	tud_task();
+	kick_service();
 }
 #else
 /*	The USB block's clock is the PHY's own PLL, on the 24MHz crystal, so
@@ -208,6 +244,7 @@ void interrupt( void )
 
 	tud_int_handler( 0 );
 	tud_task();
+	kick_service();
 }
 #endif
 
@@ -398,6 +435,7 @@ void tud_mount_cb( void )
 {
 	//	What write() leaves short of a packet goes out at the next frame
 	tud_sof_cb_enable( true );
+	sof_on	= false;	// the next write() makes sure
 
 #if !TUD_OPT_HIGH_SPEED
 	follow_host_clock();
@@ -427,7 +465,10 @@ void tud_sof_cb( uint32_t frame_count )
 	//	A high-speed frame is 125us: no interrupt for each with nothing to
 	//	send. write() turns it on again
 	if ( !tx.used() )
+	{
 		dcd_sof_enable( 0, false );
+		sof_on	= false;
+	}
 #endif
 }
 
@@ -515,10 +556,7 @@ int USBSerialClass::read( void )
 
 	//	Only once there is room again for what the PC may be held up with
 	if ( rx.room() == PACKET )
-	{
-		InterruptLock	lock;
-		pull();
-	}
+		kick();
 	return c;
 }
 
@@ -544,18 +582,14 @@ size_t USBSerialClass::write( const uint8_t *buffer, size_t size )
 		size_t	before	= done;
 
 		{
-			InterruptLock	lock;
+			InterruptLock	lock;	// an interrupt's write() may cut in
 
-			while ( done < size && tx.room() )
+			for ( int i = 0; i < AT_ONCE && done < size && tx.room(); i++ )
 				tx.put( buffer[ done++ ] );
-
-			if ( tx.used() >= PACKET && tud_cdc_write_available() == BUFFER )
-				push();
-#if TUD_OPT_HIGH_SPEED
-			if ( tx.used() )
-				dcd_sof_enable( 0, true );
-#endif
 		}
+
+		if ( tx.used() >= PACKET || ( TUD_OPT_HIGH_SPEED && !sof_on ) )
+			kick();
 
 		if ( done != before )
 			last	= millis();
