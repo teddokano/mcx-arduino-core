@@ -23,7 +23,13 @@
  *  The flash from START: two units for the map, then the drive's and the spares.
  *  A map unit is the whole map with a sequence number and a checksum, then
  *  records, 4 bytes each, one a programming unit. When it is full, the other one
- *  is erased and gets the whole map. The highest valid number counts.
+ *  is erased and gets the whole map, and then the full one a mark in its last
+ *  place. The highest valid number counts.
+ *
+ *  A sketch that reaches past START takes the first map unit, or more. Without
+ *  the mark, the older map would then count: the right names and sizes, on data
+ *  that has gone elsewhere since. A map with the mark never counts, and with no
+ *  other the drive starts anew.
  *
  *  On FRDM-MCXA156 and FRDM-MCXC444 the program is in the same flash, and
  *  everything waits for an erase, 2 and 6ms. The ticks lost are made up for.
@@ -87,6 +93,7 @@ struct Map
 	uint8_t		place[ 256 - 12 ];	// of each of the drive's units
 };
 constexpr uint32_t	MAGIC	= 0x3150414D;	// "MAP1"
+constexpr uint32_t	MARK	= UNIT - RECORD;	// in a map unit: not erased once the other one has taken over
 static_assert( sizeof( Map ) == 256 && UNITS <= sizeof( Map::place ) && PLACES <= 255, "the map" );
 
 flash_config_t	flash;
@@ -103,7 +110,7 @@ uint32_t		number;		// the drive's unit being saved, or moved
 uint32_t		place;		// where to
 uint32_t		moved_at;	// records() at the last move, done or failed
 
-enum State { READY, MOVE, COPY, COMPARE, ERASE, PROGRAM, COMMIT, ERASE_MAP, PROGRAM_MAP };
+enum State { READY, MOVE, COPY, COMPARE, ERASE, PROGRAM, COMMIT, ERASE_MAP, PROGRAM_MAP, MARK_MAP };
 State			state	= READY;	// of saving it
 uint32_t		step;			// offset in unit
 bool			fresh;			// place has just been erased
@@ -360,7 +367,7 @@ bool read_map( uint32_t n, Map &m )
 //	All there have been, with a whole map as one of them
 uint32_t records( void )
 {
-	return map.number * ( ( UNIT - sizeof( Map ) ) / RECORD + 1 ) + ( map_next - sizeof( Map ) ) / RECORD;
+	return map.number * ( ( MARK - sizeof( Map ) ) / RECORD + 1 ) + ( map_next - sizeof( Map ) ) / RECORD;
 }
 
 //	@return the drive's unit to move: what is in the place whose turn it is, or in
@@ -388,38 +395,64 @@ uint32_t spare( void )
 	}
 }
 
+//	One that can't be read is a mark cut short: the other map was there by then
+bool marked( uint32_t n )
+{
+	alignas( 4 ) uint8_t	mark[ RECORD ];
+
+	return !read_flash( mark, map_address( n ) + MARK, RECORD ) || !erased( mark, RECORD );
+}
+
+//	Without it, all that is lost is what it is for
+void mark( uint32_t n )
+{
+	alignas( 4 ) uint8_t	mark[ RECORD ];
+
+	memset( mark, 0xFF, RECORD );
+	memset( mark, 0, 4 );
+	program_record( map_address( n ) + MARK, mark );
+}
+
+//	Nothing of what was there: neither a map, nor a volume where the first unit is to be
+bool new_map( void )
+{
+	memset( &map, 0xFF, sizeof( map ) );
+	map.magic	= MAGIC;
+	map.number	= 1;
+	for ( uint32_t i = 0; i < UNITS; i++ )
+		map.place[ i ]	= i;
+	map.sum		= map_sum( map );
+	map_unit	= 0;
+	map_next	= sizeof( Map );
+
+	bool	ok	= erase( map_address( 1 ) ) && erase( place_address( 0 ) ) && erase( map_address( 0 ) );
+
+	for ( uint32_t i = 0; ok && i < sizeof( Map ); i += PAGE )
+		ok	= program( map_address( 0 ) + i, (uint8_t *)&map + i );
+	return ok;
+}
+
 //	At the start, from the sketch. @return false when the flash doesn't take it
 bool open_map( void )
 {
 	alignas( 4 ) Map	other;
-	bool			first	= read_map( 0, map ), second = read_map( 1, other );
+	bool			first	= read_map( 0, map ) && !marked( 0 );
+	bool			second	= read_map( 1, other ) && !marked( 1 );
 
 	map_unit	= 0;
 	last_place	= 0;
 	moved_at	= NONE;
+	if ( !first && !second )
+		return new_map();
 	if ( second && ( !first || (int32_t)( other.number - map.number ) > 0 ) )
 	{
 		map		= other;
 		map_unit	= 1;
 	}
-	else if ( !first )	// a new drive, or one from before there was a map
-	{
-		memset( &map, 0xFF, sizeof( map ) );
-		map.magic	= MAGIC;
-		map.number	= 1;
-		for ( uint32_t i = 0; i < UNITS; i++ )
-			map.place[ i ]	= i;
-		map.sum		= map_sum( map );
-		map_next	= sizeof( Map );
+	if ( first && second )	// cut short between the map and the mark
+		mark( !map_unit );
 
-		bool	ok	= erase( map_address( 0 ) );
-
-		for ( uint32_t i = 0; ok && i < sizeof( Map ); i += PAGE )
-			ok	= program( map_address( 0 ) + i, (uint8_t *)&map + i );
-		return ok;
-	}
-
-	for ( map_next = sizeof( Map ); map_next < UNIT; map_next += RECORD )
+	for ( map_next = sizeof( Map ); map_next < MARK; map_next += RECORD )
 	{
 		alignas( 4 ) uint8_t	record[ RECORD ];
 
@@ -545,7 +578,7 @@ void do_step( void )
 	}
 	case COMMIT:
 	{
-		if ( map_next + RECORD > UNIT )
+		if ( map_next >= MARK )
 		{
 			state	= ERASE_MAP;
 			return;
@@ -564,7 +597,7 @@ void do_step( void )
 		//	Records after one that isn't there wouldn't be read: on to the other map unit
 		if ( !ok )
 		{
-			map_next	= UNIT;
+			map_next	= MARK;
 			return;
 		}
 		map_next		+= RECORD;
@@ -593,10 +626,14 @@ void do_step( void )
 			map		= next;
 			map_unit	= !map_unit;
 			map_next	= sizeof( Map );
-			finish( true );
+			state		= MARK_MAP;
 		}
 		return;
 	}
+	case MARK_MAP:
+		mark( !map_unit );
+		return finish( true );
+
 	case READY:
 		return;
 	}

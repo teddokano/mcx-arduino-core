@@ -30,7 +30,8 @@ goes wrong. SD cards and drives of your own are at the end, and are experimental
 
 - The drive takes the flash above the sketch, below `EEPROM`'s. With a sketch larger than
   the third column there is no drive: files don't open and `begin()` returns `false`.
-  Uploading such a sketch also overwrites the files.
+  Uploading such a sketch also overwrites the files: with a smaller sketch after it, the
+  drive is there again, empty.
 - Any other upload leaves the files as they are, with or without `UsbDrive` in the sketch.
 - The speeds were measured on a Mac with one large file, and are only a guide. Many small
   files take longer.
