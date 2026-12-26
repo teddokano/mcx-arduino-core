@@ -218,6 +218,10 @@ in [API_COMPATIBILITY.md](API_COMPATIBILITY.md).
   one focused sketch per feature (more of them than the documents show), and
   [`examples/release_check/`](examples/release_check) for a quick pass over
   most of them in a handful of uploads
+- [Let the Elves See the Shoes](docs/let_the_elves_see_the_shoes.md) — an
+  article on how this project is developed with a coding agent, and how the
+  boards tell it what really happened
+  ([in Japanese](https://qiita.com/teddokano/items/1631cc3176f9f8328ad1), on Qiita)
 
 ## Architecture
 
