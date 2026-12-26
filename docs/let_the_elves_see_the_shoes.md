@@ -230,9 +230,9 @@ The first two are the same trap as the 15 quiet minutes in Story 2: a test that 
 
 The agent is free to change code on a development branch without asking me. If it makes a mistake there, we can undo it. Publishing is different. Pushing to GitHub and making a release are hard to take back, so the agent waits until I say so.
 
-I learned to draw this line the hard way. Once I pasted a review of my release notes into the chat and added one vague word, something like “handle this”. The agent took it as permission and rewrote a branch that was already public. Now we have a written rule: a question is not approval.
+I learned to draw this line the hard way. Once I pasted a review of my release notes into the chat and added one vague word, something like “handle this”. The agent took it as permission and pushed a change to a branch that was already public. Now we have a written rule: a question is not approval.
 
-That rule and others like it live in a file called `CLAUDE.md`, which the agent reads at the start of every conversation. This is the third loop, the one that remembers. It has a cost, because the whole file is loaded before any work begins, and the agent can only hold so much text at once. Mine once grew to 579 KB. What helped me cut it down was a better question: not “do we still use this?” but “does the agent need this every time?”
+That rule lives in the notes the agent keeps in its memory for this project. Many others live in a file called `CLAUDE.md`, which the agent reads at the start of every conversation. This is the third loop, the one that remembers. It has a cost, because the whole file is loaded before any work begins, and the agent can only hold so much text at once. Mine once grew to 579 KB. What helped me cut it down was a better question: not “do we still use this?” but “does the agent need this every time?”
 
 ## What I cannot claim
 
