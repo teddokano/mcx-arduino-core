@@ -158,6 +158,7 @@ LinkServerが要るのは、FRDM-MCXC444と、FRDM-MCXN236のデバッグだけ�
   [mcxPinStateによるピン所有状況のデバッグ](docs/mcxpinstate_guide.md)
 - [新しいボードの移植](docs/porting_a_new_board.md) — このコアにFRDM-MCXボードを追加する手順（英語のみ）
 - [`examples/Arduino_compatible_API/`](examples/Arduino_compatible_API) — 機能ごとの単体のサンプル（作例集より多くあります）。少ない書き込み回数でひと通り確かめるなら[`examples/release_check/`](examples/release_check)
+- [小人に靴を見せよう：AIが実機の結果を自分で確かめられるようにする](https://qiita.com/teddokano/items/1631cc3176f9f8328ad1) — このプロジェクトをAIのコーディングエージェントとどう開発しているか、実機の結果をどうエージェントに返しているかの記事（Qiita。[英語版](docs/let_the_elves_see_the_shoes.md)）
 
 ## アーキテクチャ
 

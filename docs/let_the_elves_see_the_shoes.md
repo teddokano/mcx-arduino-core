@@ -2,6 +2,8 @@
 
 December 26, 2026 · OKANO Akifumi
 
+*[日本語版はこちら (Qiita)](https://qiita.com/teddokano/items/1631cc3176f9f8328ad1)*
+
 ![An elf on a shoemaker's bench inspects a circuit board with a magnifying glass; the board has jumper wires and a lit LED](img/elves/cover.png)
 
 In the Grimm tale, a poor shoemaker cuts his leather in the evening, goes to bed, and finds beautiful shoes in the morning. Elves made them while he slept.
