@@ -23,6 +23,20 @@ CLAUDE.mdが大きくなったので、読むときだけ開くようにここ�
   退避用は`packages/nxp`に`*-dev`のsymlinkが無ければ（Boards Managerで入れたものなら）何もしない。戻す用は両方に開発版があれば何もしない。
   退避先の名前に版の番号は入れていない（0.9.1までは手で`nxp-0.9.1-dev-env`などに移していた）
 
+### 実機での確認: `hw.py`（2026-12-27）
+1つのスケッチを、つながっているボードでビルドし、書き込み、シリアルの出力を判定する。標準ライブラリだけで動く（試したのはmacOSだけ。C444とN947で、成功と失敗の判定を確かめた）。
+```bash
+python3 .github/scripts/hw.py boards
+python3 .github/scripts/hw.py run examples/release_check/09_no_wiring_software_checks
+python3 .github/scripts/hw.py run <スケッチのフォルダー> a153 c444 --timeout 400
+```
+- ボードを書かなければ、つながっている全部。`--build-only`はビルドだけ（書かなければ5ボード）、`--no-verdict`は`ALL OK`を出さないスケッチ用、`--options upload_method=linkserver`はToolsメニューの選択。
+- **コアは、スケッチと同じリポジトリ（worktreeならそのworktree）のもの**を`mcxverify`という別の名前で使い、ほかのコアが混じったら`WRONG CORE`で止まる。リポジトリの外のスケッチは`--core <リポジトリ>`。
+- ポートを開いてから書き込み、スケッチの題の行（`=== ... ===`）より後の`ALL OK`・`N FAILED`だけを見る。時間内に出なければ`NO VERDICT`で失敗。題の行が無いスケッチでは、前のスケッチの出力と区別できないと表示する。終了コードは、全ボードが`ALL OK`のときだけ0。
+- 配線は`examples/release_check/README.md`の表で、ボードごとに確かめる。ポート名に入っているプローブの番号で、どの基板かも見る。
+- ログとビルドは`logs`に出るフォルダー（5ボードで約1GB）に残るので、記録したらゴミ箱へ移す。
+- `pulses.py <フォルダー>`は、Logic 2の`digital.csv`からパルス幅と周期を出す（周期の最大が平均の2倍近ければ、パルスが抜けている）。
+
 ## GitHub Actions
 - **`regression_check.yml`**: push・PRごとに全サンプルのコンパイル（fast/fullの2段）とhygieneチェック（`.github/scripts/check_repo_hygiene.py`、タグでは`--release`）。
   matrixはボード×`suite`（`examples`と、fullのときだけ`third_party`）。ジョブの中は`SWEEP_JOBS=$(nproc)`で並列にビルドする。
