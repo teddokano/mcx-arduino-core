@@ -133,7 +133,7 @@ On FRDM-MCXC444 (see [PIN_MAPPING_C444.md](PIN_MAPPING_C444.md)):
 |-----|--------|-------|
 | `pinMode` | ✅ | `INPUT` / `OUTPUT` / `INPUT_PULLUP` / `INPUT_PULLDOWN` / `OUTPUT_OPENDRAIN` |
 | `digitalWrite` / `digitalRead` | ✅ | |
-| `attachInterrupt` | ✅ | RISING / FALLING / CHANGE / LOW (level-triggered, fires repeatedly while held). The pin keeps what `pinMode()` set (direction, pull-up/pull-down), as on AVR. Before 0.8.0 the first call on a pin dropped its pull and made it an input, and CHANGE fired on the falling edge only |
+| `attachInterrupt` | ✅ | RISING / FALLING / CHANGE / LOW (level-triggered, fires repeatedly while held). On any digital pin but `D6`, `D7`, `D18`, `D19` and `A0`-`A3` on FRDM-MCXC444, whose ports have no interrupt: there it stops the sketch (`panic()`). The pin keeps what `pinMode()` set (direction, pull-up/pull-down), as on AVR. Before 0.8.0 the first call on a pin dropped its pull and made it an input, and CHANGE fired on the falling edge only |
 | `detachInterrupt` | ✅ | |
 | `digitalPinToInterrupt` / `NOT_AN_INTERRUPT` | ✅ | Every valid GPIO pin on this MCU supports interrupts, so `digitalPinToInterrupt()` never actually returns `NOT_AN_INTERRUPT` -- it's provided so sketches that check for it still compile |
 | `digitalPinToPort` / `digitalPinToBitMask` / `portOutputRegister` / `portInputRegister` / `portModeRegister` | ✅ | For fast-GPIO/bit-banging libraries; pin must have `pinMode()` called first |

@@ -104,8 +104,8 @@ public:
 	uint32_t	size( void );
 	const char	*name( void );
 	bool		isDirectory( void );
-	UsbDriveFile	openNextFile( void );		///< of a directory
-	bool		close( void );
+	UsbDriveFile	openNextFile( void );		///< of a directory. One that can't be opened, as it is open for writing, is left out
+	bool		close( void );			///< @return false when not everything written was saved
 
 private:
 	friend class UsbDriveVolume;
@@ -113,7 +113,8 @@ private:
 	Entry	*entry	= nullptr;
 };
 
-/** One drive. The PC has it from begin() to end(), or until it ejects it. The
+/** One drive. The PC has it from begin() to end(), or until it ejects it (when the
+ *  cable is plugged in again it is back, unless the sketch has written meanwhile). The
  *  sketch can read files at any time, and write them while the PC doesn't have
  *  this drive: two writers would spoil it. Every drive is on its own in this.
  *
@@ -141,7 +142,7 @@ public:
 	operator bool( void );
 
 	/** After the card is changed, while the PC doesn't have the drive, with no file
-	 *  open for writing. @return false with no medium */
+	 *  open for writing. @return false with no medium, or one that can't be read */
 	bool		restart( void );
 
 	/** Erase everything and make a FAT volume, up to 128MB. Not while the PC has it */

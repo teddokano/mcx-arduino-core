@@ -38,9 +38,6 @@ static void set_pin_mode( int pin_num, int mode )
 {
 		analog_pin_to_gpio( pin_num );
 
-		if ( soft_pwm_release_hook )
-				soft_pwm_release_hook( pin_num );
-
 		pin_modes[ pin_num ]    = (uint8_t)mode;
 
 		int     dir       = (mode == OUTPUT || mode == OUTPUT_OPENDRAIN) ? DigitalInOut::OUTPUT : DigitalInOut::INPUT;
@@ -82,6 +79,9 @@ void pinMode( int pin_num, int mode )
 
 		if ( pin_num < 0 || pin_num >= MAX_DIGITAL_PINS )
 				return;
+
+		if ( soft_pwm_release_hook )
+				soft_pwm_release_hook( pin_num );
 
 		set_pin_mode( pin_num, mode );
 }
@@ -155,7 +155,8 @@ void attachInterrupt( int pin_num, void (*callback)(void), int mode )
 				// the pin up afresh: input, no pull. Arduino's attachInterrupt()
 				// leaves the pin as pinMode() set it -- pinMode(INPUT_PULLUP)
 				// then attachInterrupt() is the usual way to wire a button or
-				// an open-drain INT line -- so put that back.
+				// an open-drain INT line -- so put that back. An
+				// analogWrite() by timer interrupt goes on.
 				if ( digital_pins[ pin_num ] != nullptr )
 						set_pin_mode( pin_num, pin_modes[ pin_num ] );
 		}

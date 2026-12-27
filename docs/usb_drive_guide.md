@@ -73,8 +73,8 @@ void loop() {
 | `file.print()`, `read()`, `available()`, ... | as `Serial`'s: a file is a `Stream` |
 | `file.read(buffer, n)` / `write(buffer, n)` | many bytes at once, much faster than one at a time |
 | `file.seek()` / `position()` / `size()` / `name()` | |
-| `file.flush()` / `close()` | after either, what was written stays without power |
-| `file.isDirectory()` / `openNextFile()` | go through a folder: `UsbDrive.open("/")` |
+| `file.flush()` / `close()` | after either, what was written stays without power. `close()` returns `false` when it couldn't be saved |
+| `file.isDirectory()` / `openNextFile()` | go through a folder: `UsbDrive.open("/")`. A file open for writing is left out |
 
 - Paths start with `/`. Names may be long, and in any language (UTF-8).
 - Up to four files can be open at once. A file closes by itself when its variable goes out
@@ -97,7 +97,8 @@ Two writers on one drive would spoil it, so only one has it at a time:
   stick. What the computer hasn't written yet is lost otherwise. `end()` also takes the
   board off USB for a moment when the drive wasn't ejected, with `SerialUSB`. On Linux, the
   board isn't always told of an eject: call `end()` after it.
-- After an eject, `begin()` shows the drive again.
+- After an eject, `begin()` shows the drive again. So does plugging the cable in again, unless the sketch has
+  written to the drive meanwhile.
 - `if (UsbDrive)` is true while a connected computer has the drive. It is false while the
   computer sleeps too, so don't take it for an eject.
 - The sketch can read a file the computer has just written, but computers write late: wait

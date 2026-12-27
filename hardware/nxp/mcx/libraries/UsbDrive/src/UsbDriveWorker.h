@@ -39,8 +39,10 @@ uint32_t	blocks( uint8_t lun );
 bool		open( uint8_t lun );	// the medium's begin()
 bool		read( uint8_t lun, uint32_t block, uint8_t *data );
 bool		write( uint8_t lun, uint32_t block, const uint8_t *data );
-bool		save( uint8_t lun );	// everything written, and wait for it
+bool		settle( uint8_t lun );	// have everything written saved, and wait for the end of it. @return false when it can't wait
+bool		save( uint8_t lun );	// settle(). @return false also when a sync() has failed since the last save()
 bool		saved( uint8_t lun );
+uint32_t	pc_writes( uint8_t lun );	// blocks, counted when they are in the medium
 uint32_t	errors( uint8_t lun );
 bool		hold( void );
 void		release( void );

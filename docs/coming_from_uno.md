@@ -74,7 +74,8 @@ shows where the resistors are.
 
 What works better, or more simply, than on UNO R3:
 
-- `analogWrite()` works on every digital pin, and so does `attachInterrupt()`
+- `analogWrite()` works on every digital pin, and so does `attachInterrupt()`, except on `D6`, `D7`, `D18`, `D19`
+  and `A0`-`A3` on FRDM-MCXC444: calling it there stops the sketch, with a message on the Serial Monitor
 - `Serial` and `Serial1` are separate ports, on every board but FRDM-MCXC444, so a
   device on `D0`/`D1` doesn't get in the way of uploading
 - There is much more RAM and flash, and `F()` is no longer needed (it still works)

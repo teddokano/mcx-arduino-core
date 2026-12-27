@@ -47,6 +47,8 @@ private:
 	bool		block_address	= false;
 	bool		streaming	= false;
 	bool		busy		= false;
+	bool		programming	= false;	// busy with a block it took
+	bool		spoiled		= false;	// it failed to write one, since the last sync()
 	uint8_t		tries		= 0;	// of a block that came out wrong
 	uint32_t	next_block	= 0;
 	uint32_t	busy_since	= 0;	// ms

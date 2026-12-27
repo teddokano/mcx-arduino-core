@@ -174,8 +174,8 @@ int UsbDriveCard::again( void )
 
 int UsbDriveCard::read( uint32_t block, uint8_t *data )
 {
-	if ( int r = settled(); r != true )
-		return r;
+	if ( settled() == AGAIN )	// a write that failed is sync()'s to tell
+		return AGAIN;
 	if ( streaming && block != next_block )
 		stop_stream();
 	if ( !streaming )
@@ -246,6 +246,7 @@ int UsbDriveCard::write( uint32_t block, const uint8_t *data )
 		{
 			ok		= true;
 			busy		= true;
+			programming	= true;
 			busy_since	= millis();
 			tries		= 0;
 		}
@@ -253,6 +254,7 @@ int UsbDriveCard::write( uint32_t block, const uint8_t *data )
 		{
 			wrong		= true;
 			busy		= true;
+			programming	= false;
 			busy_since	= millis();
 		}
 	}
@@ -260,7 +262,8 @@ int UsbDriveCard::write( uint32_t block, const uint8_t *data )
 	return wrong ? again() : ok;
 }
 
-//	@return AGAIN while the card is still writing a block, false if it never ends. A few bytes looked at, not waited
+//	@return AGAIN while the card is still writing a block, false if it never ends or the card
+//	couldn't write it. A few bytes looked at, not waited
 int UsbDriveCard::settled( void )
 {
 	if ( !busy )
@@ -273,17 +276,38 @@ int UsbDriveCard::settled( void )
 
 	for ( int i = 0; i < 16 && !r; i++ )
 		r	= SPI.transfer( 0xFF );
-	release();
 	if ( !r && millis() - busy_since < WRITE_MS )
+	{
+		release();
 		return AGAIN;
+	}
+
+	bool	ok	= r;
+
+	if ( ok && programming )
+	{
+		//	SEND_STATUS: locked, error, controller error, write protected. The other
+		//	bits may be left from reading, as "out of range" is after the last block
+		ok	= command( 13, 0 ) == 0;
+		ok	= !( SPI.transfer( 0xFF ) & 0x2D ) && ok;
+	}
+	release();
 	busy	= false;
-	return r != 0;
+	if ( !ok )
+		spoiled	= true;
+	return ok;
 }
 
 int UsbDriveCard::sync( void )
 {
 	stop_stream();
-	return settled();
+	if ( settled() == AGAIN )
+		return AGAIN;
+
+	bool	ok	= !spoiled;
+
+	spoiled	= false;
+	return ok;
 }
 
 void UsbDriveCard::idle( void )	{ stop_stream(); }
@@ -298,6 +322,7 @@ uint32_t UsbDriveCard::begin( void )
 
 	streaming	= false;
 	busy		= false;
+	spoiled		= false;
 	tries		= 0;
 	hz		= 400000;
 

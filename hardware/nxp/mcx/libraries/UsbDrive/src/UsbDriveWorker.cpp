@@ -67,6 +67,9 @@ struct Slot
 	uint32_t	blocks;
 	volatile bool	dirty;		// written, and sync() not done since
 	volatile bool	sync_now;
+	volatile bool	lost;		// the last sync() failed
+	volatile bool	unreported;	// one has, since the last save()
+	volatile uint32_t	pc_writes;
 	uint32_t	last_write;	// ms
 	uint32_t	last_use;	// ms
 	bool		active;		// used since idle()
@@ -218,6 +221,10 @@ void serve( Request *r )
 		}
 		s.again	= nullptr;
 
+		//	Only now: FatFs may have read the old block a moment ago
+		if ( !read && r == &from_usb )
+			s.pc_writes	= s.pc_writes + 1;
+
 		if ( read && answer == true )
 		{
 			InterruptLock	lock;
@@ -313,8 +320,12 @@ bool look_after( Slot &s, uint8_t lun )
 		s.sync_again	= said_again( s, answer, s.sync_again );
 		if ( s.sync_again )
 			return false;
-		if ( answer != true )
+		s.lost	= answer != true;
+		if ( s.lost )
+		{
+			s.unreported	= true;
 			failed( s );
+		}
 		s.sync_now	= false;
 		s.dirty		= false;
 		return true;
@@ -499,6 +510,8 @@ bool open( uint8_t lun )
 	drop_ahead();
 	s.blocks	= 0;
 	s.dirty		= false;
+	s.lost		= false;
+	s.unreported	= false;
 	s.again		= nullptr;
 	s.sync_again	= false;
 	s.blocks	= s.medium->begin();
@@ -509,12 +522,19 @@ bool open( uint8_t lun )
 bool read( uint8_t lun, uint32_t block, uint8_t *data )		{ return ask( READ, lun, block, data ); }
 bool write( uint8_t lun, uint32_t block, const uint8_t *data )	{ return ask( WRITE, lun, block, data ); }
 
-bool save( uint8_t lun )
+static bool pending( uint8_t lun )
+{
+	InterruptLock	lock;
+
+	return slots[ lun ].dirty || ( from_usb.op == WRITE && from_usb.lun == lun );
+}
+
+bool settle( uint8_t lun )
 {
 	if ( held || in_interrupt() || lun >= count )
 		return false;
 
-	while ( !saved( lun ) )
+	while ( pending( lun ) )
 	{
 		slots[ lun ].sync_now	= true;
 		wake();
@@ -522,12 +542,19 @@ bool save( uint8_t lun )
 	return true;
 }
 
-bool saved( uint8_t lun )
+bool save( uint8_t lun )
 {
-	InterruptLock	lock;
+	if ( !settle( lun ) )
+		return false;
 
-	return lun >= count || ( !slots[ lun ].dirty && !( from_usb.op == WRITE && from_usb.lun == lun ) );
+	bool	ok	= !slots[ lun ].unreported;
+
+	slots[ lun ].unreported	= false;
+	return ok;
 }
+
+bool saved( uint8_t lun )		{ return lun >= count || ( !pending( lun ) && !slots[ lun ].lost ); }
+uint32_t pc_writes( uint8_t lun )	{ return lun < count ? slots[ lun ].pc_writes : 0; }
 
 void save_soon( uint8_t lun )
 {

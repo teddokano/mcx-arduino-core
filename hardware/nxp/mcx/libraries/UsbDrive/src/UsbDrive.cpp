@@ -30,14 +30,29 @@ struct UsbDriveVolume::State
 {
 	volatile bool		shown;		// to the PC
 	volatile bool		ejected;	// by the PC, since
+	volatile bool		sketchs;	// written by the sketch since that: not the PC's until begin()
 	volatile bool		new_medium;	// the PC is to be told
-	volatile uint32_t	pc_writes;
 	bool			mounted;
-	uint32_t		fat_at;		// pc_writes when fat was mounted
+	bool			unread;		// not known whether there is a volume: restart() again
+	uint32_t		fat_at;		// drive::pc_writes() when fat was mounted
 	uint32_t		writers;	// files open for writing
 	FATFS			fat;
 
 	bool pc_has( uint8_t lun )	{ return drive::blocks( lun ) && shown && !ejected; }
+
+	//	Before the sketch writes. @return false while the PC has the drive
+	bool claim( uint8_t lun )
+	{
+		InterruptLock	lock;
+
+		if ( pc_has( lun ) )
+			return false;
+		sketchs	= true;
+		return true;
+	}
+
+	//	The PC looks again after an eject: plugged in anew, or started anew
+	void back( void )	{ if ( !sketchs ) ejected = false; }
 };
 
 namespace
@@ -65,7 +80,7 @@ void reset( uint8_t rhport )
 	usb_reset();
 	for ( auto s : states )
 		if ( s )
-			s->ejected	= false;
+			s->back();
 	mscd_reset( rhport );
 }
 
@@ -110,6 +125,7 @@ struct UsbDriveFile::Entry
 	UsbDriveVolume	*volume;
 	bool		directory;
 	bool		write;
+	bool		unsaved;	// flush() failed: close() tells
 	char		path[ 1 ];
 };
 
@@ -237,7 +253,7 @@ bool UsbDriveVolume::use( void )
 	if ( lun >= MAX )
 		return false;
 	if ( states[ lun ] )
-		return drive::blocks( lun );
+		return states[ lun ]->unread ? restart() : drive::blocks( lun );
 
 	State	*s	= (State *)calloc( 1, sizeof( State ) );
 
@@ -257,6 +273,7 @@ bool UsbDriveVolume::restart( void )
 	State	&s	= *states[ lun ];
 
 	s.mounted	= false;
+	s.unread	= false;
 	drive::save( lun );
 	if ( !drive::open( lun ) )
 		return false;
@@ -265,9 +282,18 @@ bool UsbDriveVolume::restart( void )
 	{
 		PATH( root, "" );
 
-		FRESULT	r	= f_mount( &s.fat, root, 1 );
+		const uint32_t	errors	= drive::errors( lun );
+		FRESULT		r	= f_mount( &s.fat, root, 1 );
+		bool		big	= r == FR_OK && too_big( lun );
 
-		if ( r == FR_NO_FILESYSTEM || r == FR_DISK_ERR || ( r == FR_OK && too_big( lun ) ) )
+		//	The medium failed: there may well be a volume, with files
+		if ( drive::errors( lun ) != errors )
+		{
+			s.unread	= true;
+			return false;
+		}
+		//	FR_DISK_ERR is then a volume that points outside the medium
+		if ( ( r == FR_NO_FILESYSTEM || r == FR_DISK_ERR || big ) && s.claim( lun ) )
 			make_fat( lun );
 	}
 	return true;
@@ -275,7 +301,7 @@ bool UsbDriveVolume::restart( void )
 
 bool UsbDriveVolume::format( void )
 {
-	if ( !use() || pc_has( lun ) || states[ lun ]->writers )
+	if ( !use() || states[ lun ]->writers || !states[ lun ]->claim( lun ) )
 		return false;
 	states[ lun ]->mounted	= false;
 	return make_fat( lun );
@@ -285,11 +311,11 @@ bool UsbDriveVolume::format( void )
 //	closes the files open for reading
 bool UsbDriveVolume::mount( bool to_write )
 {
-	if ( !use() || ( to_write && pc_has( lun ) ) )
+	if ( !use() || ( to_write && !states[ lun ]->claim( lun ) ) )
 		return false;
 
 	State		&s	= *states[ lun ];
-	uint32_t	now	= s.pc_writes;
+	uint32_t	now	= drive::pc_writes( lun );
 
 	if ( s.mounted && s.fat_at == now )
 		return true;
@@ -307,7 +333,7 @@ void UsbDriveVolume::release( void )		{ drive::release(); }
 
 bool UsbDriveVolume::begin( void )
 {
-	if ( !use() || states[ lun ]->writers || !drive::save( lun ) )
+	if ( !use() || states[ lun ]->writers || !drive::settle( lun ) )
 		return false;
 
 	State	&s	= *states[ lun ];
@@ -315,6 +341,7 @@ bool UsbDriveVolume::begin( void )
 	if ( !pc_has( lun ) )
 	{
 		s.mounted	= false;
+		s.sketchs	= false;
 		s.ejected	= false;
 		s.new_medium	= true;
 		s.shown		= true;
@@ -324,7 +351,7 @@ bool UsbDriveVolume::begin( void )
 
 bool UsbDriveVolume::end( void )
 {
-	if ( !use() || !drive::save( lun ) )
+	if ( !use() || !drive::settle( lun ) )
 		return false;
 
 	State	&s	= *states[ lun ];
@@ -457,7 +484,7 @@ bool UsbDriveFile::close( void )
 		f_closedir( &entry->dir );
 	else
 	{
-		ok	= f_close( &entry->file ) == FR_OK;
+		ok	= f_close( &entry->file ) == FR_OK && !entry->unsaved;
 		states[ entry->volume->lun ]->writers	-= entry->write;
 	}
 	free( entry );
@@ -471,7 +498,7 @@ uint32_t UsbDriveFile::size( void )	{ return ( entry && !entry->directory ) ? f_
 uint32_t UsbDriveFile::position( void )	{ return ( entry && !entry->directory ) ? f_tell( &entry->file ) : 0; }
 int UsbDriveFile::available( void )	{ return size() - position(); }
 bool UsbDriveFile::seek( uint32_t at )	{ return ( entry && !entry->directory ) && at <= size() && f_lseek( &entry->file, at ) == FR_OK; }
-void UsbDriveFile::flush( void )	{ if ( ( entry && !entry->directory ) && entry->write ) f_sync( &entry->file ); }
+void UsbDriveFile::flush( void )	{ if ( ( entry && !entry->directory ) && entry->write && f_sync( &entry->file ) != FR_OK ) entry->unsaved = true; }
 size_t UsbDriveFile::write( uint8_t c )	{ return write( &c, 1 ); }
 
 size_t UsbDriveFile::write( const uint8_t *data, size_t length )
@@ -511,17 +538,23 @@ UsbDriveFile UsbDriveFile::openNextFile( void )
 {
 	FILINFO	info;
 
-	if ( !isDirectory() || f_readdir( &entry->dir, &info ) != FR_OK || !info.fname[ 0 ] )
-		return UsbDriveFile();
+	while ( isDirectory() && f_readdir( &entry->dir, &info ) == FR_OK && info.fname[ 0 ] )
+	{
+		size_t	n	= strlen( entry->path );
+		char	path[ n + 1 + strlen( info.fname ) + 1 ];
 
-	size_t	n	= strlen( entry->path );
-	char	path[ n + 1 + strlen( info.fname ) + 1 ];
+		strcpy( path, entry->path );
+		if ( n && path[ n - 1 ] != '/' )
+			strcat( path, "/" );
+		strcat( path, info.fname );
 
-	strcpy( path, entry->path );
-	if ( n && path[ n - 1 ] != '/' )
-		strcat( path, "/" );
-	strcat( path, info.fname );
-	return entry->volume->open( path );
+		UsbDriveFile	f	= entry->volume->open( path );
+
+		if ( f )
+			return f;
+		//	Open for writing, say: an empty answer would end the list here
+	}
+	return UsbDriveFile();
 }
 
 extern "C"
@@ -566,7 +599,12 @@ bool tud_msc_start_stop_cb( uint8_t lun, uint8_t power_condition, bool start, bo
 {
 	save_soon( lun );
 	if ( load_eject && lun < drives() && states[ lun ] )
-		states[ lun ]->ejected	= !start;
+	{
+		if ( start )
+			states[ lun ]->back();
+		else
+			states[ lun ]->ejected	= true;
+	}
 	return true;
 }
 
@@ -597,8 +635,6 @@ int32_t tud_msc_write10_cb( uint8_t lun, uint32_t lba, uint32_t offset, uint8_t 
 {
 	if ( !inside( lun, lba, offset, size ) )
 		return TUD_MSC_RET_ERROR;
-
-	states[ lun ]->pc_writes	= states[ lun ]->pc_writes + 1;
 	return usb_write( lun, lba + offset / BLOCK, buffer, size );
 }
 }
