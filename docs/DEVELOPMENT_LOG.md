@@ -4030,7 +4030,8 @@ CLAUDE.mdが大きくなったので、今は効かない経緯・確認の記�
 - **バイナリ比較**: 1.0.1のタグのコアと、5ボードの全サンプル578個の`.bin`が**すべてバイト単位で同じ**。なので`release_check`は流さない
 - **書き込みの経路は変わった**ので、パッチリリースの決まりのとおり、全ボードをつないだままの書き込みとデバッグは省かない
 - CIは、いつもの確認とWindowsの試験の両方が成功。Macでは、空白と日本語の入ったフォルダーに置いて、ビルドと、LinkServer・probe-rsが起動して「プローブが無い」と言うところまで見た（同じ場所で1.0.1はビルドに失敗する）
-- **まだ**: 実際の基板への書き込み（特にWindowsで、LinkServerとprobe-rsの両方）、CHANGELOGの`[Unreleased]`を版と日付にすること、上流の`mcxPinState`の同じ1行、`main`・タグ・Release・索引・ステージング、出したあとの#8を閉じることと`1.1.0-dev`への取り込み
+- **Macでの実機確認**（2026-12-28、5枚をつないだまま。コアは空白と日本語の入ったフォルダーに置いた）: `arduino-cli upload`は、LinkServer（5枚）とprobe-rs（C444を除く4枚）の9通りとも、選んだ基板に書けた（基板名と方法を出すスケッチをシリアルで読んで確かめた）。`arduino-cli debug`も、LinkServer（5枚）とprobe-rs（A153・A156・N947）の8通りで`loop()`のブレークポイントに2回止まった。N947のLinkServerは最初の1回だけgdbがすぐ終わり（直前に別のデバッガを強制終了していた。原因は確かめていない）、そのあとの2回は通った
+- **まだ**: WindowsとLinuxでの実際の書き込みとDebug（特にWindowsで、LinkServerとprobe-rsの両方）、IDEのDebug、CHANGELOGの`[Unreleased]`を版と日付にすること、上流の`mcxPinState`の同じ1行、`main`・タグ・Release・索引・ステージング、出したあとの#8を閉じることと`1.1.0-dev`への取り込み
 
 ## variants/*/README.mdから移した記録（2026-11-29）
 
