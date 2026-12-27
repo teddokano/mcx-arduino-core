@@ -9,7 +9,7 @@
 
 #include	<cstring>
 
-int Stream::_timed_read( void )
+int Stream::timedRead( void )
 {
 	unsigned long	start	= millis();
 	int				c;
@@ -24,7 +24,7 @@ int Stream::_timed_read( void )
 	return	-1;
 }
 
-int Stream::_timed_peek( void )
+int Stream::timedPeek( void )
 {
 	unsigned long	start	= millis();
 	int				c;
@@ -45,7 +45,7 @@ size_t Stream::readBytes( char *buffer, size_t length )
 
 	while ( count < length )
 	{
-		int	c	= _timed_read();
+		int	c	= timedRead();
 		if ( c < 0 )
 			break;
 		buffer[ count++ ]	= (char)c;
@@ -60,7 +60,7 @@ size_t Stream::readBytesUntil( char terminator, char *buffer, size_t length )
 
 	while ( count < length )
 	{
-		int	c	= _timed_read();
+		int	c	= timedRead();
 		if ( c < 0 || c == terminator )
 			break;
 		buffer[ count++ ]	= (char)c;
@@ -74,7 +74,7 @@ String Stream::readString( void )
 	String	result;
 	int		c;
 
-	while ( ( c = _timed_read() ) >= 0 )
+	while ( ( c = timedRead() ) >= 0 )
 		result.concat( (char)c );
 
 	return	result;
@@ -85,7 +85,7 @@ String Stream::readStringUntil( char terminator )
 	String	result;
 	int		c;
 
-	while ( ( c = _timed_read() ) >= 0 && c != terminator )
+	while ( ( c = timedRead() ) >= 0 && c != terminator )
 		result.concat( (char)c );
 
 	return	result;
@@ -99,20 +99,20 @@ double Stream::_parseNumber( bool allow_decimal )
 	double	frac_scale	= 1;
 	bool	in_frac		= false;
 
-	int	c	= _timed_peek();
+	int	c	= timedPeek();
 
 	// discard anything that isn't the start of a number
 	while ( c >= 0 && c != '-' && ( c < '0' || c > '9' ) && !( allow_decimal && c == '.' ) )
 	{
 		read();
-		c	= _timed_peek();
+		c	= timedPeek();
 	}
 
 	if ( c == '-' )
 	{
 		negative	= true;
 		read();
-		c	= _timed_peek();
+		c	= timedPeek();
 	}
 
 	while ( c >= 0 )
@@ -140,7 +140,7 @@ double Stream::_parseNumber( bool allow_decimal )
 			break;
 		}
 
-		c	= _timed_peek();
+		c	= timedPeek();
 	}
 
 	value	+= frac;
@@ -168,7 +168,7 @@ bool Stream::find( const char *target )
 
 	while ( true )
 	{
-		int	c	= _timed_read();
+		int	c	= timedRead();
 		if ( c < 0 )
 			return	false;
 
@@ -194,7 +194,7 @@ bool Stream::find( const char *target, size_t length )
 
 	while ( true )
 	{
-		int	c	= _timed_read();
+		int	c	= timedRead();
 		if ( c < 0 )
 			return	false;
 
@@ -224,7 +224,7 @@ bool Stream::findUntil( const char *target, const char *terminator )
 
 	while ( true )
 	{
-		int	c	= _timed_read();
+		int	c	= timedRead();
 		if ( c < 0 )
 			return	false;
 

@@ -7,6 +7,12 @@
 #ifndef R01LIB_ARDUINO_SPI_H
 #define R01LIB_ARDUINO_SPI_H
 
+/** beginTransaction()/endTransaction() are here, as on AVR and UNO R4.
+ *  Libraries that check for it (Adafruit GFX and SSD1306, RF24, TFT_eSPI)
+ *  set their own clock and mode for each transfer only when it is defined.
+ */
+#define	SPI_HAS_TRANSACTION	1
+
 #include <cstdint>
 #include <cstddef>
 #include "io.h"	// ARD_MOSI/ARD_MISO/ARD_SCK/ARD_CS, used as default arguments below

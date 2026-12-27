@@ -217,6 +217,7 @@ examples/Arduino_compatible_API/test_digitalWrite_analog_pins	40604	20804
 examples/Arduino_compatible_API/test_digitalWrite_mikrobus_pins	40724	20852
 examples/Arduino_compatible_API/test_fault_report	40444	19476
 examples/Arduino_compatible_API/test_function_local_static	41308	19512
+examples/Arduino_compatible_API/test_library_headers	45612	21280
 examples/Arduino_compatible_API/test_math_constants	46516	19472
 examples/Arduino_compatible_API/test_mcxTicker	47256	19684
 examples/Arduino_compatible_API/test_micros_noInterrupts	44840	19524

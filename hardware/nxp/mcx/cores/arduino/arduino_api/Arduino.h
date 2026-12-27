@@ -14,9 +14,15 @@
 #ifndef R01LIB_ARDUINO_H
 #define R01LIB_ARDUINO_H
 
+#ifndef __cplusplus
+//	A sketch's or a library's .c file: the part of the API that is C
+#include	"arduino_c.h"
+#else
+
 #include	<math.h>
 #include	<cstdlib>
 #include	<cctype>
+#include	<inttypes.h>	// PRIu32 and the like, as with AVR's and UNO R4's
 
 #include	"mcx_arduino_core_version.h"
 
@@ -30,6 +36,7 @@
  *  F()-string overloads.
  */
 #include	"avr/pgmspace.h"
+#include	"binary.h"
 
 class __FlashStringHelper;
 /** Wrap a string literal for the String/Print/SerialClass overloads that
@@ -62,6 +69,14 @@ class __FlashStringHelper;
 #undef	SPI0
 #undef	SPI1
 #endif
+
+// The chip headers name their CAN controllers CAN0 and CAN1, as register
+// pointers, on every board but FRDM-MCXA153 and FRDM-MCXC444. A sketch for
+// an MCP2515 CAN module has an object of that name (MCP_CAN CAN0( 10 );,
+// in the mcp_can library's examples). The registers can still be reached
+// as (CAN_Type *)CAN0_BASE
+#undef	CAN0
+#undef	CAN1
 
 // The constants, macros, and templates below (through the min()/max()/
 // bit-manipulation/map()/random() section) are original reimplementations of
@@ -335,5 +350,7 @@ inline bool isSpace( int c )           { return	isspace( c ); }
 inline bool isUpperCase( int c )       { return	isupper( c ); }
 inline bool isHexadecimalDigit( int c ){ return	isxdigit( c ); }
 ///@}
+
+#endif // __cplusplus
 
 #endif // !R01LIB_ARDUINO_H

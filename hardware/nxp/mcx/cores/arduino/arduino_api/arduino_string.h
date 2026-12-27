@@ -206,6 +206,11 @@ private:
 	void	_from_double( double value, unsigned char decimalPlaces );
 };
 
+/** The type of a String expression on AVR (a + b + c), for libraries that
+ *  name it in a parameter (Simple FOC). It is String itself here.
+ */
+typedef	String	StringSumHelper;
+
 /** @name Free operator+ overloads
  *  Each concatenates rhs onto a copy of lhs (by value, so this always
  *  copies lhs once) and returns the result, e.g. `String s = "x=" + n;`.

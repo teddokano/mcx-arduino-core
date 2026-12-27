@@ -29,6 +29,8 @@ public:
 	 * @param timeout timeout in milliseconds (default 1000)
 	 */
 	void	setTimeout( unsigned long timeout ) { _timeout = timeout; }
+	/** @return the timeout setTimeout() set, in milliseconds */
+	unsigned long	getTimeout( void ) const { return _timeout; }
 
 	/** Read up to length bytes, stopping early on timeout.
 	 * @param buffer destination buffer
@@ -86,6 +88,8 @@ public:
 	 * @return true if found, false on timeout
 	 */
 	bool	find( const char *target, size_t length );
+	/** The same, for one byte */
+	bool	find( char target ) { return find( &target, 1 ); }
 
 	/** Like find(), but also gives up (returning false) if terminator is
 	 *  matched before target is.
@@ -96,10 +100,12 @@ public:
 	bool	findUntil( const char *target, const char *terminator );
 
 protected:
+	//	By the names AVR's and UNO R4's Stream have them, for a library whose
+	//	class derives from Stream and calls them (ArduinoHttpClient)
 	/** @return next byte, waiting up to _timeout ms for one to arrive; -1 on timeout */
-	int		_timed_read( void );
+	int		timedRead( void );
 	/** @return next byte without consuming it, waiting up to _timeout ms for one to arrive; -1 on timeout */
-	int		_timed_peek( void );
+	int		timedPeek( void );
 	/** Shared implementation behind parseInt()/parseFloat().
 	 * @param allow_decimal accept a decimal point (parseFloat()) or not (parseInt())
 	 * @return the parsed value, or 0 if none was found before timeout

@@ -33,6 +33,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - `OneWire`, bundled: Paul Stoffregen's OneWire 2.3.8 with code for this core, for DS18B20 temperature sensors and other
   1-Wire devices. The library as released builds, but reads each bit too late on these boards. Sketches, and libraries
   such as DallasTemperature, get the bundled one without a change. Example: `test_OneWire`
+- What third-party libraries expect of a core, found by building the examples of 72 popular ones. LoRa, LedControl,
+  LiquidCrystal I2C, Adafruit's ILI9341, ST7735/ST7789 and TouchScreen, GxEPD2, TFT_eSPI, Simple FOC, mcp_can and
+  ArduinoHttpClient failed to build for want of these, and now build:
+  - The binary constants `B0` to `B11111111`
+  - The headers `<pins_arduino.h>`, `<wiring_private.h>`, `<HardwareSerial.h>` and `<WString.h>`, and `<avr/interrupt.h>`
+    with `cli()` and `sei()` (without `ISR()`, whose vectors are the AVR's own)
+  - `StringSumHelper`; `Stream`'s `timedRead()`, `timedPeek()`, `getTimeout()` and `find(char)`; `PRIu32` and the like
+    without including `<inttypes.h>`
+  - `Arduino.h` can be included from a `.c` file, and gives it the types, constants, macros and plain functions
+  - Libraries that come compiled (`precompiled=true`), such as Bosch's BSEC2, are linked. BSEC2 has no version for
+    FRDM-MCXA153's core
+
+  Example: `test_library_headers`
 - [llms.txt](docs/llms.txt), the guide to give an AI tool that writes sketches, now has a table of what differs between the
   boards. The README and the tutorial say how to use it
 - `USB_IDENTITY( vid, pid, "maker", "product" )`, at the top of a sketch, gives a product of your own its USB vendor and
@@ -53,6 +66,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   on-board sensor as a moving graph in a browser) and `WebColorPicker_N947` (the RGB LED's color from a phone or PC)
 
 ### Changed
+- `SPI_HAS_TRANSACTION` is defined, as on other cores. Libraries that look for it (Adafruit GFX and SSD1306 on SPI, RF24,
+  TFT_eSPI) now set their own SPI clock and mode, where they used the ones `SPI` had
+- `CAN0` and `CAN1`, the chip headers' register pointers, are no longer defined in a sketch, so `MCP_CAN CAN0(10);`
+  builds. Write `((CAN_Type *)CAN0_BASE)` for the registers
 - `analogWrite()` with a value between 0 and the maximum, on a pin without PWM hardware, used to drive the pin steadily
   LOW or HIGH; it now gives PWM. 0 and the maximum are steady levels as before
 - `Servo` on pins without PWM hardware shares its timer with that PWM. The timer and its interrupt handler

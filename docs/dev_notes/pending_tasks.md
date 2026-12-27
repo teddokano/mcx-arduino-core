@@ -104,3 +104,7 @@ CLAUDE.mdが大きくなったので、読むときだけ開くようにここ�
    - 確認（macOS）: 媒体の失敗をわざと起こす試験が5枚ともALL OK。Macとの取り出し・挿し直しの試験がA153（RAMのドライブ）でALL OK。`test_attachInterrupt_keeps_pinMode`と`test_analogWrite_any_pin`も5枚ともALL OK。全サンプル×5ボードのビルドは666件で失敗0
    - サイズが変わったのは`UsbDrive`を使うスケッチだけ（フラッシュが448〜632バイト、RAMが16〜20バイト増えた）
    - **まだ**: SDカードでの確認（シールドが要る。A153の`release_check/33`で一緒に見る）、内蔵フラッシュのドライブでの`33`の流し直し（4枚、MCU USBのケーブルが要る）
+18. **人気のライブラリのビルド調査と、コアの不足の直し**（2026-12-27、ユーザーが指示）。72本・377個の例を流し、`B101`などの定数、`pins_arduino.h`ほかのヘッダー、`SPI_HAS_TRANSACTION`、`StringSumHelper`、`Stream::timedRead()`、`<inttypes.h>`、`.c`からの`Arduino.h`、`precompiled`のライブラリのリンクを足した。結果と、通らないライブラリの一覧は`memo/library_survey.md`
+   - `.c`からの`Arduino.h`は`arduino_c.h`。関数はC++の側と同じもので、C++の名前（マングルした名前）で宣言しているので、`arduino_io.h`などで引数の型を変えたら、ここも変える（忘れると`test_library_headers`がリンクで止まる）。ピンの番号は`arduino_c_pins.h`で、`arduino_io.cpp`の`static_assert`が`ArduinoPinNum`と照らす
+   - `test_library_headers`は5枚ともALL OK（2026-12-27）
+   - **まだ**: 上流への提案（FastLED・IRremote・Encoderなど）、CIに足すライブラリ、RS485の既定のピン。どれもユーザーが決める。部品をつないだ確認もしていない

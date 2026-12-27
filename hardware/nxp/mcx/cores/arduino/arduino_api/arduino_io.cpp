@@ -300,3 +300,9 @@ unsigned long pulseInLong( int pin_num, bool state, unsigned long timeout )
 {
 		return	pulseIn( pin_num, state, timeout );
 }
+
+// The pin numbers a C file gets from Arduino.h (arduino_c_pins.h) are these
+#include	"arduino_c_pins.h"
+#define	MCX_C_PIN( name, number )	static_assert( name == number );
+MCX_C_PINS
+#undef	MCX_C_PIN
