@@ -97,7 +97,9 @@ uint32_t eepromSum() {
 }
 
 void removeFiles() {
-  for (const char *name : {"big.bin", "moved.bin", "log.txt", "id.txt", "pc0.bin", "pc1.bin", "pc2.bin", "after.bin", "eeprom.txt"}) {
+  // The "._" ones are macOS's, 4KB each, beside the files it writes
+  for (const char *name : {"big.bin", "moved.bin", "log.txt", "id.txt", "pc0.bin", "pc1.bin", "pc2.bin", "after.bin", "eeprom.txt",
+                           "._pc0.bin", "._pc1.bin", "._pc2.bin"}) {
     char path[32];
     snprintf(path, sizeof(path), FOLDER "%s", name);
     UsbDrive.remove(path);
