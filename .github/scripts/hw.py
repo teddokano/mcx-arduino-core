@@ -43,7 +43,7 @@ def connected():
             found.setdefault("unknown", []).append(address)
     # the builtin serial discovery reports the same ports, without a board
     named = {p for b, ps in found.items() if b != "unknown" for p in ps}
-    found["unknown"] = [p for p in found.get("unknown", []) if p not in named]
+    found["unknown"] = sorted(set(found.get("unknown", [])) - named)
     return {b: ps for b, ps in found.items() if ps}
 
 
@@ -199,7 +199,7 @@ def main():
         found = connected()
         for b in BOARDS + ["unknown"]:
             for p in found.get(b, []):
-                print(f"{b:8}{p}")
+                print(f"{b:8}{p}" + ("   (name it with --port BOARD=...)" if b == "unknown" else ""))
         if not found:
             print("no boards")
         return 0
@@ -237,7 +237,7 @@ def main():
     ports = {}
     if not a.build_only:
         given = dict(p.split("=", 1) for p in a.port)
-        found = {} if given and set(a.boards or given) <= set(given) else connected()
+        found = {} if a.boards and set(a.boards) <= set(given) else connected()
         for b in a.boards or [b for b in BOARDS if b in found or b in given]:
             p = [given[b]] if b in given else found.get(b, [])
             if len(p) != 1:
