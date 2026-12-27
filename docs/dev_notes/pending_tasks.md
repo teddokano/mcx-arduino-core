@@ -78,7 +78,7 @@ CLAUDE.mdが大きくなったので、読むときだけ開くようにここ�
    - **直した**: `CTIMER2_IRQHandler`（N947は`CTIMER3_IRQHandler`、C444は`TPM2_IRQHandler`）を自分で書いたスケッチが、`analogWrite()`を使わなくてもリンクできなくなっていた（コアは`--whole-archive`で全部入るので、`arduino_shared_timer.cpp`の同じ名前とぶつかる）。CTIMERはSDKの`CTIMER_RegisterCallBack()`、C444は`TPM2_DriverIRQHandler`で受けるようにした。**コアに`..._IRQHandler`を足すときは同じことに注意する**
    - 同梱ライブラリと同じ名前のライブラリを利用者が入れていると、同梱のほうが使われる（`library.properties`の`architectures`が`mcx`のため）。CHANGELOGに書いた
    - 直したあと、全サンプル×5ボード（671件）と外部ライブラリ（5ボード×164件）は、どちらも予定どおり
-   - **まだ**: 直したタイマーの実機での確認（手順は`memo/hardware_checks_before_1.1.0.md`の0）
+   - 直したタイマーの確認: `test_analogWrite_any_pin`と`release_check`の`01`・`13`は5枚とも`ALL OK`（2026-12-28、`6c5f6ba`、macOS）。同じ配線で`12`・`11`も5枚とも`ALL OK`（C444の`12`は、D11-D12のジャンパの接触が悪く、挿し直して通った）
 20. **基板もPCも無い間の確認と準備**（2026-12-27、ユーザーが指示）。WindowsはGitHubの`windows-latest`で試した
    - **見つけて直した不具合: パッケージの入ったフォルダーのパスに空白があると、ビルドも書き込みもできない**（Windowsのユーザー名が`Jane Doe`のような場合。最初の版から1.0.1まで）。`platform.txt`の`-I{build.core.path}`などと、書き込みスクリプトのパスが引用符で囲まれていなかった。`upload.bat`は、`.elf`のパスの引用符も二重にして壊していた
    - Windowsの`.bat`は`cmd /c call "..."`で起動する。`.bat`を直接起動すると、`cmd`がパスの引用符を外す。パスは`\`で書く（引用符の無いとき、`/`のあとをオプションと読むため）
