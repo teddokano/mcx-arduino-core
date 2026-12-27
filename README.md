@@ -42,6 +42,13 @@ otherwise.
 **The pins are 3.3V, not 5V.** Before you connect a 5V part or a UNO shield, see
 [Coming from Arduino UNO](docs/coming_from_uno.md).
 
+**Asking an AI to write a sketch?** Give it this link as well. AI tools don't know these boards well, and
+without it they often pick the wrong pins, or names that no longer exist (put your own board's name in):
+
+```
+Read https://teddokano.github.io/mcx-arduino-core/llms.txt first. My board is FRDM-MCXA153.
+```
+
 ## Installation
 
 1. Open [Arduino IDE](https://docs.arduino.cc/software/ide/) 2.x

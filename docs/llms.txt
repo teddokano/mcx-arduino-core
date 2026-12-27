@@ -20,6 +20,24 @@ Points to keep in mind when writing a sketch for this core:
 - Ethernet: on FRDM-MCXN947, the bundled `MCXEthernet` library (`#include <MCXEthernet.h>`, with the same classes as the official Ethernet library) uses the on-board port. On any of the boards, the official `Ethernet` library works with a W5500 module.
 - `Servo` and `EEPROM` are bundled, with the same API as the official libraries, and so are `MsTimer2` and `TimerOne`, with the API of the AVR libraries of those names (`TimerOne` without its PWM functions: use `analogWrite()` and `analogWriteFrequency()`). `SoftwareSerial` is bundled too, with the AVR library's API: use it up to 19200 baud, and `Serial1` where it is free. `OneWire` (from 1.1.0) is bundled as well, for DS18B20 and other 1-Wire parts, and DallasTemperature works on it: the Library Manager's own OneWire is too slow on this core before 1.1.0. `mcxTicker` has the API of the ESP32/ESP8266 cores' `Ticker` under the class name `mcxTicker` (`#include <mcxTicker.h>`, `mcxTicker t; t.attach_ms(500, f);`), for any number of functions, in whole milliseconds. The watchdog has avr-libc's `<avr/wdt.h>` (`wdt_enable(WDTO_2S)`, `wdt_reset()`, `MCUSR & _BV(WDRF)`) and the bundled `WDT` library with the UNO R4's API (`WDT.begin(ms)`, `WDT.refresh()`); it can't be stopped once started (`wdt_disable()` only stops it resetting the board).
 
+## The boards at a glance
+
+Where the boards differ most. The pin mapping of each board, linked below, has every pin.
+
+| | FRDM-MCXA153 | FRDM-MCXN947 | FRDM-MCXA156 | FRDM-MCXN236 | FRDM-MCXC444 |
+|---|---|---|---|---|---|
+| `Serial1` (RX/TX) | `D0`/`D1` | **not `D0`/`D1`**: `MB_RX`/`MB_TX`, on the MikroBus header | `D0`/`D1` | `D0`/`D1` | **none**: `D0`/`D1` are `Serial`'s. Use `SoftwareSerial` on two other pins, such as `D2`/`D3` |
+| `Wire` (SDA/SCL) | `D18`/`D19` | `D18`/`D19` | `D18`/`D19` | `D18`/`D19` | `D18`/`D19` |
+| On-board sensor | temperature, P3T1755, `0x48` on `Wire1` | temperature, P3T1755, `0x48` on `Wire1` (`MB_RX`/`MB_TX`: not together with `Serial1`) | temperature, P3T1755, `0x48` on **`Wire`** | accelerometer, FXLS8974CF, `0x18` on `Wire1` | accelerometer, FXLS8974CF, `0x18` on `Wire1` |
+| `analogRead()` works on | `A0`-`A3` | `A2`-`A5` | `A0`-`A3`; `A4`/`A5` after removing R75 and R76 | `A0`, `A4`, `A5`; `A1` after removing R25, `A2` after removing R67; never `A3` | `A0`-`A5` |
+| I2C on `A4`/`A5` | no | no | `Wire.setPins(A4, A5)`, after removing R75 and R76 | `Wire.setPins(A4, A5)` | `Wire.setPins(A4, A5)` |
+| `SPI` | ready | ready | after moving R59 and R60 to 2-3 | ready | ready (`SCK` is also `LEDG`) |
+| On-board parts that share a pin | `LEDB` is `D3`, `LEDR` is `D5`, `LEDG` is `D6` | `LEDB` is `D6`, `LEDR` is `D9`, `LEDG` is `D10`, `SW2` is `A5` | `LEDR` is `D3` | `LEDB` is `A3` | `LEDB` is `D6`, `LEDG` is `D13`, `SW3` is `D4` |
+
+FRDM-MCXA156 is the one board whose on-board sensor is on `Wire`, so a scan of `D18`/`D19` finds it at `0x48`. The resistors to remove (R75 and R76, R25 and R67) connect those pins to the on-board CAN transceiver: removing them gives up the board's CAN interface.
+
+On every board: buttons `SW2` and `SW3` (`INPUT_PULLUP`, `LOW` when pressed, `attachInterrupt()` works on `SW2`), and `analogRead()` gives 0 to 1023 for 0 to 3.3V.
+
 ## Docs
 
 - [README](https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/README.md): supported boards, installation, and an overview of the package

@@ -226,6 +226,12 @@ void loop() {
 | 止めながら動きを調べる | [デバッグ](README.ja.md#デバッグ) |
 | 使える関数を調べる | [API_COMPATIBILITY.md](API_COMPATIBILITY.md)（英語） |
 
+**AIにスケッチを書いてもらうときは**、次の文も一緒に渡してください。AIはこのボードをよく知らないので、これが無いと、違うピンや、もう無い名前を使うことがよくあります（ボード名は、お使いのものに直してください）。
+
+```
+先に https://teddokano.github.io/mcx-arduino-core/llms.txt を読んでください。ボードはFRDM-MCXA153です。
+```
+
 ## 移した節
 
 このページにあった節は、次の文書に移りました。

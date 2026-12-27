@@ -32,6 +32,12 @@ English version → [README.md](README.md)
 
 **ピンは5Vではなく3.3Vです。** 5Vの部品やUNO用のシールドをつなぐ前に、[Arduino UNOから来た方へ](docs/coming_from_uno.ja.md)を見てください。
 
+**AIにスケッチを書いてもらうときは**、次の文も一緒に渡してください。AIはこのボードをよく知らないので、これが無いと、違うピンや、もう無い名前を使うことがよくあります（ボード名は、お使いのものに直してください）。
+
+```
+先に https://teddokano.github.io/mcx-arduino-core/llms.txt を読んでください。ボードはFRDM-MCXA153です。
+```
+
 ## インストール
 
 1. [Arduino IDE](https://docs.arduino.cc/software/ide/) 2.xを開く

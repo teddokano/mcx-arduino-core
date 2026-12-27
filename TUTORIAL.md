@@ -282,6 +282,13 @@ signal to them.**
 | Stop the sketch and look inside | [Debugging](README.md#debugging) |
 | Look up a function | [API_COMPATIBILITY.md](API_COMPATIBILITY.md) |
 
+**Asking an AI to write a sketch?** Give it this link as well. AI tools don't know these boards well, and
+without it they often pick the wrong pins, or names that no longer exist (put your own board's name in):
+
+```
+Read https://teddokano.github.io/mcx-arduino-core/llms.txt first. My board is FRDM-MCXA153.
+```
+
 ## Sections that moved
 
 These used to be on this page:

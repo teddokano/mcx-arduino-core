@@ -33,6 +33,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - `OneWire`, bundled: Paul Stoffregen's OneWire 2.3.8 with code for this core, for DS18B20 temperature sensors and other
   1-Wire devices. The library as released builds, but reads each bit too late on these boards. Sketches, and libraries
   such as DallasTemperature, get the bundled one without a change. Example: `test_OneWire`
+- [llms.txt](docs/llms.txt), the guide to give an AI tool that writes sketches, now has a table of what differs between the
+  boards. The README and the tutorial say how to use it
 - `USB_IDENTITY( vid, pid, "maker", "product" )`, at the top of a sketch, gives a product of your own its USB vendor and
   product ID and names in place of the core's, for everything on the MCU's own USB connector
 - `BoardCheck` (**File → Examples → mcxBoardCheck**): a sketch that tries the board with no wiring, and prints the board, the
