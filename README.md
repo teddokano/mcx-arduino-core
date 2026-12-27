@@ -257,7 +257,8 @@ mcx-arduino-core/
 │   │   │                     #   Serial.print, String, Print/Stream, ...)
 │   │   ├── r01lib/           #   r01lib hardware driver core (Serial, I2C/I3C, SPI, GPIO,
 │   │   │                     #   AnalogIn, PwmOut, InterruptIn, Ticker, ...)
-│   │   └── sdk/               #   NXP MCX SDK driver files common to all supported chips
+│   │   ├── sdk/               #   NXP MCX SDK driver files common to all supported chips
+│   │   └── usb/               #   TinyUSB, for SerialUSB and the USB libraries
 │   ├── libraries/            # Bundled libraries
 │   │   ├── EEPROM/            #   AVR-compatible EEPROM, 1KB in on-chip flash (lives here)
 │   │   ├── HID/               #   What the official Keyboard and Mouse libraries need, on TinyUSB (lives here)

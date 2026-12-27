@@ -38,8 +38,8 @@ with behavior checked against their source
 and documentation. The UNO R4 core, the official Servo library, MsTimer2
 and TimerOne were consulted the same way, and
 avr-libc's documentation for `ltoa()`/`ultoa()`/`dtostrf()`, the
-string functions declared in `Arduino.h`, and `<avr/pgmspace.h>`
-(`cores/arduino/arduino_api/avr/pgmspace.h`). No source code was copied from
+string functions declared in `Arduino.h`, and `<avr/pgmspace.h>` and
+`cli()`/`sei()` of `<avr/interrupt.h>` (`cores/arduino/arduino_api/avr/`). No source code was copied from
 any of them. The `debug.cortex-debug.custom.*` line in
 `hardware/nxp/mcx/platform.txt`, which passes a command to the IDE's
 debugger, takes its form from the UNO R4 core's `platform.txt`. MsTimer2's

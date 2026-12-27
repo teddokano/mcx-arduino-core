@@ -1,0 +1,67 @@
+name: Release rehearsal
+
+# Before a release: makes the zip it would have, and on the three systems
+# installs it as Boards Manager does and updates to it from older releases
+# (.github/scripts/release_rehearsal.py). Run it by hand, or push the commit
+# to a branch named rehearsal-<version>.
+
+on:
+  push:
+    branches: ['rehearsal-**']
+  workflow_dispatch:
+    inputs:
+      older:
+        description: Releases to update from
+        default: '1.0.1 1.0.0'
+
+permissions:
+  contents: read
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: python3 .github/scripts/release_rehearsal.py make rehearsal
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rehearsal
+          path: rehearsal
+
+  run:
+    needs: make
+    name: run (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: 1
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with:
+          name: rehearsal
+          path: rehearsal
+      - name: Install arduino-cli
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=$(gh release view -R arduino/arduino-cli --json tagName -q .tagName)
+          case "$RUNNER_OS" in
+            Linux)   F="arduino-cli_${TAG#v}_Linux_64bit.tar.gz" ;;
+            macOS)   F="arduino-cli_${TAG#v}_macOS_ARM64.tar.gz" ;;
+            Windows) F="arduino-cli_${TAG#v}_Windows_64bit.zip" ;;
+          esac
+          mkdir "$RUNNER_TEMP/cli" && cd "$RUNNER_TEMP/cli"
+          gh release download "$TAG" -R arduino/arduino-cli -p "$F" -p "${TAG#v}-checksums.txt"
+          want=$(grep " $F\$" "${TAG#v}-checksums.txt" | cut -d' ' -f1)
+          got=$(python3 -c 'import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest())' "$F")
+          [ -n "$want" ] && [ "$want" = "$got" ]
+          case "$F" in *.zip) 7z x "$F" > /dev/null ;; *) tar xzf "$F" ;; esac
+          if [ "$RUNNER_OS" = Windows ]; then cygpath -w "$PWD"; else pwd; fi >> "$GITHUB_PATH"
+      - run: python3 .github/scripts/release_rehearsal.py run rehearsal ${{ inputs.older || '1.0.1 1.0.0' }}

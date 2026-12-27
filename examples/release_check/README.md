@@ -196,8 +196,10 @@ a PC; a measurement, with no verdict). #25 and #26 cover the Ethernet itself.
 
 Also on their own, from 1.1.0: `test_analogWrite_any_pin` and
 `test_library_headers` (no wiring), and `test_OneWire` (no wiring for its
-first part; with a DS18B20 on `D2` it reads the sensor too). Each prints its
-own verdict.
+first part; with one or more DS18B20 on `D2` it reads the sensors too). With
+that wiring, `test_DallasTemperature` reads them through the DallasTemperature
+library (4.1.0, from the Library Manager). Each prints its own verdict, and
+the last two the number of sensors found: compare it with what is connected.
 
 Also on their own, from 0.12.0: `test_r01lib_I3C_rx_leftover`
 (`examples/Arduino_incompatible_API/`, the four MCX boards: it leaves a byte

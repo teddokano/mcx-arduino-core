@@ -4,7 +4,9 @@
  *  Wiring: none, for the first part: the pin's own pull-up and pull-down
  *  stand in for the line. With a DS18B20 on D2 (VDD to 3V3, GND to GND, DQ
  *  to D2, and 4.7kohm between DQ and 3V3) it also finds the sensor and
- *  reads the temperature 20 times.
+ *  reads the temperature 20 times. More of them go on the same three lines,
+ *  with the one resistor: put them side by side, as their temperatures are
+ *  compared.
  *
  *  Prints "ALL OK" or "N FAILED".
  *
@@ -64,51 +66,98 @@ void checkWithoutSensor( bool pulled_up ) {
   check( "crc16()", OneWire::crc16( (const uint8_t *)"123456789", 9 ) == 0xBB3D );
 }
 
-void checkSensor() {
-  uint8_t rom[ 8 ];
-  line.reset_search();
-  bool found = line.search( rom );
-  check( "search() finds a device", found );
-  if ( !found )
-    return;
+const int MAX_DEVICES = 8;
+const int ROUNDS = 20;
 
-  Serial.print( "its ROM code:" );
-  for ( int i = 0; i < 8; i++ ) {
-    Serial.print( rom[ i ] < 16 ? " 0" : " " );
-    Serial.print( rom[ i ], HEX );
+float celsiusOf( const uint8_t *data ) {
+  return (int16_t)( data[ 1 ] << 8 | data[ 0 ] ) / 16.0;
+}
+
+void checkSensors() {
+  uint8_t rom[ MAX_DEVICES ][ 8 ];
+  int count = 0;
+  int bad_rom = 0;
+  int sensors = 0;  // the DS18B20s, moved to the front of rom[]
+
+  line.reset_search();
+  while ( count < MAX_DEVICES && line.search( rom[ count ] ) ) {
+    Serial.print( "a device, its ROM code:" );
+    for ( int i = 0; i < 8; i++ ) {
+      Serial.print( rom[ count ][ i ] < 16 ? " 0" : " " );
+      Serial.print( rom[ count ][ i ], HEX );
+    }
+    Serial.println( rom[ count ][ 0 ] == 0x28 ? "" : " (not a DS18B20)" );
+    if ( OneWire::crc8( rom[ count ], 7 ) != rom[ count ][ 7 ] )
+      bad_rom++;
+    if ( rom[ count ][ 0 ] == 0x28 ) {
+      for ( int i = 0; i < 8; i++ ) {  // swap: search() has a copy of its own of the last one
+        uint8_t b = rom[ sensors ][ i ];
+        rom[ sensors ][ i ] = rom[ count ][ i ];
+        rom[ count ][ i ] = b;
+      }
+      sensors++;
+    }
+    count++;
   }
-  Serial.println();
-  check( "the ROM code's CRC", OneWire::crc8( rom, 7 ) == rom[ 7 ] );
-  if ( rom[ 0 ] != 0x28 ) {
-    Serial.println( "not a DS18B20: no temperature" );
+  Serial.print( "devices found: " );
+  Serial.print( count );
+  Serial.println( " (is that how many are connected?)" );
+  check( "search() finds a device", count > 0 );
+  check( "every ROM code's CRC", bad_rom == 0 );
+  int same = 0;
+  for ( int i = 0; i < count; i++ )
+    for ( int k = 0; k < i; k++ )
+      same += memcmp( rom[ i ], rom[ k ], 8 ) == 0;
+  check( "no ROM code is found twice", same == 0 );
+  if ( sensors == 0 ) {
+    Serial.println( "no DS18B20: no temperature" );
     return;
   }
+
+  line.reset();
+  line.skip();
+  line.write( 0xB4 );  // who has no supply of its own? It answers 0
+  check( "every sensor's VDD is connected", line.read_bit() == 1 );
 
   int bad_crc = 0;
   int bad_value = 0;
-  float celsius = 0;
-  for ( int i = 0; i < 20; i++ ) {
+  int apart = 0;
+  for ( int n = 0; n < ROUNDS; n++ ) {
     line.reset();
-    line.select( rom );
-    line.write( 0x44 );  // convert
+    line.skip();
+    line.write( 0x44 );  // convert, all of them at once
     delay( 800 );
 
-    uint8_t data[ 9 ];
-    line.reset();
-    line.select( rom );
-    line.write( 0xBE );  // read the scratchpad
-    line.read_bytes( data, 9 );
+    float lowest = 1000;
+    float highest = -1000;
+    for ( int i = 0; i < sensors; i++ ) {
+      uint8_t data[ 9 ];
+      line.reset();
+      line.select( rom[ i ] );
+      line.write( 0xBE );  // read the scratchpad
+      line.read_bytes( data, 9 );
 
-    if ( OneWire::crc8( data, 8 ) != data[ 8 ] )
-      bad_crc++;
-    celsius = (int16_t)( data[ 1 ] << 8 | data[ 0 ] ) / 16.0;
-    if ( celsius < -10 || celsius > 50 )  // 85 is the value before a conversion
-      bad_value++;
+      if ( OneWire::crc8( data, 8 ) != data[ 8 ] ) {
+        bad_crc++;
+        continue;
+      }
+      float celsius = celsiusOf( data );
+      if ( celsius < -10 || celsius > 50 )  // 85 is the value before a conversion
+        bad_value++;
+      lowest = min( lowest, celsius );
+      highest = max( highest, celsius );
+      if ( n == ROUNDS - 1 ) {
+        Serial.print( "temperature: " );
+        Serial.println( celsius );
+      }
+    }
+    if ( highest - lowest > 3 )
+      apart++;
   }
-  Serial.print( "temperature: " );
-  Serial.println( celsius );
-  check( "20 readings: every CRC", bad_crc == 0 );
-  check( "20 readings: between -10 and 50 degrees C", bad_value == 0 );
+  check( "20 readings of each: every CRC", bad_crc == 0 );
+  check( "20 readings of each: between -10 and 50 degrees C", bad_value == 0 );
+  if ( sensors > 1 )
+    check( "the sensors agree within 3 degrees", apart == 0 );
 }
 
 void setup() {
@@ -122,7 +171,7 @@ void setup() {
   checkWithoutSensor( pulled_up );
 
   if ( line.reset() )
-    checkSensor();
+    checkSensors();
   else
     Serial.println( "no 1-Wire device on D2: its part is left out" );
 

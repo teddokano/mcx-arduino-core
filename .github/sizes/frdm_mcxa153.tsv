@@ -198,7 +198,7 @@ examples/Arduino_compatible_API/test_Interrupt_LOW	41676	12536
 examples/Arduino_compatible_API/test_Interrupt_SW2	41836	12536
 examples/Arduino_compatible_API/test_MOSI_MISO_SCK_macros	39292	10732
 examples/Arduino_compatible_API/test_MsTimer2_TimerOne	47484	12076
-examples/Arduino_compatible_API/test_OneWire	44972	12040
+examples/Arduino_compatible_API/test_OneWire	45756	12032
 examples/Arduino_compatible_API/test_PROGMEM_F_ARDUINO_macros	40548	10732
 examples/Arduino_compatible_API/test_PWM_pin_identify	46844	12216
 examples/Arduino_compatible_API/test_Print_Stream_hierarchy	41588	10732
@@ -324,6 +324,7 @@ mcp_can/examples/Extended_MaskFilter	48276	12052
 mcp_can/examples/OBD2_PID_Request	48608	12196
 mcp_can/examples/OBD_Sim	49772	12052
 mcp_can/examples/Standard_MaskFilter	48268	12052
+repo:examples/Arduino_compatible_API/test_DallasTemperature	45204	12064
 repo:examples/Arduino_compatible_API/test_ethernet_throughput	60736	16492
 repo:examples/release_check/26_ethernet_w5500_external_module	61268	15884
 repo:examples/release_check/32_usb_keyboard_mouse_midi	56032	15392

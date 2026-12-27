@@ -184,7 +184,8 @@ mcx-arduino-core/
 │   │   │                     #   Serial.print、String、Print/Stream等）
 │   │   ├── r01lib/           #   r01libハードウェアドライバコア（Serial、I2C/I3C、SPI、GPIO、
 │   │   │                     #   AnalogIn、PwmOut、InterruptIn、Ticker等）
-│   │   └── sdk/               #   対応する全チップ共通のNXP MCX SDKドライバファイル
+│   │   ├── sdk/               #   対応する全チップ共通のNXP MCX SDKドライバファイル
+│   │   └── usb/               #   TinyUSB。SerialUSBとUSBのライブラリが使う
 │   ├── libraries/            # 同梱ライブラリ
 │   │   ├── EEPROM/            #   AVR互換のEEPROM、オンチップのフラッシュに1KB（本体はここ）
 │   │   ├── HID/               #   公式のKeyboard・Mouseライブラリの受け口、TinyUSBの上にある（本体はここ）
