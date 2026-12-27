@@ -1,0 +1,40 @@
+diff a/src/private/IRTimer.hpp b/src/private/IRTimer.hpp
+--- a/src/private/IRTimer.hpp
++++ b/src/private/IRTimer.hpp
+@@ -1326,6 +1326,36 @@
+ #  endif
+ 
+ /**********************************************
++ * NXP FRDM-MCX boards, mcx-arduino-core
++ * https://github.com/teddokano/mcx-arduino-core
++ * Uses the TimerOne library, which comes with the core
++ **********************************************/
++#elif defined(ARDUINO_ARCH_MCX)
++#include <TimerOne.h>
++
++// Undefine ISR, because we register/call the plain function IRReceiveTimerInterruptHandler()
++#  if defined(ISR)
++#undef ISR
++#  endif
++
++void timerEnableReceiveInterrupt() {
++    Timer1.start();
++}
++void timerDisableReceiveInterrupt() {
++    Timer1.stop();
++}
++
++void timerConfigForReceive() {
++    Timer1.initialize(MICROS_PER_TICK);
++    Timer1.stop(); // initialize() starts the timer
++    Timer1.attachInterrupt(IRReceiveTimerInterruptHandler);
++}
++
++#  if defined(SEND_PWM_BY_TIMER)
++#error PWM generation by hardware is not implemented for the FRDM-MCX boards. Disable SEND_PWM_BY_TIMER.
++#  endif
++
++/**********************************************
+  * Teensy 3.0 / Teensy 3.1 / Teensy 3.2 boards
+  **********************************************/
+ #elif defined(__MK20DX128__) || defined(__MK20DX256__) || defined(__MK64FX512__) || defined(__MK66FX1M0__)

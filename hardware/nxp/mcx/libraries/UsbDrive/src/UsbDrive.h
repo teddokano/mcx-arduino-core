@@ -88,7 +88,7 @@ public:
 	UsbDriveFile &operator=( UsbDriveFile &&from );
 	~UsbDriveFile()		{ close(); }
 
-	operator bool( void )	{ return entry; }
+	operator bool( void )	{ return entry; }	///< whether it is open
 
 	int		available( void ) override;
 	int		read( void ) override;
@@ -99,11 +99,11 @@ public:
 	void		flush( void ) override;		///< what was written stays without power after this, and after close()
 
 	int		read( void *data, size_t length );	///< @return bytes read, or -1
-	bool		seek( uint32_t at );
-	uint32_t	position( void );
-	uint32_t	size( void );
-	const char	*name( void );
-	bool		isDirectory( void );
+	bool		seek( uint32_t at );		///< to this byte. @return false past the end of the file
+	uint32_t	position( void );		///< @return the byte read or written next
+	uint32_t	size( void );			///< @return bytes in the file
+	const char	*name( void );			///< @return its name, without the directory
+	bool		isDirectory( void );		///< @return whether it is a directory
 	UsbDriveFile	openNextFile( void );		///< of a directory. One that can't be opened, as it is open for writing, is left out
 	bool		close( void );			///< @return false when not everything written was saved
 
@@ -126,6 +126,7 @@ class UsbDriveVolume
 public:
 	static constexpr uint8_t	MAX	= 4;
 
+	/** @param medium where the files are, which has to outlive this */
 	explicit UsbDriveVolume( UsbDriveMedium &medium );
 	UsbDriveVolume( const UsbDriveVolume & )		= delete;
 	UsbDriveVolume &operator=( const UsbDriveVolume & )	= delete;
@@ -148,14 +149,15 @@ public:
 	/** Erase everything and make a FAT volume, up to 128MB. Not while the PC has it */
 	bool		format( void );
 
-	/** @param mode "r", "w" (a new file) or "a" (at the end), as fopen()'s */
+	/** @param path of the file, such as "log.txt" or "/data/log.txt"
+	 *  @param mode "r", "w" (a new file) or "a" (at the end), as fopen()'s */
 	UsbDriveFile	open( const char *path, const char *mode = "r" );
-	bool		exists( const char *path );
+	bool		exists( const char *path );	///< @return whether there is a file or directory of this name
 	bool		remove( const char *path );	///< a file, or an empty directory
-	bool		mkdir( const char *path );
-	bool		rename( const char *from, const char *to );
-	uint64_t	totalBytes( void );
-	uint64_t	freeBytes( void );
+	bool		mkdir( const char *path );	///< make a directory
+	bool		rename( const char *from, const char *to );	///< or move, within the drive
+	uint64_t	totalBytes( void );		///< @return room for files, used or not
+	uint64_t	freeBytes( void );		///< @return room left
 
 	bool		saved( void );			///< everything written stays without power
 	uint32_t	errors( void );			///< blocks not read or written so far
@@ -164,7 +166,7 @@ public:
 	 *  leaves it, and none is called until release(). The PC waits meanwhile, so
 	 *  keep it to some 100ms; files can't be used. @return false in an interrupt */
 	static bool	hold( void );
-	static void	release( void );
+	static void	release( void );		///< after hold(): the media may be used again
 
 	struct State;	// the FAT volume and who has it
 

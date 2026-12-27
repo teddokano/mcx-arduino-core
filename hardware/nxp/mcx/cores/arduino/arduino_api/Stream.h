@@ -14,6 +14,7 @@
 
 #include	"Print.h"
 
+/** What can be read from as well as printed to: Serial, Wire, a file, a client */
 class Stream : public Print
 {
 public:

@@ -31,6 +31,8 @@
 #define _SS_MAX_RX_BUFF	64	// the receive buffer, as on AVR
 #endif
 
+/** A serial port on any two digital pins, with the API of the AVR core's
+ *  library. Dependable up to 19200 baud. One object receives at a time */
 class SoftwareSerial : public Stream
 {
 public:
@@ -45,6 +47,7 @@ public:
 	 * @param speed in bits per second
 	 */
 	void	begin( long speed );
+	/** Stops receiving on this object */
 	void	end( void );
 
 	/** Receives on this object from now on, and no more on the one before,
@@ -52,6 +55,7 @@ public:
 	 * @return false if it was listening already
 	 */
 	bool	listen( void );
+	/** @return whether this object is the one that receives */
 	bool	isListening( void )	{ return active == this; }
 	/** @return false if it wasn't listening */
 	bool	stopListening( void );
@@ -67,6 +71,7 @@ public:
 
 	/** Nothing to do: write() returns when the byte has gone */
 	void	flush( void ) override {}
+	/** @return true always, as on AVR */
 	operator bool()		{ return true; }
 
 private:

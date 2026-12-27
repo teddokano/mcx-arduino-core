@@ -4062,6 +4062,65 @@ CLAUDE.mdが大きくなったので、今は効かない経緯・確認の記�
 - **分からなかったこと**: 登録がいつ、なぜ欠けたか（以前は同じWindowsで動いていた）
 - **注意**: `LinkServer probes`のDevice列が空かどうかだけでは見分けられない。FRDM-MCXA156は正常でも空になる
 
+### 片付いたPendingタスク（2026-12-27に`docs/dev_notes/pending_tasks.md`から移した）
+
+中身は移した時点のまま。
+
+2. マルチボード対応（MCXN947, MCXA156, MCXN236）— **N947は`prepare0.3.0`ブランチで完了**。GPIO/Serial/Wire/Wire1/SPI/analogRead/analogWrite/tone・noTone・MikroBusの`SPI1`/`Wire2`/`Serial1`まで実機検証済み、`README.md`の対応ボード表もA153と同じ✅に変更済み（ユーザー判断、2026-08-16）。v0.3.0でリリース済み。
+   **A156は0.8.0、N236は0.9.0でリリース済み**（それぞれの「前提と決定事項」節）。C444は未着手
+6. **上流`r01lib`（`~/dev/mcuxpresso/r01lib`、github.com/teddokano/r01lib）への反映は保留**（2026-09-26、ユーザー判断）。
+   コア同梱の`r01lib`は上流と21ファイル・約1,800行ずれている（コア側だけに`pin_registry.*`・`r01lib_spi.*`、上流側だけに`spi.*`・`semihost_hardfault.c`）。
+   上流はA156・N236・C444も対象にしていて、それらはここでは確かめられない。そのため
+   **このコアで他のボード（A156等）の対応が揃った時点でまとめて反映する**。それまで上流リポジトリには手を入れない。
+   **0.10.0（C444まで5ボードが揃う版）でも反映しない**（2026-10-18、ユーザーが決定）
+   **1.0の直前に反映する**（2026-11-20、ユーザーが決定。r01libを名前空間に入れる案（memoの§10）はやらないと決めたので、それとは揃えなくてよい）
+   **2026-11-26に、上流とコアのr01libを1つの実体にした**（ユーザーが決定: 1つの実体にする、上流のSPIは`spi.*`のまま、ブランチでビルドと実機で確かめる。C444の`PwmOut`の時間はweakのフック`r01lib_micros()`）。
+   上流`r01lib`のブランチ`sync-mcx-arduino-core`（`cf21946`）の`r01lib/`は、コアの`cores/arduino/r01lib/`とバイト単位で同じ（違うのはSPIのファイル名だけ。`r01lib.h`・`spi.cpp`が`__has_include`で選び、`Ticker.h`はArduinoのビルド（`ARDUINO_ARCH_MCX`）だけ外す）。
+   `r01lib_prj_generator`のブランチ`sync-mcx-arduino-core`（`c6ed093`）で、5つのライブラリのプロジェクトにドライバー（A156 lpadc・pwm、N947・N236 lpadc・vref、C444 adc16・tpm）を足し、ひな形の`_r01lib_irq/irq.c`・`irq.h`を新しくし、サブモジュールを`cf21946`にした。
+   MCUXpresso IDE 25.6のコマンドラインで5ボードのライブラリと`general_tests`（80本中74本。残りの6本は作例が意図して止める）をビルドし、実機で`Hello_world`・`I3C`・`DigitalInOut_pin_mode`・`AnalogIn`・`PwmOut`・`Ticker`・`LED_blink`・`InterruptIn`（SW2）・`SPI`（D11-D12のループバック）を確かめた。`I2C`（センサー無し）は上流の`main`と同じふるまい。
+   Arduinoのコアのバイナリの違いは、C444の`PwmOut`（フック）と、`semihost_hardfault.c`を`sdk/`から`r01lib/`に移したことによるリンクの順番だけ（代表のスケッチ9本×5ボードで確かめた）。
+   どちらのブランチも2026-11-26にGitHubへpushした（r01libを先に。サブモジュールの`cf21946`が見えるように）。**2026-12-05に、上流r01libの`main`へマージした（早送り、`d59ebed`。READMEの説明を1コミット足した）。版は`v0.42.0`で、`main`とタグをpush済み**（`Doxyfile`の`PROJECT_NUMBER`はもともと`0.42.0`）。**2026-12-06に、`r01lib_prj_generator`の`main`へもマージしてpushした**（早送り、`cbc7810`。ブランチにはサブモジュールを`v0.42.0`（`d59ebed`）にする`d39da94`、`general_tests`の`AnalogIn`・`PwmOut`のテスト、`script/compile_check.py`も入っていた）。**これでPending 6は完了**
+   **2026-12-24**: コアで直したSPI（`d467cbe`、前の転送の最後の1バイトを待つ）を、上流の`main`へ`9f42beb`で入れた。`r01lib/`はまたバイト単位で同じ。`compile_check.py`で5ボードのライブラリと`general_tests`が通った（上流のプロジェクトとしての実機確認はしていない）。タグは付けず、`r01lib_prj_generator`のサブモジュールは`v0.42.0`のまま
+   メモ: デバッガを外した状態（`LinkServer flash`で書いただけ）で、semihostingの`printf`を使う作例は最初の`printf`で止まる（`LinkServer flash`のあともDHCSRのC_DEBUGENが立ったまま）。r01libとは関係ない、もともとのふるまい
+10. **A4/A5でI²Cを使えるようにする**（2026-10-08、ユーザー判断）: 0.10.0から外した（2026-10-18）あと、**0.12.0で入れた**（2026-10-30、作りはユーザーが決定。**`release_check/16`とmcxPinStateの一覧が実機の5ボードでOK**（2026-10-30））。
+   入口は`bool TwoWire::setPins( int sda, int scl )`（ESP32と同じ形）。引数はスケッチのピン名で、`arduino_io.cpp`の`arduino_pin_raw()`で生の値にする。
+   受け付けるのは**そのバスの元のピンの組とA4/A5だけ**（A153の`Wire`をMikroBusへ、のような組は足せるが、足していない）。`begin()`のあと（`end()`まで）、A4/A5にI²Cの無いボード（A153・N947）、そのペリフェラルを別の`TwoWire`が動かしているときは`false`でピンを変えない。
+   **どのインスタンスでも、ペリフェラルが空いていれば移れる**: A156は`Wire`も`Wire1`も（`LPI2C1`）、N236は`Wire`も`Wire1`も（`LPI2C2`、同時には動かせない）、**C444は`Wire`だけ**（`Wire1`の元のピン`PTE25`/`PTE24`にはArduinoのピン番号が無く、移ると戻れないため。2026-10-30の作業中に分かり、提案のときのボードごとの表と合わせた）。
+   `begin()`が、別の`TwoWire`の動かしているペリフェラルを取ろうとしたらpanicで止める（`arduino_i2c.cpp`の`s_wire_pins[]`がピンの組とペリフェラルの対応、`s_wires[]`が作られた`TwoWire`）。
+   移ったあと、元のピンは`begin()`が付けたALTのままならGPIOの入力に戻す（`release_pads()`。`pinMode()`で取られていたら触らない）。
+   **判定用のマクロ（`WIRE_HAS_A4A5`など）は入れない**（戻り値で分かる、N236のように実行中の状態で答えが変わる、名前が後の拡張に合わない、一度出すと消せない）。**AVRと同じ`WIRE_HAS_END`（値は`1`）を足した**（`end()`があるのに定義していなかった。2026-10-30、ユーザーが決定）。
+   A4/A5の基板上のプルアップ: A156は無し、N236は無し（R298・R299は未実装）、C444は4.7kΩ（R26・R27）。`begin()`はどのピンでも内蔵のプルアップを入れる。
+   `TwoWire`のコンストラクタは今のまま、生のピン値を取るコア用（memoの§5-2）。確認は`release_check/16_wire_setpins_A4A5`（A156・N236はA4-D18・A5-D19、C444はA5-D8・A4-D7、いずれもジャンパ線2本でブレッドボード無し。A153・N947は配線なしで`false`の場合だけ）。
+   mcxPinStateの`Wire`の行は、`TwoWire`の今のピンを見るようにした（2026-10-30、ユーザーが決定）: コアに内部用の`raw_sda()`/`raw_scl()`（APIではない）を足し、ライブラリは`TwoWire`にそれがあるかをテンプレート（SFINAE）で見て、無い古いコアでは表のピンのまま。コアの版の番号では分けない（開発中の`platform.txt`はまだ0.11.0なので）。同梱のコピーと上流（`~/dev/Arduino/mcxPinState`）の両方を直した。上流は`18e61da`でコミットしてpush済み（2026-10-31に、GitHubの`main`がこのコミットであることを確かめた）
+11. **PWMの無いピンへの`analogWrite()`をソフトウェアのPWMにする**（2026-11-29、ユーザーが後回しに決定。1.0のあと）: IDEの組み込みの`01.Basics/Fade`は`D9`を使うが、A153・N947の`D0`〜`D13`にはFlexPWMが無く（A156・N236は`D10`・`D11`が無い）、今は`digitalWrite()`に落ちて光が変わらない（AVRと同じ扱いで、API_COMPATIBILITYにもそう書いてある）。
+   `Servo`のPWMの無いピンと同じく、CTIMERの割り込みでGPIOを上げ下げすれば作れる（LEDなら1kHz・8ビット、1刻み約3.9µsで足りる）。決めること・大きくなるところ:
+   CTIMERが空いていない（CTIMER0=`tone()`、CTIMER1=`TimerOne`、CTIMER2=`Servo`、N947はCTIMER2=`MCXEthernet`・CTIMER3=`Servo`。A153はCTIMERが3つで全部埋まっている）ので、`Servo`と1つのCTIMERを別のマッチチャンネルで分け合うことになり、タイマーの持ち主をライブラリからコアへ移す。
+   ピンごとに1周期に2回の割り込み、`pinMode()`・`digitalWrite()`とのピンの取り合い、そのピンでの`analogWriteFrequency()`、デューティが0と最大のとき（割り込みを止める）、対象のピン（UNOのPWMピン3・5・6・9・10・11のうちハードのPWMが無いものだけか）。
+   今の振る舞い（`digitalWrite()`に落ちる）を変えるので、API_COMPATIBILITYとCHANGELOGに書く。機能が増えるだけなので1.xで足しても互換は壊れない。確認はロジックアナライザで4ボード（C444は`D3`/`D5`/`D6`/`D9`/`D10`にTPMがあるので対象外）
+   **1.1.0に入れると決定**（2026-12-23、ユーザー）: 対象は、ハードウェアのPWMが無い**全デジタルピン**（5ボードとも）。1kHz固定で、`analogWriteFrequency()`は今までどおり`panic()`。0と最大は割り込みを使わない固定の出力。
+   作り: `Servo`のタイマー（A153・A156・N236はCTIMER2、N947はCTIMER3、C444はTPM2）をコアの`arduino_shared_timer.*`に移し、マッチチャンネル0を`Servo`、1を`arduino_soft_pwm.cpp`が使う。割り込みは3µs早く入って正確なカウントまで待ち、次の端が7µs以内なら抜けずに待つ。`pinMode()`・`digitalWrite()`・`tone()`は`soft_pwm_release_hook`でPWMを止める（`analogWrite()`を使わないスケッチにはリンクされない）。大きさは、`analogWrite()`を使うスケッチで約1.6〜2.2KB増、使わないスケッチで約100バイト増。確認は`test_analogWrite_any_pin`（配線なし）と`release_check/01`・`13`。
+   **2026-12-24に5ボードの実機で3つともALL OK**。ごく短い・長いパルス（1/255・254/255）は、同じ日にA153とC444をロジックアナライザで見た（数字は`DEVELOPMENT_LOG.md`の1.1.0の節）。ほかの3枚は見ていない。
+15. **AIのツール向けの案内を1.1.0に入れる**（2026-12-27、ユーザーが決定）。AIに正しいスケッチを書かせるための`docs/llms.txt`（0.12.0から）を、測って直す。**1回目の測定は済み**（2026-12-27、`memo/ai_guide_measurement.md`）: 10問のうち正しいのは、案内ありで10、なしで2（ほかに条件付き1）。早見表を足して、`llms.txt`だけを読ませた2回目も10問とも正しい。READMEとTUTORIAL（日英）に、AIに渡す文を載せた。案内の作業はここまでで完了（リリースのときに早見表も見直す）
+   - 先に測る: ボードごとの代表の質問を、このリポジトリを知らないAIに`llms.txt`だけ渡して書かせ、ビルドが通るか、ピン・バス・電圧の扱いが正しいかを見る。案内なしでも書かせて比べる
+   - 間違いの出た所を`llms.txt`に足す。ボード別の1枚（ピン、使えるバス、よくある間違い）は、測って要ると分かったら作る
+   - `llms.txt`のリンクは`main`を指すので、測るときは開発中のブランチの文書を渡す
+
+### `CLAUDE.md`の棚卸しで外した記述（2026-12-27）
+
+移した時点のまま。今も効くことは、短くして`CLAUDE.md`に残した。
+
+- **現在のリリース**: **v1.0.1**（2026-12-22）。リリースzipはSHA-256 `c5b601d7afc870e23c404aced06c380beaf312820c432a15c255802dcda0a22d`、12608214 bytes（789項目）。タグ`1.0.1`は`d23bb81`、`main`の索引のエントリは`919fee8`。添付は`mcx-discovery`のアーカイブ5つと合わせて6つ。範囲は、Windowsで上げると失敗した件（#7）の対策と文書の直しだけで、全サンプル（578個）が1.0.0と同じバイナリになることを確かめて、実機の`release_check`は流さなかった。ステージングで、macOS・Linux・WindowsのUPDATE・書き込み・5ボード同時のDebugを確かめた。`update_package_index.yml`は成功し、追加のコミットは無かった。前の版は1.0.0（2026-12-06）。
+- **開発中**: `1.1.0-dev`（2026-12-22に`main`の`919fee8`から切り、`1.0.1-dev`の記録のコミットを写した）。**入ったもの**: PWMの無いピンへの`analogWrite()`（Pending 11）、USB（`SerialUSB`・`HID`・`MIDIUSB`・`UsbDrive`）とSPIの直し（`d467cbe`。2026-12-24に`usb-study`をマージ。経緯と確認の記録は`docs/dev_notes/usb_study.md`。`usb-study`ブランチは、Openmokoへの申請がリンクしているので残す）。`EEPROM`に書くとリセットまでスケッチ全体が遅くなる不具合の直し（`b5ed3c4`。0.7.0〜1.0.1が当たるが、1.0.2は出さず1.1.0で出す。2026-12-24、ユーザーが決定）。**まだ**: gdb-bridgeの10秒の件の、WindowsのIDEでの確認（Pending 12。ステージングで試す）、OpenmokoのVID/PIDへの差し替え。IDEのsymlink（`1.1.0-dev`）は付いている（2026-12-24に確認）。
+- **RGBのLEDの名前は`LEDR`・`LEDG`・`LEDB`**（0.14.0で足した。2026-11-26、ユーザーが決定。Arduinoの公式のボードと同じ名前。`LED_RED`系は要望があれば足す）。**`RED`・`GREEN`・`BLUE`は0.14.0で非推奨（`[[deprecated]]`）にし、1.0.0で外す**（グローバルな名前なので、スケッチの`enum Light { RED, YELLOW, GREEN };`や`const int RED`とぶつかる。UNO R4では通る）。**2026-12-06に`0.15.0-dev`で外した**: `ArduinoPinNum`の`RED`・`GREEN`・`BLUE`の位置に`LEDR`・`LEDG`・`LEDB`を置いたので、ピンの番号は変わらない。`arduino_pin_by_number[]`の行はr01libのマクロ`RED`などのまま残し（LEDの生のピンの番号）、`mcxPinState`の`ALIAS_NAMES`もそれに合わせて`"RED"`のまま（表示は`SHOWN_AS`で`LEDR`）。**`SPI_*`・`ARD_*`も0.14.0で非推奨にし、1.0.0で外す**（2026-11-27、ユーザーが決定。標準の`SS`・`MOSI`・`MISO`・`SCK`・`PIN_SPI_*`は非推奨でない内部用の`MCX_SPI_*`を指す。`arduino_spi.h`は`MCX_SPI_DEFAULT_*`で、`SPI.h`を`Arduino.h`より先に読んでも生のピンの番号になる）。**`SPI_*`・`ARD_*`も2026-12-06に`0.15.0-dev`で外した**: 表から`SPI_*`の行（`ARD_*`と同じピン）を消し、`ArduinoPinNum`の`ARD_*`の位置に`MCX_SPI_*`を置いた（`PWM0`〜`PWM5`の番号が4つ下がる）。`ALIAS_NAMES`は`ARD_*`を残し、表示は`SHOWN_AS`で`SS`・`MOSI`・`MISO`・`SCK`。`PWM0`〜`PWM5`・`MB_*`・`SW2`・`SW3`は基板の表示と同じなのでそのまま固定し、Known limitationsにぶつかることを書いた。
+- **1.0.0は12月初旬に出す**（2026-11-28、ユーザーが決定。使う人がまだ多くないので、非推奨にした名前を外すまでの猶予は短くてよい）。**0.14.0は別に出す**（2026-11-29、ユーザーが決定。非推奨の警告を出す最後の版になる。1.0.0で外す名前がほかにあれば、0.14.0で`[[deprecated]]`にしておく）。
+- **`SerialUSB`（MCU自身のUSBのシリアルポート、TinyUSB）は1.1.0に5ボードそろえて入れる**（2026-12-20、ユーザーが決定）。**`Keyboard`・`Mouse`も1.1.0に入れる**（同日、ユーザーが決定。公式のライブラリをそのまま使い、コアには受け口の同梱ライブラリ`HID`を足す）。2026-12-24に`1.1.0-dev`へマージした。リリースの前に、Openmokoに申請中のPID（openmoko/openmoko-usb-oui#93）へ替える。いまの`0x1FC9`/`0x0094`はSDKの例の値なので、公開しない。`spike/`は2026-12-27に外した（`usb-study`ブランチに残っている）。**MIDIも1.1.0に入れる**（2026-12-21、ユーザーが決定。公式の`MIDIUSB`と同じAPIの同梱ライブラリ）。経緯は`docs/dev_notes/usb_study.md`。
+- **0.12.0でやらなかった**: `SoftwareSerial`・USB・r01libの名前空間。
+- **0.13.0の範囲（2026-11-20に決めたもの）**: ウォッチドッグのAPIを入れる（`<avr/wdt.h>`と同梱の`WDT`で入れた。仕様は`memo/notes_toward_1.0.0.md`の§11。2026-11-21に5ボードで実機で確かめた）。r01libの名前空間はやらない（効果が薄い）。ほかの大域インスタンス（`Serial1`・`SPI1`など）を使ったときだけリンクする案はやらない（減るのは100バイト以下）。経緯は`memo/notes_toward_1.0.0.md`の§8・§10。
+- **6**: **コアの`cores/arduino/r01lib/`と上流`r01lib`（`~/dev/mcuxpresso/r01lib`）の`r01lib/`は1つの実体**（2026-11-26から。違ってよいのはSPIのファイル名`r01lib_spi.*`/`spi.*`だけ）。コアのr01libを直したら、上流にも同じファイルを入れる（Arduinoだけのことは`ARDUINO_ARCH_MCX`かweakのフックで分ける）。**完了**（2026-12-06）: 上流r01libの`main`は`d59ebed`（タグ`v0.42.0`）、`r01lib_prj_generator`の`main`は`cbc7810`で、どちらも`sync-mcx-arduino-core`をマージしてpush済み。以後はコアのr01libを直したら上流にも同じファイルを入れる、という運用だけが残る（`d467cbe`のSPIの直しは、2026-12-24に上流の`main`へ`9f42beb`で入れた。タグは付けていない）。全文は`pending_tasks.md`
+- **10**: A4/A5の`Wire.setPins()`は0.12.0で入れた（解消）。
+- **11**: PWMの無いピンへの`analogWrite()`をタイマーの割り込みのPWMにする。1.1.0に入れる（2026-12-23、ユーザーが決定: 全デジタルピン、1kHz固定、`analogWriteFrequency()`はpanicのまま）。タイマーはコアの`arduino_shared_timer.*`で`Servo`と共用。2026-12-24に5ボードの実機で確かめた（`test_analogWrite_any_pin`・`release_check`の`01`・`13`）。1/255と254/255のパルスは、A153とC444をロジックアナライザで確かめた（ほかの3枚は見ていない）。
+- **15**: AIのツール向けの案内（`docs/llms.txt`）を、AIに実際に書かせて測って直す。1.1.0に入れる（2026-12-27、ユーザーが決定）。1回目の測定は済み（案内ありは10問とも正しく、なしは2問。`memo/ai_guide_measurement.md`）。
+
 ---
 
 ## variants/*/README.mdから移した記録（2026-11-29）

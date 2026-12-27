@@ -23,10 +23,10 @@
 /** What the board tells the PC it is, on the MCU's own USB */
 struct UsbIdentity
 {
-	uint16_t	vid;
-	uint16_t	pid;
-	const char	*manufacturer;
-	const char	*product;
+	uint16_t	vid;			///< USB vendor ID
+	uint16_t	pid;			///< USB product ID
+	const char	*manufacturer;	///< ASCII, up to 63 characters
+	const char	*product;		///< ASCII, up to 63 characters
 };
 
 /** The core's own, unless the sketch gives another with USB_IDENTITY() */
@@ -82,6 +82,7 @@ public:
 	size_t	write( unsigned long n )	{ return write( (uint8_t)n ); }
 };
 
+/** The serial port on the MCU's own USB connector */
 extern USBSerialClass	SerialUSB;
 
 /** SAMD's name for the port on the MCU's own USB (see SERIAL_PORT_MONITOR) */

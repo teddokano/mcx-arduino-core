@@ -12,11 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   (with the official `Keyboard` and `Mouse` libraries), a MIDI device (`MIDIUSB`), and a USB drive with the sketch's files
   (`UsbDrive`; FRDM-MCXA153 needs an SD card for it)
 - **`analogWrite()` works on every digital pin**, so the IDE's `Fade` runs as it is
-- `SoftwareSerial`, and `OneWire` for DS18B20 temperature sensors, come with the package
-- More libraries build unchanged, among them LoRa, TFT_eSPI, GxEPD2 and Adafruit's ILI9341 and ST7735/ST7789
-- Fixed: after any `EEPROM` write the whole sketch ran 3.8 to 6.5 times slower until the next reset, on every board but
+- **More sketches and libraries run unchanged**: `SoftwareSerial`, and `OneWire` for DS18B20 temperature sensors, come with
+  the package, and LoRa, TFT_eSPI, GxEPD2 and Adafruit's ILI9341 and ST7735/ST7789, among others, now build
+- **Fixed**: after any `EEPROM` write the whole sketch ran 3.8 to 6.5 times slower until the next reset, on every board but
   FRDM-MCXC444
-- One thing to check in your own sketches: a global variable named like a binary constant (`B0`, `B1`, `B101`, ...) needs
+- **Check your own sketches for one thing**: a global variable named like a binary constant (`B0`, `B1`, `B101`, ...) needs
   another name now, as on UNO
 
 ### Added
@@ -38,6 +38,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   `SPI`, for which there is `UsbDriveCard`; it and drives on a medium of your own (`UsbDriveMedium`) are experimental, and
   may change in 1.x. It is on TinyUSB's mass storage class and FatFs R0.16. The new
   [UsbDrive guide](docs/usb_drive_guide.md) has the details
+- `USB_IDENTITY( vid, pid, "maker", "product" )`, at the top of a sketch, gives a product of your own its USB vendor and
+  product ID and names in place of the core's, for everything on the MCU's own USB connector
+- `analogWrite()` works on every digital pin. On the pins without PWM hardware (`D0`-`D13` on FRDM-MCXA153 and
+  FRDM-MCXN947, for example, so the IDE's `Fade` on `D9`) a timer interrupt makes the PWM, at 1kHz.
+  `analogWriteFrequency()` still needs a pin with PWM hardware. Example: `test_analogWrite_any_pin`
 - `SoftwareSerial`, a bundled library with the interface of the AVR core's: a serial port on any two digital pins (on
   FRDM-MCXC444, RX on any with an interrupt). Dependable up to 19200 baud, and at 38400 without `Servo`, `tone()` or
   `analogWrite()` on a pin without PWM running too. It takes no timer and no UART, and interrupts stay on while it sends.
@@ -58,24 +63,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
     FRDM-MCXA153's core
 
   Example: `test_library_headers`
-- [llms.txt](docs/llms.txt), the guide to give an AI tool that writes sketches, now has a table of what differs between the
-  boards. The README and the tutorial say how to use it
-- `USB_IDENTITY( vid, pid, "maker", "product" )`, at the top of a sketch, gives a product of your own its USB vendor and
-  product ID and names in place of the core's, for everything on the MCU's own USB connector
 - `BoardCheck` (**File → Examples → mcxBoardCheck**): a sketch that tries the board with no wiring, and prints the board, the
   core's version and what it found, to paste when asking for help
+- `MCXEthernet` examples: `NtpClock_N947` (a clock that sets itself from an NTP server), `WebTemperatureGraph_N947` (the
+  on-board sensor as a moving graph in a browser) and `WebColorPicker_N947` (the RGB LED's color from a phone or PC)
 - Documents: [Coming from Arduino UNO](docs/coming_from_uno.md), in English and Japanese; the tutorial is now short,
   for all five boards, and needs only the board and one USB cable. The rest of it is in
   [More sketches](docs/more_sketches.md), which has wiring figures and a table of what changes on each board, the
   USB guide and [Troubleshooting](docs/troubleshooting.md), which has five more entries. GitHub issues have a form
+- [llms.txt](docs/llms.txt), the guide to give an AI tool that writes sketches, now has a table of what differs between the
+  boards. The README and the tutorial say how to use it
 - The package now carries the full texts of the licenses the NXP MCUXpresso SDK's files (`LICENSE.BSD-3-Clause`) and
   Arm's CMSIS-Core headers (`LICENSE.Apache-2.0`) are under, and THIRD_PARTY_NOTICES lists CMSIS. This project's own
   source files each start with a copyright notice and an SPDX license identifier
-- `analogWrite()` works on every digital pin. On the pins without PWM hardware (`D0`-`D13` on FRDM-MCXA153 and
-  FRDM-MCXN947, for example, so the IDE's `Fade` on `D9`) a timer interrupt makes the PWM, at 1kHz.
-  `analogWriteFrequency()` still needs a pin with PWM hardware. Example: `test_analogWrite_any_pin`
-- `MCXEthernet` examples: `NtpClock_N947` (a clock that sets itself from an NTP server), `WebTemperatureGraph_N947` (the
-  on-board sensor as a moving graph in a browser) and `WebColorPicker_N947` (the RGB LED's color from a phone or PC)
 
 ### Changed
 - `B0` to `B11111111` are now names of the core's, so a sketch with a global variable or function named like one

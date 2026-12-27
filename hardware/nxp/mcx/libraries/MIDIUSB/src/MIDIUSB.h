@@ -23,10 +23,11 @@ typedef struct
 {
 	uint8_t	header;		///< cable number (0) << 4 | the first 4 bits of byte1, for a channel message
 	uint8_t	byte1;		///< status and channel, such as 0x90 | channel for a note on
-	uint8_t	byte2;
-	uint8_t	byte3;
+	uint8_t	byte2;		///< first data byte, such as the note
+	uint8_t	byte3;		///< second data byte, such as the velocity
 } midiEventPacket_t;
 
+/** The MIDI port to the PC. Used as MidiUSB */
 class MIDI_
 {
 public:
@@ -54,6 +55,7 @@ public:
 	operator bool();
 };
 
+/** The one MIDI_ object */
 extern MIDI_	MidiUSB;
 
 #endif	// !MCX_MIDIUSB_H

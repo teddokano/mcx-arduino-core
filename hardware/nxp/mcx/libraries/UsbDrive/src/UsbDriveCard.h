@@ -18,11 +18,12 @@
 #error "UsbDriveCard: not on FRDM-MCXC444"
 #endif
 
-/** @param cs the pin the card's CS is on
- *  @param hz SPI's clock */
+/** An SD card on SPI, for a UsbDriveVolume. Experimental */
 class UsbDriveCard : public UsbDriveMedium
 {
 public:
+	/** @param cs the pin the card's CS is on
+	 *  @param hz SPI's clock */
 	explicit UsbDriveCard( uint8_t cs, uint32_t hz = 12000000 )	: cs( cs ), hz( hz )	{}
 
 	uint32_t	begin( void ) override;

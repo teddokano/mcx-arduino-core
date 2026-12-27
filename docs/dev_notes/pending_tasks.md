@@ -3,23 +3,7 @@
 CLAUDE.mdが大きくなったので、読むときだけ開くようにここへ移した（2026-11-09、ユーザーが決定）。中身は移した時点のまま（「下の項目」「上の項目」などの参照は元のCLAUDE.mdでの位置のまま）。
 
 ## 残りのPendingタスク
-（番号は変えていない。解消済みの1・3・4・5・8・11は、DEVELOPMENT_LOGの「CLAUDE.mdから移した記述」に移した。）
-2. マルチボード対応（MCXN947, MCXA156, MCXN236）— **N947は`prepare0.3.0`ブランチで完了**。GPIO/Serial/Wire/Wire1/SPI/analogRead/analogWrite/tone・noTone・MikroBusの`SPI1`/`Wire2`/`Serial1`まで実機検証済み、`README.md`の対応ボード表もA153と同じ✅に変更済み（ユーザー判断、2026-08-16）。v0.3.0でリリース済み。
-   **A156は0.8.0、N236は0.9.0でリリース済み**（それぞれの「前提と決定事項」節）。C444は未着手
-6. **上流`r01lib`（`~/dev/mcuxpresso/r01lib`、github.com/teddokano/r01lib）への反映は保留**（2026-09-26、ユーザー判断）。
-   コア同梱の`r01lib`は上流と21ファイル・約1,800行ずれている（コア側だけに`pin_registry.*`・`r01lib_spi.*`、上流側だけに`spi.*`・`semihost_hardfault.c`）。
-   上流はA156・N236・C444も対象にしていて、それらはここでは確かめられない。そのため
-   **このコアで他のボード（A156等）の対応が揃った時点でまとめて反映する**。それまで上流リポジトリには手を入れない。
-   **0.10.0（C444まで5ボードが揃う版）でも反映しない**（2026-10-18、ユーザーが決定）
-   **1.0の直前に反映する**（2026-11-20、ユーザーが決定。r01libを名前空間に入れる案（memoの§10）はやらないと決めたので、それとは揃えなくてよい）
-   **2026-11-26に、上流とコアのr01libを1つの実体にした**（ユーザーが決定: 1つの実体にする、上流のSPIは`spi.*`のまま、ブランチでビルドと実機で確かめる。C444の`PwmOut`の時間はweakのフック`r01lib_micros()`）。
-   上流`r01lib`のブランチ`sync-mcx-arduino-core`（`cf21946`）の`r01lib/`は、コアの`cores/arduino/r01lib/`とバイト単位で同じ（違うのはSPIのファイル名だけ。`r01lib.h`・`spi.cpp`が`__has_include`で選び、`Ticker.h`はArduinoのビルド（`ARDUINO_ARCH_MCX`）だけ外す）。
-   `r01lib_prj_generator`のブランチ`sync-mcx-arduino-core`（`c6ed093`）で、5つのライブラリのプロジェクトにドライバー（A156 lpadc・pwm、N947・N236 lpadc・vref、C444 adc16・tpm）を足し、ひな形の`_r01lib_irq/irq.c`・`irq.h`を新しくし、サブモジュールを`cf21946`にした。
-   MCUXpresso IDE 25.6のコマンドラインで5ボードのライブラリと`general_tests`（80本中74本。残りの6本は作例が意図して止める）をビルドし、実機で`Hello_world`・`I3C`・`DigitalInOut_pin_mode`・`AnalogIn`・`PwmOut`・`Ticker`・`LED_blink`・`InterruptIn`（SW2）・`SPI`（D11-D12のループバック）を確かめた。`I2C`（センサー無し）は上流の`main`と同じふるまい。
-   Arduinoのコアのバイナリの違いは、C444の`PwmOut`（フック）と、`semihost_hardfault.c`を`sdk/`から`r01lib/`に移したことによるリンクの順番だけ（代表のスケッチ9本×5ボードで確かめた）。
-   どちらのブランチも2026-11-26にGitHubへpushした（r01libを先に。サブモジュールの`cf21946`が見えるように）。**2026-12-05に、上流r01libの`main`へマージした（早送り、`d59ebed`。READMEの説明を1コミット足した）。版は`v0.42.0`で、`main`とタグをpush済み**（`Doxyfile`の`PROJECT_NUMBER`はもともと`0.42.0`）。**2026-12-06に、`r01lib_prj_generator`の`main`へもマージしてpushした**（早送り、`cbc7810`。ブランチにはサブモジュールを`v0.42.0`（`d59ebed`）にする`d39da94`、`general_tests`の`AnalogIn`・`PwmOut`のテスト、`script/compile_check.py`も入っていた）。**これでPending 6は完了**
-   **2026-12-24**: コアで直したSPI（`d467cbe`、前の転送の最後の1バイトを待つ）を、上流の`main`へ`9f42beb`で入れた。`r01lib/`はまたバイト単位で同じ。`compile_check.py`で5ボードのライブラリと`general_tests`が通った（上流のプロジェクトとしての実機確認はしていない）。タグは付けず、`r01lib_prj_generator`のサブモジュールは`v0.42.0`のまま
-   メモ: デバッガを外した状態（`LinkServer flash`で書いただけ）で、semihostingの`printf`を使う作例は最初の`printf`で止まる（`LinkServer flash`のあともDHCSRのC_DEBUGENが立ったまま）。r01libとは関係ない、もともとのふるまい
+（番号は変えていない。解消済みの1・3・4・5・8は、DEVELOPMENT_LOGの「CLAUDE.mdから移した記述」に、2・6・10・11・15は、同じファイルの「v1.1.0」の節の「片付いたPendingタスク」に移した。）
 7. **GPIO治具は作らない**（2026-10-02、ユーザー判断）。0.7.0で保留にしていたが、0.8.0の検討で
    「リリース作業の自動化が大きく進んでいて、治具による改善は手間の削減にそれほど効かない」として見送った。
    組み合わせを設計した`.github/scripts/check_jig_pairing.py`は残っている
@@ -32,24 +16,6 @@ CLAUDE.mdが大きくなったので、読むときだけ開くようにここ�
    原因の詳細はLinkServerのライセンス（使用結果の報告の公開制限）に配慮して、公開リポジトリには症状だけを書く
    **0.12.0で調べた**（2026-10-31）: NXPの最新は26.9.130のまま。26.9だけで回避する方法は無かった。26.9を避ける仕組みと失敗したときの案内（READMEの26.6.137の直接のURL）は今のままにする（ユーザーが決定）。経緯はDEVELOPMENT_LOG
    **26.12.162で直った**（2026-12-14、macOSのarm64版で確かめた）: A153で39,820バイトの`hello_world`を、26.9.130は従来どおり「Attempt to load into missing flash area」で書けず、26.12.162は書けて`flash verify`も一致した。5ボードとも`arduino-cli upload`（LinkServer）が26.12.162を選び、書けて`Hello, world!`が出た。IDEのDebug（LinkServer）もA153でOK。26.12は自分より古い`redlinkserv`を止めてから動く（`--kill-redlinkserv-versions`の既定が`older`）。`1.0.1-dev`で、READMEと`upload.sh`・`upload.bat`・`gdb-bridge`の失敗時の案内を26.12.162以降に変え、READMEの26.6.137の直接のURLを外した。26.9を避ける仕組みはそのまま残す（26.9と古い版だけの人のため）
-10. **A4/A5でI²Cを使えるようにする**（2026-10-08、ユーザー判断）: 0.10.0から外した（2026-10-18）あと、**0.12.0で入れた**（2026-10-30、作りはユーザーが決定。**`release_check/16`とmcxPinStateの一覧が実機の5ボードでOK**（2026-10-30））。
-   入口は`bool TwoWire::setPins( int sda, int scl )`（ESP32と同じ形）。引数はスケッチのピン名で、`arduino_io.cpp`の`arduino_pin_raw()`で生の値にする。
-   受け付けるのは**そのバスの元のピンの組とA4/A5だけ**（A153の`Wire`をMikroBusへ、のような組は足せるが、足していない）。`begin()`のあと（`end()`まで）、A4/A5にI²Cの無いボード（A153・N947）、そのペリフェラルを別の`TwoWire`が動かしているときは`false`でピンを変えない。
-   **どのインスタンスでも、ペリフェラルが空いていれば移れる**: A156は`Wire`も`Wire1`も（`LPI2C1`）、N236は`Wire`も`Wire1`も（`LPI2C2`、同時には動かせない）、**C444は`Wire`だけ**（`Wire1`の元のピン`PTE25`/`PTE24`にはArduinoのピン番号が無く、移ると戻れないため。2026-10-30の作業中に分かり、提案のときのボードごとの表と合わせた）。
-   `begin()`が、別の`TwoWire`の動かしているペリフェラルを取ろうとしたらpanicで止める（`arduino_i2c.cpp`の`s_wire_pins[]`がピンの組とペリフェラルの対応、`s_wires[]`が作られた`TwoWire`）。
-   移ったあと、元のピンは`begin()`が付けたALTのままならGPIOの入力に戻す（`release_pads()`。`pinMode()`で取られていたら触らない）。
-   **判定用のマクロ（`WIRE_HAS_A4A5`など）は入れない**（戻り値で分かる、N236のように実行中の状態で答えが変わる、名前が後の拡張に合わない、一度出すと消せない）。**AVRと同じ`WIRE_HAS_END`（値は`1`）を足した**（`end()`があるのに定義していなかった。2026-10-30、ユーザーが決定）。
-   A4/A5の基板上のプルアップ: A156は無し、N236は無し（R298・R299は未実装）、C444は4.7kΩ（R26・R27）。`begin()`はどのピンでも内蔵のプルアップを入れる。
-   `TwoWire`のコンストラクタは今のまま、生のピン値を取るコア用（memoの§5-2）。確認は`release_check/16_wire_setpins_A4A5`（A156・N236はA4-D18・A5-D19、C444はA5-D8・A4-D7、いずれもジャンパ線2本でブレッドボード無し。A153・N947は配線なしで`false`の場合だけ）。
-   mcxPinStateの`Wire`の行は、`TwoWire`の今のピンを見るようにした（2026-10-30、ユーザーが決定）: コアに内部用の`raw_sda()`/`raw_scl()`（APIではない）を足し、ライブラリは`TwoWire`にそれがあるかをテンプレート（SFINAE）で見て、無い古いコアでは表のピンのまま。コアの版の番号では分けない（開発中の`platform.txt`はまだ0.11.0なので）。同梱のコピーと上流（`~/dev/Arduino/mcxPinState`）の両方を直した。上流は`18e61da`でコミットしてpush済み（2026-10-31に、GitHubの`main`がこのコミットであることを確かめた）
-11. **PWMの無いピンへの`analogWrite()`をソフトウェアのPWMにする**（2026-11-29、ユーザーが後回しに決定。1.0のあと）: IDEの組み込みの`01.Basics/Fade`は`D9`を使うが、A153・N947の`D0`〜`D13`にはFlexPWMが無く（A156・N236は`D10`・`D11`が無い）、今は`digitalWrite()`に落ちて光が変わらない（AVRと同じ扱いで、API_COMPATIBILITYにもそう書いてある）。
-   `Servo`のPWMの無いピンと同じく、CTIMERの割り込みでGPIOを上げ下げすれば作れる（LEDなら1kHz・8ビット、1刻み約3.9µsで足りる）。決めること・大きくなるところ:
-   CTIMERが空いていない（CTIMER0=`tone()`、CTIMER1=`TimerOne`、CTIMER2=`Servo`、N947はCTIMER2=`MCXEthernet`・CTIMER3=`Servo`。A153はCTIMERが3つで全部埋まっている）ので、`Servo`と1つのCTIMERを別のマッチチャンネルで分け合うことになり、タイマーの持ち主をライブラリからコアへ移す。
-   ピンごとに1周期に2回の割り込み、`pinMode()`・`digitalWrite()`とのピンの取り合い、そのピンでの`analogWriteFrequency()`、デューティが0と最大のとき（割り込みを止める）、対象のピン（UNOのPWMピン3・5・6・9・10・11のうちハードのPWMが無いものだけか）。
-   今の振る舞い（`digitalWrite()`に落ちる）を変えるので、API_COMPATIBILITYとCHANGELOGに書く。機能が増えるだけなので1.xで足しても互換は壊れない。確認はロジックアナライザで4ボード（C444は`D3`/`D5`/`D6`/`D9`/`D10`にTPMがあるので対象外）
-   **1.1.0に入れると決定**（2026-12-23、ユーザー）: 対象は、ハードウェアのPWMが無い**全デジタルピン**（5ボードとも）。1kHz固定で、`analogWriteFrequency()`は今までどおり`panic()`。0と最大は割り込みを使わない固定の出力。
-   作り: `Servo`のタイマー（A153・A156・N236はCTIMER2、N947はCTIMER3、C444はTPM2）をコアの`arduino_shared_timer.*`に移し、マッチチャンネル0を`Servo`、1を`arduino_soft_pwm.cpp`が使う。割り込みは3µs早く入って正確なカウントまで待ち、次の端が7µs以内なら抜けずに待つ。`pinMode()`・`digitalWrite()`・`tone()`は`soft_pwm_release_hook`でPWMを止める（`analogWrite()`を使わないスケッチにはリンクされない）。大きさは、`analogWrite()`を使うスケッチで約1.6〜2.2KB増、使わないスケッチで約100バイト増。確認は`test_analogWrite_any_pin`（配線なし）と`release_check/01`・`13`。
-   **2026-12-24に5ボードの実機で3つともALL OK**。ごく短い・長いパルス（1/255・254/255）は、同じ日にA153とC444をロジックアナライザで見た（数字は`DEVELOPMENT_LOG.md`の1.1.0の節）。ほかの3枚は見ていない。
 12. **gdb-bridgeが、cortex-debugの待つ10秒に間に合わないことがある**（2026-12-22に判明。1.1.0で直す）: cortex-debugは、gdb-bridgeが「`Info : Listening on port N for gdb connections`」と出すまで10秒待つ。gdb-bridgeはこの行を、LinkServerを探し（`flashSizeBug`の版を避けるため、入っている版ごとに`LinkServer --version`）、`LinkServer probes`でプローブを選び、`gdbserver`が立ち上がってから出す。LinkServer 26.12.162が無く26.9と26.6が並ぶLinuxでは`--version`が3回になり、10秒を超えてDebugが始まらなかった（`DEVELOPMENT_LOG.md`の1.0.1の節）。
    **2026-12-24に直した**（WindowsのIDEからの確認はまだ。ステージングで試す）: 準備が6秒（`announceAfter`）で終わらなければ、「Listening」の行だけを先に出す。ポートは`gdbserver`が立ち上がるまで開けない。gdbは閉じたポートへ15秒つなぎ直すので、起動から約21秒まで間に合う。6秒までに分かる失敗（LinkServerが無いなど）は、これまでと同じく起動の失敗として出る。版はフォルダーの名前から読み（リンクはたどる）、読めないときだけ`--version`。probe-rsの経路も同じ仕組み。
    前に書いていた「ポートを先に開けて、来た接続を待たせる」はだめ: gdb（14.2）は返事を2秒しか待たずに同じ要求を送り直すので、5秒待たせると「Remote replied unexpectedly to 'vMustReplyEmpty'」で終わる（作り物のサーバーで確かめた）。
@@ -85,10 +51,6 @@ CLAUDE.mdが大きくなったので、読むときだけ開くようにここ�
      **A153**（2026-12-27、`PZU5XXMWG442Y3`、macOS。`Serial1`とジャンパでつなぎ、`SerialUSB`で送り続ける・送受し続ける間）: 送信だけ・受信だけ・両方向同時の9600・19200・38400で、合わせて約7万バイトが誤り0（うち19200の送信が36000、受信が12000）。USBは毎秒120〜580KB流れていた。`release_check`の`31`も、抜き差しを含めて`ALL OK`（同じ日、macOS。USBのシリアル番号の項目だけ`SKIP`＝番号の無いチップ）。**まだ**: `SerialUSB`の中を変えたあとの、A153の`33`（SDカードの付いたシールドが要る）
    - `release_check`の`17`は、ジャンパを付けて5枚ともALL OK（2026-12-25。`Serial1`と同時に両方向、9600・19200・38400と、`Servo`・PWM・`tone()`ありの9600・19200で誤り0。C444はD3からD2へ）
    - 見ていないもの: `UsbDrive`がフラッシュに書いている間の受信（化けると文書に書いた）
-15. **AIのツール向けの案内を1.1.0に入れる**（2026-12-27、ユーザーが決定）。AIに正しいスケッチを書かせるための`docs/llms.txt`（0.12.0から）を、測って直す。**1回目の測定は済み**（2026-12-27、`memo/ai_guide_measurement.md`）: 10問のうち正しいのは、案内ありで10、なしで2（ほかに条件付き1）。早見表を足して、`llms.txt`だけを読ませた2回目も10問とも正しい。READMEとTUTORIAL（日英）に、AIに渡す文を載せた。案内の作業はここまでで完了（リリースのときに早見表も見直す）
-   - 先に測る: ボードごとの代表の質問を、このリポジトリを知らないAIに`llms.txt`だけ渡して書かせ、ビルドが通るか、ピン・バス・電圧の扱いが正しいかを見る。案内なしでも書かせて比べる
-   - 間違いの出た所を`llms.txt`に足す。ボード別の1枚（ピン、使えるバス、よくある間違い）は、測って要ると分かったら作る
-   - `llms.txt`のリンクは`main`を指すので、測るときは開発中のブランチの文書を渡す
 16. **1-Wireを1.1.0に入れる**（2026-12-27、ユーザーが決定）。`OneWire` 2.3.8に`ARDUINO_ARCH_MCX`の分岐を足して同梱した（`util/`の2ファイルと、`library.properties`の`architectures=mcx`だけが上流と違う）
    - **なぜ要るか**（5枚を`SysTick`で測った。1000回の最大）: 上流のままだと、線を下げてから値を読み終わるまでA153 24.3µs・A156 24.2µs・C444 32.2µs・N236とN947 17.7µs。規格では、部品が値を保つのは15µsまで。「1」を書くパルス（1〜15µs）も、C444は19.4µs、A156は最大16.4µs。`pinMode()`が重いため
    - **同梱したもの**: A153・A156 13.9µs、C444 14.8µs、N236・N947 13.4µs。「1」のパルスは10.2〜10.5µs。レジスタを直接触るだけではC444が16.1µsだったので、`delayMicroseconds()`の代わりに、呼ばれた瞬間から数えるインラインの待ちを分岐の中に置いた。コアの`delayMicroseconds()`のほうを直す案は、縮むのが0.3µsだけなのでやめた
@@ -108,10 +70,12 @@ CLAUDE.mdが大きくなったので、読むときだけ開くようにここ�
    - `.c`からの`Arduino.h`は`arduino_c.h`。関数はC++の側と同じもので、C++の名前（マングルした名前）で宣言しているので、`arduino_io.h`などで引数の型を変えたら、ここも変える（忘れると`test_library_headers`がリンクで止まる）。ピンの番号は`arduino_c_pins.h`で、`arduino_io.cpp`の`static_assert`が`ArduinoPinNum`と照らす
    - `test_library_headers`は5枚ともALL OK（2026-12-27）
    - **`B0`〜`B11111111`は、同じ名前の大域変数を持つスケッチを壊す**（`int B1 = 3;`が、1.0.1では通り、今は「redeclared as different kind of entity」。2026-12-27に確かめた）。1.0の「1.xはスケッチを壊さない」に触れるが、**残す**（2026-12-27、ユーザーが決定）。UNO R3・R4でも通らない書き方で（R4はコア1.6.0でビルドして確かめた）、外すとLoRa・LedControl・LiquidCrystal I2Cが通らない。R4のような非推奨の警告は付けない（使うのは主に他の人のライブラリで、スケッチを書く人には直せない）。CHANGELOGとAPI_COMPATIBILITYに書いた
-   - **まだ**: 上流への提案（FastLED・IRremote・Encoderなど）、CIに足すライブラリ、RS485の既定のピン。どれもユーザーが決める。部品をつないだ確認もしていない
+   - 2026-12-27に、上流への提案の下書きと3つのパッチ（`memo/upstream_proposals/`。どれも出していない）、CIに足す候補の4本と時間の見込み（`memo/library_survey.md`の「残っていること」）を用意した
+   - **まだ**: 上流への提案を出すか、CIに足すか、RS485の既定のピン。どれもユーザーが決める。部品をつないだ確認もしていない
 19. **1.0.1との互換の確認**（2026-12-27、ユーザーが指示）。1.0.1と`1.1.0-dev`で、`Arduino.h`から見える名前・マクロ・リンクされるシンボルを5ボードで比べた（`Arduino.h`に出てくる名前を1つずつ`int X;`と`struct X`で宣言し、新しいコアだけで失敗するものを拾った）
    - 新しくぶつかる名前は、`B0`〜`B11111111`（18）のほかは、`SerialUSB`・`USBSerialClass`・`UsbIdentity`・`usb_identity`・`StringSumHelper`と、`<inttypes.h>`の標準の名前だけ。消えた名前は`CAN0`・`CAN1`（18で決めたとおり）と、`Stream`のprotectedの`_timed_read()`・`_timed_peek()`
    - 1.0.1のあとに書き換えた6つのサンプルは、1.0.1の版のままでも5ボードで通った。ほかは今のものと同じ
    - **直した**: `CTIMER2_IRQHandler`（N947は`CTIMER3_IRQHandler`、C444は`TPM2_IRQHandler`）を自分で書いたスケッチが、`analogWrite()`を使わなくてもリンクできなくなっていた（コアは`--whole-archive`で全部入るので、`arduino_shared_timer.cpp`の同じ名前とぶつかる）。CTIMERはSDKの`CTIMER_RegisterCallBack()`、C444は`TPM2_DriverIRQHandler`で受けるようにした。**コアに`..._IRQHandler`を足すときは同じことに注意する**
    - 同梱ライブラリと同じ名前のライブラリを利用者が入れていると、同梱のほうが使われる（`library.properties`の`architectures`が`mcx`のため）。CHANGELOGに書いた
+   - 直したあと、全サンプル×5ボード（671件）と外部ライブラリ（5ボード×164件）は、どちらも予定どおり
    - **まだ**: 直したタイマーの実機での確認（手順は`memo/hardware_checks_before_1.1.0.md`の0）

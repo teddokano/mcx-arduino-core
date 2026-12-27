@@ -89,9 +89,9 @@ volatile uint32_t*	portInputRegister( GPIO_Type *port );
 /** @return the given GPIO port's data-direction register (PDDR, 1=OUTPUT), or nullptr if port is nullptr */
 volatile uint32_t*	portModeRegister( GPIO_Type *port );
 
-/** digitalPinToInterrupt() never actually returns this -- every valid pin
- *  on this core can have an interrupt attached -- provided only so sketches
- *  that check for it against digitalPinToInterrupt()'s result still compile.
+/** digitalPinToInterrupt() never returns this, not even for the pins of
+ *  FRDM-MCXC444 that have no interrupt (see attachInterrupt()). For sketches
+ *  that check digitalPinToInterrupt()'s result against it.
  */
 constexpr int	NOT_AN_INTERRUPT	= -1;
 
@@ -110,6 +110,9 @@ constexpr int	RISING	= 3;
  *  (no leak). The pin keeps what pinMode() set -- direction, pull-up or
  *  pull-down -- as on AVR.
  *
+ *  On FRDM-MCXC444, D6, D7, D18, D19 and A0-A3 have no interrupt: there
+ *  this stops the sketch (panic()).
+ *
  * @param int_num Arduino pin number (despite the name, a pin number, not
  *                 an interrupt index -- pass digitalPinToInterrupt(pin) or
  *                 the pin number directly, they're equivalent here)
@@ -123,8 +126,8 @@ void	attachInterrupt( int int_num, void (*callback)(void), int mode );
  */
 void	detachInterrupt( int int_num );
 
-/** @return int_num is already the pin's interrupt number on this core (any
- *          valid pin supports interrupts), so this is the identity function
+/** @return int_num is already the pin's interrupt number on this core, so
+ *          this is the identity function
  * @param pin_num Arduino pin number
  */
 int		digitalPinToInterrupt( int pin_num );

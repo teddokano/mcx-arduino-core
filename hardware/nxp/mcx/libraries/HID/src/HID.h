@@ -26,6 +26,7 @@
 class HIDSubDescriptor
 {
 public:
+	/** @param d the descriptor, kept by address @param l its length in bytes */
 	HIDSubDescriptor( const void *d, const uint16_t l ) : data( d ), length( l ) {}
 
 	HIDSubDescriptor	*next	= nullptr;
@@ -33,6 +34,7 @@ public:
 	const uint16_t		length;
 };
 
+/** The reports to the PC, and what describes them. Used as HID() */
 class HID_
 {
 public:
@@ -53,6 +55,7 @@ public:
 	void	AppendDescriptor( HIDSubDescriptor *node );
 };
 
+/** @return the one HID_ object */
 HID_	&HID( void );
 
 #endif	// !MCX_HID_H

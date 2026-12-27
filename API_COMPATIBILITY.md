@@ -136,7 +136,7 @@ On FRDM-MCXC444 (see [PIN_MAPPING_C444.md](PIN_MAPPING_C444.md)):
 | `digitalWrite` / `digitalRead` | ✅ | |
 | `attachInterrupt` | ✅ | RISING / FALLING / CHANGE / LOW (level-triggered, fires repeatedly while held). On any digital pin but `D6`, `D7`, `D18`, `D19` and `A0`-`A3` on FRDM-MCXC444, whose ports have no interrupt: there it stops the sketch (`panic()`). The pin keeps what `pinMode()` set (direction, pull-up/pull-down), as on AVR. Before 0.8.0 the first call on a pin dropped its pull and made it an input, and CHANGE fired on the falling edge only |
 | `detachInterrupt` | ✅ | |
-| `digitalPinToInterrupt` / `NOT_AN_INTERRUPT` | ✅ | Every valid GPIO pin on this MCU supports interrupts, so `digitalPinToInterrupt()` never actually returns `NOT_AN_INTERRUPT` -- it's provided so sketches that check for it still compile |
+| `digitalPinToInterrupt` / `NOT_AN_INTERRUPT` | ✅ | `digitalPinToInterrupt()` returns the pin's own number, for every pin: it never returns `NOT_AN_INTERRUPT`, not even for FRDM-MCXC444's pins without an interrupt (above). The constant is there so that sketches that check for it still build |
 | `digitalPinToPort` / `digitalPinToBitMask` / `portOutputRegister` / `portInputRegister` / `portModeRegister` | ✅ | For fast-GPIO/bit-banging libraries; pin must have `pinMode()` called first |
 | `NUM_DIGITAL_PINS` | ✅ | `16` (D0-D13, D18, D19), same on every board |
 | `NUM_ANALOG_INPUTS` | ✅ | `4` on FRDM-MCXA153 (`A0`-`A3`; `A4`/`A5` are digital only) and FRDM-MCXN947 (`A2`-`A5`; `A0`/`A1` unavailable there — see Analog section below), `6` on FRDM-MCXA156 (`A0`-`A5`), `5` on FRDM-MCXN236 (`A0`-`A2`, `A4`, `A5`; `A3` is the blue LED's pin), `6` on FRDM-MCXC444 (`A0`-`A5`). Was `6` on FRDM-MCXA153 before 0.7.0 |
