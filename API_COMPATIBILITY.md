@@ -96,7 +96,8 @@ Each row below has the details.
   doesn't build; `#define SW2 7` does, and hides this core's). Choose
   another name. Names inside a class or namespace are fine. `RED`, `GREEN`,
   `BLUE`, `SPI_*` and `ARD_*`, which collided most, went in 1.0.0 (use `LEDR`,
-  `LEDG`, `LEDB`, `SS`, `MOSI`, `MISO`, `SCK`).
+  `LEDG`, `LEDB`, `SS`, `MOSI`, `MISO`, `SCK`). The binary constants `B0` to
+  `B11111111` are global in the same way since 1.1.0, as on UNO.
 - **The watchdog can't be stopped** once started; `wdt_disable()` only stops it
   resetting the board ([Watchdog](#watchdog)).
 - **Third-party libraries that pick code by chip** may not know this core:

@@ -271,6 +271,7 @@ mcx-arduino-core/
 │   │   ├── UsbDrive/          #   Files in the flash, as a USB drive for the PC, on TinyUSB and FatFs (lives here)
 │   │   ├── WDT/               #   The UNO R4's WDT API: the watchdog (lives here; <avr/wdt.h> is in the core)
 │   │   ├── mcxTicker/         #   The ESP32/ESP8266 cores' Ticker API: many functions, each every N ms (lives here)
+│   │   ├── mcxBoardCheck/     #   Only an example: BoardCheck, a sketch that tries the board (lives here)
 │   │   ├── mcxPinState/       #   Pin-ownership debugging (see docs/mcxpinstate_guide.md);
 │   │   │                      #   developed in its own repo, synced here at release time
 │   │   └── mcxRCServo/        #   RC servo driver for the PWM pins; likewise synced

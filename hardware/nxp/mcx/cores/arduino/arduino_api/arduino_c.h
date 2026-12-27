@@ -17,7 +17,7 @@
  *  The functions are the same ones C++ calls, not copies: they have C++
  *  linkage, so each is declared with the name the C++ compiler gives it.
  *  If one's parameters change in C++, its name here has to change too, or
- *  a C file calling it fails to link (test_Arduino_h_from_C calls each).
+ *  a C file calling it fails to link (test_library_headers calls each).
  */
 
 #ifndef MCX_ARDUINO_C_H

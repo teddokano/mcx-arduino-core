@@ -107,4 +107,5 @@ CLAUDE.mdが大きくなったので、読むときだけ開くようにここ�
 18. **人気のライブラリのビルド調査と、コアの不足の直し**（2026-12-27、ユーザーが指示）。72本・377個の例を流し、`B101`などの定数、`pins_arduino.h`ほかのヘッダー、`SPI_HAS_TRANSACTION`、`StringSumHelper`、`Stream::timedRead()`、`<inttypes.h>`、`.c`からの`Arduino.h`、`precompiled`のライブラリのリンクを足した。結果と、通らないライブラリの一覧は`memo/library_survey.md`
    - `.c`からの`Arduino.h`は`arduino_c.h`。関数はC++の側と同じもので、C++の名前（マングルした名前）で宣言しているので、`arduino_io.h`などで引数の型を変えたら、ここも変える（忘れると`test_library_headers`がリンクで止まる）。ピンの番号は`arduino_c_pins.h`で、`arduino_io.cpp`の`static_assert`が`ArduinoPinNum`と照らす
    - `test_library_headers`は5枚ともALL OK（2026-12-27）
+   - **`B0`〜`B11111111`は、同じ名前の大域変数を持つスケッチを壊す**（`int B1 = 3;`が、1.0.1では通り、今は「redeclared as different kind of entity」。2026-12-27に確かめた）。UNO R3・R4でも通らない書き方だが、1.0の「1.xはスケッチを壊さない」に触れるので、残すかはユーザーが決める。残す前提で、CHANGELOGとAPI_COMPATIBILITYに書いた
    - **まだ**: 上流への提案（FastLED・IRremote・Encoderなど）、CIに足すライブラリ、RS485の既定のピン。どれもユーザーが決める。部品をつないだ確認もしていない

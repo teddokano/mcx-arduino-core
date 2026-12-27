@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Highlights
+- **The MCU's own USB connector works, on all five boards**: a second serial port (`SerialUSB`), a keyboard and a mouse
+  (with the official `Keyboard` and `Mouse` libraries), a MIDI device (`MIDIUSB`), and a USB drive with the sketch's files
+  (`UsbDrive`; FRDM-MCXA153 needs an SD card for it)
+- **`analogWrite()` works on every digital pin**, so the IDE's `Fade` runs as it is
+- `SoftwareSerial`, and `OneWire` for DS18B20 temperature sensors, come with the package
+- More libraries build unchanged, among them LoRa, TFT_eSPI, GxEPD2 and Adafruit's ILI9341 and ST7735/ST7789
+- Fixed: after any `EEPROM` write the whole sketch ran 3.8 to 6.5 times slower until the next reset, on every board but
+  FRDM-MCXC444
+- One thing to check in your own sketches: a global variable named like a binary constant (`B0`, `B1`, `B101`, ...) needs
+  another name now, as on UNO
+
 ### Added
 - `SerialUSB`, a serial port on the MCU's own USB connector, as on Arduino Zero: J8 on FRDM-MCXA153, J23 on
   FRDM-MCXA156, J12 on FRDM-MCXC444, and J11, at high speed (480Mbps), on FRDM-MCXN947 and FRDM-MCXN236.
@@ -66,6 +78,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   on-board sensor as a moving graph in a browser) and `WebColorPicker_N947` (the RGB LED's color from a phone or PC)
 
 ### Changed
+- `B0` to `B11111111` are now names of the core's, so a sketch with a global variable or function named like one
+  (`int B1 = 3;`) stops building ("redeclared as different kind of entity"), as on UNO R3 and R4. Rename it. Inside a
+  function or a class such a name still works
 - `SPI_HAS_TRANSACTION` is defined, as on other cores. Libraries that look for it (Adafruit GFX and SSD1306 on SPI, RF24,
   TFT_eSPI) now set their own SPI clock and mode, where they used the ones `SPI` had
 - `CAN0` and `CAN1`, the chip headers' register pointers, are no longer defined in a sketch, so `MCP_CAN CAN0(10);`

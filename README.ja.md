@@ -198,6 +198,7 @@ mcx-arduino-core/
 │   │   ├── UsbDrive/          #   フラッシュに置くファイル、PCにはUSBドライブ。TinyUSBとFatFsの上にある（本体はここ）
 │   │   ├── WDT/               #   UNO R4のWDTと同じAPI、ウォッチドッグ（本体はここ。<avr/wdt.h>はコアにある）
 │   │   ├── mcxTicker/         #   ESP32・ESP8266のコアのTickerと同じAPI、いくつもの関数をそれぞれNミリ秒ごとに（本体はここ）
+│   │   ├── mcxBoardCheck/     #   ボードの自己診断のスケッチ（BoardCheck）だけ（本体はここ）
 │   │   ├── mcxPinState/       #   ピン所有状況のデバッグ（docs/mcxpinstate_guide.md参照）。
 │   │   │                      #   開発は専用リポジトリで行い、リリース時にここへ同期
 │   │   └── mcxRCServo/        #   PWMのピンからRCサーボを駆動。同じく同期

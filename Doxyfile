@@ -1035,6 +1035,8 @@ INPUT                  = hardware/nxp/mcx/cores/arduino/r01lib \
                          hardware/nxp/mcx/libraries/TimerOne/src \
                          hardware/nxp/mcx/libraries/mcxTicker/src \
                          hardware/nxp/mcx/libraries/WDT/src \
+                         hardware/nxp/mcx/libraries/HID/src/HID.h \
+                         hardware/nxp/mcx/libraries/MIDIUSB/src/MIDIUSB.h \
                          hardware/nxp/mcx/libraries/UsbDrive/src/UsbDrive.h \
                          hardware/nxp/mcx/libraries/UsbDrive/src/UsbDriveCard.h \
                          hardware/nxp/mcx/libraries/MCXEthernet/src/MCXEthernet.h \
@@ -1145,7 +1147,11 @@ RECURSIVE              = YES
 # Note that relative paths are relative to the directory from which Doxygen is
 # run.
 
-EXCLUDE                =
+# arduino_c.h repeats pinMode() and the like for C files, and binary.h is
+# B0 to B11111111: both would only fill the index
+EXCLUDE                = hardware/nxp/mcx/cores/arduino/arduino_api/arduino_c.h \
+                         hardware/nxp/mcx/cores/arduino/arduino_api/arduino_c_pins.h \
+                         hardware/nxp/mcx/cores/arduino/arduino_api/binary.h
 
 # The EXCLUDE_SYMLINKS tag can be used to select whether or not files or
 # directories that are symbolic links (a Unix file system feature) are excluded

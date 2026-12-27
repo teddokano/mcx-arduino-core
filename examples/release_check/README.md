@@ -194,6 +194,11 @@ from one in `MCXEthernet`; it prints its own verdict), and
 `test_ethernet_throughput` with its `pc_throughput.py` (TCP and UDP rates with
 a PC; a measurement, with no verdict). #25 and #26 cover the Ethernet itself.
 
+Also on their own, from 1.1.0: `test_analogWrite_any_pin` and
+`test_library_headers` (no wiring), and `test_OneWire` (no wiring for its
+first part; with a DS18B20 on `D2` it reads the sensor too). Each prints its
+own verdict.
+
 Also on their own, from 0.12.0: `test_r01lib_I3C_rx_leftover`
 (`examples/Arduino_incompatible_API/`, the four MCX boards: it leaves a byte
 in r01lib's I3C receive FIFO on purpose and checks the sketch goes on; no

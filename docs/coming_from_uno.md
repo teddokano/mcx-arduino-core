@@ -91,7 +91,8 @@ What to look out for:
 - **AVR registers** (`PORTB`, `DDRD`, `TCCR1A`, ...) don't exist, and neither do libraries
   written only with them. For timers there are `MsTimer2`, `TimerOne` and `mcxTicker`:
   see [Bundled libraries](bundled_libraries.md)
-- **`SoftwareSerial` is there, up to 19200**, or 38400 in a sketch without `Servo` or `tone()`. `Serial1`
+- **`SoftwareSerial` is there, up to 19200**, or 38400 in a sketch without `Servo`, `tone()`
+  or `analogWrite()` on a pin without PWM. `Serial1`
   is better where it's free: see [Bundled libraries](bundled_libraries.md#softwareserial-a-serial-port-on-any-two-pins)
 - **Opening the Serial Monitor doesn't restart the sketch**, as it does on UNO R3. Press
   RESET to see what `setup()` printed
