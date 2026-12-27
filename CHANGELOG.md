@@ -30,6 +30,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   FRDM-MCXC444, RX on any with an interrupt). Dependable up to 19200 baud, and at 38400 without `Servo`, `tone()` or
   `analogWrite()` on a pin without PWM running too. It takes no timer and no UART, and interrupts stay on while it sends.
   An original implementation, not a port. Example: `test_SoftwareSerial`
+- `OneWire`, bundled: Paul Stoffregen's OneWire 2.3.8 with code for this core, for DS18B20 temperature sensors and other
+  1-Wire devices. The library as released builds, but reads each bit too late on these boards. Sketches, and libraries
+  such as DallasTemperature, get the bundled one without a change. Example: `test_OneWire`
 - `USB_IDENTITY( vid, pid, "maker", "product" )`, at the top of a sketch, gives a product of your own its USB vendor and
   product ID and names in place of the core's, for everything on the MCU's own USB connector
 - `BoardCheck` (**File → Examples → mcxBoardCheck**): a sketch that tries the board with no wiring, and prints the board, the

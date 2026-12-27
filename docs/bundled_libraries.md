@@ -2,7 +2,7 @@
 
 English | [日本語](bundled_libraries.ja.md)
 
-mcx-arduino-core comes with thirteen libraries. They install with the board package, so
+mcx-arduino-core comes with fourteen libraries. They install with the board package, so
 there is nothing to add in the Library Manager: `#include` the header and use it. This
 guide picks up where the [tutorial](../TUTORIAL.md) ends. It says what each library is
 for, shows a short sketch, and lists what to know on these boards. The full API of
@@ -11,7 +11,7 @@ and every library's examples are under **File → Examples** in the IDE, in the
 library's name. (`mcxBoardCheck`, listed there too, is only a sketch that
 [tries the board](troubleshooting.md#check-that-the-board-works).)
 
-`Servo`, `SoftwareSerial`, `MsTimer2`, `TimerOne` and `WDT` have the same names and interfaces as the
+`Servo`, `SoftwareSerial`, `OneWire`, `MsTimer2`, `TimerOne` and `WDT` have the same names and interfaces as the
 libraries sketches for UNO R3 and R4 already use, so those sketches build unchanged. If one of
 those libraries is installed from the Library Manager too, the build picks the
 bundled one, which is the one written for these boards.
@@ -27,6 +27,7 @@ bundled one, which is the one written for these boards.
 | Turn an SG90 or a continuous-rotation FS90R, in degrees or speed | `mcxRCServo` | `<SG90.h>`, `<FS90R.h>` |
 | Keep settings or counts across resets and uploads | `EEPROM` | `<EEPROM.h>` |
 | Talk to a serial device on any two pins, as on UNO R3 | `SoftwareSerial` | `<SoftwareSerial.h>` |
+| Read a DS18B20 temperature sensor, or another 1-Wire device | `OneWire` | `<OneWire.h>` |
 | Use FRDM-MCXN947's on-board Ethernet | `MCXEthernet` | `<MCXEthernet.h>` |
 | Reset the board when the sketch stops, as the UNO R4's WDT library does | `WDT` | `<WDT.h>` |
 | Make the board a USB keyboard or mouse, with the official `Keyboard` and `Mouse` libraries | `HID` | `<Keyboard.h>`, `<Mouse.h>` |
@@ -259,6 +260,42 @@ only**: a device that sends at 5V needs a level shifter or a voltage divider on 
 - 8 data bits, no parity, 1 stop bit
 
 Example: `SoftwareSerialExample`.
+
+## `OneWire`: DS18B20 and other 1-Wire devices
+
+Paul Stoffregen's OneWire library, with code for these boards added: the one in the Library Manager
+builds, but is too slow here to read a bit in time. Libraries that use it, such as DallasTemperature,
+get this one.
+
+Wire the sensor's VDD to `3V3` (not 5V: the pins are 3.3V), GND to GND, and DQ to a digital pin, with a
+4.7kohm resistor between DQ and `3V3`. This prints the ROM code of each device on the line:
+
+```cpp
+#include <Arduino.h>
+#include <OneWire.h>
+
+OneWire line(2);
+
+void setup() {
+  Serial.begin(115200);
+}
+
+void loop() {
+  uint8_t rom[8];
+
+  while (line.search(rom)) {
+    for (int i = 0; i < 8; i++)
+      Serial.printf("%02X ", rom[i]);
+    Serial.println();
+  }
+  line.reset_search();
+  delay(1000);
+}
+```
+
+Interrupts are off for up to about 70us at a time, for each bit.
+
+Example: `DS18x20_Temperature` (set its pin, 10, to yours).
 
 ## `MCXEthernet`: FRDM-MCXN947's on-board Ethernet
 

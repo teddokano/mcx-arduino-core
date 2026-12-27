@@ -2,7 +2,7 @@
 
 [English](bundled_libraries.md) | 日本語
 
-mcx-arduino-coreには13個のライブラリが付いています。ボードのパッケージと一緒に入るので、
+mcx-arduino-coreには14個のライブラリが付いています。ボードのパッケージと一緒に入るので、
 ライブラリマネージャーで足すものはありません。ヘッダーを`#include`すれば使えます。この
 案内は[チュートリアル](../TUTORIAL.ja.md)の続きです。それぞれのライブラリが何のためのもの
 かと、短いスケッチ、このボードで知っておくことを書きます。APIの全体は
@@ -10,7 +10,7 @@ mcx-arduino-coreには13個のライブラリが付いています。ボード�
 IDEの**File → Examples**の、ライブラリの名前の下にあります（そこに並ぶ`mcxBoardCheck`は、
 [ボードを試すスケッチ](troubleshooting.ja.md#ボードが動くか確かめる)だけのものです）。
 
-`Servo`・`SoftwareSerial`・`MsTimer2`・`TimerOne`・`WDT`は、UNO R3・R4向けのスケッチが使っているライブラリと同じ名前・
+`Servo`・`SoftwareSerial`・`OneWire`・`MsTimer2`・`TimerOne`・`WDT`は、UNO R3・R4向けのスケッチが使っているライブラリと同じ名前・
 同じインターフェースなので、そのスケッチはそのままビルドできます。同じ名前のライブラリを
 ライブラリマネージャーで入れていても、ビルドはこのボード向けに書いた同梱のほうを選びます。
 
@@ -25,6 +25,7 @@ IDEの**File → Examples**の、ライブラリの名前の下にあります�
 | SG90や連続回転のFS90Rを、角度や速さで動かす | `mcxRCServo` | `<SG90.h>`、`<FS90R.h>` |
 | 設定や回数を、リセットや書き込みをまたいで残す | `EEPROM` | `<EEPROM.h>` |
 | シリアルの機器を、好きな2本のピンでつなぐ（UNO R3と同じ） | `SoftwareSerial` | `<SoftwareSerial.h>` |
+| 温度センサーのDS18B20など、1-Wireの部品を読む | `OneWire` | `<OneWire.h>` |
 | FRDM-MCXN947のオンボードのEthernetを使う | `MCXEthernet` | `<MCXEthernet.h>` |
 | スケッチが止まったらボードをリセットする（UNO R4のWDTライブラリと同じ） | `WDT` | `<WDT.h>` |
 | ボードをUSBのキーボードやマウスにする（公式の`Keyboard`・`Mouse`ライブラリで） | `HID` | `<Keyboard.h>`、`<Mouse.h>` |
@@ -253,6 +254,42 @@ void loop() {
 - データ8ビット、パリティなし、ストップ1ビットだけです
 
 作例: `SoftwareSerialExample`。
+
+## `OneWire`: DS18B20などの1-Wireの部品
+
+Paul StoffregenさんたちのOneWireライブラリに、このボード向けのコードを足したものです。ライブラリ
+マネージャーのものは、ビルドはできても、このボードでは遅くてビットを読むのが間に合いません。
+DallasTemperatureなど、OneWireを使うライブラリも、この同梱のほうを使います。
+
+センサーのVDDは`3V3`（5Vではありません。ピンは3.3Vです）、GNDはGND、DQはデジタルピンにつなぎ、DQと
+`3V3`の間に4.7kΩの抵抗を入れます。次のスケッチは、線につながっている部品のROMコードを表示します:
+
+```cpp
+#include <Arduino.h>
+#include <OneWire.h>
+
+OneWire line(2);
+
+void setup() {
+  Serial.begin(115200);
+}
+
+void loop() {
+  uint8_t rom[8];
+
+  while (line.search(rom)) {
+    for (int i = 0; i < 8; i++)
+      Serial.printf("%02X ", rom[i]);
+    Serial.println();
+  }
+  line.reset_search();
+  delay(1000);
+}
+```
+
+1ビットごとに、最長で約70µsのあいだ割り込みを止めます。
+
+作例: `DS18x20_Temperature`（ピンは10番なので、つないだピンに直す）。
 
 ## `MCXEthernet`: FRDM-MCXN947のオンボードのEthernet
 

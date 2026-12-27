@@ -99,6 +99,13 @@ TinyUSB's license is in `LICENSE` there, and each file retains its own original 
 `.cpp` in `hardware/nxp/mcx/cores/arduino/arduino_api/` are this project's own. The names `SerialUSB`
 and `SERIAL_PORT_USBVIRTUAL` are those of the SAMD core (Arduino Zero); no source code was copied from it.
 
+The bundled `hardware/nxp/mcx/libraries/OneWire/` is OneWire 2.3.8 with code for this core added in
+`util/OneWire_direct_gpio.h` and `util/OneWire_direct_regtype.h`, and `architectures=mcx` in
+`library.properties`; the rest is unmodified. Its license notices are at the top of `OneWire.cpp`.
+
+- OneWire — https://github.com/PaulStoffregen/OneWire (MIT style, by Jim Studt, Paul Stoffregen and others; its CRC code
+  Copyright (C) 2000 Dallas Semiconductor Corporation, under a license of the same style)
+
 The bundled `hardware/nxp/mcx/libraries/HID/`, which the official Keyboard and Mouse libraries build on,
 has TinyUSB 0.21.0's HID device class in `src/class/hid/`, unmodified, with TinyUSB's `LICENSE`. `HID.h`,
 `HID.cpp` and `tinyusb_hid.c` in `src/` are this project's own, written to the interface (names and

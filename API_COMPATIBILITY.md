@@ -26,7 +26,7 @@ Covered:
   (`enum Light { RED, YELLOW, GREEN };`)
 - The board macros: `ARDUINO_FRDM_*` and `FRDM_*`
 - The instance names and what each is on, per board (below)
-- The bundled libraries' interfaces: `EEPROM`, `Servo`, `SoftwareSerial`, `MsTimer2`, `TimerOne`, `mcxTicker`, `WDT`, `HID`, `MIDIUSB`, `UsbDrive` (its experimental parts aside, below), `MCXEthernet`,
+- The bundled libraries' interfaces: `EEPROM`, `Servo`, `SoftwareSerial`, `OneWire`, `MsTimer2`, `TimerOne`, `mcxTicker`, `WDT`, `HID`, `MIDIUSB`, `UsbDrive` (its experimental parts aside, below), `MCXEthernet`,
   `mcxRCServo` and `mcxPinState`'s `PinState` (its tables aside, below), and `<avr/wdt.h>`
 - The board names in the FQBN (`nxp:mcx:frdm_mcxa153`, `frdm_mcxn947`, `frdm_mcxa156`, `frdm_mcxn236`,
   `frdm_mcxc444`) and the Tools menus' option names for arduino-cli: `opt=o2`/`os`, `eeprom=on`/`off`
@@ -101,8 +101,8 @@ Each row below has the details.
   resetting the board ([Watchdog](#watchdog)).
 - **Third-party libraries that pick code by chip** may not know this core:
   Adafruit NeoPixel from Library Manager builds but sends nothing (its fix is
-  offered upstream), and OneWire runs in its slower
-  fallback mode ([Third-party libraries](#third-party-libraries)).
+  offered upstream). OneWire is bundled for that reason
+  ([Third-party libraries](#third-party-libraries)).
 - **Flash on FRDM-MCXA153**: 112KB for the sketch, as the `EEPROM` library
   keeps the top 16KB. When a sketch doesn't fit, **Tools → EEPROM → None** gives
   it all 128KB (without `EEPROM`), and **Tools → Optimize → Smaller (-Os)** makes
@@ -335,7 +335,7 @@ done.
 | LiquidCrystal 1.0.7 | ✅ | |
 | DHT sensor library 1.4.7 | ✅ | Times the sensor's pulses with `digitalRead()` (its AVR-only register path is left out), and `microsecondsToClockCycles()` from this core. Not run on a board |
 | Adafruit NeoPixel 1.15.6 | ✅ (except the BLE examples) | **Builds but sends nothing** as released: `show()` picks its signal code by chip, and has none for this core, so it does nothing, with no error or warning. Code for this core is offered to Adafruit ([adafruit/Adafruit_NeoPixel#476](https://github.com/adafruit/Adafruit_NeoPixel/pull/476), not merged yet). Until it is, the [branch it comes from](https://github.com/teddokano/Adafruit_NeoPixel/archive/refs/heads/mcx-arduino-core.zip) can be installed with **Sketch → Include Library → Add .ZIP Library...**; uninstall the Library Manager copy first, as with both installed the IDE may pick that one. With it, an 8-pixel WS2812B stick lit correctly on all five boards, and a 60-pixel SK6812 strip on 5.0 V on FRDM-MCXN236 and FRDM-MCXC444, driven straight from the 3.3 V pin. `show()` keeps interrupts off while it sends, about 30 µs a pixel at 800 kHz, so with more than about 34 pixels each `show()` loses `millis()` ticks (about one with 60 pixels). The BLE examples also need a BLE library and radio |
-| OneWire 2.3.8 | ✅ | Runs in its "fallback mode" (it warns so when built): it doesn't know this core, so it moves the pin with `pinMode()`, `digitalWrite()` and `digitalRead()` instead of the GPIO registers. Whether that keeps 1-Wire's microsecond timing has not been checked on a board |
+| OneWire 2.3.8 | ✅ | Bundled since v1.1.0, with code for this core: a sketch gets this one even with OneWire from the Library Manager installed, and so do libraries built on it, such as DallasTemperature. As released, it runs in a "fallback mode" here that is too slow for 1-Wire: it samples a bit 17 to 32us into the slot, depending on the board, where the sensor holds it for 15us. The bundled one samples within 15us on every board. Not run with a sensor yet |
 | Adafruit BusIO 1.17.4 | ✅ (except 2 examples on FRDM-MCXC444) | `genericdevice_uartregtest` and `genericdevice_uarttest` use `Serial1`, which FRDM-MCXC444 doesn't have. Moves its pins through this core's `portOutputRegister()` / `portInputRegister()` (its "fast pin I/O" for Arm chips) |
 | Adafruit Unified Sensor 1.1.15 | ✅ (except `sensortest`) | `sensortest` needs the Adafruit_ADXL343 library |
 | Ethernet 2.0.2 | ✅ | The official library, for W5x00 shields. Run on FRDM-MCXA153 with a W5500 module (`SPI` on `D11`-`D13`, chip select on `D10`; the examples don't drive the module's RST, which the wiring puts on `D8`): 12 of its 13 examples work, with only their fixed addresses changed for the network and `WebServer`'s `analogRead()` loop cut to the pins with an ADC (`A0`-`A3` on FRDM-MCXA153); `BarometricPressureWebServer` needs an SCP1000 sensor and was not run. On FRDM-MCXA156, FRDM-MCXN236, FRDM-MCXC444 and FRDM-MCXN947, wired the same way, `DhcpAddressPrinter`, `WebClient`, `WebServer` (unchanged but for the address on the first three, whose `A0`-`A5` all read, FRDM-MCXN236's `A3` as `-1`; from `A2` on FRDM-MCXN947, whose `A0`/`A1` have no ADC) and `ChatServer` work. On FRDM-MCXN947 the official library and the bundled `MCXEthernet` can't be in one sketch (they share the class names), and `D10` is also the green LED, so it flickers with the chip select. Its chip select is `D10` by default (this core's `PIN_SPI_SS`), as on UNO R3, moved with `digitalWrite()`. `EthernetClient::stop()` waits for the W5500 to close the connection: called straight after a `write()`, it took about 200 ms (the W5500's retransmission time), and after several small `print()`s it sometimes ran past the library's 1 s, after which the library drops the socket without a FIN and the peer waits for its own timeout. A few milliseconds between the last write and `stop()` avoided both. Its examples also build for FRDM-MCXN947's on-board Ethernet on `MCXEthernet`, and 12 of them have been run that way (see [Ethernet](#ethernet)) |

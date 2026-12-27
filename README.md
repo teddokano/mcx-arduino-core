@@ -176,7 +176,7 @@ rearranges them.
 - **Time and sound**: `millis`/`micros`/`delay`, `tone`/`noTone`
 - **Text**: `String`, the `Print`/`Stream`/`Printable` base classes,
   `F()`/`PROGMEM`, and the UNO R3/R4 helpers and macros
-- **Bundled libraries**: `EEPROM`, `Servo`, `SoftwareSerial`, the timer-interrupt libraries
+- **Bundled libraries**: `EEPROM`, `Servo`, `SoftwareSerial`, `OneWire`, the timer-interrupt libraries
   `MsTimer2`, `TimerOne` and `mcxTicker`, the watchdog (`<avr/wdt.h>` and
   `WDT`), `HID` (for `Keyboard` and `Mouse`), `MIDIUSB`, `UsbDrive` (files, on a USB
   drive), and `mcxRCServo` and `mcxPinState`
@@ -257,6 +257,7 @@ mcx-arduino-core/
 │   │   ├── MIDIUSB/           #   USB MIDI with the official MIDIUSB library's API, on TinyUSB (lives here)
 │   │   ├── MCXEthernet/       #   FRDM-MCXN947's on-board Ethernet, with the official Ethernet API (lives here)
 │   │   ├── MsTimer2/          #   MsTimer2's API: a function every N ms, on the 1 ms tick (lives here)
+│   │   ├── OneWire/           #   OneWire 2.3.8 with code for this core: DS18B20 and other 1-Wire devices
 │   │   ├── Servo/             #   The official Servo library's API, on any pin (lives here)
 │   │   ├── SoftwareSerial/    #   The AVR core's SoftwareSerial API: a serial port on any two pins (lives here)
 │   │   ├── TimerOne/          #   TimerOne's API: a function every N us, without its PWM (lives here)
