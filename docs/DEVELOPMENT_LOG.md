@@ -4031,7 +4031,10 @@ CLAUDE.mdが大きくなったので、今は効かない経緯・確認の記�
 - **書き込みの経路は変わった**ので、パッチリリースの決まりのとおり、全ボードをつないだままの書き込みとデバッグは省かない
 - CIは、いつもの確認とWindowsの試験の両方が成功。Macでは、空白と日本語の入ったフォルダーに置いて、ビルドと、LinkServer・probe-rsが起動して「プローブが無い」と言うところまで見た（同じ場所で1.0.1はビルドに失敗する）
 - **Macでの実機確認**（2026-12-28、5枚をつないだまま。コアは空白と日本語の入ったフォルダーに置いた）: `arduino-cli upload`は、LinkServer（5枚）とprobe-rs（C444を除く4枚）の9通りとも、選んだ基板に書けた（基板名と方法を出すスケッチをシリアルで読んで確かめた）。`arduino-cli debug`も、LinkServer（5枚）とprobe-rs（A153・A156・N947）の8通りで`loop()`のブレークポイントに2回止まった。N947のLinkServerは最初の1回だけgdbがすぐ終わり（直前に別のデバッガを強制終了していた。原因は確かめていない）、そのあとの2回は通った
-- **まだ**: WindowsとLinuxでの実際の書き込みとDebug（特にWindowsで、LinkServerとprobe-rsの両方）、IDEのDebug、CHANGELOGの`[Unreleased]`を版と日付にすること、上流の`mcxPinState`の同じ1行、`main`・タグ・Release・索引・ステージング、出したあとの#8を閉じることと`1.1.0-dev`への取り込み
+- **配布物のリハーサル**（2026-12-28。`.github/scripts/release_rehearsal.py`と`.github/workflows/release_rehearsal.yml`を足した）: 出すはずのzipと仮の索引を作り、GitHubの3つのOSで、新しく入れること、zipと入ったファイルが同じこと、5ボードのビルド、`mcx-discovery`を動かしたままの1.0.1と1.0.0からの更新を見る。`rehearsal-<version>`という名前のブランチにpushすると走る。IDEを開いたままの更新は、これでは見ていない。Windowsでは、パッケージの置き場所が約70文字より深いと、gccが自分のヘッダーを見つけられない（パスが260文字を超える）。ふつうの場所（`C:\Users\<名前>\AppData\Local\Arduino15`）では起きない
+- **日本語のフォルダー**（2026-12-28、`windows-latest`、コードページ1252）: パッケージ・ビルドのキャッシュ・`TEMP`のどれか1つでも日本語のパスにあるとビルドできない。スケッチだけなら通る。3つとも英数字の場所へ移せば通る（IDEと同じ`arduino-cli.yaml`で確かめ、困ったときの文書に書いた。IDEそのものでは試していない）。日本語版のWindowsのまね（ツールチェーンの全部の`.exe`にマニフェストでコードページ932を与え、ユーザーのロケールも日本語）では、コンパイルは通ったが、リンクで`ld`が出力ファイルを開けなかった。理由は分かっておらず、**本物の日本語版Windowsで通るかは分からない**
+- **MacのIDEのDebug**（2026-12-28、ユーザーが確かめた）: 5枚をつないだまま、A153・N947・A156はprobe-rs、N236・C444はLinkServerで、書き込みとブレークポイントまで5枚とも通った
+- **まだ**: WindowsとLinuxでの実際の書き込みとDebug（特にWindowsで、LinkServerとprobe-rsの両方）、CHANGELOGの`[Unreleased]`を版と日付にすること、上流の`mcxPinState`の同じ1行、`main`・タグ・Release・索引・ステージング、出したあとの#8を閉じることと`1.1.0-dev`への取り込み
 
 ## variants/*/README.mdから移した記録（2026-11-29）
 
