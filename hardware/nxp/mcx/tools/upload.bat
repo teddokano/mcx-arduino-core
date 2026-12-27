@@ -1,8 +1,10 @@
 @echo off
 rem Copyright (c) 2026 Tedd OKANO
 rem SPDX-License-Identifier: MIT
-set ELF=%1
-set LINKSERVER_TARGET=%2
+rem Without the quotes it comes in when the path has a space: they are put
+rem back where it is used, and doubled there they would cut it at the space
+set "ELF=%~1"
+set "LINKSERVER_TARGET=%~2"
 set "BOARD_DEVICE=%~2"
 rem Quoted, so a serial number with "&" in it (as a Windows device instance
 rem ID can have) stays text instead of splitting the line into commands.

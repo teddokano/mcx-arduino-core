@@ -47,7 +47,8 @@ compiler.warning_flags.none=
 compiler.warning_flags.default=-Wall
 compiler.warning_flags.more=-Wall
 compiler.warning_flags.all=-Wall -Wextra
-compiler.includes=-I{build.core.path} -I{build.core.path}/sdk -I{build.core.path}/r01lib -I{build.core.path}/arduino_api -I{build.core.path}/usb -I{build.core.path}/usb/tinyusb -I{build.variant.path}/include
+# Each in quotes: the path has a space where the user's name has one, on Windows
+compiler.includes="-I{build.core.path}" "-I{build.core.path}/sdk" "-I{build.core.path}/r01lib" "-I{build.core.path}/arduino_api" "-I{build.core.path}/usb" "-I{build.core.path}/usb/tinyusb" "-I{build.variant.path}/include"
 
 compiler.c.cmd=arm-none-eabi-gcc
 compiler.c.flags={compiler.cpu_flags} {compiler.defines} {compiler.opt_flags} {compiler.warning_flags} -Wno-unused-parameter -Wno-missing-field-initializers -Wno-old-style-declaration -c -D__NEWLIB__ -fstack-usage
@@ -127,8 +128,11 @@ tools.linkserver.upload.params.quiet=
 # The selected port's USB serial number is the probe's own serial number
 # as LinkServer lists it, so it picks the board to flash when more than one
 # is plugged in. vid lets the scripts ignore a port that isn't an NXP probe.
-tools.linkserver.upload.pattern={runtime.platform.path}/tools/upload.sh "{build.path}/{build.project_name}.elf" "{build.linkserver_target}" "{upload.port.properties.serialNumber}" "{upload.port.properties.vid}"
-tools.linkserver.upload.pattern.windows={runtime.platform.path}/tools/upload.bat "{build.path}/{build.project_name}.elf" "{build.linkserver_target}" "{upload.port.properties.serialNumber}" "{upload.port.properties.vid}"
+# Windows: through "cmd /c call", since a .bat started directly loses the quotes
+# around its own path, and a path with a space is then cut there. With
+# backslashes: cmd takes what follows a / for an option where there are no quotes
+tools.linkserver.upload.pattern="{runtime.platform.path}/tools/upload.sh" "{build.path}/{build.project_name}.elf" "{build.linkserver_target}" "{upload.port.properties.serialNumber}" "{upload.port.properties.vid}"
+tools.linkserver.upload.pattern.windows=cmd /c call "{runtime.platform.path}\tools\upload.bat" "{build.path}/{build.project_name}.elf" "{build.linkserver_target}" "{upload.port.properties.serialNumber}" "{upload.port.properties.vid}"
 
 upload.tool=linkserver
 upload.tool.default=linkserver
@@ -145,8 +149,8 @@ tools.probe_rs.upload.params.verbose=
 tools.probe_rs.upload.params.quiet=
 tools.probe_rs.upload.params.verify=verify
 tools.probe_rs.upload.params.noverify=noverify
-tools.probe_rs.upload.pattern={runtime.platform.path}/tools/upload_probe-rs.sh "{build.path}/{build.project_name}.elf" "{build.probe_rs_chip}" "{upload.port.properties.serialNumber}" "{upload.port.properties.vid}" "{upload.port.properties.pid}" "{runtime.tools.probe-rs.path}" "{upload.verify}"
-tools.probe_rs.upload.pattern.windows={runtime.platform.path}/tools/upload_probe-rs.bat "{build.path}/{build.project_name}.elf" "{build.probe_rs_chip}" "{upload.port.properties.serialNumber}" "{upload.port.properties.vid}" "{upload.port.properties.pid}" "{runtime.tools.probe-rs.path}" "{upload.verify}"
+tools.probe_rs.upload.pattern="{runtime.platform.path}/tools/upload_probe-rs.sh" "{build.path}/{build.project_name}.elf" "{build.probe_rs_chip}" "{upload.port.properties.serialNumber}" "{upload.port.properties.vid}" "{upload.port.properties.pid}" "{runtime.tools.probe-rs.path}" "{upload.verify}"
+tools.probe_rs.upload.pattern.windows=cmd /c call "{runtime.platform.path}\tools\upload_probe-rs.bat" "{build.path}/{build.project_name}.elf" "{build.probe_rs_chip}" "{upload.port.properties.serialNumber}" "{upload.port.properties.vid}" "{upload.port.properties.pid}" "{runtime.tools.probe-rs.path}" "{upload.verify}"
 
 # Debug
 # arduino-cli's debug support only knows how to drive something it calls

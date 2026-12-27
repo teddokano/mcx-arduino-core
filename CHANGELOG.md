@@ -96,6 +96,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   have. Only a class of your own that derives from `Stream` can have used them
 
 ### Fixed
+- Where the folder the package is installed in has a space in its path, as with a Windows user name such as "Jane Doe", no
+  sketch built ("cannot specify '-o' with '-c', '-S' or '-E' with multiple files"), and none could have been uploaded. In
+  every version up to 1.0.1
 - With several boards connected, an upload with probe-rs looks for the selected board's probe up to three times before it
   goes on without it, and says so when the port gave no serial number
 - Debugging in Arduino IDE 2 could fail to start ("Failed to launch OpenOCD GDB Server: Timeout") where LinkServer is

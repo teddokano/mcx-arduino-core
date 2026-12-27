@@ -53,8 +53,8 @@
 ## 残っていること
 - [ ] 上流への提案をするか。外に出す作業なので、ユーザーが決める。下書きとパッチは[upstream_proposals/](upstream_proposals/README.md)（2026-12-27。IRremote・Encoder・CapacitiveSensorは、パッチを当てると例が5ボードでビルドできる）
 - [x] 直ったライブラリをCI（`.github/third_party/libraries.txt`）に足す。**4本を足した**（2026-12-27、ユーザーが決定）: `LoRa@0.8.0`・`LedControl@1.0.6`（`B101`などの定数）、`mcp_can@1.5.1`（`CAN0`を外したこと）、`DallasTemperature@4.1.0`（同梱の`OneWire`）
-  - 例は44個で、今の164個から27%増える。CIでは、外部ライブラリの段（1.0.1の`main`で、ボードごとに96〜218秒）が30〜60秒ほど延びる見込み（個数の割合から。CIでは測っていない）。この段が走るのは`main`・タグ・手動のときだけで、普段のpushは変わらない
-  - 5ボードで流して、通らないのは`ESP-WebServer`（ESP8266用）と`CAN_sleep`（`avr/sleep.h`）の2つ。`expected_failures.txt`に書き、`.github/sizes/`に残りの42個の基準を入れた。CIそのものではまだ流していない
+  - 例は44個で、今の164個から27%増える。CIでは、外部ライブラリの段（1.0.1の`main`で、ボードごとに96〜218秒）が30〜60秒ほど延びると見込んだ。**手動で流した結果**（2026-12-27、`1da930a`）: 全部成功。この段は173〜409秒、全体は7分16秒（1.0.1の`main`は4〜5分）。見込みより長いのは、このブランチに外部ライブラリの段のccacheがまだ無く、`examples`の段のもので始まったことと、1.0.1のあとにコアと`Keyboard`などの例も増えたことを含むため。4本だけの分は分けて測っていない。この段が走るのは`main`・タグ・手動のときだけで、普段のpushは変わらない
+  - 5ボードで流して、通らないのは`ESP-WebServer`（ESP8266用）と`CAN_sleep`（`avr/sleep.h`）の2つ。`expected_failures.txt`に書き、`.github/sizes/`に残りの42個の基準を入れた
   - 表示器のもの（Adafruit GFX・SSD1306・ST7735、24個）は、1個に時間がかかるわりに、守りたいヘッダーは`test_library_headers`が毎回見ているので外した
 - [ ] RS485の既定のピンをコアで決めるか
 - [ ] 部品をつないだ確認（手持ちにSPIかI2Cの表示器があれば、`SPI_HAS_TRANSACTION`の確認を兼ねられる）

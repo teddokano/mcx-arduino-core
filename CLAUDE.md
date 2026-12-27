@@ -46,6 +46,7 @@
 | 人気のライブラリが、このコアでビルドできるか（2026-12-27の調査） | [memo/library_survey.md](memo/library_survey.md) |
 | ほかのライブラリへの提案（PR・Issue）の下書きとパッチ。どれも出していない | [memo/upstream_proposals/](memo/upstream_proposals/README.md) |
 | 1.1.0のリリース前に、基板とWindows・LinuxのPCでする確認の手順と配線 | [memo/hardware_checks_before_1.1.0.md](memo/hardware_checks_before_1.1.0.md) |
+| 1.1.0の実機確認の段取り表 / USBの番号が来なかったときの手順 / 告知文の下書き | [memo/hardware_run_order_1.1.0.md](memo/hardware_run_order_1.1.0.md) / [memo/usb_number_fallback.md](memo/usb_number_fallback.md) / [memo/release_announcement_1.1.0.md](memo/release_announcement_1.1.0.md) |
 | 1.0のあとに足す機能の候補と優先順位（2026-12-23、案。未決定） | [memo/roadmap_after_1.0.0.md](memo/roadmap_after_1.0.0.md) |
 | チップのレジスタ・ペリフェラルの仕様 | NXPのドキュメントのMCPサーバー**ChipDocs**（2026-10-14に接続）。RMはA153=`MCXAP64M96FS3RM`、A156=`MCXAP100M96FS6RM`、N947=`MCXNP184M150F70RM`（MCX NのRM。N23xは対象外）。N236はデータシート`MCXN23x`とセキュリティRMだけ。C444はChipDocsに無く、ユーザーが`ref/MCXC444-RM.pdf`（RM Rev.1）と`ref/MCXC444-DS.pdf`（データシート Rev.4）を置いた（2026-10-17。RMは1段組みなので`pdftotext -layout`で読める）。ボードの回路図は`ref/`（ページを画像で読む）、ピンのALTはZephyrのpinctrlヘッダで確かめる |
 
@@ -191,3 +192,4 @@
 - **17**: 1.0.1からの自作コードをレビューし、8件を直した（2026-12-27。主に`UsbDrive`）。**まだ**: SDカードでの確認と、`release_check/33`の流し直し。
 - **18**: 人気のライブラリ72本のビルド調査をし、コアの不足（`B101`などの定数、`pins_arduino.h`ほかのヘッダー、`SPI_HAS_TRANSACTION`、`.c`からの`Arduino.h`、`precompiled`など）を直した（2026-12-27。`memo/library_survey.md`）。実機の試験`test_library_headers`は5枚ともOK。**まだ**: 上流への提案（下書きは`memo/upstream_proposals/`）、RS485の既定のピン（どれもユーザーが決める）。
 - **19**: 1.0.1との互換を、名前・マクロ・シンボルで比べた（2026-12-27）。自分で`CTIMER2_IRQHandler`を書いたスケッチがリンクできなくなっていたのを直した。**まだ**: 直したタイマーの実機での確認（`memo/hardware_checks_before_1.1.0.md`の0）。
+- **20**: パッケージのパスに空白があるとビルドも書き込みもできない不具合（最初の版から1.0.1まで）を直し、Windowsの試験をCIに足した（`.github/workflows/windows_check.yml`。2026-12-27）。**まだ**: Windowsの実機での書き込みと、空白入りのフォルダーでのIDEのDebug。

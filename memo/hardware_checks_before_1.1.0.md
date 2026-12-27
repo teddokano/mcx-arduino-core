@@ -1,6 +1,6 @@
 # 1.1.0のリリース前に、基板とPCでする確認（2026-12-27に作成）
 
-基板とWindows・LinuxのPCが揃う日に、まとめて流すための手順。リリース候補での`release_check`の全項目と、ステージングの確認は別（`docs/dev_notes/release_checklist.md`）。
+基板とWindows・LinuxのPCが揃う日に、まとめて流すための手順。リリース候補での`release_check`の全項目と、ステージングの確認は別（`docs/dev_notes/release_checklist.md`）。`release_check`と合わせて流す順番は[hardware_run_order_1.1.0.md](hardware_run_order_1.1.0.md)。
 
 ## 何が残っているか
 

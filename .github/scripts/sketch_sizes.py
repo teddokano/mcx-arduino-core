@@ -27,7 +27,8 @@ to come with a baseline that says so.
       --update writes the measured sizes into the baseline instead (the
       others stay), for when the change is meant. Run the full tier and
       third_party with it, so the baseline covers every sketch. The same
-      toolchain should give the same sizes on macOS and in CI, but a
+      toolchain gives the same sizes on macOS and in CI, once measure has
+      evened out the paths newlib keeps (see NEWLIB_PREFIX), but a
       library that keeps __FILE__ can move by a few bytes with the path
       it is installed at; NOISE leaves such moves out.
 """
@@ -43,6 +44,15 @@ PLATFORM_TXT = os.path.join(REPO, "hardware/nxp/mcx/platform.txt")
 BASELINE_DIR = os.path.join(REPO, ".github/sizes")
 
 NOISE = 64  # moves this small are left out of the report
+
+# newlib's assert()s keep the path newlib was built at, which is not the same
+# in the toolchain for each OS: a sketch came out 140 or 188 bytes smaller in
+# CI (Linux) than on the Mac the baseline is made on, and so nearly every
+# sketch was reported as moved. Each such path is counted as if it began with
+# this, the one in the toolchain for Apple silicon.
+NEWLIB_PREFIX = (b"/Users/ilg/actions-runners/xpack-dev-tools/_work/arm-none-eabi-gcc-xpack/"
+                 b"arm-none-eabi-gcc-xpack/build-assets/build/darwin-arm64/sources/")
+NEWLIB_PATH = re.compile(rb"(/[\x20-\x7e]*/sources/)(newlib-cygwin/newlib/[\x20-\x7e]*\.c)\0")
 
 
 def size_sections():
@@ -60,7 +70,8 @@ def size_sections():
 
 
 def elf_sections(path):
-    """{name: size} of every section of a 32-bit little-endian ELF."""
+    """{name: contents} of every section of a 32-bit little-endian ELF; one
+    that takes no room in the file (.bss) comes as its size in zeros."""
     with open(path, "rb") as f:
         data = f.read()
     if data[:4] != b"\x7fELF" or data[4] != 1 or data[5] != 1:
@@ -70,17 +81,22 @@ def elf_sections(path):
     headers = [struct.unpack_from("<IIIIII", data, shoff + i * shentsize) for i in range(shnum)]
     strtab = headers[shstrndx][4]
     sections = {}
-    for name_off, _type, _flags, _addr, _offset, size in headers:
+    for name_off, kind, _flags, _addr, offset, size in headers:
         end = data.index(b"\0", strtab + name_off)
-        sections[data[strtab + name_off:end].decode()] = size
+        sections[data[strtab + name_off:end].decode()] = bytes(size) if kind == 8 else data[offset:offset + size]
     return sections
 
 
 def measure(elf):
     flash_names, ram_names = size_sections()
     sections = elf_sections(elf)
-    flash = sum(sections.get(n, 0) for n in flash_names)
-    ram = sum(sections.get(n, 0) for n in ram_names)
+    flash = sum(len(sections.get(n, b"")) for n in flash_names)
+    ram = sum(len(sections.get(n, b"")) for n in ram_names)
+    for name in flash_names:
+        for prefix, rest in NEWLIB_PATH.findall(sections.get(name, b"")):
+            as_built = len(prefix + rest) + 1  # each starts on a multiple of 4
+            as_counted = len(NEWLIB_PREFIX + rest) + 1
+            flash += (as_counted + 3) // 4 * 4 - (as_built + 3) // 4 * 4
     print(f"{flash}\t{ram}")
 
 
