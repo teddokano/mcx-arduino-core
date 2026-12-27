@@ -5,6 +5,18 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Highlights
+- Windows: sketches build and upload when the user name has a space in it, as in "Jane Doe" (#8)
+- No change to the core, the board support or the bundled libraries' code: sketches build to the same binaries as
+  with 1.0.1
+
+### Fixed
+- Where the folder the package is installed in has a space in its path, as with a Windows user name such as "Jane Doe", no
+  sketch built ("cannot specify '-o' with '-c', '-S' or '-E' with multiple files"), and none could have been uploaded. In
+  every version up to 1.0.1 (#8)
+
 ## [1.0.1] - 2026-12-22
 
 ### Highlights

@@ -8,7 +8,7 @@ English version → [troubleshooting.md](troubleshooting.md)
 |---|---|
 | ボードを追加できない | [出てこない、失敗する](#boards-managerに出てこないインストールに失敗する) |
 | ポートが出ない | [何も表示されない](#tools--portに何も表示されない)、[ボード名が出ない](#ポートにボード名が出ない) |
-| 書き込めない、ビルドできない | [アップロードに失敗する](#アップロードに失敗する)、[`redefinition`](#redefinition-of-void-setupと出る)、[Zephyrのエラー](#前はビルドできたスケッチがzephyrのエラーで失敗する)、[`RED`などが見つからない](#前の版向けのスケッチでredなどが見つからない) |
+| 書き込めない、ビルドできない | [アップロードに失敗する](#アップロードに失敗する)、[`redefinition`](#redefinition-of-void-setupと出る)、[Zephyrのエラー](#前はビルドできたスケッチがzephyrのエラーで失敗する)、[`cannot specify '-o'`](#cannot-specify--oと出て何もビルドできない)、[`RED`などが見つからない](#前の版向けのスケッチでredなどが見つからない) |
 | 表示がおかしい | [シリアルモニタ](#シリアルモニタの表示がおかしい) |
 | スケッチが止まる | [赤LEDのSOS](#赤ledがsosで点滅する)、[`analogRead()`](#analogreadでスケッチが止まる) |
 | 部品が動かない | [I2Cの部品が見つからない](#i2cのセンサーやディスプレイが見つからない)、[LEDが逆](#ledの点き方が逆になる) |
@@ -92,6 +92,12 @@ Tools → Portにボード名が出ない、またはボードが自動で選ば
 
 - これらの名前は1.0.0でなくなりました（0.14.0で予告していました）。RGBのLEDには`LEDR`・`LEDG`・`LEDB`を、ArduinoヘッダーのSPIのピンには`SS`・`MOSI`・`MISO`・`SCK`を使ってください。ピンは同じで、ほかのArduinoのコアと同じ名前です
 - `PWM0`〜`PWM5`を番号で書いている（`analogWrite()`の引数などで）場合は、名前で書いてください。1.0.0で番号が変わったので、番号のままではビルドは通っても別のピンが動きます
+
+## 「cannot specify '-o'」と出て、何もビルドできない
+
+Windowsで、どのスケッチも「cannot specify '-o' with '-c', '-S' or '-E' with multiple files」で失敗する場合です。
+
+- 1.0.1までの版で、Windowsのユーザー名に空白が入っていると起きます。Boards Managerで1.0.2以降へ上げてください
 
 ## Windowsで更新が「Access is denied」で失敗する
 

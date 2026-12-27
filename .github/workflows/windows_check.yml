@@ -1,0 +1,124 @@
+name: Windows check
+
+# What only Windows can show, and the regression check (Linux) does not:
+# the upload scripts (.bat), the Go tools' own tests, and that sketches
+# build there, from folders with a space in their names. No board is
+# needed. Runs only when something it covers changes.
+
+on:
+  push:
+    paths:
+      - 'hardware/nxp/mcx/tools/**'
+      - 'hardware/nxp/mcx/platform.txt'
+      - 'hardware/nxp/mcx/boards.txt'
+      - 'tools/mcx-discovery/**'
+      - '.github/windows/**'
+      - '.github/workflows/windows_check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scripts:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+      - name: Upload scripts, with a stand-in for probe-rs and LinkServer
+        run: |
+          (cd .github/windows/fake_tool && go build -o "$RUNNER_TEMP/fake_tool.exe" .)
+          python .github/windows/test_upload_bat.py "$RUNNER_TEMP/fake_tool.exe"
+      - name: gdb-bridge's tests
+        if: ${{ !cancelled() }}
+        run: cd hardware/nxp/mcx/tools/gdb-bridge/src && go vet ./... && go test ./...
+      - name: mcx-discovery's tests
+        if: ${{ !cancelled() }}
+        run: cd tools/mcx-discovery/src && go vet ./... && go test ./...
+
+  build:
+    name: build (${{ matrix.board }})
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        board: [a153, a156, n947, n236, c444]
+    defaults:
+      run:
+        shell: bash
+    env:
+      ARDUINO_DIRECTORIES_DATA: 'D:\Jane Doe\Arduino15'
+      ARDUINO_DIRECTORIES_USER: 'D:\Jane Doe\Arduino'
+      ARDUINO_BOARD_MANAGER_ADDITIONAL_URLS: https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/package_nxp_mcx_index.json
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install arduino-cli
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=$(gh release view -R arduino/arduino-cli --json tagName -q .tagName)
+          V="${TAG#v}"
+          ZIP="arduino-cli_${V}_Windows_64bit.zip"
+          cd "$RUNNER_TEMP"
+          gh release download "$TAG" -R arduino/arduino-cli -p "$ZIP" -p "${V}-checksums.txt"
+          grep " ${ZIP}\$" "${V}-checksums.txt" | sha256sum -c -
+          mkdir cli && 7z x -ocli "$ZIP" > /dev/null
+          cygpath -w "$RUNNER_TEMP/cli" >> "$GITHUB_PATH"
+      # The released package, as Boards Manager installs it (the toolchain,
+      # probe-rs and mcx-discovery with it), then this branch's in its place
+      - name: Install the package, and put this branch's in its place
+        run: |
+          for try in 1 2 3; do  # the downloads fail now and then
+            arduino-cli core update-index && arduino-cli core install nxp:mcx && break
+            sleep 10
+          done
+          P=$(ls -d "/d/Jane Doe/Arduino15/packages/nxp/hardware/mcx/"*)
+          rm -rf "$P" && cp -r hardware/nxp/mcx "$P"
+          arduino-cli board list
+      - name: Build
+        run: |
+          mkdir -p "/d/Jane Doe/My Sketches"
+          cp -r examples "/d/Jane Doe/My Sketches/"
+          cd "/d/Jane Doe/My Sketches/examples"
+          for s in release_check/01_no_wiring_checks release_check/04_mcxpinstate_audit \
+                   release_check/06_eeprom; do
+            echo "::group::$s"
+            arduino-cli compile --fqbn "nxp:mcx:frdm_mcx${{ matrix.board }}" "$s" || echo "$s" >> "$RUNNER_TEMP/failed"
+            echo "::endgroup::"
+          done
+          if [ -s "$RUNNER_TEMP/failed" ]; then echo "::error::did not build: $(tr '\n' ';' < "$RUNNER_TEMP/failed")"; exit 1; fi
+      # platform.txt's command lines for real, from a folder with a space and
+      # from one without: probe-rs as it comes, up to the board that isn't
+      # there, and a stand-in for LinkServer
+      - name: Upload with no board
+        if: matrix.board == 'a153'
+        run: |
+          (cd .github/windows/fake_tool && go build -o "$RUNNER_TEMP/fake_tool.exe" .)
+          mkdir -p /c/NXP/LinkServer_26.12.162 && cp "$RUNNER_TEMP/fake_tool.exe" /c/NXP/LinkServer_26.12.162/LinkServer.exe
+          export FAKE_LOG="$RUNNER_TEMP/calls.txt"
+          S=examples/release_check/01_no_wiring_checks
+          B=nxp:mcx:frdm_mcxa153
+          for data in 'D:\Jane Doe\Arduino15' 'D:\Arduino15'; do
+            [ -d "$data" ] || mv "/d/Jane Doe/Arduino15" /d/Arduino15
+            export ARDUINO_DIRECTORIES_DATA="$data"
+            out="D:\\out ${#data}"
+            echo "== $data"
+            arduino-cli compile --fqbn $B --output-dir "$out" $S > /dev/null
+
+            rm -f "$FAKE_LOG"
+            arduino-cli upload --fqbn $B:upload_method=linkserver --input-dir "$out" $S
+            cat "$FAKE_LOG"
+            python -c "import json,sys; a=[json.loads(l) for l in open(sys.argv[1])][-1]['args']; sys.exit(a[:1] != ['flash'] or a[-1].replace('/', chr(92)) != sys.argv[2] + chr(92) + '01_no_wiring_checks.ino.elf')" "$FAKE_LOG" "$out"
+            if FAKE_FAILS=9 arduino-cli upload --fqbn $B:upload_method=linkserver --input-dir "$out" $S > /dev/null 2>&1; then echo "::error::a failed upload was reported as done"; exit 1; fi
+
+            if arduino-cli upload --verify --fqbn $B:upload_method=probe_rs --input-dir "$out" $S > "$RUNNER_TEMP/upload.txt" 2>&1; then exit 1; fi
+            cat "$RUNNER_TEMP/upload.txt"
+            grep -q 'could not write the board in 3 tries' "$RUNNER_TEMP/upload.txt"
+            if grep -qi 'unexpected argument\|No such file\|cannot find the' "$RUNNER_TEMP/upload.txt"; then exit 1; fi
+          done

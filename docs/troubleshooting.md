@@ -8,7 +8,7 @@
 |---|---|
 | The boards can't be added | [Not found, or it fails](#it-isnt-in-the-boards-manager-or-installing-fails) |
 | No port | [Nothing shows up](#nothing-shows-up-under-tools--port), [no board name](#the-port-shows-no-board-name) |
-| It doesn't upload or build | [Upload fails](#upload-fails), [`redefinition`](#redefinition-of-void-setup), [Zephyr errors](#a-sketch-that-built-before-fails-with-zephyr-errors), [`RED` not declared](#an-older-sketch-fails-with-red-was-not-declared-in-this-scope) |
+| It doesn't upload or build | [Upload fails](#upload-fails), [`redefinition`](#redefinition-of-void-setup), [Zephyr errors](#a-sketch-that-built-before-fails-with-zephyr-errors), [`cannot specify '-o'`](#nothing-builds-cannot-specify--o), [`RED` not declared](#an-older-sketch-fails-with-red-was-not-declared-in-this-scope) |
 | Wrong text | [Serial Monitor](#serial-monitor-shows-garbled-text-or-nothing) |
 | The sketch stops | [Red SOS](#the-red-led-blinks-sos), [`analogRead()`](#the-sketch-stops-at-analogread) |
 | A part doesn't work | [I2C part not found](#an-i2c-sensor-or-display-isnt-found), [LED the wrong way](#the-led-does-the-opposite-of-what-it-should) |
@@ -151,6 +151,14 @@ and the like:
 - If the sketch gives `PWM0`-`PWM5` as numbers (in `analogWrite()`, say),
   write the names instead: their numbers changed in 1.0.0, and a number
   still builds but drives another pin
+
+## Nothing builds: "cannot specify '-o'"
+
+On Windows, every sketch fails with "cannot specify '-o' with '-c', '-S' or '-E'
+with multiple files":
+
+- This happens with 1.0.1 and earlier when the Windows user name has a space in
+  it. Update to 1.0.2 or later in the Boards Manager
 
 ## Updating fails on Windows with "Access is denied"
 
