@@ -345,6 +345,10 @@ done.
 | Keyboard 1.0.7, Mouse 1.0.1 | ✅ | Run on every board (above) |
 | MIDIUSB 1.0.5 | ✅ | Its examples, on the bundled `MIDIUSB` (above) |
 | SD 1.3.0 | ✅ | The examples of `Waveshare_TFT_Touch` (`release_check/23`) run it on every board |
+| LoRa 0.8.0 | ✅ | Since v1.1.0, which has the binary constants (`B101`). Not run on a board |
+| LedControl 1.0.6 | ✅ | Since v1.1.0, for the same reason. Not run on a board |
+| mcp_can 1.5.1 | ✅ (except `CAN_sleep`) | Since v1.1.0, where `CAN0` is free for a sketch's own use. `CAN_sleep` puts an AVR to sleep (`<avr/sleep.h>`). Not run on a board |
+| DallasTemperature 4.1.0 | ✅ (except `ESP-WebServer`) | On the bundled `OneWire` (above). `ESP-WebServer` is for the ESP8266. Not run with a sensor yet |
 
 ## Compatibility Macros
 

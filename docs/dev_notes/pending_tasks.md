@@ -70,8 +70,8 @@ CLAUDE.mdが大きくなったので、読むときだけ開くようにここ�
    - `.c`からの`Arduino.h`は`arduino_c.h`。関数はC++の側と同じもので、C++の名前（マングルした名前）で宣言しているので、`arduino_io.h`などで引数の型を変えたら、ここも変える（忘れると`test_library_headers`がリンクで止まる）。ピンの番号は`arduino_c_pins.h`で、`arduino_io.cpp`の`static_assert`が`ArduinoPinNum`と照らす
    - `test_library_headers`は5枚ともALL OK（2026-12-27）
    - **`B0`〜`B11111111`は、同じ名前の大域変数を持つスケッチを壊す**（`int B1 = 3;`が、1.0.1では通り、今は「redeclared as different kind of entity」。2026-12-27に確かめた）。1.0の「1.xはスケッチを壊さない」に触れるが、**残す**（2026-12-27、ユーザーが決定）。UNO R3・R4でも通らない書き方で（R4はコア1.6.0でビルドして確かめた）、外すとLoRa・LedControl・LiquidCrystal I2Cが通らない。R4のような非推奨の警告は付けない（使うのは主に他の人のライブラリで、スケッチを書く人には直せない）。CHANGELOGとAPI_COMPATIBILITYに書いた
-   - 2026-12-27に、上流への提案の下書きと3つのパッチ（`memo/upstream_proposals/`。どれも出していない）、CIに足す候補の4本と時間の見込み（`memo/library_survey.md`の「残っていること」）を用意した
-   - **まだ**: 上流への提案を出すか、CIに足すか、RS485の既定のピン。どれもユーザーが決める。部品をつないだ確認もしていない
+   - 2026-12-27に、上流への提案の下書きと3つのパッチ（`memo/upstream_proposals/`。どれも出していない）、CIに足す4本を用意し、同じ日に4本を足した（ユーザーが決定。`LoRa`・`LedControl`・`mcp_can`・`DallasTemperature`。選んだ理由と時間の見込みは`memo/library_survey.md`の「残っていること」）
+   - **まだ**: 上流への提案を出すか、RS485の既定のピン。どれもユーザーが決める。部品をつないだ確認もしていない
 19. **1.0.1との互換の確認**（2026-12-27、ユーザーが指示）。1.0.1と`1.1.0-dev`で、`Arduino.h`から見える名前・マクロ・リンクされるシンボルを5ボードで比べた（`Arduino.h`に出てくる名前を1つずつ`int X;`と`struct X`で宣言し、新しいコアだけで失敗するものを拾った）
    - 新しくぶつかる名前は、`B0`〜`B11111111`（18）のほかは、`SerialUSB`・`USBSerialClass`・`UsbIdentity`・`usb_identity`・`StringSumHelper`と、`<inttypes.h>`の標準の名前だけ。消えた名前は`CAN0`・`CAN1`（18で決めたとおり）と、`Stream`のprotectedの`_timed_read()`・`_timed_peek()`
    - 1.0.1のあとに書き換えた6つのサンプルは、1.0.1の版のままでも5ボードで通った。ほかは今のものと同じ

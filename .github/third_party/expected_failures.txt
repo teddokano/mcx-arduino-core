@@ -16,11 +16,15 @@
 *  Adafruit_Unified_Sensor/examples/sensortest/sensortest.ino
 
 # ESP8266 only (ESP8266WiFi.h)
+*  DallasTemperature/examples/ESP-WebServer/ESP-WebServer.ino
 *  PubSubClient/examples/mqtt_esp8266/mqtt_esp8266.ino
 *  PubSubClient/examples/mqtt_large_message/mqtt_large_message.ino
 
 # needs the SRAM library (SRAM.h), which isn't in libraries.txt
 *  PubSubClient/examples/mqtt_stream/mqtt_stream.ino
+
+# AVR only (avr/sleep.h)
+*  mcp_can/examples/CAN_sleep/CAN_sleep.ino
 
 # use Serial1, which FRDM-MCXC444 doesn't have (Serial is both the USB
 # serial and D0/D1)
