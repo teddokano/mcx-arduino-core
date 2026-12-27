@@ -27,7 +27,6 @@ uint32_t	guard_ticks		= 0;	// 2us: closer than this, a match may be missed
 #if defined( CPU_MCXC444VLH )
 
 #define	SHARED_IRQn			TPM2_IRQn
-#define	SHARED_IRQHandler	TPM2_IRQHandler
 
 void hw_init( void )
 {
@@ -83,13 +82,11 @@ bool hw_interrupt_on( int ch )
 #define	SHARED_CTIMER		CTIMER3		// CTIMER2 is MCXEthernet's
 #define	SHARED_CTIMER_INDEX	3u
 #define	SHARED_IRQn			CTIMER3_IRQn
-#define	SHARED_IRQHandler	CTIMER3_IRQHandler
 #define	SHARED_CLOCK_ATTACH	kFRO_HF_to_CTIMER3
 #elif defined( CPU_MCXA153VLH ) || defined( CPU_MCXA156VLL ) || defined( CPU_MCXN236VDF )
 #define	SHARED_CTIMER		CTIMER2
 #define	SHARED_CTIMER_INDEX	2u
 #define	SHARED_IRQn			CTIMER2_IRQn
-#define	SHARED_IRQHandler	CTIMER2_IRQHandler
 #define	SHARED_CLOCK_ATTACH	kFRO_HF_to_CTIMER2
 #else
 #error "arduino_shared_timer.cpp: pick the timer for pins without PWM on this chip"
@@ -108,6 +105,9 @@ void set_divider( uint32_t div )
 #endif
 }
 
+void on_match( uint32_t flags );	// below
+ctimer_callback_t	sdk_callback[]	= { on_match };
+
 void hw_init( void )
 {
 	//	As TimerOne's CTIMER1: FRO_HF, which the core clock comes from too,
@@ -123,6 +123,8 @@ void hw_init( void )
 
 	clock_khz	= CLOCK_GetCTimerClkFreq( SHARED_CTIMER_INDEX ) / 1000u;
 
+	CTIMER_RegisterCallBack( SHARED_CTIMER, sdk_callback, kCTIMER_SingleCallback );
+
 	SHARED_CTIMER->MCR	= 0;	// counts freely, no interrupt yet
 	CTIMER_StartTimer( SHARED_CTIMER );
 }
@@ -136,11 +138,6 @@ void hw_set_match( int ch, uint32_t t )
 void hw_clear_flag( int ch )
 {
 	SHARED_CTIMER->IR	= CTIMER_IR_MR0INT_MASK << ch;
-}
-
-bool hw_flag( int ch )
-{
-	return	SHARED_CTIMER->IR & ( CTIMER_IR_MR0INT_MASK << ch );
 }
 
 void hw_interrupt( int ch, bool on )
@@ -226,9 +223,17 @@ void disable( Channel ch )
 
 }	// namespace shared_timer
 
-//	A channel's flag is looked at only while its interrupt is on: on the TPM
-//	it sets on every match either way
-extern "C" void SHARED_IRQHandler( void )
+//	The interrupt. The core is linked whole into every sketch, so a function
+//	named CTIMER2_IRQHandler (or TPM2_IRQHandler) here would stop a sketch that
+//	has one of its own from linking. The startup code's are weak and call the
+//	..._DriverIRQHandler: the SDK's on a CTIMER, which clears the flags and calls
+//	the function hw_init() gave it, and this file's on the TPM
+//
+//	A channel's flag counts only while its interrupt is on: on the TPM it sets
+//	on every match either way
+#if defined( CPU_MCXC444VLH )
+
+extern "C" void TPM2_DriverIRQHandler( void )
 {
 	for ( int ch = 0; ch < shared_timer::CHANNELS; ch++ )
 	{
@@ -239,3 +244,20 @@ extern "C" void SHARED_IRQHandler( void )
 		}
 	}
 }
+
+#else
+
+namespace {
+
+void on_match( uint32_t flags )
+{
+	for ( int ch = 0; ch < shared_timer::CHANNELS; ch++ )
+	{
+		if ( hw_interrupt_on( ch ) && ( flags & ( CTIMER_IR_MR0INT_MASK << ch ) ) )
+			callbacks[ ch ]();
+	}
+}
+
+}	// namespace
+
+#endif

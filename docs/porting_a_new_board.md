@@ -7,8 +7,8 @@ early steps are cheap and the later ones need hardware, so a mistake
 caught early saves a lot.
 
 Most of the effort is *not* in the new `variants/<board>/` directory. It
-is in the twenty-odd shared files under `cores/arduino/` that grow one
-more branch, and in the handful of traps that cost real debugging time
+is in the forty or so shared files under `cores/arduino/` that branch per
+board, many of which grow one more branch, and in the handful of traps that cost real debugging time
 the first time round. Both are enumerated below.
 
 ## Before starting: how much work is this board?
@@ -134,8 +134,9 @@ Every property below is required. The ones that bite hardest are marked.
 
 ## 3. Add the board's branches to the shared core
 
-This is the bulk of the work, and the part that scales badly. Twenty
-files under `cores/arduino/` currently branch per board.
+This is the bulk of the work, and the part that scales badly. Some forty
+files under `cores/arduino/` currently branch per board, about a quarter of them
+only to set FRDM-MCXC444 apart.
 
 Every board branch names its boards with `#elif` and ends in
 `#else #error`, so the first build for a new board stops at each place
@@ -181,6 +182,25 @@ is the LPI2C/LPSPI peripheral family the other chips share.
 | `libraries/TimerOne/src/TimerOne.cpp` | CTIMER1's clock divider on an MCX chip (12 MHz from the core's oscillator, so periods agree with `micros()`); FRDM-MCXC444 uses PIT channel 1 instead |
 | `cores/arduino/arduino_api/arduino_shared_timer.cpp` | The timer for `analogWrite()` and servos on pins without PWM, and its clock divider (CTIMER2, CTIMER3 on FRDM-MCXN947 where `MCXEthernet` has CTIMER2, TPM2 on FRDM-MCXC444). It must not be one that `tone()` (CTIMER0) or TimerOne (CTIMER1) takes |
 | `arduino_api/arduino_i2c.cpp` | `s_wire_pins[]`: each bus's own pin pair and, where the chip has I2C on them, `A4`/`A5`, with the peripheral and ALT, for `Wire.setPins()` |
+
+**The MCU's own USB connector, and what is on it** (since 1.1.0)
+
+| File | What to add |
+|------|-------------|
+| `usb/tusb_config.h` | TinyUSB's name for the chip family (`CFG_TUSB_MCU`), and high speed where the connector has it |
+| `arduino_api/arduino_usb_serial.{h,cpp}` | The product name, the 48MHz clock or the high-speed PHY, and where the chip's unique ID is read, which becomes the USB serial number |
+| `libraries/SoftwareSerial/src/SoftwareSerial.cpp` | The USB interrupt's name |
+| `libraries/UsbDrive/src/UsbDriveFlash.cpp`, `UsbDriveCard.cpp` | The part of the flash the drive takes, its erase unit and record size, and the LPSPI that `SPI` is on |
+
+`OneWire`, `HID` and `MIDIUSB` need nothing per board. See from the schematic
+which of the chip's USB controllers reaches the connector: FRDM-MCXN947's
+full-speed one ends at test points.
+
+**The watchdog**
+
+| File | What to add |
+|------|-------------|
+| `arduino_api/mcx_watchdog.cpp` | How the board's WWDT gets its 1MHz clock |
 
 Work out peripheral availability from the device header before writing
 code. A153 has exactly one LPI2C, so an independent `Wire2` is

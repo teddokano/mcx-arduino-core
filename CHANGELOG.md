@@ -88,7 +88,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - `analogWrite()` with a value between 0 and the maximum, on a pin without PWM hardware, used to drive the pin steadily
   LOW or HIGH; it now gives PWM. 0 and the maximum are steady levels as before
 - `Servo` on pins without PWM hardware shares its timer with that PWM. The timer and its interrupt handler
-  (CTIMER2, CTIMER3 on FRDM-MCXN947, TPM2 on FRDM-MCXC444) are now the core's
+  (CTIMER2, CTIMER3 on FRDM-MCXN947, TPM2 on FRDM-MCXC444) are now in the core. A sketch can still define
+  `CTIMER2_IRQHandler` and use the timer itself, if it uses neither of the two on pins without PWM hardware
+- A library of your own named `OneWire`, `SoftwareSerial`, `HID`, `MIDIUSB` or `UsbDrive` gives way to the bundled one of
+  that name, unless its `library.properties` names `mcx` in `architectures`
+- `Stream`'s protected `_timed_read()` and `_timed_peek()` are now `timedRead()` and `timedPeek()`, the names other cores
+  have. Only a class of your own that derives from `Stream` can have used them
 
 ### Fixed
 - With several boards connected, an upload with probe-rs looks for the selected board's probe up to three times before it

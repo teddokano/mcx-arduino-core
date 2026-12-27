@@ -8,6 +8,7 @@
 |---|---|---|---|---|
 | `31`（`SerialUSB`） | 済み（4枚は12-25に抜き差しを除いて、A153は12-27に抜き差しも） | 5枚 | 5枚 | 12-25に、USBへの渡し方を変えた |
 | `33`（`UsbDrive`） | 5枚 | 5枚 | 5枚 | 12-24に3つのOSで通ったあと、12-27に8件を直した |
+| `test_analogWrite_any_pin`・`release_check/01`・`13` | 5枚 | — | — | 12-27に、PWMの無いピンのタイマーの割り込みの受け方を変えた |
 | `upload_probe-rs.bat` | — | A153・A156・N947・N236 | — | プローブを3回まで探す直しを、Windowsで動かしていない |
 
 ## 用意するもの
@@ -33,6 +34,13 @@
 `33`はEEPROMを上書きする。空きが足りないときは`--format`を付ける（ドライブの中身を全部消す。A153ではSDカード全体）。
 
 ## 手順
+
+### 0. Macで、PWMの無いピンの`analogWrite()`
+
+MCU-Link USBだけをつなぐ。どれも`hw.py run <スケッチ> <基板>`が`ALL OK`まで見る。
+
+1. 配線なしで`examples/Arduino_compatible_API/test_analogWrite_any_pin`と`examples/release_check/01_no_wiring_checks`を5枚に
+2. `examples/release_check/13_shiftout_pulsein_loopback`を5枚に（ジャンパは`release_check/README.md`の表の`13`。終わったら外す）
 
 ### 1. Macで`33`
 
@@ -79,4 +87,4 @@ upload_probe-rs.bat C:\check\a153\33_usb_drive.ino.elf MCXA153 <シリアル番�
 
 結果は`docs/dev_notes/pending_tasks.md`の13・14・17に書く。
 
-OpenmokoのPIDに替えたら、`31`と`33`の`pc_check.py`の`USB_ID`も替える（コアの`USB_VID`・`USB_PID`と同じ値）。
+OpenmokoのPIDが決まったら、`docs/dev_notes/usb_study.md`の「番号が決まったら」のとおりに替える。先に替えておけば、`31`・`33`を流し直さずに済む。

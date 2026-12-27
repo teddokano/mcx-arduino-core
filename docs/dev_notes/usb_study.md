@@ -603,13 +603,22 @@ PCの読み出しは、同じ試験を何度か流した幅（ばらつきが大
 3. ~~**`SerialUSB`を入れる版**~~ → **1.1.0**に、5ボードそろえて入れる（2026-12-20、ユーザーが決定）。段3（`Keyboard`・`Mouse`、§5-4）も**1.1.0**に入れる（同日、ユーザーが決定）。段4（MIDI、§5-5）も**1.1.0**に入れる（2026-12-21、ユーザーが決定）。ストレージ（§5-6・§5-7）も**1.1.0**（2026-12-23、条件付き。7を参照）
 4. ~~**A153・A156の`D13`と`P2_12`**~~ → PIN_MAPPINGに書いた（2026-12-19、ユーザーが決定）。A153は、J8に挿した状態で`INPUT`・`INPUT_PULLUP`・`INPUT_PULLDOWN`のどれでもHIGHになることを1.0.0で実測した（`D12`は正常）。A156の値と、挿していないときの`INPUT_PULLUP`は回路図からの判断で、測っていない
 5. **USBのVID/PID**: NXPのVID `0x1FC9`でSDKの例のPIDを使うか、NXPにPIDを頼むか、ほかの方法か。手元の試しはSDKの例のPIDで足りるが、公開する配布物に入れる前に決める
-   - 調べたこと（2026-12-20）。値を替えるのは`arduino_usb_serial.cpp`の`USB_VID`・`USB_PID`と、`pc_check.py`の`USB_ID`だけ。どれもCDCの標準ドライバなので、動きは変わらない
+   - 調べたこと（2026-12-20）。値を替える場所と手順は、下の「番号が決まったら」。どれもCDCの標準ドライバなので、動きは変わらない
    - **NXPのVID/PIDプログラム**: `0x1FC9`の下のPIDを無料で、1申請者3つまで。番号は選べない。NXPのコミュニティのページは読めず（403）、検索結果の要約による。1万台までなどの条件がある。申請ページ`contact.nxp.com/vid-usb-app`は、この日は「Page Unavailable」だった
    - **pid.codes**（`0x1209`）: オープンソースなら無料。GitHubのPRで申請し、番号は空きから選ぶ（`0xxx`・`1xxx`は不可）。過去1年に出て通ったPR133件は、中央値43日、4分の1は92日以上、最長250日（2026-12-20に集計。まとめて処理される）。開いたままのPRが152件ある。USB-IFは認めていない
    - **Openmoko**（`0x1d50`）: オープンソースなら無料。GitHubのPR。過去1年に出て通った10件は、中央値11日、最長46日。開いたままのPRが9件ある。ボードごとに分けず1つにすることを求めている
-   - **Openmokoに申請した**（2026-12-20、ユーザーが決定。[openmoko/openmoko-usb-oui#93](https://github.com/openmoko/openmoko-usb-oui/pull/93)、PID 1つを5ボード共通で、希望は`0x61a9`）。決まったら`USB_VID`・`USB_PID`と`pc_check.py`の`USB_ID`を替えて確認27を流し直す。リンク先の`usb-study`ブランチは、決まるまで消さない。審査は、自作のソースの著作権と年、ライセンスの表記と、含まれる全ライセンスの全文を見る。自作のソース（コア・ライブラリ・ツール。`examples/`と`.ino`は除く）に`Copyright (c) <年> Tedd OKANO`と`SPDX-License-Identifier: MIT`を入れ、`LICENSE.Apache-2.0`（CMSIS）と`LICENSE.BSD-3-Clause`（SDK）を足した。申請文は`spike/usb/openmoko_request.md`
+   - **Openmokoに申請した**（2026-12-20、ユーザーが決定。[openmoko/openmoko-usb-oui#93](https://github.com/openmoko/openmoko-usb-oui/pull/93)、PID 1つを5ボード共通で、希望は`0x61a9`）。決まったら、下の「番号が決まったら」のとおりに替える。リンク先の`usb-study`ブランチは、決まるまで消さない。審査は、自作のソースの著作権と年、ライセンスの表記と、含まれる全ライセンスの全文を見る。自作のソース（コア・ライブラリ・ツール。`examples/`と`.ino`は除く）に`Copyright (c) <年> Tedd OKANO`と`SPDX-License-Identifier: MIT`を入れ、`LICENSE.Apache-2.0`（CMSIS）と`LICENSE.BSD-3-Clause`（SDK）を足した。申請文は`spike/usb/openmoko_request.md`
    - 同じ表記を上流の`r01lib`・`mcxRCServo`・`mcxPinState`にも入れた（2026-12-20。コアのファイルと同じ中身。`r01lib`の`r01device/`はコアに入っていないので触っていない）。A153・N947の`pin_mux.c`・`clock_config.c`・`.h`にはNXPの著作権の表記が元から無い（ほかの3ボードにはある）。`gdb-bridge`・`mcx-discovery`のバイナリは作り直していない（コメントの行が増えただけ）
    - **V-USBの共用**（CDCは`0x16c0`/`0x05e1`）: 申請なし。製造者名の文字列に自分のドメインかメールアドレスを入れる規則がある
    - **USB-IFから自分のVIDを買う**: 6,000米ドル（会員は年5,000米ドルでVID付き）。USB-IFの規則は、VID・PIDをほかへ渡すことを書面の承認なしには認めていない
+   - **番号が決まったら**（2026-12-27に、リポジトリ全体を調べて一覧にした）
+     1. マージされた`usb_product_ids.psv`で、もらった番号を見る（希望の`0x61a9`とは限らない。先に入ったPRがあるとずれる）
+     2. 値を替える3か所（同じ値にする）:
+        - `hardware/nxp/mcx/cores/arduino/arduino_api/arduino_usb_serial.cpp`の`USB_VID`・`USB_PID`。上のコメント（「for trials, to be settled before a release」）も直す
+        - `examples/release_check/31_usb_serial_pc/pc_check.py`の`USB_ID`
+        - `examples/release_check/33_usb_drive/pc_check.py`の`USB_ID`
+     3. 文書: `CLAUDE.md`の「開発中」と「決定の要点」、この文書、`memo/hardware_checks_before_1.1.0.md`。利用者向けの文書には番号を書いていないので、直すところは無い
+     4. **替えないもの**: `boards.txt`・`upload.*`・`upload_probe-rs.*`・`mcx-discovery`の`0x1FC9`/`0x0143`はMCU-Link（書き込み用のコネクタ）の番号。`SerialUSB`のポートを選んでUploadしたときは、VIDがMCU-Linkと違うものになるので、そのシリアル番号をプローブの番号として渡すことがなくなる
+     5. 確かめる: `HID`・`MIDIUSB`・`UsbDrive`も同じ番号なので、`31`・`32`・`33`。Windowsは番号ごとにドライバーを覚えるので、Windowsでも流す
 6. ~~**試しのブランチ**~~ → `usb-study`を`1.0.1-dev`から、別のworktreeで（2026-12-19、ユーザーが決定）
 7. ~~**ストレージ**~~ → **1.1.0**に入れる（2026-12-23、ユーザーが決定）。約束に入れる範囲、出す前にやること、1.2.0に回す条件は§5-7の「決まったこと」

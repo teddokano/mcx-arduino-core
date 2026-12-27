@@ -16,8 +16,8 @@ notice:
 
 - **`Serial` is `D0`/`D1`**, as on UNO R3: the USB serial port and the
   header's `D0`/`D1` are the same UART (`LPUART0`). There is no `Serial1`.
-- **There are no `PWM0`-`PWM5` pins.** `analogWrite` works on `D3`, `D5`,
-  `D6`, `D9` and `D10`, as on UNO R3 (less `D11`).
+- **There are no `PWM0`-`PWM5` pins.** The pins with PWM hardware are `D3`,
+  `D5`, `D6`, `D9` and `D10`, as on UNO R3 (less `D11`).
 - **The MCU is a Cortex-M0+ at 48MHz with no FPU**, so `float` and
   `double` arithmetic is done in software and is slower than on the other
   boards. 256KB of flash (248KB for the sketch) and 32KB of RAM.

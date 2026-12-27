@@ -109,3 +109,9 @@ CLAUDE.mdが大きくなったので、読むときだけ開くようにここ�
    - `test_library_headers`は5枚ともALL OK（2026-12-27）
    - **`B0`〜`B11111111`は、同じ名前の大域変数を持つスケッチを壊す**（`int B1 = 3;`が、1.0.1では通り、今は「redeclared as different kind of entity」。2026-12-27に確かめた）。1.0の「1.xはスケッチを壊さない」に触れるが、**残す**（2026-12-27、ユーザーが決定）。UNO R3・R4でも通らない書き方で（R4はコア1.6.0でビルドして確かめた）、外すとLoRa・LedControl・LiquidCrystal I2Cが通らない。R4のような非推奨の警告は付けない（使うのは主に他の人のライブラリで、スケッチを書く人には直せない）。CHANGELOGとAPI_COMPATIBILITYに書いた
    - **まだ**: 上流への提案（FastLED・IRremote・Encoderなど）、CIに足すライブラリ、RS485の既定のピン。どれもユーザーが決める。部品をつないだ確認もしていない
+19. **1.0.1との互換の確認**（2026-12-27、ユーザーが指示）。1.0.1と`1.1.0-dev`で、`Arduino.h`から見える名前・マクロ・リンクされるシンボルを5ボードで比べた（`Arduino.h`に出てくる名前を1つずつ`int X;`と`struct X`で宣言し、新しいコアだけで失敗するものを拾った）
+   - 新しくぶつかる名前は、`B0`〜`B11111111`（18）のほかは、`SerialUSB`・`USBSerialClass`・`UsbIdentity`・`usb_identity`・`StringSumHelper`と、`<inttypes.h>`の標準の名前だけ。消えた名前は`CAN0`・`CAN1`（18で決めたとおり）と、`Stream`のprotectedの`_timed_read()`・`_timed_peek()`
+   - 1.0.1のあとに書き換えた6つのサンプルは、1.0.1の版のままでも5ボードで通った。ほかは今のものと同じ
+   - **直した**: `CTIMER2_IRQHandler`（N947は`CTIMER3_IRQHandler`、C444は`TPM2_IRQHandler`）を自分で書いたスケッチが、`analogWrite()`を使わなくてもリンクできなくなっていた（コアは`--whole-archive`で全部入るので、`arduino_shared_timer.cpp`の同じ名前とぶつかる）。CTIMERはSDKの`CTIMER_RegisterCallBack()`、C444は`TPM2_DriverIRQHandler`で受けるようにした。**コアに`..._IRQHandler`を足すときは同じことに注意する**
+   - 同梱ライブラリと同じ名前のライブラリを利用者が入れていると、同梱のほうが使われる（`library.properties`の`architectures`が`mcx`のため）。CHANGELOGに書いた
+   - **まだ**: 直したタイマーの実機での確認（手順は`memo/hardware_checks_before_1.1.0.md`の0）

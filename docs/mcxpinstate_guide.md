@@ -103,9 +103,10 @@ Instance     begun()?  Holds pins                       Status
 ----------------------------------------------------------------------
 Wire         yes       P4_0, P4_1                       OK
 Wire1        no        -                                -
+Wire2        no        -                                -
 SPI          yes       P0_24, P0_26, P0_25              OK
 SPI1         no        -                                -
-Serial       yes       P0_3, P0_2                       OK
+Serial       yes       P1_9, P1_8                       OK
 Serial1      no        -                                -
 ```
 

@@ -98,6 +98,7 @@ too:
 | Name | MCU pin(s) | Used by |
 |---|---|---|
 | `USBTX` / `USBRX` | `P1_9` / `P1_8` | `Serial` (USB-bridged UART) |
+| — | `USB1_DP` / `USB1_DM` | `SerialUSB`, on the MCU USB connector (J11); no Arduino pin |
 | `LEDR` / `LEDG` / `LEDB` | `P4_18` / `P4_19` / `P4_17` | on-board RGB LED (on when LOW). `LEDR` is also `MB_PWM`, `LEDB` is also `A3` |
 | `SW2` / `SW3` | `P0_20` / `P0_6` | on-board push buttons |
 
