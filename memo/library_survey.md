@@ -57,4 +57,18 @@
   - 5ボードで流して、通らないのは`ESP-WebServer`（ESP8266用）と`CAN_sleep`（`avr/sleep.h`）の2つ。`expected_failures.txt`に書き、`.github/sizes/`に残りの42個の基準を入れた
   - 表示器のもの（Adafruit GFX・SSD1306・ST7735、24個）は、1個に時間がかかるわりに、守りたいヘッダーは`test_library_headers`が毎回見ているので外した
 - [ ] RS485の既定のピンをコアで決めるか
-- [ ] 部品をつないだ確認（手持ちにSPIかI2Cの表示器があれば、`SPI_HAS_TRANSACTION`の確認を兼ねられる）
+- [x] I2Cの表示器での確認（2026-12-29、秋月の112031、0.96インチ128×64、SSD1315、`0x3C`、`D18`・`D19`、3.3V）。Adafruit SSD1306 2.5.18（GFX 2.0.1、BusIO 1.17.4）とU8g2 2.36.19が、5枚とも正しく表示した（ユーザーの目視）。1画面を送る時間（400kHz）:
+
+  | 基板 | Adafruit SSD1306 | U8g2 | U8g2、`setClock()`を直したあと |
+  |---|---|---|---|
+  | A153 | 26.6ms | 36.1ms | 測っていない |
+  | A156 | 26.6ms | 36.2ms | 測っていない |
+  | N236 | 26.9ms | 51.0ms | 測っていない |
+  | N947 | 26.8ms | 50.9ms | 28.2ms |
+  | C444 | 28.4ms | 61.9ms | 30.3ms |
+
+  - U8g2は1画面で64回`Wire.setClock()`を呼ぶ。C444はSDKが毎回すべての分周を試す（495us）。N947は、AdafruitのBusIOが`setWireTimeout()`を入れたあと、`wait_bus_idle()`の待ちが入る（約0.35ms。タイムアウトなしなら2.4usで、U8g2の1画面も28.3ms）。同じ速さなら何もせず戻るようにした（`TwoWire::setClock()`。I3Cの`Wire1`は除く）
+  - 直したあと、速さの切り替え（`begin()`のやり直し、`end()`、タイムアウトのオンオフを挟む13項目）がN947とC444で、`test_Wire_target_self`がN947で`ALL OK`。タイムアウトのあとの復帰は`release_check/14`（ジャンパが要る）で見る
+  - ビルドの警告`"pgm_read_byte" redefined`は、Adafruitの`.cpp`が`Arduino.h`より先に自分で定義するため。意味は同じで、害はない
+  - どれも1.1.0-devで流した。1.0.1の実機では流していないが、`Wire`のコードはライセンス表記のほかは同じ
+- [ ] SPIの表示器での確認（`SPI_HAS_TRANSACTION`の確認を兼ねる）

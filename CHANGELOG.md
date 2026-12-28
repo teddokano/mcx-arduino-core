@@ -115,6 +115,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   next transfer had to wait some 20us; at 4MHz, rarely; at 12MHz, never seen). The buffer was filled with whatever
   was on the stack. It now waits for the last frame. On every board but FRDM-MCXC444, whose SPI is another
   peripheral. An SD card, which starts at 400kHz, did not answer before this
+- `Wire.setClock()` with the rate already in use now returns at once. It set everything up again: 0.5ms a call on
+  FRDM-MCXC444, and 0.35ms on FRDM-MCXN947 with a `setWireTimeout()` in effect. U8g2 calls it before every transfer, so
+  a frame of a 128x64 OLED took 62ms on FRDM-MCXC444 and, after Adafruit SSD1306 had set a timeout, 51ms on
+  FRDM-MCXN947. Now 30ms and 28ms
 
 ## [1.0.1] - 2026-12-22
 

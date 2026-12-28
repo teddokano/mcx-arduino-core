@@ -814,6 +814,14 @@ void TwoWire::setClock( uint32_t freq )
 	if ( !i2c )
 		return;	// no-op before begin() -- nothing to reconfigure yet
 
+	//	Already at this rate: start() and this function are the only ones to
+	//	set it. Libraries call this before every transfer (U8g2), and doing it
+	//	again took 0.5ms on FRDM-MCXC444, whose SDK tries every divider, and
+	//	0.35ms on FRDM-MCXN947 with a setWireTimeout() (wait_bus_idle()). Not
+	//	for the I3C peripheral, whose rate changes with its mode.
+	if ( !_ops && (int)freq == baudrate )
+		return;
+
 	baudrate	= (int)freq;
 
 	if ( _ops )
