@@ -851,6 +851,51 @@
               "name": "mcx-discovery"
             }
           ]
+        },
+        {
+          "name": "NXP FRDM MCX Series",
+          "architecture": "mcx",
+          "version": "1.0.2",
+          "category": "Contributed",
+          "url": "https://github.com/teddokano/mcx-arduino-core/releases/download/1.0.2/mcx-arduino-core-1.0.2.zip",
+          "archiveFileName": "mcx-arduino-core-1.0.2.zip",
+          "checksum": "SHA-256:068ced02639f96ae29e67a9681ec2f5fc79a7d7cb2801a6ae16cc4231dea63a9",
+          "size": "12608437",
+          "boards": [
+            {
+              "name": "FRDM-MCXA153 (mcx-arduino-core)"
+            },
+            {
+              "name": "FRDM-MCXN947 (mcx-arduino-core)"
+            },
+            {
+              "name": "FRDM-MCXA156 (mcx-arduino-core)"
+            },
+            {
+              "name": "FRDM-MCXN236 (mcx-arduino-core)"
+            },
+            {
+              "name": "FRDM-MCXC444 (mcx-arduino-core)"
+            }
+          ],
+          "toolsDependencies": [
+            {
+              "packager": "nxp",
+              "name": "arm-none-eabi-gcc",
+              "version": "14.2.1-1.1"
+            },
+            {
+              "packager": "nxp",
+              "name": "probe-rs",
+              "version": "0.32.0"
+            }
+          ],
+          "discoveryDependencies": [
+            {
+              "packager": "nxp",
+              "name": "mcx-discovery"
+            }
+          ]
         }
       ],
       "tools": [
