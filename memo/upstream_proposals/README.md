@@ -1,12 +1,12 @@
 # ほかのライブラリへの提案の下書き（2026-12-27）
 
-[ビルド調査](../library_survey.md)で「ライブラリの側の対応が要る」と分かったものへの、PRとIssueの下書き。**どれも出していない**。出すかどうかと、出す文は、ユーザーが決める。
+[ビルド調査](../library_survey.md)で「ライブラリの側の対応が要る」と分かったものへの、PRとIssueの下書き。**OneWireだけ出した**（2026-12-29、PaulStoffregen/OneWire#169）。ほかは出していない。出すかどうかと、出す文は、ユーザーが決める。
 
 ## まとめ
 
 | 相手 | 形 | 用意したもの | 出す前に要ること | おすすめ |
 |---|---|---|---|---|
-| OneWire 2.3.8 | PR | 同梱のコピーの分岐 | なし（DS18B20での確認は2026-12-29に済み） | 出せる。ユーザーが決める |
+| OneWire 2.3.8 | PR | 同梱のコピーの分岐 | — | **出した**（2026-12-29、PaulStoffregen/OneWire#169） |
 | Encoder 1.4.4 | PR | [Encoder.patch](Encoder.patch) | ロータリーエンコーダーでの確認 | 部品があれば出す |
 | CapacitiveSensor 0.5.1 | PR | [CapacitiveSensor.patch](CapacitiveSensor.patch) | 1MΩ前後の抵抗と電極での確認 | 部品があれば出す |
 | IRremote 4.7.1 | PR | [IRremote.patch](IRremote.patch) | 赤外線の受信モジュールでの確認 | 部品があれば出す |
@@ -22,17 +22,19 @@
 
 ## OneWire
 
-`hardware/nxp/mcx/libraries/OneWire/util/`の2ファイルにある`ARDUINO_ARCH_MCX`の分岐を、そのまま出す。取り込まれて版が出たら、同梱をやめられる。
+`hardware/nxp/mcx/libraries/OneWire/util/`の2ファイルにある`ARDUINO_ARCH_MCX`の分岐を、そのまま出す。取り込まれて版が出たら、同梱の中身をその版に置き換える（同梱は続ける。2026-12-29にユーザーが決定）。下は出した文。
 
 > **Add support for NXP FRDM-MCX boards (mcx-arduino-core)**
 >
-> This adds direct GPIO access for the NXP FRDM-MCXA153, MCXA156, MCXN236, MCXN947 (Cortex-M33) and MCXC444 (Cortex-M0+) boards, on the [mcx-arduino-core](https://github.com/teddokano/mcx-arduino-core) board package.
+> This adds direct GPIO access for five NXP boards: FRDM-MCXA153, FRDM-MCXA156, FRDM-MCXN236, FRDM-MCXN947 (Cortex-M33) and FRDM-MCXC444 (Cortex-M0+), on the [mcx-arduino-core](https://github.com/teddokano/mcx-arduino-core) board package, which I maintain.
 >
-> The library builds without it, through `pinMode()` and `digitalWrite()`, but `pinMode()` is slow there: a bit is sampled 17 to 32us after the start of the read slot, and a slave holds it for only 15us. With this change it is sampled 13.4 to 14.8us after the start on all five boards (the longest of 1000 reads, interrupts off).
+> The library builds without this, through `pinMode()` and `digitalWrite()`, but `pinMode()` is slow on this core: a bit is sampled 17 to 32us after the start of the read slot, depending on the board, and a slave only has to hold it for 15us. Parts that hold it longer still work (my two DS18B20 do, even on the slowest of the boards), but that is outside the specification. With this change it is sampled 13.4 to 14.8us after the start on all five boards (the longest of 1000 reads, interrupts off).
 >
-> `delayMicroseconds()` is replaced inside the library for this architecture only: its call overhead alone took the Cortex-M0+ board past 15us.
+> `delayMicroseconds()` is replaced inside the library for this architecture only, as is already done for the RP2040: its call overhead alone took the Cortex-M0+ board past 15us.
 >
-> Tested with: two DS18B20 on one line (3.3V, one 4.7kohm pull-up, external power) on each of the five boards: search, ROM and scratchpad CRCs, 20 readings of each sensor; and DallasTemperature 4.1.0 at 9 and 12 bits. Parasite power was not tested.
+> Everything is inside `#elif defined(ARDUINO_ARCH_MCX)`, so nothing changes for other boards.
+>
+> Tested on each of the five boards with two DS18B20 on one line (3.3V, one 4.7kohm pull-up, external power): search, ROM and scratchpad CRCs, and 20 readings of each sensor. Also with DallasTemperature 4.1.0, at 9 and 12 bits. Those runs used this code on 2.3.8 with the development version of the core. This branch, on the current master, was run with the released core (1.0.1) and both sensors on FRDM-MCXC444, which has the least time to spare, and the library's three examples and the tests build for all five boards. Parasite power was not tested.
 
 ## Encoder
 

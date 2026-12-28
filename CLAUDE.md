@@ -44,7 +44,7 @@
 | Pendingタスクの全文 | [docs/dev_notes/pending_tasks.md](docs/dev_notes/pending_tasks.md) |
 |リリース1.0.0にむけてやっておくべきこと|[memo/notes_toward_1.0.0.md](memo/notes_toward_1.0.0.md)|
 | 人気のライブラリが、このコアでビルドできるか（2026-12-27の調査） | [memo/library_survey.md](memo/library_survey.md) |
-| ほかのライブラリへの提案（PR・Issue）の下書きとパッチ。どれも出していない | [memo/upstream_proposals/](memo/upstream_proposals/README.md) |
+| ほかのライブラリへの提案（PR・Issue）の下書きとパッチ。OneWireだけ出した（2026-12-29） | [memo/upstream_proposals/](memo/upstream_proposals/README.md) |
 | 1.1.0のリリース前に、基板とWindows・LinuxのPCでする確認の手順と配線 | [memo/hardware_checks_before_1.1.0.md](memo/hardware_checks_before_1.1.0.md) |
 | 1.1.0の実機確認の段取り表 / USBの番号が来なかったときの手順 / 告知文の下書き | [memo/hardware_run_order_1.1.0.md](memo/hardware_run_order_1.1.0.md) / [memo/usb_number_fallback.md](memo/usb_number_fallback.md) / [memo/release_announcement_1.1.0.md](memo/release_announcement_1.1.0.md) |
 | 1.0のあとに足す機能の候補と優先順位（2026-12-23、案。未決定） | [memo/roadmap_after_1.0.0.md](memo/roadmap_after_1.0.0.md) |
@@ -188,7 +188,7 @@
 - **13**: 1.1.0の準備に入る前にやること。複数ボードでの書き込み失敗の対策、`USB_IDENTITY()`、自己診断`mcxBoardCheck`、UNOから来た人のページ、5ボード共通のチュートリアル（短い入門・作例集・USBガイド・困ったときの4つに分けた）とその配線図、Issueの書式、`release_check`06・12の追加を入れた（2026-12-24）。大きいスケッチのあとで`UsbDrive`に古い中身が見える不具合も直した（2026-12-25）。**まだ**: `upload_probe-rs.bat`のWindowsでの確認。
 - **14**: `SoftwareSerial`を1.1.0に入れる（2026-12-25、ユーザーが決定）。割り込みの中の`micros()`が約1ms小さくなる不具合（0.14.0〜1.0.1）も一緒に直した。`SerialUSB`と同時に使うと化けた件も、`SerialUSB`の側を含めて直した。`release_check`の`17`は5枚ともALL OK。
 - **15**: 完了（AIのツール向けの案内`docs/llms.txt`を測って直した。`memo/ai_guide_measurement.md`）。リリースのときに早見表も見直す。
-- **16**: 1-Wireを1.1.0に入れる（2026-12-27、ユーザーが決定）。`OneWire` 2.3.8にこのコアの分岐を足して同梱した。DS18B20を2個つないだ`test_OneWire`と`test_DallasTemperature`は、5枚とも`ALL OK`（2026-12-29）。**まだ**: 上流への提案（ユーザーが決める）。
+- **16**: 1-Wireを1.1.0に入れる（2026-12-27、ユーザーが決定）。`OneWire` 2.3.8にこのコアの分岐を足して同梱した。DS18B20を2個つないだ`test_OneWire`と`test_DallasTemperature`は、5枚とも`ALL OK`（2026-12-29）。**決定**（2026-12-29）: 同梱は続け、上流の新しい版が出たら中身を置き換える。上流へPRを出した（PaulStoffregen/OneWire#169、2026-12-29）。**まだ**: その返事待ち（1.1.0は待たない）。
 - **17**: 1.0.1からの自作コードをレビューし、8件を直した（2026-12-27。主に`UsbDrive`）。`release_check/33`は、5枚ともMacで`ALL OK`（内蔵フラッシュの4枚は2026-12-28、A153のSDカードは2026-12-29）。SDカードのドライブは、N947・A156・N236でもmicroSDスロットで`ALL OK`（2026-12-29）。**まだ**: WindowsとLinuxでの`33`。
 - **18**: 人気のライブラリ72本のビルド調査をし、コアの不足（`B101`などの定数、`pins_arduino.h`ほかのヘッダー、`SPI_HAS_TRANSACTION`、`.c`からの`Arduino.h`、`precompiled`など）を直した（2026-12-27。`memo/library_survey.md`）。実機の試験`test_library_headers`は5枚ともOK。I2CのOLED（Adafruit SSD1306・U8g2）も5枚とも表示でき、そこで見つけた`Wire.setClock()`の無駄な時間を直した（2026-12-29）。**まだ**: 上流への提案（下書きは`memo/upstream_proposals/`）、RS485の既定のピン（どれもユーザーが決める）。
 - **19**: 完了。1.0.1との互換を、名前・マクロ・シンボルで比べた（2026-12-27）。自分で`CTIMER2_IRQHandler`を書いたスケッチがリンクできなくなっていたのを直した。直したタイマーは実機で確かめた（2026-12-28、5枚とも`ALL OK`）。
