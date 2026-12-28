@@ -8,7 +8,7 @@ Run [BoardCheck](#check-that-the-board-works) first: it tells a problem with the
 |---|---|
 | The boards can't be added | [Not found, or it fails](#it-isnt-in-the-boards-manager-or-installing-fails) |
 | No port | [Nothing shows up](#nothing-shows-up-under-tools--port), [no board name](#the-port-shows-no-board-name), [the MCU's own USB](#a-port-or-a-drive-on-the-mcus-own-usb-doesnt-show-up) |
-| It doesn't upload or build | [Upload fails](#upload-fails), [`redefinition`](#redefinition-of-void-setup), [Zephyr errors](#a-sketch-that-built-before-fails-with-zephyr-errors), [`RED` not declared](#an-older-sketch-fails-with-red-was-not-declared-in-this-scope) |
+| It doesn't upload or build | [Upload fails](#upload-fails), [`redefinition`](#redefinition-of-void-setup), [Zephyr errors](#a-sketch-that-built-before-fails-with-zephyr-errors), [`cannot specify '-o'`](#nothing-builds-cannot-specify--o), [`can't create`](#nothing-builds-on-windows-cant-create-with--in-the-path), [`RED` not declared](#an-older-sketch-fails-with-red-was-not-declared-in-this-scope) |
 | Wrong text | [Serial Monitor](#serial-monitor-shows-garbled-text-or-nothing) |
 | The sketch stops | [Red SOS](#the-red-led-blinks-sos), [`analogRead()`](#the-sketch-stops-at-analogread) |
 | A part doesn't work | [I2C part not found](#an-i2c-sensor-or-display-isnt-found), [LED the wrong way](#the-led-does-the-opposite-of-what-it-should) |
@@ -170,6 +170,36 @@ and the like:
 - If the sketch gives `PWM0`-`PWM5` as numbers (in `analogWrite()`, say),
   write the names instead: their numbers changed in 1.0.0, and a number
   still builds but drives another pin
+
+## Nothing builds: "cannot specify '-o'"
+
+On Windows, every sketch fails with "cannot specify '-o' with '-c', '-S' or '-E'
+with multiple files":
+
+- This happens with 1.0.1 and earlier when the Windows user name has a space in
+  it. Update to 1.0.2 or later in the Boards Manager
+
+## Nothing builds on Windows: "can't create", with ??? in the path
+
+Every sketch fails with an error such as "can't create C:\Users\???\...:
+Invalid argument" or "cannot open output file":
+
+- The Windows user name has letters the compiler can't handle there, such as
+  Japanese ones on an English Windows. The sketch's own name and folder are not
+  the cause
+- The simplest way out is a Windows user account whose name has only plain
+  letters and digits
+- Or keep the account, and move the folders the compiler uses:
+  1. Make the folders `C:\arduino` and `C:\arduino\temp`, and quit the IDE
+  2. Open `arduino-cli.yaml`, in the folder `.arduinoIDE` in your user folder,
+     with Notepad. Under `directories:`, change the `data:` line to
+     `data: C:\arduino\data`. Under `build_cache:`, add the line
+     `path: C:\arduino\cache`, with as many spaces before it as the lines around
+     it have
+  3. In Windows's Settings, search for "environment variables", open
+     "Edit environment variables for your account", and set both `TEMP` and `TMP`
+     to `C:\arduino\temp`
+  4. Open the IDE again, and install the board package again
 
 ## Updating fails on Windows with "Access is denied"
 

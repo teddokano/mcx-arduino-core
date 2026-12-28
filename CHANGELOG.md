@@ -98,9 +98,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   have. Only a class of your own that derives from `Stream` can have used them
 
 ### Fixed
-- Where the folder the package is installed in has a space in its path, as with a Windows user name such as "Jane Doe", no
-  sketch built ("cannot specify '-o' with '-c', '-S' or '-E' with multiple files"), and none could have been uploaded. In
-  every version up to 1.0.1
 - With several boards connected, an upload with probe-rs looks for the selected board's probe up to three times before it
   goes on without it, and says so when the port gave no serial number
 - Debugging in Arduino IDE 2 could fail to start ("Failed to launch OpenOCD GDB Server: Timeout") where LinkServer is
@@ -108,9 +105,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   versions are no longer asked one by one, so a session with LinkServer also starts a little sooner
 - After any `EEPROM` write the whole sketch ran slower until the next reset, some 6.5 times on FRDM-MCXA153 and
   FRDM-MCXA156 and 3.8 times on FRDM-MCXN947 and FRDM-MCXN236: the code cache was cleared after the write, and never
-  turned on again. In every version with `EEPROM` up to 1.0.1. FRDM-MCXC444 was not affected
+  turned on again. In every version with `EEPROM` up to 1.0.2. FRDM-MCXC444 was not affected
 - `micros()` called in an interrupt could rarely read 1ms short, when that interrupt cut into the core's own 1ms
-  interrupt just as it started (47 to 165 times in 540,000 calls from a timer interrupt every 37us). In 0.14.0 to 1.0.1
+  interrupt just as it started (47 to 165 times in 540,000 calls from a timer interrupt every 37us). In 0.14.0 to 1.0.2
 - `SPI.transfer(buffer, size)` sent and received nothing when it came right after a one-byte
   `SPI.transfer()`, or after a transfer at a low rate, while the last frame was still going out (at 400kHz the
   next transfer had to wait some 20us; at 4MHz, rarely; at 12MHz, never seen). The buffer was filled with whatever
@@ -120,6 +117,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   FRDM-MCXC444, and 0.35ms on FRDM-MCXN947 with a `setWireTimeout()` in effect. U8g2 calls it before every transfer, so
   a frame of a 128x64 OLED took 62ms on FRDM-MCXC444 and, after Adafruit SSD1306 had set a timeout, 51ms on
   FRDM-MCXN947. Now 30ms and 28ms
+
+## [1.0.2] - 2026-12-29
+
+### Highlights
+- Windows: sketches build and upload when the user name has a space in it, as in "Jane Doe" (#8)
+- No change to the core, the board support or the bundled libraries' code: sketches build to the same binaries as
+  with 1.0.1
+
+### Fixed
+- Where the folder the package is installed in has a space in its path, as with a Windows user name such as "Jane Doe", no
+  sketch built ("cannot specify '-o' with '-c', '-S' or '-E' with multiple files"), and none could have been uploaded. In
+  every version up to 1.0.1 (#8)
 
 ## [1.0.1] - 2026-12-22
 

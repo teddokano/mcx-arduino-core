@@ -105,4 +105,4 @@ CLAUDE.mdが大きくなったので、読むときだけ開くようにここ�
    - 前回のレビューのあとのコア（`b4c33b5`・`1a67a77`）を読み直した。直すところは見つからなかった
    - 文書のリンク切れ（見出しへのリンクも）は0。ライセンスの記載の漏れも見つからなかった
    - 作ったもの: 実機確認の段取り表`memo/hardware_run_order_1.1.0.md`、USBの番号が来なかったときの`memo/usb_number_fallback.md`、告知文の下書き`memo/release_announcement_1.1.0.md`（どこにも出していない）
-   - **まだ**: 実機での書き込みとIDEでの確認（書き込みの起動の仕方を変えたので、WindowsではLinkServerとprobe-rsの両方で見る）。空白入りのフォルダーでのデバッグは、`arduino-cli debug`（MacとWindows）で`gdb-bridge`が始まるところまで見た。IDEのDebugは試していない
+   - **1.0.2で出した**（2026-12-29）。Windows・Linux・Macの実機での書き込みとDebugはOK。Windowsの空白入りのフォルダーでも、LinkServerとprobe-rsの両方で書き込めた。そこでのIDEのDebugは、確認を省いた（IDEが`arduino-cli.yaml`の場所をデバッガの準備に渡さないため。`DEVELOPMENT_LOG.md`の「v1.0.2」の節）

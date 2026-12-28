@@ -8,7 +8,7 @@ English version → [troubleshooting.md](troubleshooting.md)
 |---|---|
 | ボードを追加できない | [出てこない、失敗する](#boards-managerに出てこないインストールに失敗する) |
 | ポートが出ない | [何も表示されない](#tools--portに何も表示されない)、[ボード名が出ない](#ポートにボード名が出ない)、[MCU自身のUSB](#mcu自身のusbのポートやドライブが出ない) |
-| 書き込めない、ビルドできない | [アップロードに失敗する](#アップロードに失敗する)、[`redefinition`](#redefinition-of-void-setupと出る)、[Zephyrのエラー](#前はビルドできたスケッチがzephyrのエラーで失敗する)、[`RED`などが見つからない](#前の版向けのスケッチでredなどが見つからない) |
+| 書き込めない、ビルドできない | [アップロードに失敗する](#アップロードに失敗する)、[`redefinition`](#redefinition-of-void-setupと出る)、[Zephyrのエラー](#前はビルドできたスケッチがzephyrのエラーで失敗する)、[`cannot specify '-o'`](#cannot-specify--oと出て何もビルドできない)、[`can't create`](#windowsでcant-createと出て何もビルドできない)、[`RED`などが見つからない](#前の版向けのスケッチでredなどが見つからない) |
 | 表示がおかしい | [シリアルモニタ](#シリアルモニタの表示がおかしい) |
 | スケッチが止まる | [赤LEDのSOS](#赤ledがsosで点滅する)、[`analogRead()`](#analogreadでスケッチが止まる) |
 | 部品が動かない | [I2Cの部品が見つからない](#i2cのセンサーやディスプレイが見つからない)、[LEDが逆](#ledの点き方が逆になる) |
@@ -109,6 +109,24 @@ Tools → Portにボード名が出ない、またはボードが自動で選ば
 
 - これらの名前は1.0.0でなくなりました（0.14.0で予告していました）。RGBのLEDには`LEDR`・`LEDG`・`LEDB`を、ArduinoヘッダーのSPIのピンには`SS`・`MOSI`・`MISO`・`SCK`を使ってください。ピンは同じで、ほかのArduinoのコアと同じ名前です
 - `PWM0`〜`PWM5`を番号で書いている（`analogWrite()`の引数などで）場合は、名前で書いてください。1.0.0で番号が変わったので、番号のままではビルドは通っても別のピンが動きます
+
+## 「cannot specify '-o'」と出て、何もビルドできない
+
+Windowsで、どのスケッチも「cannot specify '-o' with '-c', '-S' or '-E' with multiple files」で失敗する場合です。
+
+- 1.0.1までの版で、Windowsのユーザー名に空白が入っていると起きます。Boards Managerで1.0.2以降へ上げてください
+
+## Windowsで「can't create」と出て、何もビルドできない
+
+どのスケッチも、「can't create C:\Users\???\...: Invalid argument」や「cannot open output file」のようなエラーで失敗する場合です。
+
+- Windowsのユーザー名に、コンパイラが扱えない文字が入っています。たとえば、英語版のWindowsでの日本語の名前です。スケッチの名前や置き場所は原因ではありません
+- 一番簡単なのは、名前が英数字だけのWindowsのユーザーアカウントを使うことです
+- 今のアカウントのまま使うなら、コンパイラの使うフォルダーを移します
+  1. `C:\arduino`と`C:\arduino\temp`のフォルダーを作り、IDEを終了する
+  2. ユーザーのフォルダーにある`.arduinoIDE`の中の`arduino-cli.yaml`を、メモ帳で開く。`directories:`の下の`data:`の行を`data: C:\arduino\data`に変える。`build_cache:`の下に`path: C:\arduino\cache`の行を足す（行の先頭の空白は、まわりの行と同じ数にする）
+  3. Windowsの設定で「環境変数」を検索し、「環境変数を編集」を開いて、`TEMP`と`TMP`の両方を`C:\arduino\temp`にする
+  4. IDEを開き、ボードパッケージを入れ直す
 
 ## Windowsで更新が「Access is denied」で失敗する
 

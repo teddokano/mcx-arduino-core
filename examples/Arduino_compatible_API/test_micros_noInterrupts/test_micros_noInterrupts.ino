@@ -29,7 +29,7 @@
  *  reads micros() the same way).
  *
  *  And micros() in an interrupt that cuts into the core's 1ms interrupt:
- *  until 1.0.1 it could read a millisecond short there, so it went back
+ *  until 1.0.2 it could read a millisecond short there, so it went back
  *  against the call before it (some 50 to 160 times in 540,000 calls).
  *
  *  Wiring: none.

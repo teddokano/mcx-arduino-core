@@ -4028,6 +4028,34 @@ CLAUDE.mdが大きくなったので、今は効かない経緯・確認の記�
   - **Windows**: 26.12.162は正しく選ばれたが、最初のC444だけ`Probe not open`で書き込めなかった。`LinkServer probes`でDevice列が空、26.9.130でも同じ、再起動・電源の再投入・プローブのファームウェアを3.178に上げても（macOSから）同じ。別のC444に替えると動いたので、その基板の問題と判断した（macOSとLinuxでは同じ基板のプローブを開けていた）。**この判断は誤りで、原因はWindowsの登録だった**（2026-12-24に分かった。v1.1.0の「WindowsでだけMCU-Linkを開けない」）
   - **macOS**: もう一度試したら動いた（26.12.162が入っている）
 
+## v1.0.2（`1.0.2-dev` ブランチ、2026-12-28に`main`の`d69ec0d`から切った）
+
+### 直したもの（2026-12-28）
+- **範囲**（ユーザーが決定）: パッケージの入ったフォルダーのパスに空白があると、ビルドも書き込みもできない件（#8）だけ。1.1.0がUSBの番号待ちなので、先に出せるようにした。直しは`1.1.0-dev`の`6c5f6ba`と同じで、`platform.txt`の`compiler.includes`と書き込みのコマンド、`upload.bat`の`.elf`のパス。調べた経緯は`1.1.0-dev`の`docs/dev_notes/pending_tasks.md`の20
+- Windowsの試験（`.github/workflows/windows_check.yml`、`.github/windows/`）も入れた。1.0.1の`upload_probe-rs.bat`は、プローブを探すのが1回だけなど`1.1.0-dev`のものと違うので、試験の項目をそれに合わせた
+
+### 準備（2026-12-28）
+- 版の数字は`platform.txt`・`Doxyfile`・同梱の`mcxPinState`の`MCXPINSTATE_VERIFIED_AGAINST`（`arduino_io.h`は1.0.1から変わっていない）。Doxygenを作り直した（439ファイル、変わったのは版の表示だけ）。困ったときの文書（英日）に「cannot specify '-o'」の節を足した
+- **バイナリ比較**: 1.0.1のタグのコアと、5ボードの全サンプル578個の`.bin`が**すべてバイト単位で同じ**。なので`release_check`は流さない
+- **書き込みの経路は変わった**ので、パッチリリースの決まりのとおり、全ボードをつないだままの書き込みとデバッグは省かない
+- CIは、いつもの確認とWindowsの試験の両方が成功。Macでは、空白と日本語の入ったフォルダーに置いて、ビルドと、LinkServer・probe-rsが起動して「プローブが無い」と言うところまで見た（同じ場所で1.0.1はビルドに失敗する）
+- **Macでの実機確認**（2026-12-28、5枚をつないだまま。コアは空白と日本語の入ったフォルダーに置いた）: `arduino-cli upload`は、LinkServer（5枚）とprobe-rs（C444を除く4枚）の9通りとも、選んだ基板に書けた（基板名と方法を出すスケッチをシリアルで読んで確かめた）。`arduino-cli debug`も、LinkServer（5枚）とprobe-rs（A153・A156・N947）の8通りで`loop()`のブレークポイントに2回止まった。N947のLinkServerは最初の1回だけgdbがすぐ終わり（直前に別のデバッガを強制終了していた。原因は確かめていない）、そのあとの2回は通った
+- **配布物のリハーサル**（2026-12-28。`.github/scripts/release_rehearsal.py`と`.github/workflows/release_rehearsal.yml`を足した）: 出すはずのzipと仮の索引を作り、GitHubの3つのOSで、新しく入れること、zipと入ったファイルが同じこと、5ボードのビルド、`mcx-discovery`を動かしたままの1.0.1と1.0.0からの更新を見る。`rehearsal-<version>`という名前のブランチにpushすると走る。IDEを開いたままの更新は、これでは見ていない。Windowsでは、パッケージの置き場所が約70文字より深いと、gccが自分のヘッダーを見つけられない（パスが260文字を超える）。ふつうの場所（`C:\Users\<名前>\AppData\Local\Arduino15`）では起きない
+- **日本語のフォルダー**（2026-12-28、`windows-latest`、コードページ1252）: パッケージ・ビルドのキャッシュ・`TEMP`のどれか1つでも日本語のパスにあるとビルドできない。スケッチだけなら通る。3つとも英数字の場所へ移せば通る（IDEと同じ`arduino-cli.yaml`で確かめ、困ったときの文書に書いた。IDEそのものでは試していない）。日本語版のWindowsのまね（ツールチェーンの全部の`.exe`にマニフェストでコードページ932を与え、ユーザーのロケールも日本語）では、コンパイルは通ったが、リンクで`ld`が出力ファイルを開けなかった。理由は分かっておらず、**本物の日本語版Windowsで通るかは分からない**
+- **MacのIDEのDebug**（2026-12-28、ユーザーが確かめた）: 5枚をつないだまま、A153・N947・A156はprobe-rs、N236・C444はLinkServerで、書き込みとブレークポイントまで5枚とも通った
+
+### リリースの準備（2026-12-29）
+- PC（Windows・Linux）と基板が揃ったので、チェックリストの8項目を始めた。12-28のバイナリ比較（`26d430f`）のあと、`hardware/`・`Doxyfile`・`docs/api/`は変わっていないので、バイナリ比較とDoxygenはやり直していない
+- **1.** CHANGELOGを`[1.0.2] - 2026-12-29`に。**2.** 変わった文書は、困ったときの文書（英日）だけ。**4.** ライセンスの写しは同じ。新しいファイル（試験とリハーサル）はどれもこのプロジェクトのもの。**5.** `--release`のhygieneは全部通った。**6・7.** 578個のバイナリが1.0.1と同じなので、`release_check`は流さない。**8.** CLAUDE.mdの「現在のリリース」と「開発中」を直した
+- ステージングでは、書き込みの経路が変わったので、WindowsとLinuxで、LinkServerとprobe-rsの両方の書き込みとDebugを見る
+
+### タグ・Release・ステージング・公開（2026-12-29）
+- もう一度流したリハーサル（`e0f5705`）は3つのOSとも`ALL OK`。そのあと`main`に記事の更新（`6861c19`）が入ったので、`1.0.2-dev`にマージした`4186e9a`（`hardware/`は同じ）を`main`とタグ`1.0.2`（注釈なし）にした。Releaseのzipは`mcx-arduino-core-1.0.2.zip`、SHA-256 `068ced02639f96ae29e67a9681ec2f5fc79a7d7cb2801a6ae16cc4231dea63a9`、12608437バイト。1.0.1のzipと違うのは`platform.txt`・`upload.bat`・`PinState.cpp`の3ファイルだけ
+- probe-rsと`mcx-discovery`は作り直していないので、索引のツールは前の版のアーカイブを指したまま
+- **ステージング**（`staging-1.0.2`、`3afd051`）: ユーザーがWindows・Linux・MacのIDEで確かめ、すべてOK。Windowsは、`arduino-cli.yaml`の`data:`で空白入りのフォルダーに置いて、LinkServerとprobe-rsの両方で書き込めた
+- **空白入りのフォルダーでのIDEのDebugは、確かめていない**（ユーザーが省くと決めた）。`data:`を変えた状態では「Error getting Debug info: Unknown FQBN: unknown platform nxp:mcx」で始まらない。IDE（2.3.11で確かめた）のDebugボタンが`arduino-cli debug --info`に`--config-file`を渡さず、いつもの`Arduino15`だけを見るため（arduino/arduino-ide#1911と同じ症状）。1.0.2の不具合ではなく、ユーザー名に空白があるだけなら場所は変わらないので当たらない。環境変数`ARDUINO_DIRECTORIES_DATA`で同じ場所を教えると、MacのIDE付属の`arduino-cli`では先へ進んだ。Windowsでは試していない
+- `main`を`3afd051`へfast-forwardし、`update_package_index.yml`は成功（チェックサムは同じで、コミットは増えなかった）。本番の索引から、1.0.1からの更新とビルドをMacの別のフォルダーで確かめた。#8に返信して閉じた
+
 ## v1.1.0（`1.1.0-dev` ブランチ、2026-12-22に`main`の`919fee8`から切った。開発中）
 
 ### PWMの無いピンへの`analogWrite()`（Pending 11）

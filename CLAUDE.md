@@ -10,7 +10,7 @@
 - **同梱ライブラリ**: `mcxPinState`（ピン所有状況のデバッグ表示）、`mcxRCServo`（RCサーボ）、`EEPROM`（0.7.0で追加）、`Servo`（0.10.0で追加、公式のServoライブラリと同じAPI。0.12.0からPWMの無いピンもタイマーの割り込みで）、`MsTimer2`と`TimerOne`（0.12.0で追加、AVR向けの同じ名前のライブラリと同じAPI。TimerOneのPWMの関数は無い）、`mcxTicker`（0.12.0で追加、ESP32・ESP8266のコアの`Ticker`と同じAPI）、`WDT`（0.13.0で追加、UNO R4の同じ名前のライブラリと同じAPI。コアの`<avr/wdt.h>`と同じウォッチドッグ`mcx_watchdog.*`の上にある）、`HID`（1.1.0で追加、公式の`Keyboard`・`Mouse`の受け口。UNO R4と同じAPI）、`MIDIUSB`（1.1.0で追加、公式の同じ名前のライブラリと同じAPI）、`UsbDrive`（1.1.0で追加）、`SoftwareSerial`（1.1.0で追加、AVRのコアの同じ名前のライブラリと同じAPI。割り込みと`SysTick`だけで動き、19200まで）、`OneWire`（1.1.0で追加、上流の2.3.8にこのコアの分岐を足した取り込みコピー）。ほかに、例の`BoardCheck`（ボードの自己診断）だけの`mcxBoardCheck`（1.1.0で追加）。
   前の2つは別リポジトリが開発の本拠地で、`hardware/nxp/mcx/libraries/`配下はリリース時に同期する取り込みコピー。
   `EEPROM`はこのリポジトリが本体（フラッシュの配置がリンカスクリプトと一体なので）。`Servo`もこのリポジトリが本体で、コアの`analog_pwm_out()`（`arduino_analog.h`）でピンの`PwmOut`を受け取り、マイクロ秒でパルス幅を設定する（`analogWriteResolution()`に触らない）。PWMの無いピンはタイマーの割り込みでGPIOを上げ下げする（下の`Servo`の項目）
-- **現在のリリース**: **v1.0.1**（2026-12-22）。タグ`1.0.1`は`d23bb81`、`main`の索引のエントリは`919fee8`。zipのチェックサムと確認の記録は`docs/DEVELOPMENT_LOG.md`の「v1.0.1」の節。前の版は1.0.0（2026-12-06）。
+- **現在のリリース**: **v1.0.2**（2026-12-29。パッケージのパスに空白があるとビルドも書き込みもできない件（#8）の直しだけで、コアは1.0.1と同じ）。タグ`1.0.2`は`4186e9a`、`main`の索引のエントリは`3afd051`。zipのチェックサムと確認の記録は`docs/DEVELOPMENT_LOG.md`の「v1.0.2」の節。前の版は1.0.1（2026-12-22）。
 - **開発中**: `1.1.0-dev`（2026-12-22に`main`の`919fee8`から切った。IDEのsymlinkも同じ名前で付いている）。入るものは[CHANGELOG.md](CHANGELOG.md)の`[Unreleased]`、残りの作業は下のPending、USBの経緯は`docs/dev_notes/usb_study.md`。リリースまでに要るのは、Openmokoの番号への差し替え（`usb_study.md`の「番号が決まったら」）、基板とWindows・LinuxのPCでの確認（`memo/hardware_checks_before_1.1.0.md`）、リリース準備の8項目。`usb-study`ブランチは、Openmokoへの申請がリンクしているので残す。
 - **リリースごとの変更点**: [CHANGELOG.md](CHANGELOG.md)
 - **各リリースで何をやり、どこで詰まったかの詳細**: [docs/DEVELOPMENT_LOG.md](docs/DEVELOPMENT_LOG.md)
@@ -186,10 +186,10 @@
 - **11**: 完了（PWMの無いピンへの`analogWrite()`）。**決定**: 全デジタルピン、1kHz固定、`analogWriteFrequency()`はpanicのまま。タイマーはコアの`arduino_shared_timer.*`で`Servo`と共用。
 - **12**: gdb-bridgeが、cortex-debugの待つ10秒に間に合わないことがあった件。2026-12-24に直した（準備が6秒で終わらなければ「Listening」の行を先に出し、ポートは準備ができてから開ける）。症状の出たLinuxのIDEで直ったことを確かめ、MacのIDEでも動いた。WindowsのIDEでの確認はまだ（ステージングで試す）。
 - **13**: 1.1.0の準備に入る前にやること。複数ボードでの書き込み失敗の対策、`USB_IDENTITY()`、自己診断`mcxBoardCheck`、UNOから来た人のページ、5ボード共通のチュートリアル（短い入門・作例集・USBガイド・困ったときの4つに分けた）とその配線図、Issueの書式、`release_check`06・12の追加を入れた（2026-12-24）。大きいスケッチのあとで`UsbDrive`に古い中身が見える不具合も直した（2026-12-25）。**まだ**: `upload_probe-rs.bat`のWindowsでの確認。
-- **14**: `SoftwareSerial`を1.1.0に入れる（2026-12-25、ユーザーが決定）。割り込みの中の`micros()`が約1ms小さくなる不具合（0.14.0〜1.0.1）も一緒に直した。`SerialUSB`と同時に使うと化けた件も、`SerialUSB`の側を含めて直した。`release_check`の`17`は5枚ともALL OK。
+- **14**: `SoftwareSerial`を1.1.0に入れる（2026-12-25、ユーザーが決定）。割り込みの中の`micros()`が約1ms小さくなる不具合（0.14.0〜1.0.2）も一緒に直した。`SerialUSB`と同時に使うと化けた件も、`SerialUSB`の側を含めて直した。`release_check`の`17`は5枚ともALL OK。
 - **15**: 完了（AIのツール向けの案内`docs/llms.txt`を測って直した。`memo/ai_guide_measurement.md`）。リリースのときに早見表も見直す。
 - **16**: 1-Wireを1.1.0に入れる（2026-12-27、ユーザーが決定）。`OneWire` 2.3.8にこのコアの分岐を足して同梱した。DS18B20を2個つないだ`test_OneWire`と`test_DallasTemperature`は、5枚とも`ALL OK`（2026-12-29）。**決定**（2026-12-29）: 同梱は続け、上流の新しい版が出たら中身を置き換える。上流へPRを出した（PaulStoffregen/OneWire#169、2026-12-29）。**まだ**: その返事待ち（1.1.0は待たない）。
 - **17**: 1.0.1からの自作コードをレビューし、8件を直した（2026-12-27。主に`UsbDrive`）。`release_check/33`は、5枚ともMacで`ALL OK`（内蔵フラッシュの4枚は2026-12-28、A153のSDカードは2026-12-29）。SDカードのドライブは、N947・A156・N236でもmicroSDスロットで`ALL OK`（2026-12-29）。**まだ**: WindowsとLinuxでの`33`。
 - **18**: 人気のライブラリ72本のビルド調査をし、コアの不足（`B101`などの定数、`pins_arduino.h`ほかのヘッダー、`SPI_HAS_TRANSACTION`、`.c`からの`Arduino.h`、`precompiled`など）を直した（2026-12-27。`memo/library_survey.md`）。実機の試験`test_library_headers`は5枚ともOK。I2CのOLED（Adafruit SSD1306・U8g2）も5枚とも表示でき、そこで見つけた`Wire.setClock()`の無駄な時間を直した（2026-12-29）。**まだ**: 上流への提案（下書きは`memo/upstream_proposals/`）、RS485の既定のピン（どれもユーザーが決める）。
 - **19**: 完了。1.0.1との互換を、名前・マクロ・シンボルで比べた（2026-12-27）。自分で`CTIMER2_IRQHandler`を書いたスケッチがリンクできなくなっていたのを直した。直したタイマーは実機で確かめた（2026-12-28、5枚とも`ALL OK`）。
-- **20**: パッケージのパスに空白があるとビルドも書き込みもできない不具合（最初の版から1.0.1まで）を直し、Windowsの試験をCIに足した（`.github/workflows/windows_check.yml`。2026-12-27）。**まだ**: Windowsの実機での書き込みと、空白入りのフォルダーでのIDEのDebug。
+- **20**: パッケージのパスに空白があるとビルドも書き込みもできない不具合（最初の版から1.0.1まで）を直し、Windowsの試験をCIに足した（`.github/workflows/windows_check.yml`。2026-12-27）。**1.0.2で出した**（2026-12-29。3つのOSの実機でOK。空白入りのフォルダーでのIDEのDebugだけは、IDEの制限に当たり、確認を省いた）。
