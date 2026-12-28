@@ -48,7 +48,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   `analogWrite()` on a pin without PWM running too. It takes no timer and no UART, and interrupts stay on while it sends.
   An original implementation, not a port. Example: `test_SoftwareSerial`
 - `OneWire`, bundled: Paul Stoffregen's OneWire 2.3.8 with code for this core, for DS18B20 temperature sensors and other
-  1-Wire devices. The library as released builds, but reads each bit too late on these boards. Sketches, and libraries
+  1-Wire devices. The library as released builds, but reads each bit later than 1-Wire allows on these boards, so
+  whether it works is up to the sensor. Sketches, and libraries
   such as DallasTemperature, get the bundled one without a change. Examples: `test_OneWire`, `test_DallasTemperature`
 - What third-party libraries expect of a core, found by building the examples of 72 popular ones. LoRa, LedControl,
   LiquidCrystal I2C, Adafruit's ILI9341, ST7735/ST7789 and TouchScreen, GxEPD2, TFT_eSPI, Simple FOC, mcp_can and

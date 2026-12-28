@@ -264,7 +264,7 @@ Example: `SoftwareSerialExample`.
 ## `OneWire`: DS18B20 and other 1-Wire devices
 
 Paul Stoffregen's OneWire library, with code for these boards added: the one in the Library Manager
-builds, but is too slow here to read a bit in time. Libraries that use it, such as DallasTemperature,
+builds, but reads each bit here later than 1-Wire allows: it works with some sensors, not surely with all. Libraries that use it, such as DallasTemperature,
 get this one.
 
 Wire the sensor's VDD to `3V3` (not 5V: the pins are 3.3V), GND to GND, and DQ to a digital pin, with a
