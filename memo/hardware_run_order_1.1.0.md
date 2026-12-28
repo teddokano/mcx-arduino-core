@@ -75,7 +75,7 @@
 | `23` | 5枚 | WaveshareのシールドとSDカード。A153は最後にして、そのまま4へ |
 | `25` | N947 | RJ45とDHCPのあるネットワーク |
 | `26` | （任意） | W5500 |
-| `test_OneWire` | C444から | DS18B20と4.7kΩ（届いていれば） |
+| `test_OneWire`・`test_DallasTemperature` | 済み（2026-12-29、5枚とも`ALL OK`） | DS18B20を2個と4.7kΩ |
 
 ## 4. MCU USBのケーブルも（2〜3枚ずつ）
 

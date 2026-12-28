@@ -6,7 +6,7 @@
 
 | 相手 | 形 | 用意したもの | 出す前に要ること | おすすめ |
 |---|---|---|---|---|
-| OneWire 2.3.8 | PR | 同梱のコピーの分岐 | DS18B20での確認 | センサーで動いたら出す |
+| OneWire 2.3.8 | PR | 同梱のコピーの分岐 | なし（DS18B20での確認は2026-12-29に済み） | 出せる。ユーザーが決める |
 | Encoder 1.4.4 | PR | [Encoder.patch](Encoder.patch) | ロータリーエンコーダーでの確認 | 部品があれば出す |
 | CapacitiveSensor 0.5.1 | PR | [CapacitiveSensor.patch](CapacitiveSensor.patch) | 1MΩ前後の抵抗と電極での確認 | 部品があれば出す |
 | IRremote 4.7.1 | PR | [IRremote.patch](IRremote.patch) | 赤外線の受信モジュールでの確認 | 部品があれば出す |
@@ -32,7 +32,7 @@
 >
 > `delayMicroseconds()` is replaced inside the library for this architecture only: its call overhead alone took the Cortex-M0+ board past 15us.
 >
-> Tested with: （DS18B20での結果をここに書く）
+> Tested with: two DS18B20 on one line (3.3V, one 4.7kohm pull-up, external power) on each of the five boards: search, ROM and scratchpad CRCs, 20 readings of each sensor; and DallasTemperature 4.1.0 at 9 and 12 bits. Parasite power was not tested.
 
 ## Encoder
 
