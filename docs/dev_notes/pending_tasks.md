@@ -68,7 +68,8 @@ CLAUDE.mdが大きくなったので、読むときだけ開くようにここ�
    - 確認（macOS）: 媒体の失敗をわざと起こす試験が5枚ともALL OK。Macとの取り出し・挿し直しの試験がA153（RAMのドライブ）でALL OK。`test_attachInterrupt_keeps_pinMode`と`test_analogWrite_any_pin`も5枚ともALL OK。全サンプル×5ボードのビルドは666件で失敗0
    - サイズが変わったのは`UsbDrive`を使うスケッチだけ（フラッシュが448〜632バイト、RAMが16〜20バイト増えた）
    - 内蔵フラッシュのドライブでの`33`の流し直しは、A156・N947・N236・C444とも`ALL OK`（34項目、2026-12-28、macOS、コアは`7900d1e`）。C444は最初、空きが1KB足りずに止まった。前回macOSが`check33`に作った`._pc0.bin`など（4KBずつ3つ）を`33`が片付けていなかったためで、片付けるように直した
-   - **まだ**: SDカードでの確認（シールドが要る。A153の`release_check/33`で一緒に見る）、WindowsとLinuxでの`33`
+   - **SDカードでの確認**（A153、macOS、2026-12-29、`4c5a0b9`）: `release_check/33`が`ALL OK`。`release_check/23`のシールドと、空きが約60GBのFAT32のカード。PCからの書き込みは101KB/s、その間の`SerialUSB`は1276回とも返り、`EEPROM`は2186回書いた。リセットのあとも、ドライブの中身と`EEPROM`は同じだった
+   - **まだ**: WindowsとLinuxでの`33`
 18. **人気のライブラリのビルド調査と、コアの不足の直し**（2026-12-27、ユーザーが指示）。72本・377個の例を流し、`B101`などの定数、`pins_arduino.h`ほかのヘッダー、`SPI_HAS_TRANSACTION`、`StringSumHelper`、`Stream::timedRead()`、`<inttypes.h>`、`.c`からの`Arduino.h`、`precompiled`のライブラリのリンクを足した。結果と、通らないライブラリの一覧は`memo/library_survey.md`
    - `.c`からの`Arduino.h`は`arduino_c.h`。関数はC++の側と同じもので、C++の名前（マングルした名前）で宣言しているので、`arduino_io.h`などで引数の型を変えたら、ここも変える（忘れると`test_library_headers`がリンクで止まる）。ピンの番号は`arduino_c_pins.h`で、`arduino_io.cpp`の`static_assert`が`ArduinoPinNum`と照らす
    - `test_library_headers`は5枚ともALL OK（2026-12-27）
