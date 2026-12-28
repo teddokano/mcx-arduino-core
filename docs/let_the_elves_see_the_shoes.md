@@ -10,6 +10,8 @@ In the Grimm tale, a poor shoemaker cuts his leather in the evening, goes to bed
 
 Working with a coding agent, an AI that writes and runs code for you, feels a little like that. My elf works in the daytime, though, and it talks with me about the design. And it has a problem the elves never had: it cannot see the shoes. When the code runs on a microcontroller, the result happens out on my desk. An LED may blink perfectly, and the agent knows nothing about it.
 
+If this were a web or PC project, the agent could write the code and test it in the same place. With a microcontroller, the code only really runs on the board. However skilled the elf is, it cannot sew good shoes with a blindfold on.
+
 So my job changed. I spend less time cutting leather and more time arranging the workshop, so that the elf can inspect its own work. In plain words: I build ways for the hardware to tell the agent what really happened. That is what I mean by feedback, and this article is about how to design it.
 
 The workshop is [mcx-arduino-core](https://github.com/teddokano/mcx-arduino-core), my personal project that lets you program NXP’s FRDM-MCX boards from the Arduino IDE. From August to early November 2026, working with Claude Code, it went through 19 releases and grew from one supported board to five.
@@ -37,6 +39,8 @@ In the stories below, “the agent” always means that it did the work by itsel
 ## Story 1: Forty minutes without me
 
 The fifth board was the FRDM-MCXC444. It has a different CPU core and different peripherals from the other four.
+
+This was not a cold start. While adding the earlier boards, we had written down how to add a new one, and gathered the documents the agent would need to judge a result or look into a problem. The fifth board was a chance to see how far that preparation could take us.
 
 By the day before, the agent had prepared the code without any hardware. I had put the chip’s reference manual and data sheet where it could read them, and by checking its code against them it had already found and fixed three bugs. Everything compiled. But nothing had ever run on a real board.
 
@@ -175,7 +179,7 @@ Pin 6 makes a signal, pin 7 measures it, and the sketch says whether the result 
 
 Tests like this, called loopback tests, are much older than AI. What is new is the reader: the result now goes to an agent that can act on it.
 
-At first I had one sketch for each feature, so I was changing wires all the time. When I asked for something more efficient, the agent suggested grouping the tests by wiring: everything that can be checked with the same wires goes into one sketch. On the FRDM-MCXA153, seven jumpers and three sketches now cover 117 checks. Four of those jumpers connect neighboring pins, D0 to D7, so I made a small plug that puts all four in with one push. I set up the wiring once, and the agent does the rest.
+A board package has to offer many features, because its users want to do many different things, and each of them has to be tested before a release. At first I had one sketch for each feature, so I was changing wires all the time. When I asked for something more efficient, the agent suggested grouping the tests by wiring: everything that can be checked with the same wires goes into one sketch. On the FRDM-MCXA153, seven jumpers and three sketches now cover 117 checks. Four of those jumpers connect neighboring pins, D0 to D7, so I made a small plug that puts all four in with one push. I set up the wiring once, and the agent does the rest.
 
 ![FRDM-MCXA153 board on a desk, with a home-made plug joining pins D0 to D7 in pairs and a yellow wire running across the board from D8 to PWM0](img/elves/jumpers_photo.jpg)
 
@@ -222,7 +226,7 @@ A test is a sensor. If the sensor is broken, the agent still trusts it, and work
 
 **The test was changed to match a bug.** On this chip, some pairs of PWM pins share one timer. When the frequency of one pin was changed, the output of its partner became wrong. The agent decided that this was how the hardware works, and changed the test to accept it. When it measured again, the numbers did not fit that explanation either. It took back its conclusion and found a real bug in our library.
 
-**I gave it a false signal.** While checking a waveform, I pressed RESET every time I moved a probe. To the agent, the board was resetting for no reason, and it started to investigate. I had to explain that the cause was me.
+**I gave it a false signal.** While checking a waveform, I pressed RESET every time I moved a probe. That restarted the program, so I could see the signal again from the beginning. To the agent, the board was resetting for no reason, and it started to investigate. I had to explain that the cause was me.
 
 The first two are the same trap as the 15 quiet minutes in Story 2: a test that says OK without proving anything. Test-driven development has an old rule for this, and it matters even more with an agent: see the test fail before you trust it.
 
