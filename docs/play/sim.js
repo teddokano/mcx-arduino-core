@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Tedd OKANO
+// SPDX-License-Identifier: MIT
 // A small Arduino in the browser: it reads a sketch and runs it on a simulated FRDM-MCXA153.
 // It knows the part of the language and of the API that beginners' sketches use, and says so when it meets something else.
 // Numbers behave as on the board (int is 32 bits, 7 / 2 is 3, a uint8_t wraps at 256); the time is simulated, in microseconds.

@@ -19,3 +19,5 @@ and talks to a real board: [HOW_IT_WORKS.md](HOW_IT_WORKS.md) ([日本語](HOW_I
 - "Use my real board" reads the board's serial port with Web Serial (Chrome and Edge). The sketch itself is uploaded
   from the Arduino IDE.
 - Nothing is sent anywhere. Progress stays in the browser (`localStorage`).
+- MIT License, as the rest of this repository ([LICENSE](../../LICENSE)). The page uses no code, fonts or pictures from
+  elsewhere.
