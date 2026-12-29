@@ -190,7 +190,9 @@ def check_clock(s, label="the board's clock against the PC's USB frames"):
 
 
 def serial_number(name):
-    return next((p.serial_number for p in list_ports.comports() if p.device == name), None)
+    number = next((p.serial_number for p in list_ports.comports() if p.device == name), None)
+    # For a device without one, pyserial on Windows gives the ID Windows made up, as 6&1A2B3C4D&0&2
+    return None if number and "&" in number else number
 
 
 def check_serial_number(name, board):

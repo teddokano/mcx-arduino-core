@@ -83,8 +83,8 @@
 
 | スケッチ | macOS | Windows | Linux |
 |---|---|---|---|
-| `33` | ★ 5枚 | ★ 5枚 | ★ 5枚 |
-| `31` | 5枚 | ★ 5枚 | ★ 5枚 |
+| `33` | 済み（12-29） | 済み（12-29） | 済み（12-29） |
+| `31` | 5枚 | 済み（12-29） | 済み（12-29） |
 | `32` | 5枚 | 5枚 | 5枚 |
 
 A153の`33`だけ、`23`のシールドとSDカードを付ける。手順は[hardware_checks_before_1.1.0.md](hardware_checks_before_1.1.0.md)の1と2。
@@ -93,5 +93,5 @@ A153の`33`だけ、`23`のシールドとSDカードを付ける。手順は[ha
 
 - 5枚をつないだまま、ポートを切り替えてそれぞれに書き込む
 - IDEのDebugで、5枚それぞれを起動する
-- Windows ★: `upload_probe-rs.bat`を実機で（A153・A156・N947・N236）。引数の渡し方、探し直し、3回までの書き直しは、偽のprobe-rsを使ってGitHubのWindowsで確かめた（`.github/windows/test_upload_bat.py`）。残っているのは、本物のprobe-rsと基板での書き込みだけ
+- 済み（2026-12-29）: Windowsで、`upload_probe-rs.bat`を実機で（A153・A156・N947・N236）。引数の渡し方、探し直し、3回までの書き直しは、偽のprobe-rsを使ってGitHubのWindowsで確かめた（`.github/windows/test_upload_bat.py`）。本物のprobe-rsと基板でも、4枚とも書き込めた
 - Windows ★: LinkServerで、ふつうに1回書く。書き込みスクリプトの起動の仕方を変えた（`cmd /c call`経由）。ユーザー名に空白のあるPCがあれば、そこでビルド・書き込み・Debugも見る（1.0.1まではビルドもできなかった）

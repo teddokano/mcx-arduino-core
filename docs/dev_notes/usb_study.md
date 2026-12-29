@@ -287,7 +287,8 @@ Claudeの提案は**TinyUSB**（段3・4の`Keyboard`・`Mouse`・MIDIが目的�
   - macOSで、A156・N947・N236・C444は別々の番号になり、`end()`→`begin()`とリセットのあとも同じ。確認27の自動部分もALL OK
   - **手元のA153（MCU-Linkのシリアル`PZU5XXMWG442Y`）は、番号の場所が全部FF**で、番号なしで動く。チップの版はA0（`DIEID`=`0x0055f1a0`）。NXPのコミュニティの回答では、刻印が`PMCXA...`の試作品には番号が無い（https://community.nxp.com/t5/MCX-Microcontrollers/How-to-read-UUID-of-MCXA153/m-p/1850802）。別のA153（`HHAZ3XLWRJBCL`）も、デバッガで読むと全部FFで、版も同じA0。刻印は`PMCXA`で始まる（ユーザーが確認）ので、試作品。確認27は、A153・A156で番号が無いときSKIPにする。刻印の違うA153（`AM1N3ZFSNDWRL`、版は同じA0）には番号があり、`SerialUSB`の番号はデバッガで読んだ値から別に計算したものと一致した。確認27の自動部分もALL OK
   - 使うスケッチのフラッシュは約160〜360バイト、RAMは約40バイト増える
-- **まだ**: 16msの通知とシリアル番号を入れたコアでのWindows・Linuxと、ケーブルの抜き差し。HSの交渉からFSに落ちるとき（USB 1.1のハブなど）
+- 16msの通知とシリアル番号を入れたコアは、Windows・Linuxでも、ケーブルの抜き差しを含めて5枚とも確かめた（`release_check/31`、2026-12-29）
+- **まだ**: HSの交渉からFSに落ちるとき（USB 1.1のハブなど）
 
 ### 5-4. `Keyboard`・`Mouse`の試作（2026-12-20、5ボード・3つのOSで動いた）
 
