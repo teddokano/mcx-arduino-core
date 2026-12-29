@@ -286,7 +286,7 @@ signal to them.**
 | Change an LED's brightness | [`analogWrite`](docs/more_sketches.md#pwm-output-analogwrite) |
 | Play a sound | [`tone`](docs/more_sketches.md#sound-tone--notone) |
 | Get on the network | [Ethernet](docs/more_sketches.md#ethernet) |
-| See the other sketches | [More sketches](docs/more_sketches.md) |
+| See the other sketches | [More sketches](docs/more_sketches.md), or watch nine of them in a [video](https://youtu.be/AUmUq4kav94) (3 minutes) |
 | Use a library for servos, timers and so on | [Bundled libraries](docs/bundled_libraries.md) |
 | Use a sketch or a shield made for UNO | [Coming from Arduino UNO](docs/coming_from_uno.md) |
 | Stop the sketch and look inside | [Debugging](README.md#debugging) |

@@ -5,6 +5,10 @@ order: pick the one you want. Each is complete and runs as it is.
 
 Many of them also run in the browser, without a board or parts: [MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=en).
 
+**Nine of these sketches are also in a [video](https://youtu.be/AUmUq4kav94)** (3 minutes), with what each one does on the board:
+
+<a href="https://youtu.be/AUmUq4kav94"><img src="https://img.youtube.com/vi/AUmUq4kav94/mqdefault.jpg" alt="Video: nine Arduino sketches for NXP FRDM boards" width="320"></a>
+
 New to breadboards? See [Choosing a board and parts, and wiring them](beginner/parts_and_wiring.md).
 
 日本語版はこちら → [more_sketches.ja.md](more_sketches.ja.md)

@@ -7,6 +7,8 @@
 
 **NXPのFRDMボードを、Arduinoとして使えます。** Arduino IDEで、いつもの関数でスケッチを書いて、Uploadを押すだけです。5種類のボードに対応し、macOS・Windows・Linuxで使えます。無料のオープンソースです。
 
+🎬 1分で分かる[紹介の動画](https://youtu.be/xpF3iPea3Yk)があります。
+
 English version → [README.md](README.md)
 
 | ボタンを押すと、LEDが光る | つまみを回すと、明るさが変わる |
@@ -20,7 +22,7 @@ English version → [README.md](README.md)
 | ボードをまだ持っていない、まず試してみたい | 🎮 [MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=ja)：ブラウザーの中のボードで、12の小さなミッション |
 | 何を買えばいいか知りたい | 🛒 [ボードと部品の選び方、配線の基本](docs/beginner/parts_and_wiring.ja.md)：どのボードか、どの部品か、ブレッドボードのしくみ |
 | ボードが手元にある | 📖 [チュートリアル](TUTORIAL.ja.md)：インストールから、LEDの点滅、ボタン、温度計まで |
-| 先に動画で見たい | 🎬 [入門の動画](https://youtu.be/ByjYE5n3A0k)（6分） |
+| 先に動画で見たい | 🎬 [紹介](https://youtu.be/xpF3iPea3Yk)（1分）、[入門](https://youtu.be/ByjYE5n3A0k)（6分）、[9つの作例](https://youtu.be/opG_TXLK_rw)（3分） |
 | チュートリアルが終わった | 🔧 [作例集](docs/more_sketches.ja.md)：つまみ、音、センサー、ネットワーク |
 | 何か作ってみたい | 🎲 [小さな作品集](docs/beginner/projects.ja.md)：さいころ、早押し対決、暗証番号の鍵、タイマー、音楽箱 |
 | Arduino UNOを使っていた | 🔁 [Arduino UNOから来た方へ](docs/coming_from_uno.ja.md)：UNOと違う所。**ピンは5Vではなく3.3Vです** |

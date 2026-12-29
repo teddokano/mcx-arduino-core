@@ -8,6 +8,8 @@
 **Use NXP's FRDM boards like an Arduino.** Write a sketch in the Arduino IDE, with the functions you already know, and
 click Upload. It works on five boards, on macOS, Windows and Linux, and it is free and open source.
 
+🎬 See what it is in one minute: [the introduction video](https://youtu.be/8sRKxRNXJhk)
+
 日本語版はこちら → [README.ja.md](README.ja.md)
 
 | Hold a button, and the LED lights | Turn a knob, and it gets brighter |
@@ -21,7 +23,7 @@ click Upload. It works on five boards, on macOS, Windows and Linux, and it is fr
 | have no board yet, or just want a look | 🎮 [MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=en): twelve small missions with a simulated board, in the browser |
 | wonder what to buy | 🛒 [Choosing a board and parts](docs/beginner/parts_and_wiring.md): which board, which parts, and how a breadboard works |
 | have a board on the desk | 📖 the [tutorial](TUTORIAL.md): from installing to a blinking LED, a button and a thermometer |
-| would rather watch first | 🎬 the [getting-started video](https://youtu.be/LaySKRQh7mo) (6 minutes) |
+| would rather watch first | 🎬 the videos: [introduction](https://youtu.be/8sRKxRNXJhk) (1 minute), [getting started](https://youtu.be/LaySKRQh7mo) (6 minutes), [nine sketches](https://youtu.be/AUmUq4kav94) (3 minutes) |
 | have done the tutorial | 🔧 [More sketches](docs/more_sketches.md): knobs, sounds, sensors, the network |
 | want to make something | 🎲 [Small projects](docs/beginner/projects.md): a dice, a game for two, a lock, a timer, a music box |
 | come from Arduino UNO | 🔁 [Coming from Arduino UNO](docs/coming_from_uno.md): what is different. **The pins are 3.3V, not 5V** |

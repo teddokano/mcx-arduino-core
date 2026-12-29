@@ -4,6 +4,10 @@
 
 ボードや部品がなくても、多くはブラウザーで試せます: [MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=ja)
 
+**このうち9つは、[動画](https://youtu.be/opG_TXLK_rw)でも見られます**（3分）。ボードがどう動くかが分かります。
+
+<a href="https://youtu.be/opG_TXLK_rw"><img src="https://img.youtube.com/vi/opG_TXLK_rw/mqdefault.jpg" alt="動画: NXP FRDMボードとArduino IDEで作る9つの作例" width="320"></a>
+
 ブレッドボードが初めての方は、[ボードと部品の選び方、配線の基本](beginner/parts_and_wiring.ja.md)を見てください。
 
 English version → [more_sketches.md](more_sketches.md)

@@ -9,6 +9,7 @@ New here? The first table is all you need. The rest can wait until you look for 
 | | |
 |---|---|
 | [MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=en) | Try it in the browser, without a board |
+| Videos | [Introduction](https://youtu.be/8sRKxRNXJhk) (1 minute), [getting started](https://youtu.be/LaySKRQh7mo) (6 minutes), [nine sketches](https://youtu.be/AUmUq4kav94) (3 minutes) |
 | [Your first code](beginner/first_code.md) | How to read and write a sketch |
 | [Choosing a board and parts, and wiring them](beginner/parts_and_wiring.md) | What to buy, how a breadboard works, a first LED |
 | [Tutorial](../TUTORIAL.md) | From installing to the first sketches on a real board |
