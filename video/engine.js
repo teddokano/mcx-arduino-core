@@ -1,5 +1,6 @@
 // A timeline on which every property is a pure function of the time, so that any frame can be drawn on its own.
 const LANG = new URLSearchParams(location.search).get("lang") || "ja";
+const VIDEO = new URLSearchParams(location.search).get("v") || "start"; // or "intro", "sketches"
 const L = (o) => (typeof o === "string" ? o : o[LANG]);
 const ease = {
   lin: (u) => u, out: (u) => 1 - Math.pow(1 - u, 3), io: (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2),
@@ -8,8 +9,9 @@ const ease = {
 const els = new Map();   // element -> {property: [segments]}
 const steps = new Map(); // element -> {key: {fn, list: [[t, value]]}}
 const extra = [];        // functions called with the time on every frame
-const sounds = [];       // [time, name]
+const sounds = [];       // [time, name], or [time, ["square" or "soft", Hz, seconds, volume]]
 const captions = [];     // [start, end, text]
+const loops = [];        // [name, start, end]: parts to show again and again in the documents, without words
 const DEF = { x: 0, y: 0, s: 1, o: 1, r: 0 };
 
 function segs(el, p) {

@@ -1,0 +1,25 @@
+mcx-arduino-core lets you use NXP's FRDM boards from the Arduino IDE, with the Arduino API you already know. A short introduction.
+
+Tutorial
+https://github.com/teddokano/mcx-arduino-core/blob/main/TUTORIAL.md
+
+Getting started, the video (6 minutes)
+https://youtu.be/LaySKRQh7mo
+
+MCX Playground: try it in the browser, with no board
+https://teddokano.github.io/mcx-arduino-core/play/?lang=en
+
+URL for "Additional boards manager URLs"
+https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/package_nxp_mcx_index.json
+
+The project (MIT License)
+https://github.com/teddokano/mcx-arduino-core
+
+mcx-arduino-core is an independent community project, not a product of Arduino or NXP.
+The pins of the boards are 3.3 V: do not connect 5 V signals.
+
+Boards
+FRDM-MCXA153 / FRDM-MCXA156 / FRDM-MCXN947 / FRDM-MCXN236 / FRDM-MCXC444
+
+Contents
+{chapters}

@@ -1,0 +1,19 @@
+Nine short sketches for an NXP FRDM board and the Arduino IDE: a button, interrupts, a temperature sensor, EEPROM, a knob, an LED's brightness, sounds, two boards on I²C, and a web server.
+
+The sketches and the wiring
+https://github.com/teddokano/mcx-arduino-core/blob/main/docs/more_sketches.md
+
+New to these boards? Start with the tutorial
+https://github.com/teddokano/mcx-arduino-core/blob/main/TUTORIAL.md
+
+MCX Playground: try them in the browser, with no board
+https://teddokano.github.io/mcx-arduino-core/play/?lang=en
+
+The pins of the boards are 3.3 V: do not connect 5 V signals.
+The video shows FRDM-MCXA153. What differs on the other boards is in the page of the sketches.
+
+Boards
+FRDM-MCXA153 / FRDM-MCXA156 / FRDM-MCXN947 / FRDM-MCXN236 / FRDM-MCXC444
+
+Contents
+{chapters}

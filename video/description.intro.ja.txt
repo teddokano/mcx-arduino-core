@@ -1,0 +1,25 @@
+NXPのFRDMボードを、いつものArduino IDEとArduinoのAPIで使えるようにする「mcx-arduino-core」の紹介です。
+
+■ チュートリアル
+https://github.com/teddokano/mcx-arduino-core/blob/main/TUTORIAL.ja.md
+
+■ 入門の動画（6分）
+https://youtu.be/ByjYE5n3A0k
+
+■ MCX Playground（ボードがなくても、ブラウザーで試せます）
+https://teddokano.github.io/mcx-arduino-core/play/?lang=ja
+
+■ Additional boards manager URLs に貼り付けるURL
+https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/package_nxp_mcx_index.json
+
+■ プロジェクト（MITライセンス）
+https://github.com/teddokano/mcx-arduino-core
+
+mcx-arduino-coreは独立したコミュニティのプロジェクトで、ArduinoやNXPの製品ではありません。
+ボードのピンは3.3Vです。5Vの信号はつながないでください。
+
+■ 対応ボード
+FRDM-MCXA153 / FRDM-MCXA156 / FRDM-MCXN947 / FRDM-MCXN236 / FRDM-MCXC444
+
+■ 目次
+{chapters}

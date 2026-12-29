@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Draw index.html frame by frame with Chrome and make the video with ffmpeg.
 
-Usage: render.py ja|en OUT.mp4            the whole video, with OUT.srt (subtitles) and OUT.txt (the description)
-       render.py ja|en --at 3 12.5 DIR    single frames, for checking
+Usage: render.py [VIDEO] ja|en OUT.mp4            the whole video, with OUT.srt (subtitles) and OUT.txt (the description)
+       render.py [VIDEO] ja|en --at 3 12.5 DIR    single frames, for checking
+       render.py [VIDEO] ja|en --loops DIR        the short moving pictures of the documents (GIF)
+VIDEO is start (the default: getting started), intro or sketches.
 Needs Google Chrome and ffmpeg; nothing else.
 """
 import base64, fcntl, json, math, os, random, struct, subprocess, sys, tempfile, threading, time, wave, shutil
@@ -10,6 +12,8 @@ import base64, fcntl, json, math, os, random, struct, subprocess, sys, tempfile,
 HERE = os.path.dirname(os.path.abspath(__file__))
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 FPS, RATE, JOBS = 30, 44100, 5
+VIDEOS = ("start", "intro", "sketches")
+VIDEO = sys.argv.pop(1) if len(sys.argv) > 1 and sys.argv[1] in VIDEOS else "start"
 
 
 class Page:
@@ -42,7 +46,7 @@ class Page:
         t = self.call("Target.createTarget", {"url": "about:blank"})["targetId"]
         self.s = self.call("Target.attachToTarget", {"targetId": t, "flatten": True})["sessionId"]
         self.call("Emulation.setDeviceMetricsOverride", {"width": 1920, "height": 1080, "deviceScaleFactor": 1, "mobile": False})
-        self.call("Page.navigate", {"url": "file://%s/index.html?render&lang=%s" % (HERE, lang)})
+        self.call("Page.navigate", {"url": "file://%s/index.html?render&v=%s&lang=%s" % (HERE, VIDEO, lang)})
         end = time.time() + 15
         while self.js("document.readyState + (window.INFO ? '' : '-')") != "complete":
             if time.time() > end:
@@ -89,7 +93,11 @@ class Page:
             self.call("Browser.close")
         except (RuntimeError, OSError):
             pass
-        self.p.wait(10)
+        try:
+            self.p.wait(10)
+        except subprocess.TimeoutExpired:  # a busy Mac: everything is drawn by now
+            self.p.kill()
+            self.p.wait()
         shutil.rmtree(self.dir, ignore_errors=True)
 
 
@@ -112,6 +120,18 @@ def mix(*parts):
     return out
 
 
+def note(kind, f, d, vol):
+    """A note of the piezo buzzer ("square"), or of the quiet music ("soft")."""
+    n = int(d * RATE); out = []
+    for i in range(n):
+        ph = 2 * math.pi * f * i / RATE; edge = min(1, i / (.004 * RATE), (n - i) / (.01 * RATE))
+        if kind == "square":
+            out.append(vol * edge * (math.sin(ph) + math.sin(3 * ph) / 3 + math.sin(5 * ph) / 5))
+        else:
+            out.append(vol * edge * math.exp(-3.2 * i / n) * (math.sin(ph) + .3 * math.sin(2 * ph) + .1 * math.sin(3 * ph)))
+    return out
+
+
 def soundtrack(info, path):
     S = {"click": mix((0, tone(1900, .03, .20, 160, 900, .35)), (.055, tone(1300, .025, .10, 190, 700, .3))),
          "key": tone(950, .03, .09, 130, 600, .5), "pop": tone(420, .12, .15, 30, 700), "tick": tone(1250, .05, .07, 70),
@@ -121,6 +141,10 @@ def soundtrack(info, path):
     buf = [0.0] * int((info["total"] + 1) * RATE)
     for t, n in info["sounds"]:
         k = int(t * RATE)
+        if isinstance(n, list):
+            n = tuple(n)
+            if n not in S:
+                S[n] = note(*n)
         for i, v in enumerate(S[n]):
             if k + i < len(buf):
                 buf[k + i] += v
@@ -136,6 +160,22 @@ def srt(info, path):
             fh.write("%d\n%s --> %s\n%s\n\n" % (i + 1, f(a), f(b), s))
 
 
+def make_loops(lang, folder, fps=10):
+    """The stage alone, without the captions: one GIF for both languages."""
+    p = Page(lang); info = json.loads(p.js("INFO()"))
+    for name, a, b in info["loops"]:
+        out = os.path.join(folder, name + ".gif")
+        ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(fps), "-c:v", "mjpeg", "-i", "-", "-vf",
+                               "crop=1920:810:0:92,scale=800:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle", "-loop", "0", out], stdin=subprocess.PIPE)
+        for i in range(int((b - a) * fps)):
+            ff.stdin.write(p.shot(a + i / fps))
+        ff.stdin.close()
+        if ff.wait():
+            raise RuntimeError("ffmpeg failed")
+        print("wrote %s, %.1f s, %d KB" % (out, b - a, os.path.getsize(out) // 1024), flush=True)
+    p.close()
+
+
 def main():
     lang = sys.argv[1]
     if sys.argv[2] == "--at":
@@ -143,6 +183,8 @@ def main():
         for t in sys.argv[3:-1]:
             open(os.path.join(sys.argv[-1], "%s_%06.1f.jpg" % (lang, float(t))), "wb").write(p.shot(float(t)))
         p.close(); return
+    if sys.argv[2] == "--loops":
+        return make_loops(lang, sys.argv[3])
     out = os.path.abspath(sys.argv[2]); tmp = tempfile.mkdtemp(prefix="video-")
     p = Page(lang); info = json.loads(p.js("INFO()")); p.close()
     frames = int(info["total"] * FPS); size = -(-frames // JOBS); err = []
@@ -179,7 +221,7 @@ def main():
     subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", tmp + "/l.txt", "-i", tmp + "/a.wav",
                            "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", out])
     chapters = [[0, {"ja": "はじめに", "en": "Introduction"}[lang]]] + info["chapters"]
-    text = open(os.path.join(HERE, "description.%s.txt" % lang), encoding="utf-8").read()
+    text = open(os.path.join(HERE, "description.%s%s.txt" % ("" if VIDEO == "start" else VIDEO + ".", lang)), encoding="utf-8").read()
     text = text.replace("{chapters}", "\n".join("%d:%02d %s" % (t // 60, t % 60, n) for t, n in chapters))
     open(os.path.splitext(out)[0] + ".txt", "w", encoding="utf-8").write(text)
     srt(info, os.path.splitext(out)[0] + ".srt"); shutil.rmtree(tmp)

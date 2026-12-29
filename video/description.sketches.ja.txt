@@ -1,0 +1,19 @@
+NXPのFRDMボードとArduino IDEで動かす、短いスケッチを9つ紹介します。ボタン、割り込み、温度センサー、EEPROM、つまみ、LEDの明るさ、音、2枚のボードのI²C通信、Webサーバーです。
+
+■ スケッチと配線図
+https://github.com/teddokano/mcx-arduino-core/blob/main/docs/more_sketches.ja.md
+
+■ 初めての方は、チュートリアルから
+https://github.com/teddokano/mcx-arduino-core/blob/main/TUTORIAL.ja.md
+
+■ MCX Playground（ボードがなくても、ブラウザーで試せます）
+https://teddokano.github.io/mcx-arduino-core/play/?lang=ja
+
+ボードのピンは3.3Vです。5Vの信号はつながないでください。
+動画のボードはFRDM-MCXA153です。ほかのボードで違うところは、スケッチのページに書いてあります。
+
+■ 対応ボード
+FRDM-MCXA153 / FRDM-MCXA156 / FRDM-MCXN947 / FRDM-MCXN236 / FRDM-MCXC444
+
+■ 目次
+{chapters}
