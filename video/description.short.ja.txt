@@ -1,0 +1,16 @@
+FRDM-MCXのボードを、Arduino IDEで。スケッチを書いて、ボタン1つで書き込めます。
+
+「mcx-arduino-core」で検索してください。
+https://github.com/teddokano/mcx-arduino-core
+
+■ Additional boards manager URLs に貼り付けるURL
+https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/package_nxp_mcx_index.json
+
+■ 対応ボード
+FRDM-MCXA153 / FRDM-MCXA156 / FRDM-MCXN947 / FRDM-MCXN236 / FRDM-MCXC444
+（FRDM-MCXC444だけは、書き込みにNXPのLinkServerも要ります）
+
+mcx-arduino-coreは独立したコミュニティのプロジェクトで、ArduinoやNXPの製品ではありません。
+ボードのピンは3.3Vです。5Vの信号はつながないでください。
+
+#Arduino #NXP #電子工作

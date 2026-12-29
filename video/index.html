@@ -6,6 +6,6 @@
 <div id="cap" class="abs"></div>
 <script>onerror = (m, f, l) => { window.ERR = m + " " + f + ":" + l; };</script>
 <script src="boards.js"></script><script src="../docs/play/bench.js"></script><script src="engine.js"></script><script src="ide.js"></script><script src="qr.js"></script><script src="common.js"></script>
-<script>document.write({ start: ["scenes"], intro: ["bench", "intro"], sketches: ["bench", "sketches"] }[VIDEO].map((f) => `<script src="${f}.js"><\/script>`).join(""));</script>
+<script>document.write({ start: ["scenes"], intro: ["bench", "intro"], sketches: ["bench", "sketches"], short: ["bench", "tall", "short"], play: ["../docs/play/missions", "bench", "tall", "play"] }[VIDEO].map((f) => `<script src="${f}.js"><\/script>`).join(""));</script>
 <script src="finish.js"></script>
 </body></html>

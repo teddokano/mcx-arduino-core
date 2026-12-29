@@ -42,3 +42,10 @@ html[lang=en] body{font-family:"Helvetica Neue",Arial,sans-serif}
 .sel{background:#b5d8f7}
 .ripple{border:5px solid #ff8a00;border-radius:50%;width:60px;height:60px;left:-30px;top:-30px;position:absolute}
 .glow{position:absolute;border-radius:50%;transform:translate(-50%,-50%)}
+/* The upright video: the whole picture is the stage, and the words are part of it */
+html.tall,html.tall body{width:1080px;height:1920px}
+.tall #top,.tall #cap{display:none}
+.tall #stage{top:0;width:1080px;height:1920px}
+.tall .scene{width:1080px;height:1920px}
+.big{position:absolute;left:0;width:1080px;text-align:center;font-weight:800;line-height:1.24;white-space:nowrap;z-index:2}
+.big b{color:#ffd34d}.big.dark b{color:#00797f}

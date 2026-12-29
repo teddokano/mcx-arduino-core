@@ -4,7 +4,7 @@
 Usage: render.py [VIDEO] ja|en OUT.mp4            the whole video, with OUT.srt (subtitles) and OUT.txt (the description)
        render.py [VIDEO] ja|en --at 3 12.5 DIR    single frames, for checking
        render.py [VIDEO] ja|en --loops DIR        the short moving pictures of the documents (GIF)
-VIDEO is start (the default: getting started), intro or sketches.
+VIDEO is start (the default: getting started), intro, sketches, or the upright ones for a phone: short and play.
 Needs Google Chrome and ffmpeg; nothing else.
 """
 import base64, fcntl, json, math, os, random, struct, subprocess, sys, tempfile, threading, time, wave, shutil
@@ -12,8 +12,9 @@ import base64, fcntl, json, math, os, random, struct, subprocess, sys, tempfile,
 HERE = os.path.dirname(os.path.abspath(__file__))
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 FPS, RATE, JOBS = 30, 44100, 5
-VIDEOS = ("start", "intro", "sketches")
+VIDEOS = ("start", "intro", "sketches", "short", "play")
 VIDEO = sys.argv.pop(1) if len(sys.argv) > 1 and sys.argv[1] in VIDEOS else "start"
+SIZE = (1080, 1920) if VIDEO in ("short", "play") else (1920, 1080)
 
 
 class Page:
@@ -39,16 +40,16 @@ class Page:
             a, b = fcntl.fcntl(r1, fcntl.F_DUPFD, 100), fcntl.fcntl(w2, fcntl.F_DUPFD, 100)  # clear of 3 and 4
             os.dup2(a, 3); os.dup2(b, 4)
         self.p = subprocess.Popen([CHROME, "--headless=new", "--remote-debugging-pipe", "--user-data-dir=" + self.dir, "--hide-scrollbars",
-                                   "--force-device-scale-factor=1", "--window-size=1920,1080", "--no-first-run", "--allow-file-access-from-files", "--force-color-profile=srgb"],
+                                   "--force-device-scale-factor=1", "--window-size=%d,%d" % SIZE, "--no-first-run", "--allow-file-access-from-files", "--force-color-profile=srgb"],
                                   preexec_fn=fds, pass_fds=(3, 4), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         os.close(r1); os.close(w2)
         self.w, self.r, self.n, self.buf, self.s = w1, r2, 0, b"", None
         t = self.call("Target.createTarget", {"url": "about:blank"})["targetId"]
         self.s = self.call("Target.attachToTarget", {"targetId": t, "flatten": True})["sessionId"]
-        self.call("Emulation.setDeviceMetricsOverride", {"width": 1920, "height": 1080, "deviceScaleFactor": 1, "mobile": False})
+        self.call("Emulation.setDeviceMetricsOverride", {"width": SIZE[0], "height": SIZE[1], "deviceScaleFactor": 1, "mobile": False})
         self.call("Page.navigate", {"url": "file://%s/index.html?render&v=%s&lang=%s" % (HERE, VIDEO, lang)})
         end = time.time() + 15
-        while self.js("document.readyState + (window.INFO ? '' : '-')") != "complete":
+        while self.js("document.readyState + (window.INFO && !window.WAIT ? '' : '-')") != "complete":
             if time.time() > end:
                 raise RuntimeError("the page does not start: %s" % self.js("window.ERR"))
             time.sleep(0.05)
@@ -135,6 +136,7 @@ def note(kind, f, d, vol):
 def soundtrack(info, path):
     S = {"click": mix((0, tone(1900, .03, .20, 160, 900, .35)), (.055, tone(1300, .025, .10, 190, 700, .3))),
          "key": tone(950, .03, .09, 130, 600, .5), "pop": tone(420, .12, .15, 30, 700), "tick": tone(1250, .05, .07, 70),
+         "kick": tone(125, .2, .30, 16, 42), "hat": tone(7000, .03, .035, 130, None, .95),
          "plug": mix((0, tone(190, .10, .32, 45, 90, .25)), (.03, tone(1500, .02, .08, 200, 800, .5))),
          "step": mix((0, tone(523, .5, .11, 7)), (.10, tone(784, .6, .11, 6))),
          "done": mix((0, tone(659, .4, .11, 8)), (.11, tone(880, .4, .11, 8)), (.22, tone(1319, .7, .10, 5)))}
@@ -148,6 +150,8 @@ def soundtrack(info, path):
         for i, v in enumerate(S[n]):
             if k + i < len(buf):
                 buf[k + i] += v
+    if SIZE[1] > SIZE[0]:  # it plays between other people's: as loud as they are
+        buf = [2 * v for v in buf]
     with wave.open(path, "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE)
         w.writeframes(b"".join(struct.pack("<h", int(max(-1, min(1, v)) * 32000)) for v in buf))
@@ -224,7 +228,9 @@ def main():
     text = open(os.path.join(HERE, "description.%s%s.txt" % ("" if VIDEO == "start" else VIDEO + ".", lang)), encoding="utf-8").read()
     text = text.replace("{chapters}", "\n".join("%d:%02d %s" % (t // 60, t % 60, n) for t, n in chapters))
     open(os.path.splitext(out)[0] + ".txt", "w", encoding="utf-8").write(text)
-    srt(info, os.path.splitext(out)[0] + ".srt"); shutil.rmtree(tmp)
+    if info["captions"]:
+        srt(info, os.path.splitext(out)[0] + ".srt")
+    shutil.rmtree(tmp)
     print("wrote %s, %.1f s, %d frames" % (out, info["total"], frames))
 
 

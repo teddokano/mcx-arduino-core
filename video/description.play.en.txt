@@ -1,0 +1,12 @@
+MCX Playground: try programming an FRDM board in your browser, without having one. Free, with nothing to install and no sign-up.
+
+MCX Playground
+https://teddokano.github.io/mcx-arduino-core/play/?lang=en
+
+On a real board: the tutorial
+https://github.com/teddokano/mcx-arduino-core/blob/main/TUTORIAL.md
+
+The board on the page is a simulation of FRDM-MCXA153, with what the missions use.
+mcx-arduino-core is an independent community project, not a product of Arduino or NXP.
+
+#programming #electronics #NXP

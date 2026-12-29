@@ -1,6 +1,8 @@
 // A timeline on which every property is a pure function of the time, so that any frame can be drawn on its own.
 const LANG = new URLSearchParams(location.search).get("lang") || "ja";
-const VIDEO = new URLSearchParams(location.search).get("v") || "start"; // or "intro", "sketches"
+const VIDEO = new URLSearchParams(location.search).get("v") || "start"; // or "intro", "sketches", "short", "play"
+const TALL = ["short", "play"].includes(VIDEO), [WIDTH, HEIGHT] = TALL ? [1080, 1920] : [1920, 1080]; // for a phone held upright
+document.documentElement.classList.toggle("tall", TALL);
 const L = (o) => (typeof o === "string" ? o : o[LANG]);
 const ease = {
   lin: (u) => u, out: (u) => 1 - Math.pow(1 - u, 3), io: (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2),

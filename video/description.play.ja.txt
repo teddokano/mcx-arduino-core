@@ -1,0 +1,12 @@
+ボードがなくても、FRDMボードのプログラミングをブラウザーで試せる「MCX Playground」です。無料で、登録もインストールも要りません。
+
+■ MCX Playground
+https://teddokano.github.io/mcx-arduino-core/play/?lang=ja
+
+■ 本物のボードで始めるなら（チュートリアル）
+https://github.com/teddokano/mcx-arduino-core/blob/main/TUTORIAL.ja.md
+
+ページの中のボードは、FRDM-MCXA153をまねたシミュレーションです。ミッションに使う機能だけを持っています。
+mcx-arduino-coreは独立したコミュニティのプロジェクトで、ArduinoやNXPの製品ではありません。
+
+#プログラミング #電子工作 #NXP

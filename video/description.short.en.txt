@@ -1,0 +1,16 @@
+NXP's FRDM-MCX boards in the Arduino IDE: write a sketch, press one button.
+
+Search for "mcx-arduino-core".
+https://github.com/teddokano/mcx-arduino-core
+
+URL for "Additional boards manager URLs"
+https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/package_nxp_mcx_index.json
+
+Boards
+FRDM-MCXA153 / FRDM-MCXA156 / FRDM-MCXN947 / FRDM-MCXN236 / FRDM-MCXC444
+(FRDM-MCXC444 also needs NXP's LinkServer to upload)
+
+mcx-arduino-core is an independent community project, not a product of Arduino or NXP.
+The pins of the boards are 3.3 V: do not connect 5 V signals.
+
+#Arduino #NXP #electronics
