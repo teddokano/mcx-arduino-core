@@ -11,7 +11,7 @@ const T = {
   run: { en: "▶ Run", ja: "▶ 動かす" }, stop: { en: "■ Stop", ja: "■ 止める" }, restore: { en: "↺ Start over", ja: "↺ はじめに戻す" }, copy: { en: "⧉ Copy for my board", ja: "⧉ 本物のボード用にコピー" }, copied: { en: "✓ Copied", ja: "✓ コピーしました" },
   todo: { en: "Mission", ja: "ミッション" }, hint: { en: "A hint", ja: "ヒントを見る" }, more: { en: "Read more", ja: "くわしく" }, knob: { en: "Knob", ja: "つまみ" }, finger: { en: "👉 Finger on the sensor", ja: "👉 センサーに指を当てる" },
   text: { en: "Serial Monitor", ja: "シリアルモニタ" }, plot: { en: "Plotter", ja: "プロッタ" }, connect: { en: "🔌 Use my real board", ja: "🔌 本物のボードをつなぐ" }, disconnect: { en: "🔌 Disconnect", ja: "🔌 切り離す" }, send: { en: "Send", ja: "送る" }, type: { en: "Send text to the board", ja: "ボードへ送る文字" },
-  done: { en: "Mission complete!", ja: "ミッション クリア！" }, all: { en: "All twelve! You are ready for a real board.", ja: "全部クリア！ もう、本物のボードで遊べます。" },
+  done: { en: "Mission complete!", ja: "ミッション クリア！" }, all: { en: "All twelve!\nNow make something of your own.", ja: "全部クリア！\nつぎは、自分だけの作品を作ろう！" },
   noSerial: { en: "This browser can't open a serial port. Use Chrome or Edge on a computer.", ja: "このブラウザーでは、ボードとつなげません。パソコンのChromeかEdgeで開いてください。" },
   serialFail: { en: "The port could not be opened. Close the Arduino IDE's Serial Monitor, then try again.", ja: "ポートを開けませんでした。Arduino IDEのシリアルモニタを閉じてから、もう一度試してください。" },
   connected: { en: "[connected to your board]", ja: "［本物のボードにつながりました］" }, gone: { en: "[disconnected]", ja: "［切り離しました］" },
@@ -23,6 +23,9 @@ const T = {
   first: { en: `👋 Never written code before? Start with <a href="${REPO}docs/beginner/first_code.md" target="_blank" rel="noopener">Your first code</a>.`, ja: `🔰 コードを書くのが初めてなら、<a href="${REPO}docs/beginner/first_code.ja.md" target="_blank" rel="noopener">はじめてのコード</a>から。` },
   nextTitle: { en: "Next", ja: "このつぎは" },
   nextText: { en: `<a href="${REPO}TUTORIAL.md">Tutorial</a>: set up a real board<br><a href="${REPO}docs/beginner/projects.md">Small projects</a>: a dice, a game for two, a music box<br><a href="${REPO}docs/beginner/parts_and_wiring.md">Boards and parts</a>: what to buy, and how to wire it<br><a href="${REPO}docs/more_sketches.md">More sketches</a>: one for each feature, with wiring<br><a href="${REPO}docs/bundled_libraries.md">Bundled libraries</a>: servos, timers and more`, ja: `<a href="${REPO}TUTORIAL.ja.md">入門チュートリアル</a>: 本物のボードの準備<br><a href="${REPO}docs/beginner/projects.ja.md">小さな作品集</a>: さいころ、早押し対決、音楽箱など<br><a href="${REPO}docs/beginner/parts_and_wiring.ja.md">ボードと部品の選び方</a>: 何を買って、どうつなぐか<br><a href="${REPO}docs/more_sketches.ja.md">作例集</a>: 機能ごとのスケッチと配線<br><a href="${REPO}docs/bundled_libraries.ja.md">同梱ライブラリ</a>: サーボ、タイマーなど` },
+  proud: { en: "🏆 All twelve done! Show it off!", ja: "🏆 全ミッション制覇！ 自慢しちゃおう！" }, like: { en: "Having fun? Spread the word!", ja: "おもしろかったら、シェアしてね！" }, post: { en: "Post on X", ja: "Xに投稿する" },
+  proudPost: { en: "I completed all twelve missions of MCX Playground! 🎉 It lets you try programming an FRDM board in the browser, without having one.", ja: "MCX Playgroundの12のミッションを、全部クリアしました！🎉 ボードがなくても、FRDMボードのプログラミングをブラウザーで試せます。" },
+  likePost: { en: "I tried MCX Playground: programming an FRDM board in the browser, without having one.", ja: "MCX Playgroundで遊んでみました。ボードがなくても、FRDMボードのプログラミングをブラウザーで試せます。" },
   foot: { en: "The board on this page is a simulation of FRDM-MCXA153. It knows what these missions use, not everything a real one does. Nothing you write leaves your browser.", ja: "このページのボードは、FRDM-MCXA153をまねたものです。ミッションに使う機能だけを持っています。書いたスケッチは、このブラウザーの外へは送られません。" },
   how: { en: `<a href="${REPO}docs/play/HOW_IT_WORKS.md">How this page works</a>`, ja: `<a href="${REPO}docs/play/HOW_IT_WORKS.ja.md">このページのしくみ</a>` },
   who: { en: `An independent community project, not a product of Arduino or NXP. Open source under the <a href="${REPO}LICENSE">MIT License</a>.`, ja: `独立したコミュニティのプロジェクトで、ArduinoやNXPの製品ではありません。<a href="${REPO}LICENSE">MITライセンス</a>のオープンソースです。` },
@@ -209,10 +212,13 @@ function choose(m) {
   mission = m; runner = null; board.tone = null; board.reset(); text = before = ""; newCheck(); game.restart(); badLine = 0; $("error").textContent = ""; $("code").value = store.get("code-" + m.id, null) ?? m.sketch; $("code").scrollTop = 0;
   svg.setAttribute("viewBox", m.view.join(" ")); svg.dataset.parts = (m.view[0] < -60 ? "left " : "") + (m.view[0] + m.view[2] > 100 ? "right" : ""); $("game").hidden = !m.game; $("hintBox").open = false; dirty = true; store.set("last", m.id); buttons(); paint(); page();
 }
+// A link that opens X with a text ready to edit. The page itself sends nothing: the visitor decides there whether to post
+const postLink = (text) => `<a class="post" target="_blank" rel="noopener noreferrer" href="https://x.com/intent/tweet?${new URLSearchParams({ text, url: `https://teddokano.github.io/mcx-arduino-core/play/?lang=${lang}`, hashtags: "MCXPlayground,McxArduinoCore" }).toString().replaceAll("+", "%20").replaceAll("&", "&amp;")}">${L(T.post)}</a>`;
 function page() {
   document.documentElement.lang = lang; document.title = "MCX Playground - " + L(T.sub);
   for (const k of ["sub", "run", "stop", "restore", "copy", "realTitle", "realLabel", "aiTitle", "aiText", "aiCopy", "nextTitle", "foot"]) $(k).textContent = L(T[k]);
   $("realText").innerHTML = L(T.realText); $("how").innerHTML = L(T.how); $("who").innerHTML = L(T.who); $("first").innerHTML = L(T.first); $("nextText").innerHTML = L(T.nextText); $("lang").textContent = L(T.other); $("sound").textContent = mute ? "🔇" : "🔊"; $("sound").setAttribute("aria-pressed", !mute); $("sound").setAttribute("aria-label", L(T.sound));
+  $("proud").hidden = done.size < MISSIONS.length; $("proud").innerHTML = `${L(T.proud)} ${postLink(L(T.proudPost))}`; $("like").innerHTML = `${L(T.like)} ${postLink(L(T.likePost))}`;
   $("stamps").textContent = `${L(T.stamps)} ${done.size} / ${MISSIONS.length}`; $("title").textContent = `${mission.icon} ${MISSIONS.indexOf(mission) + 1}. ${L(mission.title)}`;
   const [file, en, ja] = mission.doc.split(":"), path = { tutorial: "TUTORIAL", more: "docs/more_sketches" }[file];
   $("story").innerHTML = L(mission.story) + ` <a href="${REPO}${path}${lang === "ja" ? ".ja" : ""}.md#${encodeURIComponent(lang === "ja" ? ja : en)}">${L(T.more)}</a>`;

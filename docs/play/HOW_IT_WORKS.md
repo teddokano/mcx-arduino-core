@@ -158,6 +158,7 @@ only looks for the word `JUMP` in that text. It doesn't know or care whether the
 - **The editor** is an ordinary text box with transparent letters, on top of a colored copy of the same text.
 - **The plotter** draws the first number in each line, for the last 150 lines.
 - **Nothing is sent anywhere.** Your sketches and finished missions are kept in the browser's `localStorage`.
+  "Post on X" is an ordinary link: it opens X with a text filled in, and nothing is posted until you press the button there.
 
 ## Look inside while it runs
 
