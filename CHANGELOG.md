@@ -79,7 +79,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   source files in the core, the libraries and the tools (not the examples) each start with a copyright notice and an
   SPDX license identifier
 - [MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/): learn Arduino in the browser with a simulated
-  FRDM-MCXA153, no board needed. Twelve small missions, in English and Japanese
+  FRDM-MCXA153, no board needed. Twelve small missions, in English and Japanese, with
+  [Your first code](docs/first_code.md) for people who have never written any
 - The documents show the sketches at work in short moving pictures, with something to try next after each
 
 ### Changed

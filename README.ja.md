@@ -159,6 +159,7 @@ LinkServerが要るのは、FRDM-MCXC444と、FRDM-MCXN236のデバッグだけ�
 ## ドキュメント
 
 - [MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=ja) — ブラウザーの中のFRDM-MCXA153で学ぶArduino。12の小さなミッション（[docs/play/](docs/play)）
+- [はじめてのコード](docs/first_code.ja.md) — コードを書いたことがない方へ。スケッチの読み方と書き方を、Playgroundで試しながら
 - [チュートリアル](TUTORIAL.ja.md)（[英語版](TUTORIAL.md)）— インストールから最初のスケッチまで。ボードとUSBケーブル1本で。1〜4節は[![youtube](img/youtube.png) 動画](https://youtu.be/ByjYE5n3A0k)（[英語版](https://youtu.be/LaySKRQh7mo)）もあります
 - [作例集](docs/more_sketches.ja.md) — 機能ごとの短いスケッチと配線図
 - [USBガイド](docs/usb_guide.ja.md) — ボードをシリアルポート・キーボード・MIDI機器・USBドライブにする

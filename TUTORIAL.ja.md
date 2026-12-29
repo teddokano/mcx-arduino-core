@@ -8,7 +8,7 @@ English version → [TUTORIAL.md](TUTORIAL.md)
 
 <a href="https://youtu.be/ByjYE5n3A0k"><img src="https://img.youtube.com/vi/ByjYE5n3A0k/mqdefault.jpg" alt="動画: NXP FRDMボードをArduino IDEで使う" width="320"></a>
 
-**ボードがまだ無い方は**、[MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=ja)で、同じスケッチをブラウザーで試せます。
+**ボードがまだ無い方は**、[MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=ja)で、同じスケッチをブラウザーで試せます。**コードを書くのが初めての方は**、[はじめてのコード](docs/first_code.ja.md)で、スケッチの読み方と書き方が分かります。
 
 <a name="1-インストール"></a><a name="11-用意するもの"></a><a name="12-arduino-ideの入手"></a><a name="13-linuxでは-ボードに書き込めるようにする"></a><a name="14-どちらのusbコネクタを使うか"></a><a name="15-ボードパッケージのインストール"></a><a name="16-arduino-ideツールバーの基本"></a><a name="17-ほかのボードで使う"></a><a name="2-動作確認"></a><a name="21-最初のスケッチ-オンボードledを点滅させる"></a><a name="22-シリアル出力"></a>
 ## 用意するもの

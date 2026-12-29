@@ -18,6 +18,7 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap:
 section { min-width: 0; } article, #editor, #benchBox, #monitor, #controls, #after > div { background: #fff; border-radius: 14px; box-shadow: 0 2px 10px rgba(0, 50, 50, .1); }
 article { padding: .9rem 1.2rem; margin-bottom: 1rem; } h2 { margin: 0 0 .3rem; font-size: 1.35rem; color: var(--teal); } article p { margin: .4rem 0; }
 #todo { background: #fff7dc; border-left: 6px solid var(--sun); border-radius: 6px; padding: .5rem .8rem; font-weight: 600; } #todo.done { background: #e3f6e8; border-color: #1f9d45; }
+#first { margin: .7rem 0 0; padding-top: .55rem; border-top: 1px solid var(--line); font-size: .95rem; }
 code, kbd { background: #edf3f3; border-radius: 5px; padding: .05rem .3rem; font: .9em Menlo, Consolas, monospace; } summary { cursor: pointer; color: var(--teal); font-weight: 600; }
 .bar { display: flex; gap: .5rem; padding: .6rem; align-items: center; flex-wrap: wrap; } .grow { flex: 1; } .main { background: var(--teal); color: #fff; font-weight: 700; border-color: var(--teal); } .main:hover:not(:disabled) { background: #00656a; }
 #codeArea { position: relative; height: 25rem; overflow: hidden; border-top: 1px solid var(--line); }
