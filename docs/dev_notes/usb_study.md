@@ -620,6 +620,6 @@ PCの読み出しは、同じ試験を何度か流した幅（ばらつきが大
         - `examples/release_check/33_usb_drive/pc_check.py`の`USB_ID`
      3. 文書: `CLAUDE.md`の「開発中」と「決定の要点」、この文書、`memo/hardware_checks_before_1.1.0.md`。利用者向けの文書には番号を書いていないので、直すところは無い
      4. **替えないもの**: `boards.txt`・`upload.*`・`upload_probe-rs.*`・`mcx-discovery`の`0x1FC9`/`0x0143`はMCU-Link（書き込み用のコネクタ）の番号。`SerialUSB`のポートを選んでUploadしたときは、VIDがMCU-Linkと違うものになるので、そのシリアル番号をプローブの番号として渡すことがなくなる
-     5. 確かめる: `HID`・`MIDIUSB`・`UsbDrive`も同じ番号なので、`31`・`32`・`33`。Windowsは番号ごとにドライバーを覚えるので、Windowsでも流す
+     5. 確かめる: `HID`・`MIDIUSB`・`UsbDrive`も同じ番号なので、`31`・`32`・`33`をmacOSで5枚。Windowsは番号ごとにドライバーを覚えるので、1.1.0のリリースチェックで、WindowsとLinuxでも流す（N947とC444。`release_checklist.md`の7の`3n`）
 6. ~~**試しのブランチ**~~ → `usb-study`を`1.0.1-dev`から、別のworktreeで（2026-12-19、ユーザーが決定）
 7. ~~**ストレージ**~~ → **1.1.0**に入れる（2026-12-23、ユーザーが決定）。約束に入れる範囲、出す前にやること、1.2.0に回す条件は§5-7の「決まったこと」

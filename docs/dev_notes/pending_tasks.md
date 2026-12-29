@@ -76,7 +76,7 @@ CLAUDE.mdが大きくなったので、読むときだけ開くようにここ�
    - **microSDスロットでの確認**（N947・A156・N236、macOS、2026-12-29、`2dff040`）: 秋月のDIP化キット（105488）を`D5`・`D11`〜`D13`・3.3Vに直結（レベル変換なし）、カードは上と同じ62GBのFAT32。`release_check/33`の媒体をカードに替えたものが3枚とも`ALL OK`（34項目）。スケッチだけの200KBの書き込み・読み出しは、N947が280・1092KB/s、A156が268・961KB/s、N236が281・1098KB/s。Macからの書き込みは112〜119KB/s。C444は`UsbDriveCard`の対象外
    - `33`は、5枚ともWindowsとLinuxで`ALL OK`（2026-12-29、`527f188`）。同じ日に`31`（`SerialUSB`、ケーブルの抜き差しも）を、5枚ともWindowsとLinuxで流した。どちらもコアは同じコミット
      - 落ちたのは、Windowsの`31`で、A153のUSBのシリアル番号の1項目だけ。コアではなく`pc_check.py`の判定の誤りだった。手元のA153（`PZU5XXMWG442Y`）は番号の無い試作品で、`SKIP`になるのが正しい。Windowsは番号の無い機器に`6&1A2B3C4D&0&2`のような仮のIDを付け、pyserialがそれを`serial_number`として返す。`&`の入ったものを番号なしとして扱うように直した
-     - USBの番号を替えたら、`31`・`33`は流し直す
+     - **決定**（2026-12-29、ユーザー）: USBの確認は、ふだんはmacOSだけ。WindowsとLinuxは、1.1.0ではリリースチェックで流し、そのあとはオプション（`release_checklist.md`の7の`3n`）。USBの番号を替えた直後に流し直すのも、macOSだけでよい
 18. **人気のライブラリのビルド調査と、コアの不足の直し**（2026-12-27、ユーザーが指示）。72本・377個の例を流し、`B101`などの定数、`pins_arduino.h`ほかのヘッダー、`SPI_HAS_TRANSACTION`、`StringSumHelper`、`Stream::timedRead()`、`<inttypes.h>`、`.c`からの`Arduino.h`、`precompiled`のライブラリのリンクを足した。結果と、通らないライブラリの一覧は`memo/library_survey.md`
    - `.c`からの`Arduino.h`は`arduino_c.h`。関数はC++の側と同じもので、C++の名前（マングルした名前）で宣言しているので、`arduino_io.h`などで引数の型を変えたら、ここも変える（忘れると`test_library_headers`がリンクで止まる）。ピンの番号は`arduino_c_pins.h`で、`arduino_io.cpp`の`static_assert`が`ArduinoPinNum`と照らす
    - `test_library_headers`は5枚ともALL OK（2026-12-27）

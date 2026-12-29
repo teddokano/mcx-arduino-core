@@ -49,22 +49,23 @@ with one setup each:
 On A153 and A156, leave the MCU USB connector empty for every other sketch:
 a cable there pulls `D13` (`SPI`'s SCK) HIGH while nothing drives it.
 
-Run #31 with the PC on macOS, Windows and Linux, once each: the system's own
-USB serial driver is half of what it checks. On Linux the port may belong to
+Run #31 to #33 on macOS with all five boards. On Windows and Linux they are
+optional from 1.2.0 on; for 1.1.0, run them there too, with FRDM-MCXN947 (high
+speed) and FRDM-MCXC444 (full speed): the system's own USB drivers are half of
+what they check. On Linux the port may belong to
 a group (`dialout` or `uucp`) the user has to be in. Where the system takes
 all the board sends without a program reading it, the "open but not read"
 check prints SKIP, which isn't a failure.
 
-Run #32 on the three systems too, with the keyboard input set to plain
-English. The page needs no server: open the file, or its copy at
+Run #32 with the keyboard input set to plain English. The page needs no
+server: open the file, or its copy at
 https://teddokano.github.io/mcx-arduino-core/midi_check.html (the last
 release's). macOS opens its Keyboard Setup Assistant the first time: quit it.
 Connect two or three boards at a time: with all five on one Mac, it refused
 the keyboard of one for want of USB bus time, and some boards' ports failed
 to appear.
 
-Run #33 on the three systems as well. The PC has to mount the drive by itself,
-as a desktop does. Eject the drive before uploading the next sketch; the
+For #33, the PC has to mount the drive by itself, as a desktop does. Eject the drive before uploading the next sketch; the
 script leaves it ejected.
 
 `26_ethernet_w5500_external_module` is optional: a release check can
