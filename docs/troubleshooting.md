@@ -211,8 +211,13 @@ mcx-discovery-windows-amd64.exe: Access is denied":
 
 - This happens when updating from 0.12.0–1.0.0 to 1.0.0. Update straight
   to 1.0.1 or later instead, with the IDE left open
-- If that fails too, follow the steps in the README's
-  [Installation](../README.md#installation)
+- If that fails too, close Arduino IDE, delete the old version's folder
+  `%LOCALAPPDATA%\Arduino15\packages\nxp\hardware\mcx\<old version>` in
+  File Explorer, then start the IDE and install the new version again
+
+The IDE keeps that program running, and Windows will not let Boards Manager
+delete the old version. From 1.0.1 the program is installed apart from the
+core, and the update stops the old one first.
 
 ## An I2C sensor or display isn't found
 

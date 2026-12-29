@@ -78,6 +78,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   Arm's CMSIS-Core headers (`LICENSE.Apache-2.0`) are under, and THIRD_PARTY_NOTICES lists CMSIS. This project's own
   source files in the core, the libraries and the tools (not the examples) each start with a copyright notice and an
   SPDX license identifier
+- [MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/): learn Arduino in the browser with a simulated
+  FRDM-MCXA153, no board needed. Twelve small missions, in English and Japanese
+- The documents show the sketches at work in short moving pictures, with something to try next after each
 
 ### Changed
 - `B0` to `B11111111` are now names of the core's, so a sketch with a global variable or function named like one

@@ -5,19 +5,25 @@
   <em>FRDM-MCXA153</em>
 </p>
 
-Arduino board support package for NXP FRDM MCX Series boards: write
-sketches for them in the Arduino IDE, with the Arduino API you already know.
+**Use NXP's FRDM boards like an Arduino.** Write a sketch in the Arduino IDE, with the functions you already know, and
+click Upload. It works on five boards, on macOS, Windows and Linux, and it is free and open source.
 
 日本語版はこちら → [README.ja.md](README.ja.md)
 
-**New here?** Start with the [tutorial](TUTORIAL.md) ([日本語版](TUTORIAL.ja.md)),
-or watch the [![youtube](img/youtube.png) getting-started video](https://youtu.be/LaySKRQh7mo)
-([日本語版](https://youtu.be/ByjYE5n3A0k)), which goes from installing to a blinking LED in six minutes.
+| Hold a button, and the LED lights | Turn a knob, and it gets brighter |
+|---|---|
+| <img src="img/motion/button.gif" alt="The sketch, and the green LED on the board, which is on while SW2 is pressed" width="400"> | <img src="img/motion/analog_write.gif" alt="The sketch, a knob and an LED on a breadboard, and the PWM signal that changes with the knob" width="400"> |
 
-> **Note**: mcx-arduino-core is an independent, community project, not part
-> of Arduino's official
-> [ArduinoCore-zephyr](https://github.com/arduino/ArduinoCore-zephyr): see
-> [Relationship to ArduinoCore-zephyr](#relationship-to-arduinocore-zephyr).
+## Where to start
+
+| You | Start here |
+|---|---|
+| have no board yet, or just want a look | 🎮 [MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=en): twelve small missions with a simulated board, in the browser |
+| have a board on the desk | 📖 the [tutorial](TUTORIAL.md): from installing to a blinking LED, a button and a thermometer |
+| would rather watch first | 🎬 the [getting-started video](https://youtu.be/LaySKRQh7mo) (6 minutes) |
+| have done the tutorial | 🔧 [More sketches](docs/more_sketches.md): knobs, sounds, sensors, the network |
+| come from Arduino UNO | 🔁 [Coming from Arduino UNO](docs/coming_from_uno.md): what is different. **The pins are 3.3V, not 5V** |
+| have an AI write your sketches | 🤖 [Give it this link](#asking-an-ai-to-write-a-sketch) as well |
 
 ## Supported Boards
 
@@ -42,8 +48,9 @@ otherwise.
 **The pins are 3.3V, not 5V.** Before you connect a 5V part or a UNO shield, see
 [Coming from Arduino UNO](docs/coming_from_uno.md).
 
-**Asking an AI to write a sketch?** Give it this link as well. AI tools don't know these boards well, and
-without it they often pick the wrong pins, or names that no longer exist (put your own board's name in):
+### Asking an AI to write a sketch
+
+Give it this link as well. AI tools don't know these boards well, and without it they often pick the wrong pins, or names that no longer exist (put your own board's name in):
 
 ```
 Read https://teddokano.github.io/mcx-arduino-core/llms.txt first. My board is FRDM-MCXA153.
@@ -69,15 +76,8 @@ do the [one-time step](#on-linux). FRDM-MCXC444 needs
 The install → build → upload flow has been checked on **macOS, Windows 11
 and Linux**.
 
-**Updating from 0.12.0–1.0.0 on Windows**: update straight to 1.0.1 or
-later. Updating to 1.0.0 fails with "Cannot upgrade platform: ...
-mcx-discovery-windows-amd64.exe: Access is denied": the IDE keeps that
-program running, and Windows will not let Boards Manager delete the old
-version. From 1.0.1 the program is installed apart from the core, and the
-update stops the old one first. If an update still fails this way, close
-Arduino IDE, delete the old version's folder
-`%LOCALAPPDATA%\Arduino15\packages\nxp\hardware\mcx\<old version>` in
-File Explorer, then start the IDE and install the new version again.
+If an update on Windows fails with "Access is denied", see
+[Troubleshooting](docs/troubleshooting.md#updating-fails-on-windows-with-access-is-denied).
 
 ## Example Sketch
 
@@ -192,15 +192,20 @@ rearranges them.
   every board, and FRDM-MCXN947's on-board Ethernet with the bundled
   `MCXEthernet` (no TLS, IPv6 or Wi-Fi)
 - **Third-party libraries** that use `Print`, `Stream` or `Wire`, such as
-  ArduinoJson, LiquidCrystal and the Adafruit sensor libraries
+  ArduinoJson, LiquidCrystal, the Adafruit sensor libraries, and Adafruit
+  SSD1306 and U8g2 for I2C OLED displays
 
 What each board supports, and the details and limits of each function, are
 in [API_COMPATIBILITY.md](API_COMPATIBILITY.md).
 
 ## Documentation
 
+- [MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=en) — learn Arduino in the browser, with a
+  simulated FRDM-MCXA153 and twelve small missions ([docs/play/](docs/play))
 - [Tutorial](TUTORIAL.md) ([日本語版](TUTORIAL.ja.md)) — from installation to
-  the first sketches, with the board and one USB cable
+  the first sketches, with the board and one USB cable. Sections 1 to 4 are
+  also a [![youtube](img/youtube.png) video](https://youtu.be/LaySKRQh7mo)
+  ([日本語版](https://youtu.be/ByjYE5n3A0k))
 - [More sketches](docs/more_sketches.md) — one for each feature, with wiring
   figures
 - [USB guide](docs/usb_guide.md) — the board as a serial port, a keyboard, a
@@ -313,9 +318,10 @@ written to match, are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 
 ## Relationship to ArduinoCore-zephyr
 
+mcx-arduino-core is an independent, community project, not a product of Arduino or NXP.
 Arduino's own [ArduinoCore-zephyr](https://github.com/arduino/ArduinoCore-zephyr) supports some NXP MCX boards,
 FRDM-MCXN947 among them, but not FRDM-MCXA153: its design needs far more RAM than the FRDM-MCXA153's 24KB.
-mcx-arduino-core is independent of Arduino, and exists to cover boards such as FRDM-MCXA153.
+mcx-arduino-core exists to cover boards such as FRDM-MCXA153.
 
 Both cores can be installed in one Arduino IDE, but the boards of ArduinoCore-zephyr's Zephyr Community Boards match every MCU-Link port by its USB ID alone, so with it installed the IDE doesn't select the board by itself. See [Troubleshooting](docs/troubleshooting.md).
 

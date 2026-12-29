@@ -11,6 +11,8 @@ sketches from this page as you watch.
 
 <a href="https://youtu.be/LaySKRQh7mo"><img src="https://img.youtube.com/vi/LaySKRQh7mo/mqdefault.jpg" alt="Video: getting started with NXP FRDM boards in the Arduino IDE" width="320"></a>
 
+**No board yet?** Try the same sketches in the browser, in [MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=en).
+
 <a name="1-installation"></a><a name="11-what-you-need"></a><a name="12-get-the-arduino-ide"></a><a name="13-on-linux-let-the-ide-reach-the-board"></a><a name="14-which-usb-connector-to-use"></a><a name="15-install-the-board-package"></a><a name="16-a-quick-tour-of-the-arduino-ide-toolbar"></a><a name="17-using-another-board"></a><a name="2-try-it-out"></a><a name="21-your-first-sketch-blink-the-on-board-led"></a><a name="22-serial-output"></a>
 ## What you need
 
@@ -216,6 +218,8 @@ void loop() {
 The button reads `LOW` while it is pressed and `HIGH` when it isn't. `LOW` also
 turns the LED on, so the sketch just passes on what it reads.
 
+**Try this**: make SW3 light another color. Add a `pinMode` for `SW3` and one for `LEDR`, and one more `digitalWrite`.
+
 ## 6. Read the temperature
 
 This reads the temperature sensor on the board. It is for **FRDM-MCXA153,
@@ -259,6 +263,8 @@ once a second. Put a finger on the sensor, and it goes up. The sensor is a small
 black part marked `P1755`; the board has `U8` printed next to it on
 FRDM-MCXA153, `U5` on FRDM-MCXA156 and `U6` on FRDM-MCXN947.
 
+**Try this**: open **Tools → Serial Plotter** and put your finger on the sensor. The numbers become a curve.
+
 ## If something doesn't work
 
 [Troubleshooting](docs/troubleshooting.md) goes by what you see. If there is no
@@ -271,6 +277,7 @@ signal to them.**
 
 | I want to | See |
 |---|---|
+| Learn by playing: small missions, with or without the board | [MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=en) |
 | Read a knob or a sensor | [`analogRead`](docs/more_sketches.md#analog-input-analogread) |
 | Change an LED's brightness | [`analogWrite`](docs/more_sketches.md#pwm-output-analogwrite) |
 | Play a sound | [`tone`](docs/more_sketches.md#sound-tone--notone) |

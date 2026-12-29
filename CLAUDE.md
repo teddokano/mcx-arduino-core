@@ -28,7 +28,8 @@
 | ピン配置（ボード別） | [PIN_MAPPING_A153.md](PIN_MAPPING_A153.md) / [PIN_MAPPING_N947.md](PIN_MAPPING_N947.md) / [PIN_MAPPING_A156.md](PIN_MAPPING_A156.md) / [PIN_MAPPING_N236.md](PIN_MAPPING_N236.md) / [PIN_MAPPING_C444.md](PIN_MAPPING_C444.md) |
 | リリースごとの変更点 | [CHANGELOG.md](CHANGELOG.md) |
 | 使い方の入門（短く保つ。ボードとケーブル1本だけで進む範囲） | [TUTORIAL.md](TUTORIAL.md) / [TUTORIAL.ja.md](TUTORIAL.ja.md) |
-| 入門の動画の作り方 | [video/README.md](video/README.md) |
+| 動画（入門・紹介・作例）と、文書の動く絵（`img/motion/`）の作り方 | [video/README.md](video/README.md) |
+| ブラウザーで学ぶページMCX Playground（`docs/play/`。Pagesで公開されるのは`main`に入ってから） | [docs/play/README.md](docs/play/README.md)。しくみの解説は[HOW_IT_WORKS.ja.md](docs/play/HOW_IT_WORKS.ja.md)（英語と対） |
 | 機能ごとの作例・配線図、USB、症状別の困ったとき（2026-12-24にTUTORIALから分けた。どれも`.ja.md`と対） | [docs/more_sketches.md](docs/more_sketches.md) / [docs/usb_guide.md](docs/usb_guide.md) / [docs/troubleshooting.md](docs/troubleshooting.md) |
 | UNOから来た人向けの違い（3.3Vなど） | [docs/coming_from_uno.md](docs/coming_from_uno.md) / [docs/coming_from_uno.ja.md](docs/coming_from_uno.ja.md) |
 | クラス・関数のリファレンス | `docs/api/`（Doxygen生成、リリース前に再生成する） |

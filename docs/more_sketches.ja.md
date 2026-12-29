@@ -2,6 +2,8 @@
 
 [入門チュートリアル](../TUTORIAL.ja.md)の次に見る、機能ごとの短いスケッチです。順番に読む必要はありません。使いたいものだけ見てください。どれも、そのまま書き込んで動く完結したスケッチです。
 
+ボードや部品がなくても、多くはブラウザーで試せます: [MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=ja)
+
 English version → [more_sketches.md](more_sketches.md)
 
 | やりたいこと | 作例 | 要る部品 |
@@ -83,6 +85,8 @@ FRDM-MCXA153では、どのスケッチもそのまま動きます。ほかの�
 
 ## アナログ入力: `analogRead`
 
+<img src="../img/motion/analog_read.gif" alt="つまみを回すと、シリアルモニタの数字が変わる" width="640">
+
 **用意するもの**: 10kΩの可変抵抗（ボリューム）。両端を`3V3`と`GND`に、真ん中の端子を`A0`につなぎます（つながないと、`A0`はノイズを読むだけです）。両端はどちら向きでも構いません。逆にすると、つまみを回す向きが逆になるだけです。
 
 <img src="../img/wiring/analog_read_A153.svg" alt="ブレッドボードの可変抵抗を、FRDM-MCXA153の3V3・A0・GNDにつないだ図" width="650">
@@ -124,7 +128,11 @@ A0 = 512
 A0 = 517
 ```
 
+**次にやってみよう**: 数字だけを出すようにして（`Serial.println(value);`だけを残す）、**Tools → Serial Plotter**を開いてみましょう。つまみで、線が描けます。[ブラウザーでも試せます](https://teddokano.github.io/mcx-arduino-core/play/?lang=ja&mission=knob)。
+
 ## PWM出力: `analogWrite`
+
+<img src="../img/motion/analog_write.gif" alt="つまみを回すと、LEDの明るさと、PWMの波形のHighの長さが変わる" width="640">
 
 **用意するもの**: [`analogRead`](#アナログ入力-analogread)の可変抵抗と、LEDと1kΩの抵抗。LEDと抵抗を直列にして`PWM0`と`GND`の間につなぎます。
 
@@ -169,7 +177,11 @@ void loop() {
 
 PWMの周波数は1kHzです。`analogWriteFrequency()`で変えられます（PWMのハードウェアがあるピンだけ）。
 
+**次にやってみよう**: つまみなしで、LEDに息をさせてみましょう。`for (int i = 0; i < 256; i++) { analogWrite(PWM0, i); delay(5); }`と、その逆向きを続けます。[ブラウザーでも試せます](https://teddokano.github.io/mcx-arduino-core/play/?lang=ja&mission=dimmer)。
+
 ## 音: `tone` / `noTone`
+
+<img src="../img/motion/tone.gif" alt="ブザーがメロディーを鳴らし、音ごとにD13の波形が変わる" width="640">
 
 **用意するもの**: 発振回路の入っていない圧電ブザー（「圧電サウンダ」「他励式」「パッシブ」とも呼ばれます）。`D13`と`GND`の間につなぎます。向きはありません。<b>＋</b>の印が付いた製品なら、そちらを`D13`につなぎます。
 
@@ -197,7 +209,11 @@ void loop() {
 
 **結果**: 1秒ごとに短く「ピッ」（440Hz）と鳴ります。メロディーの例は[`examples/Arduino_compatible_API/test_tone`](../examples/Arduino_compatible_API/test_tone)にあります。
 
+**次にやってみよう**: つまみを足して、楽器にしてみましょう。`tone(BUZZER_PIN, 200 + analogRead(A0));`[ブラウザーでも試せます](https://teddokano.github.io/mcx-arduino-core/play/?lang=ja&mission=melody)。
+
 ## デジタル入力と割り込み
+
+<img src="../img/motion/interrupt.gif" alt="SW2を押すたびにcallback()が動き、青のLEDが点いたり消えたりする" width="640">
 
 ボードには`SW2`と`SW3`の2つのボタンがあります。ピンのプルアップを入れておくと（`INPUT_PULLUP`）、押している間は`LOW`を読みます。この例では、ボタンを何度も調べる代わりに`attachInterrupt`を使い、ボタンを押すたびに青のLEDを切り替えます。
 
@@ -236,7 +252,11 @@ void loop() {
 
 逆向きに配線したボタン（押すと`HIGH`を読む）には、`INPUT_PULLDOWN`も使えます。
 
+**次にやってみよう**: 押した回数を数えて表示してみましょう。[反射神経のゲーム](https://teddokano.github.io/mcx-arduino-core/play/?lang=ja&mission=reaction)も作れます。
+
 ## I2C: `Wire`とオンボードセンサー（`Wire1`）
+
+<img src="../img/motion/temperature.gif" alt="センサーに指を当てると、温度が上がる" width="640">
 
 FRDM-MCXA153・FRDM-MCXA156・FRDM-MCXN947には、2つ目のI2Cバス`Wire1`（FRDM-MCXA156では`Wire`）に、P3T1755温度センサーがつながっています。配線しなくてもI2Cを試せます。この例では、ライブラリの無いI2Cの機器と同じように、標準の`Wire`の関数で温度のレジスタを読みます。
 
@@ -296,6 +316,8 @@ void loop() {
 レジスタを直接読む代わりにライブラリを使う例は、[`examples/Arduino_compatible_API/onboard_temperature_sensor`](../examples/Arduino_compatible_API/onboard_temperature_sensor)にあります。
 
 自分で用意したI2Cの機器には、`D18`（SDA）・`D19`（SCL）の`Wire`を、従来のArduinoと同じように使います。`Wire.begin()`がピンのプルアップを入れるので、短いバスなら抵抗は要りません。長いバスには、3.3Vへの4.7kΩのプルアップも付けてください。バスが止まったときの時間切れは、AVRと同じ`setWireTimeout()`で決められます（[API_COMPATIBILITY.md](../API_COMPATIBILITY.md#wire-i2c--i3c)を参照）。
+
+**次にやってみよう**: 30℃を超えたら赤のLEDを点け、下がったら消してみましょう。[ブラウザーでも試せます](https://teddokano.github.io/mcx-arduino-core/play/?lang=ja&mission=temperature)。
 
 ## SPI
 
@@ -460,6 +482,8 @@ open http://192.168.1.23
 
 ## リセットしても消えないデータ: `EEPROM`
 
+<img src="../img/motion/eeprom.gif" alt="RESETを押すたびに、数が1つ増える" width="640">
+
 同梱の`EEPROM`ライブラリは、UNO R3と同じ1KBで、同じように使えます。保存したデータは、リセットしても、電源を切っても、新しいスケッチを書き込んでも残ります。このスケッチは、ボードが起動した回数を数えます。
 
 ```cpp
@@ -496,7 +520,11 @@ started 2 times
 
 FRDM-MCXA153では、EEPROMがフラッシュの16KBを使うので、スケッチに使えるのは112KBです。EEPROMを使わないスケッチが大きくなりすぎたら、**Tools → EEPROM → None**で128KB全部を使えます（そのときEEPROMの中身は消えます）。
 
+**次にやってみよう**: ゲームの最高記録を残してみましょう。[ブラウザーでも試せます](https://teddokano.github.io/mcx-arduino-core/play/?lang=ja&mission=highscore)。
+
 ## 2枚のボードを1本のI2Cバスで: ターゲットモード
+
+<img src="../img/motion/two_boards.gif" alt="1枚が数を送ると、もう1枚が1を足して返す" width="640">
 
 **用意するもの**: 2枚目のボード。`D18`同士、`D19`同士、`GND`同士をつなぎます。電源は、それぞれのボードのUSBケーブルから取ります。`3V3`や`5V`同士はつながないでください。
 
@@ -529,6 +557,8 @@ void loop() {
 ```
 
 コントローラ側は、ふつうの`Wire`のコードです。送るときは`beginTransmission(0x08)` / `write()` / `endTransmission()`、返事を受け取るときは`requestFrom(0x08, 1)` / `read()`を使います。2つのハンドラはI2Cの割り込みから呼ばれるので短くし、表示などは`loop()`で行ってください。2枚でそのまま試せる組は[`examples/Arduino_compatible_API/Wire_target_demo`](../examples/Arduino_compatible_API/Wire_target_demo)と[`Wire_controller_demo`](../examples/Arduino_compatible_API/Wire_controller_demo)にあります。
+
+**次にやってみよう**: 数の代わりに`digitalRead(SW2)`を送り、相手の`loop()`でLEDに渡してみましょう。有線のリモコンになります。
 
 ## シリアル入力
 

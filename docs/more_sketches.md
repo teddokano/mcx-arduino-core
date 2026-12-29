@@ -3,6 +3,8 @@
 Short sketches, one for each feature, for after the [tutorial](../TUTORIAL.md). There is no need to read them in
 order: pick the one you want. Each is complete and runs as it is.
 
+Many of them also run in the browser, without a board or parts: [MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=en).
+
 日本語版はこちら → [more_sketches.ja.md](more_sketches.ja.md)
 
 | I want to | Sketch | Parts |
@@ -89,6 +91,8 @@ The board's pin mapping shows where these resistors are: [FRDM-MCXA153](../PIN_M
 
 ## Analog input: `analogRead`
 
+<img src="../img/motion/analog_read.gif" alt="Turning the knob changes the number in the Serial Monitor" width="640">
+
 **You need**: a 10kΩ potentiometer. Connect its ends to `3V3` and `GND`,
 and its middle pin to `A0`. (Without it, `A0` just reads noise.) It doesn't
 matter which end goes where: swapping them only reverses the direction of the
@@ -140,7 +144,13 @@ A0 = 512
 A0 = 517
 ```
 
+**Try next**: print the number alone (`Serial.println(value);`, without the other `print`), and open
+**Tools → Serial Plotter**: the knob draws a curve.
+No parts at hand? [Try it in the browser](https://teddokano.github.io/mcx-arduino-core/play/?lang=en&mission=knob).
+
 ## PWM output: `analogWrite`
+
+<img src="../img/motion/analog_write.gif" alt="Turning the knob changes the LED's brightness, and how long the PWM signal is high" width="640">
 
 **You need**: the potentiometer from [`analogRead`](#analog-input-analogread), and an LED with a 1kΩ resistor in
 series between `PWM0` and `GND`.
@@ -195,7 +205,13 @@ void loop() {
 The PWM runs at 1kHz; `analogWriteFrequency()` changes it, on the pins with
 PWM hardware only.
 
+**Try next**: make the LED breathe by itself, with no knob:
+`for (int i = 0; i < 256; i++) { analogWrite(PWM0, i); delay(5); }`, and the same again downwards.
+No parts at hand? [Try it in the browser](https://teddokano.github.io/mcx-arduino-core/play/?lang=en&mission=dimmer).
+
 ## Sound: `tone` / `noTone`
+
+<img src="../img/motion/tone.gif" alt="The buzzer plays a tune, and the square wave on D13 changes with each note" width="640">
 
 **You need**: a **passive** piezo buzzer (one with no oscillator inside, also
 sold as a piezo sounder) between `D13` and `GND`. It works either way round; if
@@ -232,7 +248,12 @@ void loop() {
 [`examples/Arduino_compatible_API/test_tone`](../examples/Arduino_compatible_API/test_tone)
 for a melody.
 
+**Try next**: add the knob, and play it like an instrument: `tone(BUZZER_PIN, 200 + analogRead(A0));`
+No parts at hand? [Try it in the browser](https://teddokano.github.io/mcx-arduino-core/play/?lang=en&mission=melody).
+
 ## Digital input and interrupts
+
+<img src="../img/motion/interrupt.gif" alt="Each press of SW2 runs callback(), and the blue LED goes on or off" width="640">
 
 The board has two buttons, `SW2` and `SW3`. A button reads `LOW` while it is
 pressed, with the pin's pull-up turned on (`INPUT_PULLUP`). This example
@@ -276,7 +297,11 @@ Serial Monitor shows `SW2 pressed`.
 `INPUT_PULLDOWN` is also available, for a button wired the other way
 around (reads `HIGH` when pressed).
 
+**Try next**: count the presses and print the count, or make a [reaction game](https://teddokano.github.io/mcx-arduino-core/play/?lang=en&mission=reaction).
+
 ## I2C: `Wire` and the on-board sensor (`Wire1`)
+
+<img src="../img/motion/temperature.gif" alt="With a finger on the sensor, the temperature goes up" width="640">
 
 FRDM-MCXA153, FRDM-MCXA156 and FRDM-MCXN947 have a P3T1755 temperature sensor
 on board, on the second I2C bus, `Wire1` (`Wire` on FRDM-MCXA156), so you can try I2C without wiring anything. This example reads its
@@ -351,6 +376,9 @@ pull-ups, so a short bus needs no resistors; a long one wants 4.7kΩ
 pull-ups to 3.3V as well. For a time limit on a stuck bus,
 `setWireTimeout()` works as on AVR: see
 [API_COMPATIBILITY.md](../API_COMPATIBILITY.md#wire-i2c--i3c).
+
+**Try next**: turn the red LED on above 30 °C, and off again below.
+This one also [runs in the browser](https://teddokano.github.io/mcx-arduino-core/play/?lang=en&mission=temperature).
 
 ## SPI
 
@@ -543,6 +571,8 @@ are. HTTPS, IPv6 and Wi-Fi aren't available (see
 
 ## Keeping data across resets: `EEPROM`
 
+<img src="../img/motion/eeprom.gif" alt="Each press of RESET adds one to the count" width="640">
+
 The bundled `EEPROM` library works as on UNO R3, with the same 1KB. What
 you store stays through resets, power cycles and uploads of a new sketch.
 This sketch counts how many times the board has started:
@@ -586,7 +616,12 @@ On FRDM-MCXA153 the EEPROM takes 16KB of the flash, which leaves 112KB for
 the sketch. If a sketch that doesn't use EEPROM grows too large, **Tools →
 EEPROM → None** gives it all 128KB (what EEPROM kept is lost then).
 
+**Try next**: keep a game's best score.
+This one also [runs in the browser](https://teddokano.github.io/mcx-arduino-core/play/?lang=en&mission=highscore).
+
 ## Two boards on one I2C bus: target mode
+
+<img src="../img/motion/two_boards.gif" alt="One board sends a number, and the other sends it back with 1 added" width="640">
 
 **You need**: a second board. Connect `D18` to `D18`, `D19` to `D19` and
 `GND` to `GND`. Each board gets its power from its own USB cable: don't connect
@@ -629,6 +664,9 @@ short and do the printing from `loop()`. For a complete pair to try, see
 [`examples/Arduino_compatible_API/Wire_target_demo`](../examples/Arduino_compatible_API/Wire_target_demo)
 and
 [`Wire_controller_demo`](../examples/Arduino_compatible_API/Wire_controller_demo).
+
+**Try next**: send `digitalRead(SW2)` instead of a number, and have the other board's `loop()` pass it on
+to its LED: a wired remote control.
 
 ## Serial input
 

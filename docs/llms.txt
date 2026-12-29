@@ -42,6 +42,7 @@ On every board: buttons `SW2` and `SW3` (`INPUT_PULLUP`, `LOW` when pressed, `at
 
 - [README](https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/README.md): supported boards, installation, and an overview of the package
 - [Tutorial](https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/TUTORIAL.md): from installation to the first sketches, step by step
+- [MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/): twelve small missions in the browser with a simulated FRDM-MCXA153, for someone without a board or new to Arduino
 - [More sketches](https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/docs/more_sketches.md): one short sketch for each feature (analog, PWM, I2C, SPI, `Serial1`, Ethernet, EEPROM and so on), with what changes on each board
 - [USB guide](https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/docs/usb_guide.md): the MCU's own USB as a serial port, keyboard, mouse, MIDI device or USB drive
 - [Troubleshooting](https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/docs/troubleshooting.md): by symptom
