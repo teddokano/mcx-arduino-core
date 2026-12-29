@@ -179,7 +179,10 @@ Invalid argument" or "cannot open output file":
      it have
   3. In Windows's Settings, search for "environment variables", open
      "Edit environment variables for your account", and set both `TEMP` and `TMP`
-     to `C:\arduino\temp`
+     to `C:\arduino\temp`. To use the IDE's Debug too, make two new variables
+     there: `ARDUINO_DIRECTORIES_DATA`, set to `C:\arduino\data`, and
+     `ARDUINO_BUILD_CACHE_PATH`, set to `C:\arduino\cache` (Debug doesn't read
+     `arduino-cli.yaml`)
   4. Open the IDE again, and install the board package again
 
 ## Updating fails on Windows with "Access is denied"

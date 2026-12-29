@@ -108,7 +108,7 @@ Windowsで、どのスケッチも「cannot specify '-o' with '-c', '-S' or '-E'
 - 今のアカウントのまま使うなら、コンパイラの使うフォルダーを移します
   1. `C:\arduino`と`C:\arduino\temp`のフォルダーを作り、IDEを終了する
   2. ユーザーのフォルダーにある`.arduinoIDE`の中の`arduino-cli.yaml`を、メモ帳で開く。`directories:`の下の`data:`の行を`data: C:\arduino\data`に変える。`build_cache:`の下に`path: C:\arduino\cache`の行を足す（行の先頭の空白は、まわりの行と同じ数にする）
-  3. Windowsの設定で「環境変数」を検索し、「環境変数を編集」を開いて、`TEMP`と`TMP`の両方を`C:\arduino\temp`にする
+  3. Windowsの設定で「環境変数」を検索し、「環境変数を編集」を開いて、`TEMP`と`TMP`の両方を`C:\arduino\temp`にする。IDEのDebugも使うなら、同じ画面で変数を2つ新しく作る。`ARDUINO_DIRECTORIES_DATA`を`C:\arduino\data`に、`ARDUINO_BUILD_CACHE_PATH`を`C:\arduino\cache`にする（Debugは`arduino-cli.yaml`を読まないため）
   4. IDEを開き、ボードパッケージを入れ直す
 
 ## Windowsで更新が「Access is denied」で失敗する
