@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Tedd OKANO
+// SPDX-License-Identifier: MIT
 // The missions: a sketch that works, and a change to make to it. check() looks at the simulated board, many times a second,
 // and is true once the change works. c.m starts empty at every Run. `answer` is one way to do it; ?selftest runs them all.
 const NEEDS_SENSOR = "sensor";

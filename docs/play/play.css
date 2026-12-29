@@ -1,3 +1,5 @@
+/* Copyright (c) 2026 Tedd OKANO */
+/* SPDX-License-Identifier: MIT */
 * { box-sizing: border-box; }
 :root { --teal: #00797f; --dark: #0d3438; --pale: #e9f1f1; --sun: #ffd34d; --line: #c9d8d8; }
 body { margin: 0; font: 16px/1.65 system-ui, "Hiragino Sans", "Yu Gothic UI", sans-serif; color: #1d2b2c; background: var(--pale); }

@@ -314,7 +314,8 @@ def bench():
     svg = board + chip + rgb + '<g class="left">%s</g><g class="right">%s</g>' % (left.replace(board, ""), right.replace(board, ""))
     path = os.path.join(parts.REPO, "docs", "play", "bench.js")
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write("// Made by fritzing/generate_tutorial_figures.py: the drawing, in mm, and where its parts are.\n"
+        fh.write("// Copyright (c) 2026 Tedd OKANO\n// SPDX-License-Identifier: MIT\n"
+                 "// Made by fritzing/generate_tutorial_figures.py: the drawing, in mm, and where its parts are.\n"
                  "const BENCH = %s;\nconst KNOB_ALONE = %s;\nconst BENCH_AT = %s;\n" % (json.dumps(svg), json.dumps(read), json.dumps(at)))
     print("wrote docs/play/bench.js")
 
