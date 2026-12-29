@@ -406,5 +406,5 @@ Arduinoの`MIDIUSB`ライブラリと同じインターフェースで、音や�
 ## 関連する文書
 
 - [API_COMPATIBILITY.md](../API_COMPATIBILITY.md): これらのライブラリのすべての関数と対応状況
-- [TUTORIAL.ja.md](../TUTORIAL.ja.md): このボードでのArduino APIを順を追って
+- [作例集](more_sketches.ja.md): このボードでのArduinoの関数を、機能ごとの短いスケッチで
 - リポジトリの直下の`PIN_MAPPING_*.md`: ボードごとのピンと、PWMのあるピン

@@ -181,7 +181,7 @@ UsbDriveVolume UsbDrive(sd);  // FRDM-MCXA153: スケッチの残りは同じ
   `UsbDriveVolume::hold()`と`UsbDriveVolume::release()`の間に入れ、100 ms以内にします。
 - カードを替えたら、ドライブを取り出した状態で`restart()`を呼びます。
 - Macが64 GBのカードを表示するまでに、約15秒かかります。
-- 試したのは、64 GBのカード1枚と、FRDM-MCXA153・FRDM-MCXN947です。
+- 試したのは、64 GBのカード1枚と、FRDM-MCXA153・FRDM-MCXA156・FRDM-MCXN947・FRDM-MCXN236です。
 
 ## 実験的: 2つのドライブと自作のメディア
 

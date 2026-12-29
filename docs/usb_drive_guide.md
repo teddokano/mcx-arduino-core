@@ -182,7 +182,7 @@ On the other boards `UsbDrive` is already the flash's, so give the card another 
   between `UsbDriveVolume::hold()` and `UsbDriveVolume::release()`, for 100 ms at most.
 - After changing the card, call `restart()`, with the drive ejected.
 - A Mac takes about 15 seconds to show a 64 GB card.
-- Tried with one 64 GB card, on FRDM-MCXA153 and FRDM-MCXN947.
+- Tried with one 64 GB card, on FRDM-MCXA153, FRDM-MCXA156, FRDM-MCXN947 and FRDM-MCXN236.
 
 ## Experimental: two drives, and your own medium
 

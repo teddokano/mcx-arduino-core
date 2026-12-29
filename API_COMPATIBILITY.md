@@ -350,6 +350,9 @@ done.
 | mcp_can 1.5.1 | ✅ (except `CAN_sleep`) | Since v1.1.0, where `CAN0` is free for a sketch's own use. `CAN_sleep` puts an AVR to sleep (`<avr/sleep.h>`). Not run on a board |
 | DallasTemperature 4.1.0 | ✅ (except `ESP-WebServer`) | On the bundled `OneWire` (above). `ESP-WebServer` is for the ESP8266. Run on all five boards with two DS18B20 |
 
+Not in the regression check, but run on all five boards: Adafruit SSD1306 2.5.18 and U8g2 2.36.19, with a
+128x64 I2C OLED display (SSD1315, at `0x3C` on `Wire`). Neither has been run with a display on `SPI`.
+
 ## Compatibility Macros
 
 | API | Status | Notes |

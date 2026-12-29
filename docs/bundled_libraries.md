@@ -414,5 +414,5 @@ core are set up so that all of these can run at once:
 ## See also
 
 - [API_COMPATIBILITY.md](../API_COMPATIBILITY.md): every function of these libraries and its status
-- [TUTORIAL.md](../TUTORIAL.md): the Arduino API on these boards, step by step
+- [More sketches](more_sketches.md): the Arduino functions on these boards, one short sketch for each
 - `PIN_MAPPING_*.md` at the top of the repository: the pins of each board, and which have PWM

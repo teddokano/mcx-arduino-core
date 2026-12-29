@@ -1,5 +1,6 @@
 # 1.1.0の告知文の下書き（2026-12-27。どこにも出していない）
 
+- 空白のあるパスの直しは1.0.2で出して告知した（2026-12-29）ので、ここには入れない
 - 出すのはリリースのあと。投稿の前に、`CHANGELOG.md`の確定した内容と突き合わせる
 - **USBの番号が決まり、USB入りで出すことが前提**。外して出すときは、USBの文を消す（[usb_number_fallback.md](usb_number_fallback.md)）
 - GitHub Releaseのノートは、`CHANGELOG.md`の1.1.0の節をそのまま使うので、ここには書かない
@@ -42,7 +43,6 @@
 >
 > **Fixed**
 > - After any `EEPROM` write, the sketch ran 3.8 to 6.5 times slower until the next reset (all boards but FRDM-MCXC444). If you use `EEPROM`, please update
-> - On Windows, sketches did not build or upload when the user's folder has a space in its name
 >
 > **One thing to check in your own sketches**: a global variable named like a binary constant (`B0`, `B1`, `B101`, ...) needs another name now, as on an UNO.
 >

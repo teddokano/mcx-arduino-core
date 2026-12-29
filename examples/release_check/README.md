@@ -52,10 +52,10 @@ a cable there pulls `D13` (`SPI`'s SCK) HIGH while nothing drives it.
 Run #31 to #33 on macOS with all five boards. On Windows and Linux they are
 optional from 1.2.0 on; for 1.1.0, run them there too, with FRDM-MCXN947 (high
 speed) and FRDM-MCXC444 (full speed): the system's own USB drivers are half of
-what they check. On Linux the port may belong to
-a group (`dialout` or `uucp`) the user has to be in. Where the system takes
-all the board sends without a program reading it, the "open but not read"
-check prints SKIP, which isn't a failure.
+what they check. On Linux the port may belong to a group (`dialout` or `uucp`)
+the user has to be in. Where the system takes all the board sends without a
+program reading it, #31's "open but not read" check prints SKIP, which isn't a
+failure.
 
 Run #32 with the keyboard input set to plain English. The page needs no
 server: open the file, or its copy at
@@ -65,8 +65,8 @@ Connect two or three boards at a time: with all five on one Mac, it refused
 the keyboard of one for want of USB bus time, and some boards' ports failed
 to appear.
 
-For #33, the PC has to mount the drive by itself, as a desktop does. Eject the drive before uploading the next sketch; the
-script leaves it ejected.
+For #33, the PC has to mount the drive by itself, as a desktop does. Eject the
+drive before uploading the next sketch; the script leaves it ejected.
 
 `26_ethernet_w5500_external_module` is optional: a release check can
 leave it out, since a W5500 module is not a common setup. It checks the
