@@ -4055,6 +4055,8 @@ CLAUDE.mdが大きくなったので、今は効かない経緯・確認の記�
 - **ステージング**（`staging-1.0.2`、`3afd051`）: ユーザーがWindows・Linux・MacのIDEで確かめ、すべてOK。Windowsは、`arduino-cli.yaml`の`data:`で空白入りのフォルダーに置いて、LinkServerとprobe-rsの両方で書き込めた
 - **空白入りのフォルダーでのIDEのDebugは、確かめていない**（ユーザーが省くと決めた）。`data:`を変えた状態では「Error getting Debug info: Unknown FQBN: unknown platform nxp:mcx」で始まらない。IDE（2.3.11で確かめた）のDebugボタンが`arduino-cli debug --info`に`--config-file`を渡さず、いつもの`Arduino15`だけを見るため（arduino/arduino-ide#1911と同じ症状）。1.0.2の不具合ではなく、ユーザー名に空白があるだけなら場所は変わらないので当たらない。環境変数`ARDUINO_DIRECTORIES_DATA`で同じ場所を教えると、MacのIDE付属の`arduino-cli`では先へ進んだ。Windowsでは試していない
 - `main`を`3afd051`へfast-forwardし、`update_package_index.yml`は成功（チェックサムは同じで、コミットは増えなかった）。本番の索引から、1.0.1からの更新とビルドをMacの別のフォルダーで確かめた。#8に返信して閉じた
+- **本番での確認**（2026-12-29、ユーザー）: Windows・Linux・Macの環境を元に戻し、本番の索引から入れ直して動作を確かめた。問題なし
+- 「困ったとき」の文書（英日）の、フォルダーを移す手順に、IDEのDebugに要る環境変数2つ（`ARDUINO_DIRECTORIES_DATA`と`ARDUINO_BUILD_CACHE_PATH`）を足し、`main`（`3f0294d`）にも出した。キャッシュも移すと、1つ目だけでは「Compiled sketch not found」になる（MacのIDE付属の`arduino-cli`で確かめた。WindowsのIDEでは試していない）
 
 ## v1.1.0（`1.1.0-dev` ブランチ、2026-12-22に`main`の`919fee8`から切った。開発中）
 
