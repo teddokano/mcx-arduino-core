@@ -198,6 +198,8 @@ in [API_COMPATIBILITY.md](API_COMPATIBILITY.md).
 
 - [MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=en) — learn Arduino in the browser, with a
   simulated FRDM-MCXA153 and twelve small missions ([docs/play/](docs/play))
+- [Your first code](docs/first_code.md) — for someone who has never written
+  any: how to read and write a sketch, to read next to the Playground
 - [Tutorial](TUTORIAL.md) ([日本語版](TUTORIAL.ja.md)) — from installation to
   the first sketches, with the board and one USB cable. Sections 1 to 4 are
   also a [![youtube](img/youtube.png) video](https://youtu.be/LaySKRQh7mo)

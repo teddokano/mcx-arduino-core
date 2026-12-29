@@ -12,6 +12,7 @@ sketches from this page as you watch.
 <a href="https://youtu.be/LaySKRQh7mo"><img src="https://img.youtube.com/vi/LaySKRQh7mo/mqdefault.jpg" alt="Video: getting started with NXP FRDM boards in the Arduino IDE" width="320"></a>
 
 **No board yet?** Try the same sketches in the browser, in [MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=en).
+**Never written code?** [Your first code](docs/first_code.md) explains how to read and write a sketch.
 
 <a name="1-installation"></a><a name="11-what-you-need"></a><a name="12-get-the-arduino-ide"></a><a name="13-on-linux-let-the-ide-reach-the-board"></a><a name="14-which-usb-connector-to-use"></a><a name="15-install-the-board-package"></a><a name="16-a-quick-tour-of-the-arduino-ide-toolbar"></a><a name="17-using-another-board"></a><a name="2-try-it-out"></a><a name="21-your-first-sketch-blink-the-on-board-led"></a><a name="22-serial-output"></a>
 ## What you need
