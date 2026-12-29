@@ -86,6 +86,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   [how to read the errors](docs/troubleshooting.md#a-mistake-in-the-sketch) of the Arduino IDE
 - `docs/` is sorted by reader: `docs/beginner/`, `docs/advanced/` (the SDK, I3C, `mcxPinState` and porting guides moved there),
   and a [page that says where to find what](docs/README.md)
+- Two more videos, in English and Japanese: a one-minute introduction and nine sketches at work. The README links to them
 - The documents show the sketches at work in short moving pictures, with something to try next after each
 
 ### Changed

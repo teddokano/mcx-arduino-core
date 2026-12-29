@@ -228,7 +228,7 @@ void loop() {
 | LEDの明るさを変える | [`analogWrite`](docs/more_sketches.ja.md#pwm出力-analogwrite) |
 | 音を鳴らす | [`tone`](docs/more_sketches.ja.md#音-tone--notone) |
 | ネットワークにつなぐ | [Ethernet](docs/more_sketches.ja.md#ethernet) |
-| ほかの作例を見る | [作例集](docs/more_sketches.ja.md) |
+| ほかの作例を見る | [作例集](docs/more_sketches.ja.md)。9つは[動画](https://youtu.be/opG_TXLK_rw)（3分）でも |
 | キーボード・MIDI機器・USBドライブにする | [USBガイド](docs/usb_guide.ja.md) |
 | サーボやタイマーのライブラリを使う | [同梱ライブラリ](docs/bundled_libraries.ja.md) |
 | UNO向けのスケッチやシールドを使う | [Arduino UNOから来た方へ](docs/coming_from_uno.ja.md) |

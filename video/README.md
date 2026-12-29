@@ -21,8 +21,16 @@ python3 render.py sketches ja out/sketches_ja.mp4
 python3 render.py sketches en --loops ../img/motion   # the GIFs of the documents
 ```
 
-On YouTube: `start` in [Japanese](https://youtu.be/ByjYE5n3A0k) and [English](https://youtu.be/LaySKRQh7mo). `intro` and
-`sketches` are not there yet: once they are, link them from README, TUTORIAL and more_sketches.
+On YouTube:
+
+| Name | Japanese | English |
+|---|---|---|
+| `intro` | [xpF3iPea3Yk](https://youtu.be/xpF3iPea3Yk) | [8sRKxRNXJhk](https://youtu.be/8sRKxRNXJhk) |
+| `start` | [ByjYE5n3A0k](https://youtu.be/ByjYE5n3A0k) | [LaySKRQh7mo](https://youtu.be/LaySKRQh7mo) |
+| `sketches` | [opG_TXLK_rw](https://youtu.be/opG_TXLK_rw) | [AUmUq4kav94](https://youtu.be/AUmUq4kav94) |
+
+README, TUTORIAL, more_sketches and docs/README link to them. A video can't be replaced on YouTube: a new version gets a
+new address, so these links change with it.
 
 It needs macOS with Google Chrome (`CHROME` in `render.py`), ffmpeg and Python 3; no Python packages.
 

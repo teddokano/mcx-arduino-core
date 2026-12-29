@@ -9,6 +9,7 @@
 | | |
 |---|---|
 | [MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=ja) | ボードがなくても、ブラウザーで試せます |
+| 動画 | [紹介](https://youtu.be/xpF3iPea3Yk)（1分）、[入門](https://youtu.be/ByjYE5n3A0k)（6分）、[9つの作例](https://youtu.be/opG_TXLK_rw)（3分） |
 | [はじめてのコード](beginner/first_code.ja.md) | スケッチの読み方と書き方 |
 | [ボードと部品の選び方、配線の基本](beginner/parts_and_wiring.ja.md) | 何を買うか、ブレッドボードのしくみ、最初のLED |
 | [入門チュートリアル](../TUTORIAL.ja.md) | インストールから、本物のボードで動かすまで |
