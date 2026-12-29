@@ -24,20 +24,21 @@
 
 | 知りたいこと | 見る場所 |
 |---|---|
+| `docs/`の案内と置き場所の決まり（初心者向けは`docs/beginner/`、標準のAPIの先は`docs/advanced/`、ふだん使う文書は`docs/`の直下、開発の記録は`docs/dev_notes/`。文書を足したら、ここと`README`の一覧にも足す） | [docs/README.md](docs/README.md) / [docs/README.ja.md](docs/README.ja.md) |
 | 対応APIの一覧・未対応項目 | [API_COMPATIBILITY.md](API_COMPATIBILITY.md) |
 | ピン配置（ボード別） | [PIN_MAPPING_A153.md](PIN_MAPPING_A153.md) / [PIN_MAPPING_N947.md](PIN_MAPPING_N947.md) / [PIN_MAPPING_A156.md](PIN_MAPPING_A156.md) / [PIN_MAPPING_N236.md](PIN_MAPPING_N236.md) / [PIN_MAPPING_C444.md](PIN_MAPPING_C444.md) |
 | リリースごとの変更点 | [CHANGELOG.md](CHANGELOG.md) |
 | 使い方の入門（短く保つ。ボードとケーブル1本だけで進む範囲） | [TUTORIAL.md](TUTORIAL.md) / [TUTORIAL.ja.md](TUTORIAL.ja.md) |
 | 動画（入門・紹介・作例）と、文書の動く絵（`img/motion/`）の作り方 | [video/README.md](video/README.md) |
 | ブラウザーで学ぶページMCX Playground（`docs/play/`。2026-12-30に`main`へ出して公開した。直したら`main`にも入れる） | [docs/play/README.md](docs/play/README.md)。しくみの解説は[HOW_IT_WORKS.ja.md](docs/play/HOW_IT_WORKS.ja.md)（英語と対） |
-| コードを書いたことがない人向けの書き方の説明（Playgroundの各ミッションからリンク。ミッションの題名・番号やエラーの文を変えたら、ここの表も直す） | [docs/first_code.md](docs/first_code.md) / [docs/first_code.ja.md](docs/first_code.ja.md) |
-| 初心者向けの、ボードと部品の選び方・ブレッドボードの基本 / 段階とヒント付きの5つの作品（スケッチを直したら、日英の両方と、Playgroundでの動き・5ボードのビルドを確かめる） | [docs/parts_and_wiring.md](docs/parts_and_wiring.md) / [docs/projects.md](docs/projects.md)（どちらも`.ja.md`と対） |
+| コードを書いたことがない人向けの書き方の説明（Playgroundの各ミッションからリンク。ミッションの題名・番号やエラーの文を変えたら、ここの表も直す） | [docs/beginner/first_code.md](docs/beginner/first_code.md) / [docs/beginner/first_code.ja.md](docs/beginner/first_code.ja.md) |
+| 初心者向けの、ボードと部品の選び方・ブレッドボードの基本 / 段階とヒント付きの5つの作品（スケッチを直したら、日英の両方と、Playgroundでの動き・5ボードのビルドを確かめる） | [docs/beginner/parts_and_wiring.md](docs/beginner/parts_and_wiring.md) / [docs/beginner/projects.md](docs/beginner/projects.md)（どちらも`.ja.md`と対） |
 | 機能ごとの作例・配線図、USB、症状別の困ったとき（2026-12-24にTUTORIALから分けた。どれも`.ja.md`と対） | [docs/more_sketches.md](docs/more_sketches.md) / [docs/usb_guide.md](docs/usb_guide.md) / [docs/troubleshooting.md](docs/troubleshooting.md) |
 | UNOから来た人向けの違い（3.3Vなど） | [docs/coming_from_uno.md](docs/coming_from_uno.md) / [docs/coming_from_uno.ja.md](docs/coming_from_uno.ja.md) |
 | クラス・関数のリファレンス | `docs/api/`（Doxygen生成、リリース前に再生成する） |
 | LLM・AIのツール向けの案内 | [docs/llms.txt](docs/llms.txt)（Pagesで`https://teddokano.github.io/mcx-arduino-core/llms.txt`。0.12.0から） |
-| ボードを追加する手順 | [docs/porting_a_new_board.md](docs/porting_a_new_board.md) |
-| 上級者向けの個別トピック | `docs/advanced_sdk_tuning.md` / `docs/advanced_r01lib_i3c.md` / `docs/mcxpinstate_guide.md` |
+| ボードを追加する手順 | [docs/advanced/porting_a_new_board.md](docs/advanced/porting_a_new_board.md) |
+| 上級者向けの個別トピック | `docs/advanced/advanced_sdk_tuning.md` / `docs/advanced/advanced_r01lib_i3c.md` / `docs/advanced/mcxpinstate_guide.md` |
 | リリース前の実機チェック手順 | [examples/release_check/README.md](examples/release_check/README.md) |
 | 過去の作業記録・バグの切り分け経緯 | [docs/DEVELOPMENT_LOG.md](docs/DEVELOPMENT_LOG.md) |
 | ボード別の前提・決定（A156 / N236 / C444） | [docs/dev_notes/board_A156.md](docs/dev_notes/board_A156.md) / [board_N236.md](docs/dev_notes/board_N236.md) / [board_C444.md](docs/dev_notes/board_C444.md)（そのボードの分岐を触る前に読む） |

@@ -77,7 +77,7 @@ Compare the two days. With the manual and the compiler, the agent found three bu
 
 The second story is about a board that worked, and then stopped.
 
-A demo on another board, the FRDM-MCXN947, reads temperature sensors over I3C, the successor to I2C. Four of the five boards have [I3C built into the chip](https://github.com/teddokano/mcx-arduino-core/blob/main/docs/advanced_r01lib_i3c.md), and this demo shows something that I2C cannot do: the **in-band interrupt**, or IBI. An I2C sensor that wants attention needs an extra wire to the microcontroller. An I3C sensor can ask for it on the same two wires that carry the data. In the demo, a sensor sends an IBI when it gets warmer than a set limit.
+A demo on another board, the FRDM-MCXN947, reads temperature sensors over I3C, the successor to I2C. Four of the five boards have [I3C built into the chip](https://github.com/teddokano/mcx-arduino-core/blob/main/docs/advanced/advanced_r01lib_i3c.md), and this demo shows something that I2C cannot do: the **in-band interrupt**, or IBI. An I2C sensor that wants attention needs an extra wire to the microcontroller. An I3C sensor can ask for it on the same two wires that carry the data. In the demo, a sensor sends an IBI when it gets warmer than a set limit.
 
 After about two and a half minutes the readings stopped, although the LED kept blinking. I reported this to the agent and left the board as it was.
 

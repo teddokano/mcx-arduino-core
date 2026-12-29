@@ -3,7 +3,7 @@
 [日本語](projects.ja.md)
 
 For when you have finished the missions of [MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=en) or
-the [tutorial](../TUTORIAL.md), and want to make something of your own. Each project is split into a few small steps.
+the [tutorial](../../TUTORIAL.md), and want to make something of your own. Each project is split into a few small steps.
 
 | Project | Parts | What is new |
 |---|---|---|
@@ -297,7 +297,7 @@ void loop() {
 ## 4. A kitchen timer
 
 Each press of SW2 adds 10 seconds, and SW3 starts it. When the time is up, the red LED blinks. With a piezo buzzer between
-`D13` and `GND`, it sounds as well ([wiring](more_sketches.md#sound-tone--notone)).
+`D13` and `GND`, it sounds as well ([wiring](../more_sketches.md#sound-tone--notone)).
 
 **Step 1**: each press of SW2 makes the number in the Serial Monitor 10 larger.
 
@@ -386,7 +386,7 @@ On FRDM-MCXC444, `D13` is also the green LED, so that lights with the sound.
 Press SW2 to hear "Twinkle, Twinkle, Little Star". The knob sets the speed.
 
 **You need**: a piezo buzzer (between `D13` and `GND`) and a 10kΩ potentiometer (the middle leg to `A0`). The wiring is
-under [Sound](more_sketches.md#sound-tone--notone) and [Analog input](more_sketches.md#analog-input-analogread). In the
+under [Sound](../more_sketches.md#sound-tone--notone) and [Analog input](../more_sketches.md#analog-input-analogread). In the
 Playground, [mission 9](https://teddokano.github.io/mcx-arduino-core/play/?lang=en&mission=theremin) has both.
 
 > **On FRDM-MCXN947**, connect the potentiometer to `A2`, and change `A0` in the sketch to `A2`.
@@ -457,7 +457,7 @@ void loop() {
 ## Let it grow
 
 - **Put two together.** Add sounds to the game. Have the lock play a tune when it opens.
-- **Keep it with the power off.** [`EEPROM`](more_sketches.md#keeping-data-across-resets-eeprom) can hold a best score or
+- **Keep it with the power off.** [`EEPROM`](../more_sketches.md#keeping-data-across-resets-eeprom) can hold a best score or
   the secret code.
 - **Add parts.** [Choosing a board and parts, and wiring them](parts_and_wiring.md) tells what to get, and how to connect
   it.

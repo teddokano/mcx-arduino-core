@@ -21,16 +21,16 @@ as it is, with no other software to install. It is also the board you see in the
 | FRDM-MCXN236 | A fast board, without Ethernet | 960KB / 224KB | No temperature sensor (it has an accelerometer) |
 | FRDM-MCXC444 | You already have one | 248KB / 32KB | Uploading needs NXP's LinkServer. No temperature sensor (it has an accelerometer) |
 
-[More sketches](more_sketches.md#what-differs-by-board) lists the differences in detail. If you already have one of
+[More sketches](../more_sketches.md#what-differs-by-board) lists the differences in detail. If you already have one of
 these, start with that.
 
 ## What to buy?
 
 **A board and a USB-C cable that carries data are enough to start.** The board has LEDs and buttons on it, so the
-[tutorial](../TUTORIAL.md) and projects 1 to 4 of [Small projects](projects.md) need no parts.
+[tutorial](../../TUTORIAL.md) and projects 1 to 4 of [Small projects](projects.md) need no parts.
 
 When you want a sound or a knob, get these. They cover `analogRead`, `analogWrite` and `tone` in
-[More sketches](more_sketches.md).
+[More sketches](../more_sketches.md).
 
 | Part | How many | What to look for |
 |---|---|---|
@@ -45,13 +45,13 @@ When you want a sound or a knob, get these. They cover `analogRead`, `analogWrit
 
 > **Stay away from parts for 5V only.** The pins of these boards are 3.3V, and 5V can damage them. Look for "3.3V" or
 > "3.3V-5V". Motors and relays need a driver: never connect one to a pin directly. See
-> [Coming from Arduino UNO](coming_from_uno.md#33v-not-5v).
+> [Coming from Arduino UNO](../coming_from_uno.md#33v-not-5v).
 
 ## How a breadboard works
 
 The holes are joined inside. Once you know which ones, you can read any wiring figure.
 
-<img src="../img/wiring/breadboard_basics.svg" alt="Four breadboards: the five holes side by side are joined, up to the groove in the middle; a resistor across two rows is right; one with both ends in the same row is wrong; the plus and minus rails at the edge are joined from top to bottom" width="1000">
+<img src="../../img/wiring/breadboard_basics.svg" alt="Four breadboards: the five holes side by side are joined, up to the groove in the middle; a resistor across two rows is right; one with both ends in the same row is wrong; the plus and minus rails at the edge are joined from top to bottom" width="1000">
 
 1. **Five holes side by side are one wire.** Legs in the same row are connected. The left and the right of the groove
    in the middle are not.
@@ -74,7 +74,7 @@ The holes are joined inside. Once you know which ones, you can read any wiring f
 
 An LED and a 1kΩ resistor go between `D2` and `GND`. It is the same on every board.
 
-<img src="../img/wiring/first_led.svg" alt="On FRDM-MCXA153, D2 goes to the long leg of the LED, and the short leg goes through a 1k resistor to GND" width="760">
+<img src="../../img/wiring/first_led.svg" alt="On FRDM-MCXA153, D2 goes to the long leg of the LED, and the short leg goes through a 1k resistor to GND" width="760">
 
 1. Unplug the USB cable.
 2. Put the **resistor** across two rows. It works either way round.
@@ -107,10 +107,10 @@ It goes on and off every half second.
 1. The LED's direction. The long leg is on the side of `D2`. The wrong way round does no harm, so just turn it and see.
 2. The rows. Are the short leg and the resistor in the same row? Are the two legs of the LED in different rows?
 3. The pin. Is the wire in `D2`, and not in `D3` or `D1` next to it?
-4. The board. Does its own LED blink, with the sketch of [the tutorial's section 3](../TUTORIAL.md#3-blink-the-led)?
+4. The board. Does its own LED blink, with the sketch of [the tutorial's section 3](../../TUTORIAL.md#3-blink-the-led)?
 
 ## Next
 
-- [More sketches](more_sketches.md): wiring figures and sketches for a knob, brightness and sound
+- [More sketches](../more_sketches.md): wiring figures and sketches for a knob, brightness and sound
 - [Small projects](projects.md): a dice, a quiz buzzer, a music box, built a little at a time
 - [Your first code](first_code.md): how to read and write a sketch

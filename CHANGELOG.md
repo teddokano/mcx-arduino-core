@@ -80,10 +80,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   SPDX license identifier
 - [MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/): learn Arduino in the browser with a simulated
   FRDM-MCXA153, no board needed. Twelve small missions, in English and Japanese, with
-  [Your first code](docs/first_code.md) for people who have never written any
-- For beginners: [which board and parts to get, and how to wire them](docs/parts_and_wiring.md),
-  [five small projects](docs/projects.md) in steps, and
+  [Your first code](docs/beginner/first_code.md) for people who have never written any
+- For beginners: [which board and parts to get, and how to wire them](docs/beginner/parts_and_wiring.md),
+  [five small projects](docs/beginner/projects.md) in steps, and
   [how to read the errors](docs/troubleshooting.md#a-mistake-in-the-sketch) of the Arduino IDE
+- `docs/` is sorted by reader: `docs/beginner/`, `docs/advanced/` (the SDK, I3C, `mcxPinState` and porting guides moved there),
+  and a [page that says where to find what](docs/README.md)
 - The documents show the sketches at work in short moving pictures, with something to try next after each
 
 ### Changed
@@ -966,7 +968,7 @@ package zip.
 - `analogWriteFrequency(pin, hz)` — a non-standard, Teensy-style extension to change a PWM pin's period (the standard Arduino API has no such call; official cores leave this to timer-specific code). Hardware-verified with a logic analyzer on both boards
 - [`examples/release_check/`](examples/release_check) — consolidated pre-release check sketches grouped by wiring configuration, covering nearly the full Arduino-compatible API surface in a handful of flashes instead of one sketch per feature. Groups `01`-`06` need no or minimal jumpers; `09`/`0A`/`0B`/`0C` need an external library, sensor, or a second board and are numbered separately. All groups hardware-verified on both boards
 - [`mcxPinState`](https://github.com/teddokano/mcxPinState) — a companion library (separate repo) that lists which pins are currently claimed by which peripheral instance and flags conflicting or unexpectedly-configured PORT muxes, for debugging pin-ownership bugs. This core exposes the hooks it needs (`pin_registry_note()`/`forget()`/`read_pcr()`/`pin_name()`, all weak defaults defined in `cores/arduino/` and overridden only if a sketch actually links `mcxPinState`, so sketches that don't use it pay nothing)
-- Advanced guides under [`docs/`](docs/), past the standard Arduino API: [`advanced_sdk_tuning.md`](docs/advanced_sdk_tuning.md) (calling the MCUXpresso SDK directly for raw GPIO speed), [`advanced_r01lib_i3c.md`](docs/advanced_r01lib_i3c.md) (native I3C via r01lib, for functionality `Wire`-shaped APIs can't expose), [`mcxpinstate_guide.md`](docs/mcxpinstate_guide.md)
+- Advanced guides under [`docs/`](docs/), past the standard Arduino API: [`advanced_sdk_tuning.md`](docs/advanced/advanced_sdk_tuning.md) (calling the MCUXpresso SDK directly for raw GPIO speed), [`advanced_r01lib_i3c.md`](docs/advanced/advanced_r01lib_i3c.md) (native I3C via r01lib, for functionality `Wire`-shaped APIs can't expose), [`mcxpinstate_guide.md`](docs/advanced/mcxpinstate_guide.md)
 - [`README.ja.md`](README.ja.md) — Japanese translation of the top-level README
 
 ### Changed

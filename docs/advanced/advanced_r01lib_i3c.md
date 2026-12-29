@@ -1,6 +1,6 @@
 # Advanced: Native I3C via r01lib (`Arduino_incompatible_API`)
 
-On FRDM-MCXA153 and FRDM-MCXN947, `Wire1` (see [More sketches](more_sketches.md#i2c-wire-and-the-on-board-sensor-wire1))
+On FRDM-MCXA153 and FRDM-MCXN947, `Wire1` (see [More sketches](../more_sketches.md#i2c-wire-and-the-on-board-sensor-wire1))
 gives you the on-board I3C bus as a plain I2C-shaped `TwoWire` object — it
 puts the I3C peripheral into `I2C_MODE` and never touches anything
 I3C-specific. That covers most uses
@@ -14,7 +14,7 @@ Wire-shaped wrapper to expose it through.
 
 To use any of it, construct r01lib's `I3C` class directly instead of going
 through `Wire1`. This lives in
-[`examples/Arduino_incompatible_API/`](../examples/Arduino_incompatible_API)
+[`examples/Arduino_incompatible_API/`](../../examples/Arduino_incompatible_API)
 — "incompatible" meaning it isn't portable to another Arduino core (it's
 r01lib's own API, board-specific), not that it's unsupported or unstable.
 
@@ -66,7 +66,7 @@ on that board.
 
 ## Full example: dynamic addressing and a raw sensor read
 
-[`examples/Arduino_incompatible_API/r01lib_I3C/r01lib_I3C.ino`](../examples/Arduino_incompatible_API/r01lib_I3C/r01lib_I3C.ino)
+[`examples/Arduino_incompatible_API/r01lib_I3C/r01lib_I3C.ino`](../../examples/Arduino_incompatible_API/r01lib_I3C/r01lib_I3C.ino)
 talks to the on-board P3T1755 temperature sensor over native I3C, assigning
 it a dynamic address from its static one:
 
@@ -150,7 +150,7 @@ For a bus with more than one I3C target (this example assumes exactly one),
 `I3C::DAA()` runs the full dynamic-address-assignment procedure
 (`ENTDAA`) and returns however many devices it discovered — see its
 declaration in `i3c.h` for the exact signature.
-[`examples/Arduino_incompatible_API/r01lib_I3C_demo/r01lib_I3C_demo.ino`](../examples/Arduino_incompatible_API/r01lib_I3C_demo/r01lib_I3C_demo.ino)
+[`examples/Arduino_incompatible_API/r01lib_I3C_demo/r01lib_I3C_demo.ino`](../../examples/Arduino_incompatible_API/r01lib_I3C_demo/r01lib_I3C_demo.ino)
 uses it, prints what each target reports (PID, BCR, DCR), and reads every
 target it found.
 
@@ -167,7 +167,7 @@ analyzer.
 
 ## See also
 
-- [More sketches](more_sketches.md#i2c-wire-and-the-on-board-sensor-wire1), the I2C section — `Wire1`, the Arduino-compatible
+- [More sketches](../more_sketches.md#i2c-wire-and-the-on-board-sensor-wire1), the I2C section — `Wire1`, the Arduino-compatible
   I2C-mode wrapper around this same peripheral on FRDM-MCXA153 and
   FRDM-MCXN947, for the common case
 - [advanced_sdk_tuning.md](advanced_sdk_tuning.md) — the same

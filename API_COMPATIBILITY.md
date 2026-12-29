@@ -264,7 +264,7 @@ The official `Keyboard` and `Mouse` libraries, installed from the Library Manage
 
 | API | Status | Notes |
 |-----|--------|-------|
-| `PinState` (`#include <PinState.h>`), `print(Print &out = Serial)` | ✅ | A bundled debugging aid: a `PinState` object in a sketch records which object holds each pin, and `print()` lists them, with the peripheral each runs on. The printed tables are for people to read and can change in any release. Costs nothing unless a `PinState` is made. See [docs/mcxpinstate_guide.md](docs/mcxpinstate_guide.md) |
+| `PinState` (`#include <PinState.h>`), `print(Print &out = Serial)` | ✅ | A bundled debugging aid: a `PinState` object in a sketch records which object holds each pin, and `print()` lists them, with the peripheral each runs on. The printed tables are for people to read and can change in any release. Costs nothing unless a `PinState` is made. See [docs/advanced/mcxpinstate_guide.md](docs/advanced/mcxpinstate_guide.md) |
 
 ## Timer interrupts
 

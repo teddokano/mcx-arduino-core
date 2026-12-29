@@ -5,7 +5,7 @@ order: pick the one you want. Each is complete and runs as it is.
 
 Many of them also run in the browser, without a board or parts: [MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=en).
 
-New to breadboards? See [Choosing a board and parts, and wiring them](parts_and_wiring.md).
+New to breadboards? See [Choosing a board and parts, and wiring them](beginner/parts_and_wiring.md).
 
 日本語版はこちら → [more_sketches.ja.md](more_sketches.ja.md)
 
