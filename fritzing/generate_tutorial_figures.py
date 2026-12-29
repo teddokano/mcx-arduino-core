@@ -8,6 +8,7 @@ so a wire always ends on the pin its label names. Fritzing itself is not needed.
 The words in the figures are English and pin names only: both languages use the same files.
 Units are mm; a board's top-left corner is (0, 0).
 """
+import json
 import os
 import re
 import sys
@@ -204,7 +205,7 @@ def led_and_buttons():
     save("led_and_buttons", 0, 0, 303, 131, s, 4)
 
 
-def knob(name, analog, pwm=None):
+def knob(name, analog, pwm=None, drawing_only=False):
     """2.6 (the potentiometer alone) and 2.7 (with an LED on `pwm`)."""
     b = Board(name)
     y0 = b.cfg["y0"]
@@ -246,6 +247,8 @@ def knob(name, analog, pwm=None):
     y3 = b.pin["3V3"][1]
     s += tag(-6.5, y3 - (1.6 if pwm and not right_side else 3.2), "3V3", RED, 2.4)
     s += tag(-6.5, b.pin["GND#0"][1] + 1.2, "GND", BLACK, 2.4)
+    if drawing_only:
+        return s
     if pwm:
         s += led_guide(-68, y0 - 29)
         top = y0 - 31
@@ -255,7 +258,7 @@ def knob(name, analog, pwm=None):
         save("analog_read_" + name, -75, y0 - 4, 131, 56, s)
 
 
-def buzzer():
+def buzzer(drawing_only=False):
     b = Board("A153")
     y0 = b.cfg["y0"]
     bb = Breadboard(74, y0 - 2, 11)
@@ -274,11 +277,46 @@ def buzzer():
         px, py = b.pin[key]
         s += curve(px, py, hx, hy, c, 9)
     s += tag(61, b.pin["GND#2"][1] - 4, "GND", BLACK) + tag(61, b.pin["D13"][1] + 3.6, "D13", GREEN)
+    if drawing_only:
+        return s
     y = bb.y + 39
     s += text(cx - 6, y, 3, "Passive piezo buzzer")
     s += text(cx - 6, y + 4.4, 2.6, "either way round", BLACK, weight="normal")
     s += text(cx - 6, y + 8.2, 2.6, "(a leg marked +, if any: to D13)", BLACK, weight="normal")
     save("tone", 24, y0 - 6, 88, 56, s, 7)
+
+
+def bench():
+    """The potentiometer, the LED and the buzzer on one FRDM-MCXA153, for docs/play/ and the videos.
+
+    They light, turn and press the parts themselves, at the places in BENCH_AT (mm).
+    """
+    b = Board("A153")
+    board = b.at(0, 0)
+    left, right = (f(drawing_only=True) for f in (lambda **k: knob("A153", "A0", "PWM0", **k), buzzer))
+    pointer = re.compile(r'<path d="M(\S+) (\S+) v-3" fill="none" stroke="#444"[^>]*/>')
+    m = pointer.search(left)
+    left = pointer.sub("", left)  # drawn by the page, turned
+    read = knob("A153", "A0", drawing_only=True)  # the potentiometer alone
+    n = pointer.search(read)
+    read = pointer.sub("", read).replace(board, "")
+    temp = (21.7, 75.2)  # the P1755 (U8), from the photo in img/pins-FRDM-MCXA153-ard.png
+    chip = rect(temp[0] - 1.6, temp[1] - 1.3, 3.2, 2.6, "#2f2f33", "#888", 0.15, 0.2)
+    lx, ly = LED["A153"]
+    rgb = rect(lx - 1.4, ly - 1.4, 2.8, 2.8, "#f4f4ee", "#999", 0.2, 0.3)
+    bb = Breadboard(-60, b.cfg["y0"] + 2, 17)
+    at = {"knob": [float(m.group(1)), float(m.group(2))], "rgb": [lx, ly], "temp": temp,
+          "led": [bb.hole(4, 1)[0] - 3, (bb.hole(0, 3)[1] + bb.hole(0, 5)[1]) / 2],
+          "buzzer": [Breadboard(74, 0, 11).hole(7, 1)[0], Breadboard(74, b.cfg["y0"] - 2, 11).hole(0, 5)[1]],
+          "pins": b.pin, "w": parts.BOARD_W, "h": b.cfg["h"]}
+    at["knobAlone"] = [float(n.group(1)), float(n.group(2))]
+    at.update({n: [x, y] for x, y, n, _ in b.cfg["buttons"]})
+    svg = board + chip + rgb + '<g class="left">%s</g><g class="right">%s</g>' % (left.replace(board, ""), right.replace(board, ""))
+    path = os.path.join(parts.REPO, "docs", "play", "bench.js")
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("// Made by fritzing/generate_tutorial_figures.py: the drawing, in mm, and where its parts are.\n"
+                 "const BENCH = %s;\nconst KNOB_ALONE = %s;\nconst BENCH_AT = %s;\n" % (json.dumps(svg), json.dumps(read), json.dumps(at)))
+    print("wrote docs/play/bench.js")
 
 
 def sensor(name):
@@ -488,3 +526,4 @@ if __name__ == "__main__":
     serial1("A153", "D1", "D0", (14, a - 24, 66, 38), 11, (("D1 (TX)", a - 1.2), ("D0 (RX)", a + 3.8)))
     serial1("N947", "MB_RX", "MB_TX", (0, n - 14, 76, 38), 13, (("MB_RX", n - 1.2), ("MB_TX", n + 3.8)))
     two_boards()
+    bench()
