@@ -19,9 +19,11 @@ click Upload. It works on five boards, on macOS, Windows and Linux, and it is fr
 | You | Start here |
 |---|---|
 | have no board yet, or just want a look | 🎮 [MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=en): twelve small missions with a simulated board, in the browser |
+| wonder what to buy | 🛒 [Choosing a board and parts](docs/parts_and_wiring.md): which board, which parts, and how a breadboard works |
 | have a board on the desk | 📖 the [tutorial](TUTORIAL.md): from installing to a blinking LED, a button and a thermometer |
 | would rather watch first | 🎬 the [getting-started video](https://youtu.be/LaySKRQh7mo) (6 minutes) |
 | have done the tutorial | 🔧 [More sketches](docs/more_sketches.md): knobs, sounds, sensors, the network |
+| want to make something | 🎲 [Small projects](docs/projects.md): a dice, a game for two, a lock, a timer, a music box |
 | come from Arduino UNO | 🔁 [Coming from Arduino UNO](docs/coming_from_uno.md): what is different. **The pins are 3.3V, not 5V** |
 | have an AI write your sketches | 🤖 [Give it this link](#asking-an-ai-to-write-a-sketch) as well |
 
@@ -204,6 +206,10 @@ in [API_COMPATIBILITY.md](API_COMPATIBILITY.md).
   simulated FRDM-MCXA153 and twelve small missions ([docs/play/](docs/play))
 - [Your first code](docs/first_code.md) — for someone who has never written
   any: how to read and write a sketch, to read next to the Playground
+- [Choosing a board and parts, and wiring them](docs/parts_and_wiring.md) —
+  for people new to electronics
+- [Small projects](docs/projects.md) — five things to make step by step, with
+  hints; four need only the board
 - [Tutorial](TUTORIAL.md) ([日本語版](TUTORIAL.ja.md)) — from installation to
   the first sketches, with the board and one USB cable. Sections 1 to 4 are
   also a [![youtube](img/youtube.png) video](https://youtu.be/LaySKRQh7mo)

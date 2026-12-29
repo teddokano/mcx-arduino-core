@@ -81,6 +81,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - [MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/): learn Arduino in the browser with a simulated
   FRDM-MCXA153, no board needed. Twelve small missions, in English and Japanese, with
   [Your first code](docs/first_code.md) for people who have never written any
+- For beginners: [which board and parts to get, and how to wire them](docs/parts_and_wiring.md),
+  [five small projects](docs/projects.md) in steps, and
+  [how to read the errors](docs/troubleshooting.md#a-mistake-in-the-sketch) of the Arduino IDE
 - The documents show the sketches at work in short moving pictures, with something to try next after each
 
 ### Changed

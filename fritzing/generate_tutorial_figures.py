@@ -320,6 +320,70 @@ def bench():
     print("wrote docs/play/bench.js")
 
 
+def mark(x, y, ok, r=4):
+    """A tick or a cross in a disc."""
+    s = '<circle cx="%.2f" cy="%.2f" r="%s" fill="%s"/>' % (x, y, r, "#1f9d45" if ok else RED)
+    d = "M%.2f %.2f l%.2f %.2f l%.2f %.2f" % (x - r * 0.5, y + r * 0.05, r * 0.35, r * 0.4, r * 0.65, -r * 0.85) if ok else \
+        "M%.2f %.2f l%.2f %.2f m0 %.2f l%.2f %.2f" % (x - r * 0.4, y - r * 0.4, r * 0.8, r * 0.8, -r * 0.8, -r * 0.8, r * 0.8)
+    return s + line(d, "#fff", r * 0.25)
+
+
+def breadboard_basics():
+    """Which holes of a breadboard are joined, and what that means for a part."""
+    s = ""
+    bb = Breadboard(6, 16, 11)  # 1: the holes that are joined
+    s += text(6, 9, 4, "1. Joined inside", anchor="start") + bb.svg()
+    for side, row, c in ((0, 3, GREEN), (5, 3, ORANGE), (0, 7, PURPLE)):
+        x, y = bb.hole(side, row)
+        s += rect(x - 1.4, y - 1.3, 4 * P + 2.8, 2.6, "none", c, 0.7, 1.3) + line("M%.2f %.2f h%.2f" % (x, y, 4 * P), c, 0.7)
+    x = bb.hole(5, 1)[0]
+    s += text(23.2, 52, 3, "5 holes in a row are one wire.", weight="normal")
+    s += text(23.2, 56, 3, "The groove in the middle cuts it.", weight="normal")
+    for i, (ok, title) in enumerate(((True, "2. Across rows"), (False, "3. Along one row"))):
+        x0 = 56 + i * 46
+        b = Breadboard(x0, 16, 11)
+        s += text(x0, 9, 4, title, anchor="start") + b.svg()
+        if ok:
+            s += resistor(b, 7, 3, 8)
+        else:
+            (xa, y), xb = b.hole(5, 5), b.hole(9, 5)[0]
+            m = (xa + xb) / 2
+            s += line("M%.2f %.2f H%.2f" % (xa, y, xb), "#8c8c8c", 0.7) + rect(m - 3, y - 1.3, 6, 2.6, "#e3c9a0", "#a98d5f", 0.2, 0.9)
+            for dx, c in ((-2.1, "#7b3f00"), (-1, "#111"), (0.1, "#d00000"), (1.7, "#c9a227")):
+                s += rect(m + dx, y - 1.3, 0.6, 2.6, c)
+        s += mark(b.hole(2, 1)[0], b.hole(0, 6)[1] if ok else b.hole(0, 5)[1], ok)
+        s += text(x0 + 17.2, 52, 3, "The current goes through it." if ok else "Both ends are on the same wire:", weight="normal")
+        if not ok:
+            s += text(x0 + 17.2, 56, 3, "the part does nothing.", weight="normal")
+    x0 = 150  # 4: the rails of a larger one
+    b = Breadboard(x0 + 11, 16, 11)
+    s += text(x0, 9, 4, "4. Rails, on larger ones", anchor="start") + rect(x0, 16, 11, 7 + 10 * P, "#e9e9e6", "#b5b5b0", 0.3, 1.5) + b.svg()
+    for dx, c, sign in ((3.4, RED, "+"), (7.4, "#1769aa", "-")):
+        top, bottom = b.hole(0, 1)[1], b.hole(0, 11)[1]
+        s += line("M%.2f %.2f V%.2f" % (x0 + dx, top, bottom), c, 0.7)
+        for r in range(1, 12):
+            s += rect(x0 + dx - 0.45, b.hole(0, r)[1] - 0.45, 0.9, 0.9, "#555")
+    s += text(x0 + 3.4, 15, 3.4, "+", RED) + text(x0 + 7.4, 15, 3.4, "\u2212", "#1769aa")
+    s += text(x0 + 22, 52, 3, "Joined from top to bottom:", weight="normal") + text(x0 + 22, 56, 3, "for 3V3 and GND.", weight="normal")
+    save("breadboard_basics", 0, 0, 200, 61, s, 5)
+
+
+def first_led():
+    """An LED and a 1k resistor between D2 and GND, the same on every board."""
+    b = Board("A153")
+    g, d = b.pin["GND#2"], b.pin["D2"]
+    bb = Breadboard(76, g[1] + 6, 11)
+    s = b.at(0, 0) + bb.svg()
+    parts_ = resistor(bb, 7, 3, 7) + led_lying(bb, 9, 7)
+    s += '<g transform="translate(%.2f 0) scale(-1 1)">%s</g>' % (2 * bb.x + 34.4, parts_)
+    for (px, py), row, c in ((g, 3, BLACK), (d, 9, PURPLE)):
+        s += curve(px, py, *bb.hole(0, row), c, 9)
+    s += tag(62, g[1] - 4, "GND", BLACK) + tag(62, d[1] + 4.4, "D2", PURPLE)
+    s += text(bb.x + 36, bb.hole(0, 5)[1] + 1, 3, "1k\u03a9", anchor="start") + text(bb.x + 36, bb.hole(0, 8)[1] + 1, 3, "LED", anchor="start")
+    s += led_guide(66, bb.y + 38)
+    save("first_led", -3, b.cfg["y0"] - 8, 127, b.cfg["h"] - b.cfg["y0"] + 28, s)
+
+
 def sensor(name):
     b = Board(name)
     y0 = b.cfg["y0"]
@@ -521,6 +585,8 @@ if __name__ == "__main__":
     knob("N947", "A2", "PWM0")
     knob("C444", "A0", "D3")
     buzzer()
+    breadboard_basics()
+    first_led()
     sensor("N236")
     sensor("C444")
     a, n = Board("A153").pin["D1"][1], Board("N947").pin["MB_RX"][1]

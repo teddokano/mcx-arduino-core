@@ -8,6 +8,7 @@ Run [BoardCheck](#check-that-the-board-works) first: it tells a problem with the
 |---|---|
 | The boards can't be added | [Not found, or it fails](#it-isnt-in-the-boards-manager-or-installing-fails) |
 | No port | [Nothing shows up](#nothing-shows-up-under-tools--port), [no board name](#the-port-shows-no-board-name), [the MCU's own USB](#a-port-or-a-drive-on-the-mcus-own-usb-doesnt-show-up) |
+| An error in the sketch | [A mistake in the sketch](#a-mistake-in-the-sketch) (`expected ';'`, `was not declared` and so on) |
 | It doesn't upload or build | [Upload fails](#upload-fails), [`redefinition`](#redefinition-of-void-setup), [Zephyr errors](#a-sketch-that-built-before-fails-with-zephyr-errors), [`cannot specify '-o'`](#nothing-builds-cannot-specify--o), [`can't create`](#nothing-builds-on-windows-cant-create-with--in-the-path), [`RED` not declared](#an-older-sketch-fails-with-red-was-not-declared-in-this-scope) |
 | Wrong text | [Serial Monitor](#serial-monitor-shows-garbled-text-or-nothing) |
 | The sketch stops | [Red SOS](#the-red-led-blinks-sos), [`analogRead()`](#the-sketch-stops-at-analogread) |
@@ -93,6 +94,48 @@ If installing stops halfway:
   Serial Monitor instance, a terminal program, etc.)
 - A line such as "Written on try 2 of 3" is not an error: the first try
   failed and the next one wrote the sketch (this happens on some boards)
+
+## A mistake in the sketch
+
+An error while the sketch is being built is nearly always a typing mistake in it. The board is fine, and still runs the
+sketch it had. The red text in the Output pane says where and why:
+
+```
+sketch.ino:7:13: error: expected ';' before 'digitalWrite'
+```
+
+`7:13` is line 7, character 13, and the reason comes after `error:`. Three things help:
+
+- **Start with the first `error:`.** One mistake can cause many. Correct it, and build again
+- **If that line looks right, look at the one above.** A missing `;` or `)` sometimes shows only when the next line comes
+- **`note:` is a clue and `warning:` is advice.** What stops the build is `error:`
+
+| You see | What to do |
+|---|---|
+| `expected ';' before ...` | Add the `;` at the end of the instruction |
+| `expected ')' before ...` | Add the `)`, or the `,` between the values inside `( )` |
+| `expected '}' at end of input` | Add a `}`. The `note: to match this '{'` line shows the `{` that has no partner |
+| `expected declaration before '}' token` | Remove a `}`: there is one too many |
+| `'digitalwrite' was not declared in this scope` | The name isn't known. Check capital letters and spelling. Make a variable first, as in `int count = 0;`. Put text to show between `" "` |
+| `... has no member named 'printline'` | The name after the `.`, as in `Serial.`, is wrong |
+| `lvalue required as left operand of assignment` | Use `==`, not `=`, to compare in an `if` |
+| `missing terminating " character` | Close the `"` |
+| `extended character ... is not valid in an identifier` | A curly quote (`“ ”`) or another special character got in, often by copying. Type it again |
+| `too few arguments to function ...` | Give more values inside `( )` |
+| `a function-definition is not allowed here before '{' token` | A `}` is missing somewhere above |
+| `expected constructor, destructor, or type conversion before '(' token` | Move the instruction inside `setup()` or `loop()` |
+| ``undefined reference to `loop()'`` | Add `loop()`, or check that it isn't written `Loop`. The same goes for `setup()` |
+| `fatal error: ....h: No such file or directory` | Install that library: **Tools → Manage Libraries...** |
+| `redefinition of 'void setup()'` | See [the next section](#redefinition-of-void-setup) |
+
+**No error, but it does the wrong thing?** Look for these two. Both are correct C++, so nothing complains:
+
+- a `;` right after `if (...)` or `for (...)`: what is inside `{ }` then runs once, whatever the condition says
+- `=` used to compare a variable, as in `if (count = 3)`: it is always true, and `count` becomes 3
+
+[Your first code](first_code.md) explains how to write a sketch. If the message doesn't help, paste the sketch into
+[MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=en), which says it in plainer words (as long as
+the sketch uses only what the Playground knows).
 
 ## `redefinition of 'void setup()'`
 

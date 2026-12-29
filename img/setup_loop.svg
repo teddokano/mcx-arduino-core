@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 262" width="640" height="262" font-family="-apple-system, 'Helvetica Neue', Arial, 'Hiragino Sans', 'Yu Gothic', 'Noto Sans CJK JP', sans-serif" text-anchor="middle">
+<title>Run, then setup() once, then the four steps of loop() from top to bottom, and an arrow from the last step back to the first: again</title>
+<rect width="640" height="262" rx="10" fill="#fff"/>
+<path d="M44 56 l22 14 l-22 14 z" fill="#1f9d45"/>
+<text x="54" y="106" font-size="15" fill="#222" font-weight="normal">Run</text>
+<path d="M84 70 H118" fill="none" stroke="#444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M130 70 L121 64.5 L121 75.5 Z" fill="#444"/>
+<rect x="132" y="28" width="172" height="84" rx="8" fill="#eaf3fb" stroke="#1769aa" stroke-width="2"/>
+<text x="218" y="50" font-size="16" fill="#1769aa" font-weight="bold" font-family="Menlo, Consolas, monospace">setup()</text>
+<rect x="144" y="62" width="148" height="30" rx="5" fill="#fff" stroke="#a9c9e4"/>
+<text x="218" y="82" font-size="14" fill="#222" font-weight="normal">set up the LED pin</text>
+<text x="218" y="132" font-size="15" fill="#1769aa" font-weight="bold">once</text>
+<path d="M304 70 H340" fill="none" stroke="#444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M352 70 L343 64.5 L343 75.5 Z" fill="#444"/>
+<rect x="354" y="28" width="172" height="216" rx="8" fill="#fff4e5" stroke="#c86400" stroke-width="2"/>
+<text x="440" y="50" font-size="16" fill="#a85400" font-weight="bold" font-family="Menlo, Consolas, monospace">loop()</text>
+<rect x="376" y="62" width="128" height="30" rx="5" fill="#fff" stroke="#e6bf8f"/>
+<text x="440" y="82" font-size="14" fill="#222" font-weight="normal">LED on</text>
+<path d="M440 92 V100" fill="none" stroke="#444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M440 108 L434.5 99 L445.5 99 Z" fill="#444"/>
+<rect x="376" y="108" width="128" height="30" rx="5" fill="#fff" stroke="#e6bf8f"/>
+<text x="440" y="128" font-size="14" fill="#222" font-weight="normal">wait 0.5 s</text>
+<path d="M440 138 V146" fill="none" stroke="#444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M440 154 L434.5 145 L445.5 145 Z" fill="#444"/>
+<rect x="376" y="154" width="128" height="30" rx="5" fill="#fff" stroke="#e6bf8f"/>
+<text x="440" y="174" font-size="14" fill="#222" font-weight="normal">LED off</text>
+<path d="M440 184 V192" fill="none" stroke="#444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M440 200 L434.5 191 L445.5 191 Z" fill="#444"/>
+<rect x="376" y="200" width="128" height="30" rx="5" fill="#fff" stroke="#e6bf8f"/>
+<text x="440" y="220" font-size="14" fill="#222" font-weight="normal">wait 0.5 s</text>
+<path d="M504 215 H540 Q552 215 552 203 V89 Q552 77 540 77 H516" fill="none" stroke="#c86400" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M505 77 L514 82.5 L514 71.5 Z" fill="#c86400"/>
+<text x="562" y="151" text-anchor="start" font-size="15" fill="#a85400" font-weight="bold">again</text>
+</svg>
