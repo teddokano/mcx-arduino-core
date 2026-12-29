@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCX Playground - learn Arduino without a board</title>
+<meta name="description" content="Twelve small missions for the Arduino on NXP FRDM boards. Change a sketch and see a board react, in the browser.">
+<link rel="stylesheet" href="play.css">
+</head>
+<body>
+<header>
+  <h1>MCX Playground <small id="sub"></small></h1>
+  <p id="stamps" aria-live="polite"></p>
+  <div class="tools"><button id="sound" aria-pressed="true">🔊</button><button id="lang"></button></div>
+</header>
+<nav id="missions"></nav>
+<main>
+  <section id="left">
+    <article id="mission">
+      <h2 id="title"></h2>
+      <p id="story"></p>
+      <p id="todo"></p>
+      <details id="hintBox"><summary id="hintLabel"></summary><p id="hint"></p></details>
+    </article>
+    <div id="editor">
+      <div class="bar"><button id="run" class="main"></button><button id="stop"></button><button id="restore"></button><span class="grow"></span><button id="copy"></button></div>
+      <div id="codeArea"><pre id="lines" aria-hidden="true"></pre><pre id="paint" aria-hidden="true"></pre><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div>
+      <p id="error" role="alert"></p>
+    </div>
+  </section>
+  <section id="right">
+    <div id="benchBox"><svg id="bench" xmlns="http://www.w3.org/2000/svg" role="img"></svg><canvas id="game" width="720" height="200" hidden></canvas></div>
+    <div id="controls">
+      <button id="sw2" class="press">SW2</button><button id="sw3" class="press">SW3</button><button id="reset" class="press">RESET</button>
+      <label id="knobBox"><span id="knobLabel"></span><input id="knob" type="range" min="0" max="1023" value="512"></label>
+      <button id="finger" class="press"></button>
+    </div>
+    <div id="monitor">
+      <div class="bar"><button id="tabText" class="tab"></button><button id="tabPlot" class="tab"></button><span class="grow"></span><button id="connect"></button></div>
+      <pre id="text" tabindex="0"></pre><canvas id="plot" width="760" height="240" hidden></canvas>
+      <form id="send"><input id="input" autocomplete="off"><button id="sendButton"></button></form>
+    </div>
+  </section>
+</main>
+<section id="after">
+  <div><h3 id="realTitle"></h3><p id="realText"></p><p><label><span id="realLabel"></span> <select id="board"></select></label></p><p id="realNote"></p></div>
+  <div><h3 id="aiTitle"></h3><p id="aiText"></p><pre id="aiPrompt"></pre><button id="aiCopy"></button></div>
+  <div><h3 id="nextTitle"></h3><p id="nextText"></p></div>
+</section>
+<footer><span id="foot"></span> <span id="how"></span></footer>
+<div id="cheer" aria-live="polite"></div>
+<script src="bench.js"></script><script src="sim.js"></script><script src="missions.js"></script><script src="play.js"></script>
+</body>
+</html>

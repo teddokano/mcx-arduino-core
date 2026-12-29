@@ -116,7 +116,9 @@ Windowsで、どのスケッチも「cannot specify '-o' with '-c', '-S' or '-E'
 Boards Managerが「Cannot upgrade platform: ... mcx-discovery-windows-amd64.exe: Access is denied」と出す場合です。
 
 - 0.12.0〜1.0.0から1.0.0へ上げると起きます。代わりに、IDEを開いたまま1.0.1以降へ直接上げてください
-- それでも失敗するときは、READMEの[インストール](../README.ja.md#インストール)の手順に従ってください
+- それでも失敗するときは、Arduino IDEを閉じ、エクスプローラーで古い版のフォルダー`%LOCALAPPDATA%\Arduino15\packages\nxp\hardware\mcx\<古い版>`を消してから、IDEを起動して新しい版を入れ直してください
+
+IDEがこのプログラムを動かしたままにしているので、WindowsがBoards Managerに古い版を消させないためです。1.0.1からは、このプログラムをコアと別に入れ、上げるときに古いほうを先に止めます。
 
 ## I2Cのセンサーやディスプレイが見つからない
 

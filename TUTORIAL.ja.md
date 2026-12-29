@@ -8,6 +8,8 @@ English version → [TUTORIAL.md](TUTORIAL.md)
 
 <a href="https://youtu.be/ByjYE5n3A0k"><img src="https://img.youtube.com/vi/ByjYE5n3A0k/mqdefault.jpg" alt="動画: NXP FRDMボードをArduino IDEで使う" width="320"></a>
 
+**ボードがまだ無い方は**、[MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=ja)で、同じスケッチをブラウザーで試せます。
+
 <a name="1-インストール"></a><a name="11-用意するもの"></a><a name="12-arduino-ideの入手"></a><a name="13-linuxでは-ボードに書き込めるようにする"></a><a name="14-どちらのusbコネクタを使うか"></a><a name="15-ボードパッケージのインストール"></a><a name="16-arduino-ideツールバーの基本"></a><a name="17-ほかのボードで使う"></a><a name="2-動作確認"></a><a name="21-最初のスケッチ-オンボードledを点滅させる"></a><a name="22-シリアル出力"></a>
 ## 用意するもの
 
@@ -167,6 +169,8 @@ void loop() {
 
 ボタンは、押すと`LOW`、離すと`HIGH`になります。LEDは`LOW`で点くので、読んだ値をそのまま渡せば、押している間だけ光ります。
 
+**やってみよう**: SW3で、別の色を光らせてみましょう。`SW3`と`LEDR`の`pinMode`を1行ずつと、`digitalWrite`をもう1行足します。
+
 ## 6. 温度を測る
 
 ボードに載っている温度センサーを読みます。**FRDM-MCXA153、FRDM-MCXA156、FRDM-MCXN947**で試せます。FRDM-MCXN236とFRDM-MCXC444には温度センサーがないので、飛ばしてください。
@@ -205,6 +209,8 @@ void loop() {
 
 シリアルモニタに、1秒ごとに温度が出ます（開き方は[4](#4-文字を表示する)と同じです）。センサーに指を当てると上がります。センサーは、`P1755`と書かれた小さな黒い部品です。そばに、FRDM-MCXA153では`U8`、FRDM-MCXA156では`U5`、FRDM-MCXN947では`U6`と印刷してあります。
 
+**やってみよう**: **Tools → Serial Plotter**を開いて、センサーに指を当ててみましょう。数字が、グラフになります。
+
 ## うまくいかないときは
 
 [困ったとき](docs/troubleshooting.ja.md)に、症状ごとの直し方があります。ポートが出ないときは、まずケーブルを別のものに替え、右側のコネクタに挿してあるかを確かめてください。
@@ -215,6 +221,7 @@ void loop() {
 
 | やりたいこと | 見るところ |
 |---|---|
+| 遊びながら覚える（小さなミッション。ボードは無くてもよい） | [MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=ja) |
 | つまみやセンサーの値を読む | [`analogRead`](docs/more_sketches.ja.md#アナログ入力-analogread) |
 | LEDの明るさを変える | [`analogWrite`](docs/more_sketches.ja.md#pwm出力-analogwrite) |
 | 音を鳴らす | [`tone`](docs/more_sketches.ja.md#音-tone--notone) |

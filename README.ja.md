@@ -5,15 +5,24 @@
   <em>FRDM-MCXA153</em>
 </p>
 
-NXP FRDM MCXシリーズボード向けのArduinoボードサポートパッケージです。Arduino IDEで、いつものArduino APIを使ってスケッチを書けます。
+**NXPのFRDMボードを、Arduinoとして使えます。** Arduino IDEで、いつもの関数でスケッチを書いて、Uploadを押すだけです。5種類のボードに対応し、macOS・Windows・Linuxで使えます。無料のオープンソースです。
 
 English version → [README.md](README.md)
 
-**初めての方は**[チュートリアル日本語版](TUTORIAL.ja.md)（[英語版もあります](TUTORIAL.md)）から始めてください。インストールからLEDの点滅までを6分で見られる[![youtube](img/youtube.png) 入門の動画](https://youtu.be/ByjYE5n3A0k)（[英語版](https://youtu.be/LaySKRQh7mo)）もあります。
+| ボタンを押すと、LEDが光る | つまみを回すと、明るさが変わる |
+|---|---|
+| <img src="img/motion/button.gif" alt="スケッチと、SW2を押している間だけ緑のLEDが光るボード" width="400"> | <img src="img/motion/analog_write.gif" alt="スケッチと、ブレッドボードのつまみとLED、つまみで変わるPWMの波形" width="400"> |
 
-> **注**: mcx-arduino-coreは独立したコミュニティプロジェクトで、Arduino公式の
-> [ArduinoCore-zephyr](https://github.com/arduino/ArduinoCore-zephyr)の一部ではありません。
-> [ArduinoCore-zephyrとの関係](#arduinocore-zephyrとの関係)を参照してください。
+## どこから始める？
+
+| いまの状況 | ここから |
+|---|---|
+| ボードをまだ持っていない、まず試してみたい | 🎮 [MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=ja)：ブラウザーの中のボードで、12の小さなミッション |
+| ボードが手元にある | 📖 [チュートリアル](TUTORIAL.ja.md)：インストールから、LEDの点滅、ボタン、温度計まで |
+| 先に動画で見たい | 🎬 [入門の動画](https://youtu.be/ByjYE5n3A0k)（6分） |
+| チュートリアルが終わった | 🔧 [作例集](docs/more_sketches.ja.md)：つまみ、音、センサー、ネットワーク |
+| Arduino UNOを使っていた | 🔁 [Arduino UNOから来た方へ](docs/coming_from_uno.ja.md)：UNOと違う所。**ピンは5Vではなく3.3Vです** |
+| AIにスケッチを書いてもらう | 🤖 [このリンクも一緒に](#aiにスケッチを書いてもらうとき)渡してください |
 
 ## 対応ボード
 
@@ -32,6 +41,14 @@ English version → [README.md](README.md)
 
 **ピンは5Vではなく3.3Vです。** 5Vの部品やUNO用のシールドをつなぐ前に、[Arduino UNOから来た方へ](docs/coming_from_uno.ja.md)を見てください。
 
+### AIにスケッチを書いてもらうとき
+
+次の文も一緒に渡してください。AIはこのボードをよく知らないので、これが無いと、違うピンや、もう無い名前を使うことがよくあります（ボード名は、お使いのものに直してください）。
+
+```
+先に https://teddokano.github.io/mcx-arduino-core/llms.txt を読んでください。ボードはFRDM-MCXA153です。
+```
+
 ## インストール
 
 1. [Arduino IDE](https://docs.arduino.cc/software/ide/) 2.xを開く
@@ -48,7 +65,7 @@ English version → [README.md](README.md)
 
 インストール→ビルド→書き込みの流れは、**macOS・Windows 11・Linux**で確かめてあります。
 
-**Windowsで0.12.0〜1.0.0から上げるとき**は、1.0.1以降へ直接上げてください。1.0.0へ上げると、「Cannot upgrade platform: ... mcx-discovery-windows-amd64.exe: Access is denied」で失敗します。IDEがこのプログラムを動かしたままにしているので、WindowsがBoards Managerに古い版を消させないためです。1.0.1からはこのプログラムをコアと別に入れ、上げるときに古いほうを先に止めます。それでもこのエラーで失敗したときは、Arduino IDEを閉じ、エクスプローラーで古い版のフォルダー`%LOCALAPPDATA%\Arduino15\packages\nxp\hardware\mcx\<古い版>`を消してから、IDEを起動して新しい版を入れ直してください。
+Windowsで、更新が「Access is denied」で失敗するときは、[困ったとき](docs/troubleshooting.ja.md#windowsで更新がaccess-is-deniedで失敗する)を見てください。
 
 ## サンプルスケッチ
 
@@ -135,13 +152,14 @@ LinkServerが要るのは、FRDM-MCXC444と、FRDM-MCXN236のデバッグだけ�
 - **文字列と出力**: `String`、`Print`/`Stream`/`Printable`の基底クラス、`F()`/`PROGMEM`、UNO R3/R4の関数とマクロ
 - **同梱ライブラリ**: `EEPROM`、`Servo`、タイマー割り込みの`MsTimer2`・`TimerOne`・`mcxTicker`、ウォッチドッグ（`<avr/wdt.h>`と`WDT`）、`mcxRCServo`と`mcxPinState`（[それぞれ何のためのものか](docs/bundled_libraries.ja.md)）
 - **Ethernet**: どのボードでも公式のEthernetライブラリとWIZnetのW5500のモジュールで、FRDM-MCXN947ではオンボードのEthernetを同梱の`MCXEthernet`で（TLS・IPv6・Wi-Fiは非対応）
-- **サードパーティのライブラリ**: `Print`・`Stream`・`Wire`を使うもの（ArduinoJson、LiquidCrystal、Adafruitのセンサーのライブラリなど）
+- **サードパーティのライブラリ**: `Print`・`Stream`・`Wire`を使うもの（ArduinoJson、LiquidCrystal、Adafruitのセンサーのライブラリ、I2CのOLEDのAdafruit SSD1306とU8g2など）
 
 ボードごとに何が使えるか、関数ごとの細かい点と制限は、[API_COMPATIBILITY.md](API_COMPATIBILITY.md)にあります（英語のみ）。
 
 ## ドキュメント
 
-- [チュートリアル](TUTORIAL.ja.md)（[英語版](TUTORIAL.md)）— インストールから最初のスケッチまで。ボードとUSBケーブル1本で
+- [MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=ja) — ブラウザーの中のFRDM-MCXA153で学ぶArduino。12の小さなミッション（[docs/play/](docs/play)）
+- [チュートリアル](TUTORIAL.ja.md)（[英語版](TUTORIAL.md)）— インストールから最初のスケッチまで。ボードとUSBケーブル1本で。1〜4節は[![youtube](img/youtube.png) 動画](https://youtu.be/ByjYE5n3A0k)（[英語版](https://youtu.be/LaySKRQh7mo)）もあります
 - [作例集](docs/more_sketches.ja.md) — 機能ごとの短いスケッチと配線図
 - [困ったとき](docs/troubleshooting.ja.md) — 症状ごとの直し方
 - [Arduino UNOから来た方へ](docs/coming_from_uno.ja.md) — UNOと違う所と、UNO向けのシールドやスケッチを使う前に確かめること
@@ -224,8 +242,8 @@ MIT License — [LICENSE](LICENSE)を参照。ほかのプロジェクトから�
 
 ## ArduinoCore-zephyrとの関係
 
-Arduino公式の[ArduinoCore-zephyr](https://github.com/arduino/ArduinoCore-zephyr)は、FRDM-MCXN947を含む一部のNXP MCXボードに対応していますが、FRDM-MCXA153には対応していません。
-その作りには、FRDM-MCXA153の24KBよりずっと多くのRAMが要るためです。mcx-arduino-coreはArduinoとは無関係の独立プロジェクトで、FRDM-MCXA153のようなボードをカバーするためにあります。
+mcx-arduino-coreは独立したコミュニティのプロジェクトで、ArduinoやNXPの製品ではありません。Arduino公式の[ArduinoCore-zephyr](https://github.com/arduino/ArduinoCore-zephyr)は、FRDM-MCXN947を含む一部のNXP MCXボードに対応していますが、FRDM-MCXA153には対応していません。
+その作りには、FRDM-MCXA153の24KBよりずっと多くのRAMが要るためです。mcx-arduino-coreは、FRDM-MCXA153のようなボードをカバーするためにあります。
 
 2つのコアは1つのArduino IDEに一緒に入れられます。ただし、ArduinoCore-zephyrのZephyr Community BoardsのボードはUSBのIDだけでどのMCU-Linkのポートにも当てはまるので、入っているとIDEがボードを自動で選びません。[困ったとき](docs/troubleshooting.ja.md)を参照してください。
 
