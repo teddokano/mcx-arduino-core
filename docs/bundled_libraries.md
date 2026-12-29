@@ -279,7 +279,7 @@ void loop() {
 ```
 
 A tool for debugging, not for a finished sketch. The
-[mcxPinState guide](mcxpinstate_guide.md) explains how to read the table and a
+[mcxPinState guide](advanced/mcxpinstate_guide.md) explains how to read the table and a
 conflict. Examples: `BasicPinDump`, `ConflictDemo`, `PullModeCheck`,
 `MultiPeripheralDump`, `CombinedPeripheralsAudit`.
 

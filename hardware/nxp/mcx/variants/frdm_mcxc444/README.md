@@ -67,7 +67,7 @@ have it).
 To bring the board up, run
 [`examples/Arduino_compatible_API/test_bringup_C444`](../../../../../examples/Arduino_compatible_API/test_bringup_C444)
 first: with nothing wired, it checks what
-[docs/porting_a_new_board.md](../../../../../docs/porting_a_new_board.md) brings
+[docs/advanced/porting_a_new_board.md](../../../../../docs/advanced/porting_a_new_board.md) brings
 up, in that order, in one sketch.
 
 The record of the port (what was checked on the board, and the bugs found

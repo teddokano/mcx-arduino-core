@@ -56,7 +56,7 @@ The board goes **from top to bottom, one line at a time**. It does what is betwe
 and then what is between those of `loop()`, over and over until you stop it. On, wait, off, wait, and back to the top:
 that is a blink.
 
-<img src="../img/setup_loop.svg" alt="Run, then setup() once, then the four steps of loop() from top to bottom, and an arrow from the last step back to the first: again" width="640">
+<img src="../../img/setup_loop.svg" alt="Run, then setup() once, then the four steps of loop() from top to bottom, and an arrow from the last step back to the first: again" width="640">
 
 One instruction looks like this:
 
@@ -258,7 +258,7 @@ When a sketch does something you didn't expect, print the numbers you wonder abo
 5. **Ask an AI.** Give it the text under "With an AI as your tutor" at the bottom of the Playground, and it starts with
    hints. Paste your code and the error message too.
 
-The Arduino IDE says it in other words: [how to read them](troubleshooting.md#a-mistake-in-the-sketch).
+The Arduino IDE says it in other words: [how to read them](../troubleshooting.md#a-mistake-in-the-sketch).
 
 **You can leave a line you don't understand as it is.** The missions can be solved without knowing what every line does.
 
@@ -283,8 +283,8 @@ There is no need to go in order. Start with the one that looks like fun.
 
 ## Next
 
-- **Run it on a real board**: the [tutorial](../TUTORIAL.md). The sketches on this page work on a real board as they are.
+- **Run it on a real board**: the [tutorial](../../TUTORIAL.md). The sketches on this page work on a real board as they are.
 - **Make something of your own**: [Small projects](projects.md), step by step, with hints
-- **Use a knob, sounds and sensors**: [More sketches](more_sketches.md)
+- **Use a knob, sounds and sensors**: [More sketches](../more_sketches.md)
 - **Look things up**: Arduino's own [Language Reference](https://docs.arduino.cc/language-reference/) explains the
   instructions one by one.

@@ -114,7 +114,7 @@ sketch.ino:7:13: error: expected ';' before 'digitalWrite'
 - a `;` right after `if (...)` or `for (...)`: what is inside `{ }` then runs once, whatever the condition says
 - `=` used to compare a variable, as in `if (count = 3)`: it is always true, and `count` becomes 3
 
-[Your first code](first_code.md) explains how to write a sketch. If the message doesn't help, paste the sketch into
+[Your first code](beginner/first_code.md) explains how to write a sketch. If the message doesn't help, paste the sketch into
 [MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=en), which says it in plainer words (as long as
 the sketch uses only what the Playground knows).
 

@@ -51,7 +51,7 @@ works — no extra setup needed.
 
 ## Measured cost
 
-[`examples/Arduino_compatible_API/test_GPIO_toggle_speed_SDK_API/`](../examples/Arduino_compatible_API/test_GPIO_toggle_speed_SDK_API/test_GPIO_toggle_speed_SDK_API.ino)
+[`examples/Arduino_compatible_API/test_GPIO_toggle_speed_SDK_API/`](../../examples/Arduino_compatible_API/test_GPIO_toggle_speed_SDK_API/test_GPIO_toggle_speed_SDK_API.ino)
 runs both paths back to back on the same pin and times them with `micros()`,
 then keeps toggling via the SDK path continuously so the result is also
 visible as a square wave on a scope/logic analyzer. Measured on real
@@ -102,7 +102,7 @@ Arduino's own pins).
 
 ## See also
 
-- [TUTORIAL.md](../TUTORIAL.md) — the standard Arduino API walkthrough
+- [TUTORIAL.md](../../TUTORIAL.md) — the standard Arduino API walkthrough
 - [advanced_r01lib_i3c.md](advanced_r01lib_i3c.md) — using r01lib classes
   directly for functionality the Arduino API layer doesn't expose at all
 - [mcxpinstate_guide.md](mcxpinstate_guide.md) — checking what's actually

@@ -273,7 +273,7 @@ void loop() {
 ```
 
 デバッグのための道具で、仕上げたスケッチに残すものではありません。表と取り合いの
-読み方は[mcxPinStateのガイド](mcxpinstate_guide.md)（英語）にあります。作例:
+読み方は[mcxPinStateのガイド](advanced/mcxpinstate_guide.md)（英語）にあります。作例:
 `BasicPinDump`、`ConflictDemo`、`PullModeCheck`、`MultiPeripheralDump`、
 `CombinedPeripheralsAudit`。
 

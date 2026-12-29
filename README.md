@@ -19,11 +19,11 @@ click Upload. It works on five boards, on macOS, Windows and Linux, and it is fr
 | You | Start here |
 |---|---|
 | have no board yet, or just want a look | 🎮 [MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=en): twelve small missions with a simulated board, in the browser |
-| wonder what to buy | 🛒 [Choosing a board and parts](docs/parts_and_wiring.md): which board, which parts, and how a breadboard works |
+| wonder what to buy | 🛒 [Choosing a board and parts](docs/beginner/parts_and_wiring.md): which board, which parts, and how a breadboard works |
 | have a board on the desk | 📖 the [tutorial](TUTORIAL.md): from installing to a blinking LED, a button and a thermometer |
 | would rather watch first | 🎬 the [getting-started video](https://youtu.be/LaySKRQh7mo) (6 minutes) |
 | have done the tutorial | 🔧 [More sketches](docs/more_sketches.md): knobs, sounds, sensors, the network |
-| want to make something | 🎲 [Small projects](docs/projects.md): a dice, a game for two, a lock, a timer, a music box |
+| want to make something | 🎲 [Small projects](docs/beginner/projects.md): a dice, a game for two, a lock, a timer, a music box |
 | come from Arduino UNO | 🔁 [Coming from Arduino UNO](docs/coming_from_uno.md): what is different. **The pins are 3.3V, not 5V** |
 | have an AI write your sketches | 🤖 [Give it this link](#asking-an-ai-to-write-a-sketch) as well |
 
@@ -198,46 +198,57 @@ in [API_COMPATIBILITY.md](API_COMPATIBILITY.md).
 
 ## Documentation
 
+### Start here
+
 - [MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=en) — learn Arduino in the browser, with a
   simulated FRDM-MCXA153 and twelve small missions ([docs/play/](docs/play))
-- [Your first code](docs/first_code.md) — for someone who has never written
+- [Your first code](docs/beginner/first_code.md) — for someone who has never written
   any: how to read and write a sketch, to read next to the Playground
-- [Choosing a board and parts, and wiring them](docs/parts_and_wiring.md) —
+- [Choosing a board and parts, and wiring them](docs/beginner/parts_and_wiring.md) —
   for people new to electronics
-- [Small projects](docs/projects.md) — five things to make step by step, with
-  hints; four need only the board
 - [Tutorial](TUTORIAL.md) ([日本語版](TUTORIAL.ja.md)) — from installation to
   the first sketches, with the board and one USB cable. Sections 1 to 4 are
   also a [![youtube](img/youtube.png) video](https://youtu.be/LaySKRQh7mo)
   ([日本語版](https://youtu.be/ByjYE5n3A0k))
+- [Small projects](docs/beginner/projects.md) — five things to make step by step, with
+  hints; four need only the board
+
+### Use it
+
 - [More sketches](docs/more_sketches.md) — one for each feature, with wiring
   figures
-- [Troubleshooting](docs/troubleshooting.md) — what to do, by what you see
-- [Coming from Arduino UNO](docs/coming_from_uno.md) — what is different, and
-  what to check before using a UNO shield or sketch
-- [API_COMPATIBILITY.md](API_COMPATIBILITY.md) — the full API support
-  table, with each board's differences and limits
 - [Bundled libraries](docs/bundled_libraries.md) — what each bundled
   library is for, with a short sketch
+- [Coming from Arduino UNO](docs/coming_from_uno.md) — what is different, and
+  what to check before using a UNO shield or sketch
+- [Troubleshooting](docs/troubleshooting.md) — what to do, by what you see
+
+### Look it up
+
+- [API_COMPATIBILITY.md](API_COMPATIBILITY.md) — the full API support
+  table, with each board's differences and limits
 - Pin mapping: [FRDM-MCXA153](PIN_MAPPING_A153.md),
   [FRDM-MCXA156](PIN_MAPPING_A156.md), [FRDM-MCXN947](PIN_MAPPING_N947.md),
   [FRDM-MCXN236](PIN_MAPPING_N236.md), [FRDM-MCXC444](PIN_MAPPING_C444.md)
 - [API reference](https://teddokano.github.io/mcx-arduino-core/api/) — the
   Doxygen class reference (also in [docs/api/](docs/api/index.html))
-- [CHANGELOG.md](CHANGELOG.md) — what changed in each release
-- [llms.txt](https://teddokano.github.io/mcx-arduino-core/llms.txt) — for
-  LLMs and AI coding tools: these documents, with a few points to know
-  before writing a sketch for this core
-- Advanced guides, past the standard Arduino API:
-  [calling the MCUXpresso SDK directly](docs/advanced_sdk_tuning.md),
-  [native I3C via r01lib](docs/advanced_r01lib_i3c.md), and
-  [debugging pin ownership with mcxPinState](docs/mcxpinstate_guide.md)
-- [Porting a new board](docs/porting_a_new_board.md) — adding another
-  FRDM-MCX board to this core
 - [`examples/Arduino_compatible_API/`](examples/Arduino_compatible_API) —
   one focused sketch per feature (more of them than the documents show), and
   [`examples/release_check/`](examples/release_check) for a quick pass over
   most of them in a handful of uploads
+- [CHANGELOG.md](CHANGELOG.md) — what changed in each release
+- [llms.txt](https://teddokano.github.io/mcx-arduino-core/llms.txt) — for
+  LLMs and AI coding tools: these documents, with a few points to know
+  before writing a sketch for this core
+
+### Go further
+
+- Advanced guides, past the standard Arduino API:
+  [calling the MCUXpresso SDK directly](docs/advanced/advanced_sdk_tuning.md),
+  [native I3C via r01lib](docs/advanced/advanced_r01lib_i3c.md), and
+  [debugging pin ownership with mcxPinState](docs/advanced/mcxpinstate_guide.md)
+- [Porting a new board](docs/advanced/porting_a_new_board.md) — adding another
+  FRDM-MCX board to this core
 - [Let the Elves See the Shoes](docs/let_the_elves_see_the_shoes.md) — an
   article on how this project is developed with a coding agent, and how the
   boards tell it what really happened
@@ -273,7 +284,7 @@ mcx-arduino-core/
 │   │   ├── TimerOne/          #   TimerOne's API: a function every N us, without its PWM (lives here)
 │   │   ├── WDT/               #   The UNO R4's WDT API: the watchdog (lives here; <avr/wdt.h> is in the core)
 │   │   ├── mcxTicker/         #   The ESP32/ESP8266 cores' Ticker API: many functions, each every N ms (lives here)
-│   │   ├── mcxPinState/       #   Pin-ownership debugging (see docs/mcxpinstate_guide.md);
+│   │   ├── mcxPinState/       #   Pin-ownership debugging (see docs/advanced/mcxpinstate_guide.md);
 │   │   │                      #   developed in its own repo, synced here at release time
 │   │   └── mcxRCServo/        #   RC servo driver for the PWM pins; likewise synced
 │   ├── tools/

@@ -1,6 +1,6 @@
 /** FRDM-MCXC444 bring-up: the first sketch to run on a new board.
  *
- *  Goes through docs/porting_a_new_board.md's bring-up order in one sketch,
+ *  Goes through docs/advanced/porting_a_new_board.md's bring-up order in one sketch,
  *  with nothing wired to the board: the red LED, Serial, clocks, millis()/
  *  micros(), every header pin's pull-up and pull-down, pin interrupts,
  *  analogRead() (against the ADC's own internal references), analogWrite()

@@ -91,7 +91,7 @@ sketch.ino:7:13: error: expected ';' before 'digitalWrite'
 - `if (...)`や`for (...)`のすぐあとに`;`がある。`{ }`の中が、条件に関係なく1回だけ動きます
 - `if (count = 3)`のように、変数を`=`で比べている。いつも「当たっている」ことになり、`count`も3に変わります
 
-コードの書き方は、[はじめてのコード](first_code.ja.md)で説明しています。原因が分からないときは、スケッチを[MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=ja)に貼り付けると、日本語のメッセージで確かめられます（Playgroundが知っている命令だけのスケッチに限ります）。
+コードの書き方は、[はじめてのコード](beginner/first_code.ja.md)で説明しています。原因が分からないときは、スケッチを[MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=ja)に貼り付けると、日本語のメッセージで確かめられます（Playgroundが知っている命令だけのスケッチに限ります）。
 
 ## `redefinition of 'void setup()'`と出る
 

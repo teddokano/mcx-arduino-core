@@ -30,8 +30,8 @@
 | 使い方の入門 | [TUTORIAL.md](TUTORIAL.md) / [TUTORIAL.ja.md](TUTORIAL.ja.md) |
 | クラス・関数のリファレンス | `docs/api/`（Doxygen生成、リリース前に再生成する） |
 | LLM・AIのツール向けの案内 | [docs/llms.txt](docs/llms.txt)（Pagesで`https://teddokano.github.io/mcx-arduino-core/llms.txt`。0.12.0から） |
-| ボードを追加する手順 | [docs/porting_a_new_board.md](docs/porting_a_new_board.md) |
-| 上級者向けの個別トピック | `docs/advanced_sdk_tuning.md` / `docs/advanced_r01lib_i3c.md` / `docs/mcxpinstate_guide.md` |
+| ボードを追加する手順 | [docs/advanced/porting_a_new_board.md](docs/advanced/porting_a_new_board.md) |
+| 上級者向けの個別トピック | `docs/advanced/advanced_sdk_tuning.md` / `docs/advanced/advanced_r01lib_i3c.md` / `docs/advanced/mcxpinstate_guide.md` |
 | リリース前の実機チェック手順 | [examples/release_check/README.md](examples/release_check/README.md) |
 | 過去の作業記録・バグの切り分け経緯 | [docs/DEVELOPMENT_LOG.md](docs/DEVELOPMENT_LOG.md) |
 | ボード別の前提・決定（A156 / N236 / C444） | [docs/dev_notes/board_A156.md](docs/dev_notes/board_A156.md) / [board_N236.md](docs/dev_notes/board_N236.md) / [board_C444.md](docs/dev_notes/board_C444.md)（そのボードの分岐を触る前に読む） |

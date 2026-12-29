@@ -18,11 +18,11 @@ English version → [README.md](README.md)
 | いまの状況 | ここから |
 |---|---|
 | ボードをまだ持っていない、まず試してみたい | 🎮 [MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=ja)：ブラウザーの中のボードで、12の小さなミッション |
-| 何を買えばいいか知りたい | 🛒 [ボードと部品の選び方、配線の基本](docs/parts_and_wiring.ja.md)：どのボードか、どの部品か、ブレッドボードのしくみ |
+| 何を買えばいいか知りたい | 🛒 [ボードと部品の選び方、配線の基本](docs/beginner/parts_and_wiring.ja.md)：どのボードか、どの部品か、ブレッドボードのしくみ |
 | ボードが手元にある | 📖 [チュートリアル](TUTORIAL.ja.md)：インストールから、LEDの点滅、ボタン、温度計まで |
 | 先に動画で見たい | 🎬 [入門の動画](https://youtu.be/ByjYE5n3A0k)（6分） |
 | チュートリアルが終わった | 🔧 [作例集](docs/more_sketches.ja.md)：つまみ、音、センサー、ネットワーク |
-| 何か作ってみたい | 🎲 [小さな作品集](docs/projects.ja.md)：さいころ、早押し対決、暗証番号の鍵、タイマー、音楽箱 |
+| 何か作ってみたい | 🎲 [小さな作品集](docs/beginner/projects.ja.md)：さいころ、早押し対決、暗証番号の鍵、タイマー、音楽箱 |
 | Arduino UNOを使っていた | 🔁 [Arduino UNOから来た方へ](docs/coming_from_uno.ja.md)：UNOと違う所。**ピンは5Vではなく3.3Vです** |
 | AIにスケッチを書いてもらう | 🤖 [このリンクも一緒に](#aiにスケッチを書いてもらうとき)渡してください |
 
@@ -160,26 +160,37 @@ LinkServerが要るのは、FRDM-MCXC444と、FRDM-MCXN236のデバッグだけ�
 
 ## ドキュメント
 
+### はじめての方へ
+
 - [MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=ja) — ブラウザーの中のFRDM-MCXA153で学ぶArduino。12の小さなミッション（[docs/play/](docs/play)）
-- [はじめてのコード](docs/first_code.ja.md) — コードを書いたことがない方へ。スケッチの読み方と書き方を、Playgroundで試しながら
-- [ボードと部品の選び方、配線の基本](docs/parts_and_wiring.ja.md) — 電子工作が初めての方へ
-- [小さな作品集](docs/projects.ja.md) — ヒントを見ながら少しずつ作る5つの課題。4つはボードだけでできます
+- [はじめてのコード](docs/beginner/first_code.ja.md) — コードを書いたことがない方へ。スケッチの読み方と書き方を、Playgroundで試しながら
+- [ボードと部品の選び方、配線の基本](docs/beginner/parts_and_wiring.ja.md) — 電子工作が初めての方へ
 - [チュートリアル](TUTORIAL.ja.md)（[英語版](TUTORIAL.md)）— インストールから最初のスケッチまで。ボードとUSBケーブル1本で。1〜4節は[![youtube](img/youtube.png) 動画](https://youtu.be/ByjYE5n3A0k)（[英語版](https://youtu.be/LaySKRQh7mo)）もあります
+- [小さな作品集](docs/beginner/projects.ja.md) — ヒントを見ながら少しずつ作る5つの課題。4つはボードだけでできます
+
+### 使う
+
 - [作例集](docs/more_sketches.ja.md) — 機能ごとの短いスケッチと配線図
-- [困ったとき](docs/troubleshooting.ja.md) — 症状ごとの直し方
-- [Arduino UNOから来た方へ](docs/coming_from_uno.ja.md) — UNOと違う所と、UNO向けのシールドやスケッチを使う前に確かめること
-- [API_COMPATIBILITY.md](API_COMPATIBILITY.md) — APIの対応表。ボードごとの違いと制限も（英語のみ）
 - [同梱ライブラリ](docs/bundled_libraries.ja.md) — 同梱ライブラリそれぞれが何のためのものかと、短いスケッチ
+- [Arduino UNOから来た方へ](docs/coming_from_uno.ja.md) — UNOと違う所と、UNO向けのシールドやスケッチを使う前に確かめること
+- [困ったとき](docs/troubleshooting.ja.md) — 症状ごとの直し方
+
+### 調べる
+
+- [API_COMPATIBILITY.md](API_COMPATIBILITY.md) — APIの対応表。ボードごとの違いと制限も（英語のみ）
 - ピン配置: [FRDM-MCXA153](PIN_MAPPING_A153.md)、[FRDM-MCXA156](PIN_MAPPING_A156.md)、[FRDM-MCXN947](PIN_MAPPING_N947.md)、[FRDM-MCXN236](PIN_MAPPING_N236.md)、[FRDM-MCXC444](PIN_MAPPING_C444.md)（英語のみ）
 - [APIリファレンス](https://teddokano.github.io/mcx-arduino-core/api/) — Doxygenのクラスリファレンス（[docs/api/](docs/api/index.html)にも同じもの。英語のみ）
+- [`examples/Arduino_compatible_API/`](examples/Arduino_compatible_API) — 機能ごとの単体のサンプル（作例集より多くあります）。少ない書き込み回数でひと通り確かめるなら[`examples/release_check/`](examples/release_check)
 - [CHANGELOG.md](CHANGELOG.md) — リリースごとの変更点（英語のみ）
 - [llms.txt](https://teddokano.github.io/mcx-arduino-core/llms.txt) — LLMやAIのコーディングツール向けに、これらの文書と、このコアでスケッチを書く前に知っておくことをまとめたもの（英語）
+
+### もっと深く
+
 - 標準Arduino APIの先にある上級者向けガイド（英語のみ）:
-  [MCUXpresso SDKを直接呼び出す](docs/advanced_sdk_tuning.md)、
-  [r01libによるネイティブI3C](docs/advanced_r01lib_i3c.md)、
-  [mcxPinStateによるピン所有状況のデバッグ](docs/mcxpinstate_guide.md)
-- [新しいボードの移植](docs/porting_a_new_board.md) — このコアにFRDM-MCXボードを追加する手順（英語のみ）
-- [`examples/Arduino_compatible_API/`](examples/Arduino_compatible_API) — 機能ごとの単体のサンプル（作例集より多くあります）。少ない書き込み回数でひと通り確かめるなら[`examples/release_check/`](examples/release_check)
+  [MCUXpresso SDKを直接呼び出す](docs/advanced/advanced_sdk_tuning.md)、
+  [r01libによるネイティブI3C](docs/advanced/advanced_r01lib_i3c.md)、
+  [mcxPinStateによるピン所有状況のデバッグ](docs/advanced/mcxpinstate_guide.md)
+- [新しいボードの移植](docs/advanced/porting_a_new_board.md) — このコアにFRDM-MCXボードを追加する手順（英語のみ）
 - [小人に靴を見せよう：AIが実機の結果を自分で確かめられるようにする](https://qiita.com/teddokano/items/1631cc3176f9f8328ad1) — このプロジェクトをAIのコーディングエージェントとどう開発しているか、実機の結果をどうエージェントに返しているかの記事（Qiita。[英語版](docs/let_the_elves_see_the_shoes.md)）
 
 ## アーキテクチャ
@@ -209,7 +220,7 @@ mcx-arduino-core/
 │   │   ├── TimerOne/          #   TimerOneと同じAPI、Nマイクロ秒ごとに関数を呼ぶ。PWMの関数は無し（本体はここ）
 │   │   ├── WDT/               #   UNO R4のWDTと同じAPI、ウォッチドッグ（本体はここ。<avr/wdt.h>はコアにある）
 │   │   ├── mcxTicker/         #   ESP32・ESP8266のコアのTickerと同じAPI、いくつもの関数をそれぞれNミリ秒ごとに（本体はここ）
-│   │   ├── mcxPinState/       #   ピン所有状況のデバッグ（docs/mcxpinstate_guide.md参照）。
+│   │   ├── mcxPinState/       #   ピン所有状況のデバッグ（docs/advanced/mcxpinstate_guide.md参照）。
 │   │   │                      #   開発は専用リポジトリで行い、リリース時にここへ同期
 │   │   └── mcxRCServo/        #   PWMのピンからRCサーボを駆動。同じく同期
 │   ├── tools/

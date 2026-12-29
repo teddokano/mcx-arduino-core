@@ -4,7 +4,7 @@
 
 ボードや部品がなくても、多くはブラウザーで試せます: [MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=ja)
 
-ブレッドボードが初めての方は、[ボードと部品の選び方、配線の基本](parts_and_wiring.ja.md)を見てください。
+ブレッドボードが初めての方は、[ボードと部品の選び方、配線の基本](beginner/parts_and_wiring.ja.md)を見てください。
 
 English version → [more_sketches.md](more_sketches.md)
 

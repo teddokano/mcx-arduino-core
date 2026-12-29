@@ -2,7 +2,7 @@
 
 [English](projects.md)
 
-[MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=ja)のミッションや[入門チュートリアル](../TUTORIAL.ja.md)が終わって、「自分で何か作ってみたい」と思った人のための課題です。どれも、いくつかの小さな段階に分けてあります。
+[MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=ja)のミッションや[入門チュートリアル](../../TUTORIAL.ja.md)が終わって、「自分で何か作ってみたい」と思った人のための課題です。どれも、いくつかの小さな段階に分けてあります。
 
 | 作品 | 要る部品 | 新しく出てくること |
 |---|---|---|
@@ -283,7 +283,7 @@ void loop() {
 
 ## 4. キッチンタイマー
 
-SW2を押すたびに10秒増え、SW3で始まります。時間が来ると、赤が点滅して知らせます。圧電ブザーがあれば、`D13`と`GND`の間につなぐと、音も鳴ります（[配線図](more_sketches.ja.md#音-tone--notone)）。
+SW2を押すたびに10秒増え、SW3で始まります。時間が来ると、赤が点滅して知らせます。圧電ブザーがあれば、`D13`と`GND`の間につなぐと、音も鳴ります（[配線図](../more_sketches.ja.md#音-tone--notone)）。
 
 **段階1**: SW2を押すたびに、シリアルモニタの数が10ずつ増える。
 
@@ -369,7 +369,7 @@ FRDM-MCXC444では、`D13`が緑のLEDにもつながっているので、音と
 
 SW2を押すと、「きらきら星」が流れます。つまみで、速さが変わります。
 
-**使うもの**: 圧電ブザー（`D13`と`GND`の間）と、10kΩの可変抵抗（真ん中の足を`A0`へ）。配線図は、[音](more_sketches.ja.md#音-tone--notone)と[つまみ](more_sketches.ja.md#アナログ入力-analogread)にあります。Playgroundでは、[ミッション9](https://teddokano.github.io/mcx-arduino-core/play/?lang=ja&mission=theremin)の画面に、両方ともそろっています。
+**使うもの**: 圧電ブザー（`D13`と`GND`の間）と、10kΩの可変抵抗（真ん中の足を`A0`へ）。配線図は、[音](../more_sketches.ja.md#音-tone--notone)と[つまみ](../more_sketches.ja.md#アナログ入力-analogread)にあります。Playgroundでは、[ミッション9](https://teddokano.github.io/mcx-arduino-core/play/?lang=ja&mission=theremin)の画面に、両方ともそろっています。
 
 > **FRDM-MCXN947では**、可変抵抗を`A2`につなぎ、スケッチの`A0`も`A2`に変えてください。
 
@@ -437,6 +437,6 @@ void loop() {
 ## 作ったものを育てる
 
 - **2つを組み合わせてみる。** 早押しに音を付ける。鍵が開いたら、曲が流れる。
-- **電源を切っても残す。** 最高記録や暗証番号は、[`EEPROM`](more_sketches.ja.md#リセットしても消えないデータ-eeprom)に書いておけます。
+- **電源を切っても残す。** 最高記録や暗証番号は、[`EEPROM`](../more_sketches.ja.md#リセットしても消えないデータ-eeprom)に書いておけます。
 - **部品を足す。** 選び方とつなぎ方は、[ボードと部品の選び方、配線の基本](parts_and_wiring.ja.md)に。
 - **AIと一緒に作る。** Playgroundの下の「AIに先生になってもらう」の文を渡して、作りたいものを相談してみてください。
