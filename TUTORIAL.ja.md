@@ -13,7 +13,7 @@ English version → [TUTORIAL.md](TUTORIAL.md)
 <a name="1-インストール"></a><a name="11-用意するもの"></a><a name="12-arduino-ideの入手"></a><a name="13-linuxでは-ボードに書き込めるようにする"></a><a name="14-どちらのusbコネクタを使うか"></a><a name="15-ボードパッケージのインストール"></a><a name="16-arduino-ideツールバーの基本"></a><a name="17-ほかのボードで使う"></a><a name="2-動作確認"></a><a name="21-最初のスケッチ-オンボードledを点滅させる"></a><a name="22-シリアル出力"></a>
 ## 用意するもの
 
-- **ボード**: FRDM-MCXA153、FRDM-MCXA156、FRDM-MCXN947、FRDM-MCXN236、FRDM-MCXC444のどれか1枚
+- **ボード**: FRDM-MCXA153、FRDM-MCXA156、FRDM-MCXN947、FRDM-MCXN236、FRDM-MCXC444のどれか1枚（[どれを選ぶ？](docs/parts_and_wiring.ja.md#どのボードを選ぶ)）
 - **USB-Cケーブル**: **データ通信対応**のもの。充電専用のケーブルでは動きません
 - **パソコン**（macOS、Windows、Linux）
 - **Arduino IDE 2.x**: まだ入っていなければ、[arduino.cc/en/software](https://www.arduino.cc/en/software)から、お使いのOS用のものをダウンロードしてインストールします。無料です。すでに入っている方は、2.x系ならそのままで使えます（古い1.8.x系では、このページの手順どおりに進めません）
@@ -213,7 +213,7 @@ void loop() {
 
 ## うまくいかないときは
 
-[困ったとき](docs/troubleshooting.ja.md)に、症状ごとの直し方があります。ポートが出ないときは、まずケーブルを別のものに替え、右側のコネクタに挿してあるかを確かめてください。
+[困ったとき](docs/troubleshooting.ja.md)に、症状ごとの直し方があります。ビルドの途中で`error:`と出たら、[スケッチの書き間違い](docs/troubleshooting.ja.md#スケッチの書き間違いでエラーになる)を見てください。ポートが出ないときは、まずケーブルを別のものに替え、右側のコネクタに挿してあるかを確かめてください。
 
 ## 次に何をする？
 
@@ -222,6 +222,8 @@ void loop() {
 | やりたいこと | 見るところ |
 |---|---|
 | 遊びながら覚える（小さなミッション。ボードは無くてもよい） | [MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=ja) |
+| 何か作ってみる（少しずつ、ヒント付き） | [小さな作品集](docs/projects.ja.md) |
+| 部品を買って、つなぐ | [ボードと部品の選び方、配線の基本](docs/parts_and_wiring.ja.md) |
 | つまみやセンサーの値を読む | [`analogRead`](docs/more_sketches.ja.md#アナログ入力-analogread) |
 | LEDの明るさを変える | [`analogWrite`](docs/more_sketches.ja.md#pwm出力-analogwrite) |
 | 音を鳴らす | [`tone`](docs/more_sketches.ja.md#音-tone--notone) |

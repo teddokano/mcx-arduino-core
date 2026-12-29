@@ -8,6 +8,7 @@ English version → [troubleshooting.md](troubleshooting.md)
 |---|---|
 | ボードを追加できない | [出てこない、失敗する](#boards-managerに出てこないインストールに失敗する) |
 | ポートが出ない | [何も表示されない](#tools--portに何も表示されない)、[ボード名が出ない](#ポートにボード名が出ない) |
+| スケッチのエラーが出る | [書き間違い](#スケッチの書き間違いでエラーになる)（`expected ';'`、`was not declared`など） |
 | 書き込めない、ビルドできない | [アップロードに失敗する](#アップロードに失敗する)、[`redefinition`](#redefinition-of-void-setupと出る)、[Zephyrのエラー](#前はビルドできたスケッチがzephyrのエラーで失敗する)、[`cannot specify '-o'`](#cannot-specify--oと出て何もビルドできない)、[`can't create`](#windowsでcant-createと出て何もビルドできない)、[`RED`などが見つからない](#前の版向けのスケッチでredなどが見つからない) |
 | 表示がおかしい | [シリアルモニタ](#シリアルモニタの表示がおかしい) |
 | スケッチが止まる | [赤LEDのSOS](#赤ledがsosで点滅する)、[`analogRead()`](#analogreadでスケッチが止まる) |
@@ -51,6 +52,46 @@ English version → [troubleshooting.md](troubleshooting.md)
 - ボードを2枚以上つないでいるときは、**Tools → Port**でこのボードのポートを選ぶ。スケッチはそのポートのボードに書き込まれます
 - Windowsでは**デバイスマネージャー**でボードのエントリに黄色い警告アイコン（ドライバの問題）が出ていないか確認
 - ポートを掴んだままの他のプログラム（別のシリアルモニタ、ターミナルソフト等）を閉じる
+
+## スケッチの書き間違いでエラーになる
+
+ビルドの途中でエラーが出たら、ほとんどはスケッチの書き間違いです。ボードは壊れていませんし、前に書き込んだスケッチもそのまま残っています。Outputの欄の赤い文字に、場所と理由が書いてあります。
+
+```
+sketch.ino:7:13: error: expected ';' before 'digitalWrite'
+```
+
+`7:13`は「7行目の13文字目」で、`error:`のあとが理由です。読むときのこつは3つです。
+
+- **いちばん上の`error:`から直す。** 1つの間違いから、いくつもエラーが出ることがあります。1つ直したら、もう一度ビルドしてみてください。
+- **その行が正しく見えたら、1つ上の行も見る。** `;`や`)`の忘れは、次の行に来て初めて分かることがあります。
+- **`note:`は手がかり、`warning:`は注意です。** 止まっている原因は`error:`の行です。
+
+| 出る文 | 原因と直し方 |
+|---|---|
+| `expected ';' before ...` | 命令の終わりの`;`がない |
+| `expected ')' before ...` | `)`か、`( )`の中の`,`がない |
+| `expected '}' at end of input` | `}`が足りない。次の`note: to match this '{'`の行にある`{`に、相手がいない |
+| `expected declaration before '}' token` | `}`が1つ多い |
+| `'digitalwrite' was not declared in this scope` | その名前が見つからない。大文字と小文字、つづりを確かめる。変数なら、先に`int count = 0;`のように作る。画面に出す文字なら`" "`で囲む |
+| `... has no member named 'printline'` | `Serial.`などの`.`のあとの名前が違う |
+| `lvalue required as left operand of assignment` | `if`の中で、比べるための`==`が`=`になっている |
+| `missing terminating " character` | `"`を閉じていない |
+| `extended character ... is not valid in an identifier` | 全角の空白や、`“ ”`のような飾りのある引用符が入っている。半角で打ち直す |
+| `expected ';' before '；'` | 全角の`；`になっている。半角で打ち直す |
+| `too few arguments to function ...` | `( )`の中の数が足りない |
+| `a function-definition is not allowed here before '{' token` | その上のどこかで`}`が足りない |
+| `expected constructor, destructor, or type conversion before '(' token` | 命令が`setup()`と`loop()`の外にある |
+| ``undefined reference to `loop()'`` | `loop()`がない。`Loop`のように大文字になっていないかも見る（`setup()`も同じ） |
+| `fatal error: ....h: No such file or directory` | そのライブラリが入っていない。**Tools → Manage Libraries...** で探して入れる |
+| `redefinition of 'void setup()'` | [次の節](#redefinition-of-void-setupと出る) |
+
+**エラーが出ないのに、動きがおかしいとき**は、次の2つも見てください。どちらも文法としては正しいので、エラーになりません。
+
+- `if (...)`や`for (...)`のすぐあとに`;`がある。`{ }`の中が、条件に関係なく1回だけ動きます
+- `if (count = 3)`のように、変数を`=`で比べている。いつも「当たっている」ことになり、`count`も3に変わります
+
+コードの書き方は、[はじめてのコード](first_code.ja.md)で説明しています。原因が分からないときは、スケッチを[MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=ja)に貼り付けると、日本語のメッセージで確かめられます（Playgroundが知っている命令だけのスケッチに限ります）。
 
 ## `redefinition of 'void setup()'`と出る
 

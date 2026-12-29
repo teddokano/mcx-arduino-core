@@ -18,7 +18,7 @@ sketches from this page as you watch.
 ## What you need
 
 - **A board**: FRDM-MCXA153, FRDM-MCXA156, FRDM-MCXN947, FRDM-MCXN236 or
-  FRDM-MCXC444
+  FRDM-MCXC444 ([which one?](docs/parts_and_wiring.md#which-board))
 - **A USB-C cable** that carries **data**. A charge-only one doesn't work
 - **A computer** with macOS, Windows or Linux
 - **Arduino IDE 2.x**: if you don't have it yet, download the one for your
@@ -268,7 +268,8 @@ FRDM-MCXA153, `U5` on FRDM-MCXA156 and `U6` on FRDM-MCXN947.
 
 ## If something doesn't work
 
-[Troubleshooting](docs/troubleshooting.md) goes by what you see. If there is no
+[Troubleshooting](docs/troubleshooting.md) goes by what you see. For an `error:` while the sketch is built, see
+[A mistake in the sketch](docs/troubleshooting.md#a-mistake-in-the-sketch). If there is no
 port, try another cable first, and check that it is in the right-hand connector.
 
 ## What next?
@@ -279,6 +280,8 @@ signal to them.**
 | I want to | See |
 |---|---|
 | Learn by playing: small missions, with or without the board | [MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=en) |
+| Make something, step by step | [Small projects](docs/projects.md) |
+| Buy parts, and wire them | [Choosing a board and parts](docs/parts_and_wiring.md) |
 | Read a knob or a sensor | [`analogRead`](docs/more_sketches.md#analog-input-analogread) |
 | Change an LED's brightness | [`analogWrite`](docs/more_sketches.md#pwm-output-analogwrite) |
 | Play a sound | [`tone`](docs/more_sketches.md#sound-tone--notone) |

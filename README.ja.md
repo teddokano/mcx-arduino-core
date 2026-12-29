@@ -18,9 +18,11 @@ English version → [README.md](README.md)
 | いまの状況 | ここから |
 |---|---|
 | ボードをまだ持っていない、まず試してみたい | 🎮 [MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=ja)：ブラウザーの中のボードで、12の小さなミッション |
+| 何を買えばいいか知りたい | 🛒 [ボードと部品の選び方、配線の基本](docs/parts_and_wiring.ja.md)：どのボードか、どの部品か、ブレッドボードのしくみ |
 | ボードが手元にある | 📖 [チュートリアル](TUTORIAL.ja.md)：インストールから、LEDの点滅、ボタン、温度計まで |
 | 先に動画で見たい | 🎬 [入門の動画](https://youtu.be/ByjYE5n3A0k)（6分） |
 | チュートリアルが終わった | 🔧 [作例集](docs/more_sketches.ja.md)：つまみ、音、センサー、ネットワーク |
+| 何か作ってみたい | 🎲 [小さな作品集](docs/projects.ja.md)：さいころ、早押し対決、暗証番号の鍵、タイマー、音楽箱 |
 | Arduino UNOを使っていた | 🔁 [Arduino UNOから来た方へ](docs/coming_from_uno.ja.md)：UNOと違う所。**ピンは5Vではなく3.3Vです** |
 | AIにスケッチを書いてもらう | 🤖 [このリンクも一緒に](#aiにスケッチを書いてもらうとき)渡してください |
 
@@ -160,6 +162,8 @@ LinkServerが要るのは、FRDM-MCXC444と、FRDM-MCXN236のデバッグだけ�
 
 - [MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/?lang=ja) — ブラウザーの中のFRDM-MCXA153で学ぶArduino。12の小さなミッション（[docs/play/](docs/play)）
 - [はじめてのコード](docs/first_code.ja.md) — コードを書いたことがない方へ。スケッチの読み方と書き方を、Playgroundで試しながら
+- [ボードと部品の選び方、配線の基本](docs/parts_and_wiring.ja.md) — 電子工作が初めての方へ
+- [小さな作品集](docs/projects.ja.md) — ヒントを見ながら少しずつ作る5つの課題。4つはボードだけでできます
 - [チュートリアル](TUTORIAL.ja.md)（[英語版](TUTORIAL.md)）— インストールから最初のスケッチまで。ボードとUSBケーブル1本で。1〜4節は[![youtube](img/youtube.png) 動画](https://youtu.be/ByjYE5n3A0k)（[英語版](https://youtu.be/LaySKRQh7mo)）もあります
 - [作例集](docs/more_sketches.ja.md) — 機能ごとの短いスケッチと配線図
 - [困ったとき](docs/troubleshooting.ja.md) — 症状ごとの直し方

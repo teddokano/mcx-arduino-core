@@ -25,6 +25,8 @@ Points to keep in mind when writing a sketch for this core:
 - [Tutorial](https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/TUTORIAL.md): from installation to the first sketches, step by step
 - [MCX Playground](https://teddokano.github.io/mcx-arduino-core/play/): twelve small missions in the browser with a simulated FRDM-MCXA153, for someone without a board or new to Arduino
 - [Your first code](https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/docs/first_code.md): how to read and write a sketch, for someone who has never written code
+- [Choosing a board and parts, and wiring them](https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/docs/parts_and_wiring.md): which board and parts to buy, how a breadboard works, and a first LED
+- [Small projects](https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/docs/projects.md): five small projects in steps, with hints and finished examples
 - [More sketches](https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/docs/more_sketches.md): one short sketch for each feature (analog, PWM, I2C, SPI, `Serial1`, Ethernet, EEPROM and so on), with what changes on each board
 - [Troubleshooting](https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/docs/troubleshooting.md): by symptom
 - [Coming from Arduino UNO](https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/docs/coming_from_uno.md): what differs from UNO, starting with 3.3V pins, and what each board has
