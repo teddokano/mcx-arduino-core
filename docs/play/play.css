@@ -37,9 +37,11 @@ code, kbd { background: #edf3f3; border-radius: 5px; padding: .05rem .3rem; font
 #send { display: flex; gap: .5rem; padding: .6rem; } #input { flex: 1; min-width: 0; border: 1px solid #9fb9ba; border-radius: 9px; padding: .3rem .7rem; }
 #after { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding: 0 1.2rem 1rem; max-width: 1500px; margin: auto; } #after > div { padding: .9rem 1.2rem; } h3 { margin: 0; color: var(--teal); } #after pre { white-space: pre-wrap; background: #edf3f3; padding: .6rem; border-radius: 8px; font: 13px/1.5 Menlo, Consolas, monospace; }
 #realNote:empty { display: none; } #realNote { background: #fff7dc; padding: .4rem .7rem; border-radius: 6px; }
+.share { margin: 0; padding: .7rem 1rem; text-align: center; font-weight: 600; } #proud { background: #e3f6e8; } .share[hidden] { display: none; }
+.post { display: inline-block; margin-left: .4rem; padding: .25rem 1rem; border-radius: 999px; background: #111; color: #fff; font-weight: 700; text-decoration: none; white-space: nowrap; } .post:hover { background: #333; }
 a { color: #00666b; } footer { padding: .5rem 1.2rem 2rem; text-align: center; color: #4d6667; font-size: .9rem; }
-#cheer { position: fixed; inset: 0; pointer-events: none; display: flex; align-items: flex-start; justify-content: center; overflow: hidden; } #cheer b { margin-top: 18vh; background: #1f9d45; color: #fff; font-size: 1.7rem; border-radius: 16px; padding: .7rem 1.6rem; box-shadow: 0 8px 30px rgba(0, 0, 0, .3); animation: pop .35s ease-out; }
+#cheer { position: fixed; inset: 0; pointer-events: none; display: flex; align-items: flex-start; justify-content: center; overflow: hidden; } #cheer b { white-space: pre-line; text-align: center; margin-top: 18vh; background: #1f9d45; color: #fff; font-size: 1.7rem; border-radius: 16px; padding: .7rem 1.6rem; box-shadow: 0 8px 30px rgba(0, 0, 0, .3); animation: pop .35s ease-out; }
 #cheer i { position: absolute; top: -2rem; width: .7rem; height: 1.1rem; animation: fall 2.4s linear forwards; }
 @keyframes pop { from { transform: scale(.4); opacity: 0; } } @keyframes fall { to { transform: translateY(110vh) rotate(700deg); } }
 @media (prefers-reduced-motion: reduce) { #cheer i { display: none; } #cheer b { animation: none; } }
-@media (max-width: 900px) { main, #after { grid-template-columns: minmax(0, 1fr); } #codeArea { height: 21rem; } #bench { height: 19rem; } h1 small { display: block; margin: 0; } }
+@media (max-width: 900px) { main, #after { grid-template-columns: minmax(0, 1fr); } #codeArea { height: 21rem; } #bench { height: 19rem; } h1 small { display: block; margin: 0; } #cheer b { font-size: 1.25rem; } }
