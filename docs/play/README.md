@@ -18,7 +18,9 @@ and talks to a real board: [HOW_IT_WORKS.md](HOW_IT_WORKS.md) ([日本語](HOW_I
 - The simulator is for learning. `SPI`, `Serial1`, Ethernet and the USB run on a real board only, and the page says so.
 - "Use my real board" reads the board's serial port with Web Serial (Chrome and Edge). The sketch itself is uploaded
   from the Arduino IDE.
-- Nothing is sent anywhere. Progress stays in the browser (`localStorage`). "Post on X" (at the foot, and under the board once all twelve are
+- What a visitor writes and their progress stay in the browser (`localStorage`). Only the opening of the page is counted, with
+  [GoatCounter](https://www.goatcounter.com/help/privacy) (`count()` in `play.js`): the address of a picture of one dot says the language and the
+  site the visitor came from. No script, no cookie. A copy of the page elsewhere counts nothing. "Post on X" (at the foot, and under the board once all twelve are
   done) is a plain link: it opens X with a text, `#MCXPlayground` and `#McxArduinoCore` filled in, and the visitor decides there whether to post.
 - MIT License, as the rest of this repository ([LICENSE](../../LICENSE)). The page uses no code, fonts or pictures from
   elsewhere.
