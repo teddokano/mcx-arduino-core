@@ -27,6 +27,7 @@ const T = {
   proudPost: { en: "I completed all twelve missions of MCX Playground! 🎉 It lets you try programming an FRDM board in the browser, without having one.", ja: "MCX Playgroundの12のミッションを、全部クリアしました！🎉 ボードがなくても、FRDMボードのプログラミングをブラウザーで試せます。" },
   likePost: { en: "I tried MCX Playground: programming an FRDM board in the browser, without having one.", ja: "MCX Playgroundで遊んでみました。ボードがなくても、FRDMボードのプログラミングをブラウザーで試せます。" },
   foot: { en: "The board on this page is a simulation of FRDM-MCXA153. It knows what these missions use, not everything a real one does. Nothing you write leaves your browser.", ja: "このページのボードは、FRDM-MCXA153をまねたものです。ミッションに使う機能だけを持っています。書いたスケッチは、このブラウザーの外へは送られません。" },
+  counted: { en: `Visits are counted with <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>, without cookies.`, ja: `ページが開かれた回数を、<a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>で数えています。クッキーは使いません。` },
   how: { en: `<a href="${REPO}docs/play/HOW_IT_WORKS.md">How this page works</a>`, ja: `<a href="${REPO}docs/play/HOW_IT_WORKS.ja.md">このページのしくみ</a>` },
   who: { en: `An independent community project, not a product of Arduino or NXP. Open source under the <a href="${REPO}LICENSE">MIT License</a>.`, ja: `独立したコミュニティのプロジェクトで、ArduinoやNXPの製品ではありません。<a href="${REPO}LICENSE">MITライセンス</a>のオープンソースです。` },
   bench: { en: "A simulated FRDM-MCXA153 with a knob, an LED and a buzzer", ja: "FRDM-MCXA153に、つまみ・LED・ブザーをつないだ図（シミュレーション）" }, score: { en: "in a row", ja: "回連続" }, ouch: { en: "Ouch! Again from 0", ja: "いたっ！ 0からもう一度" }, gameWait: { en: "Press ▶ Run, then SW2 to jump", ja: "▶動かす のあと、SW2でジャンプ" },
@@ -213,11 +214,20 @@ function choose(m) {
   svg.setAttribute("viewBox", m.view.join(" ")); svg.dataset.parts = (m.view[0] < -60 ? "left " : "") + (m.view[0] + m.view[2] > 100 ? "right" : ""); $("game").hidden = !m.game; $("hintBox").open = false; dirty = true; store.set("last", m.id); buttons(); paint(); page();
 }
 // A link that opens X with a text ready to edit. The page itself sends nothing: the visitor decides there whether to post
+// How often the page is opened, counted by GoatCounter: the address of a picture of one dot says the language and the site the visitor
+// came from. No script, no cookie. Only the published page counts: not a copy, a local file or the video. "" counts nothing.
+// Its server drops a connection now and then: try again, which counts no one twice (the same visitor counts once in 8 hours)
+const COUNTER = "mcx-playground", COUNTING = COUNTER && location.hostname === "teddokano.github.io" && parent === window && !navigator.webdriver && !query.has("selftest");
+function count(tries = 5) {
+  if (!COUNTING || !tries) return;
+  const dot = new Image(), l = lang === "ja" ? "ja" : "en"; dot.referrerPolicy = "no-referrer"; dot.onerror = () => setTimeout(count, 3000, tries - 1);
+  dot.src = `https://${COUNTER}.goatcounter.com/count?${new URLSearchParams({ p: `/play/${l}`, t: `MCX Playground (${l})`, r: document.referrer, rnd: Math.random().toString(36).slice(2, 8) })}`;
+}
 const postLink = (text) => `<a class="post" target="_blank" rel="noopener noreferrer" href="https://x.com/intent/tweet?${new URLSearchParams({ text, url: `https://teddokano.github.io/mcx-arduino-core/play/?lang=${lang}`, hashtags: "MCXPlayground,McxArduinoCore" }).toString().replaceAll("+", "%20").replaceAll("&", "&amp;")}">${L(T.post)}</a>`;
 function page() {
   document.documentElement.lang = lang; document.title = "MCX Playground - " + L(T.sub);
   for (const k of ["sub", "run", "stop", "restore", "copy", "realTitle", "realLabel", "aiTitle", "aiText", "aiCopy", "nextTitle", "foot"]) $(k).textContent = L(T[k]);
-  $("realText").innerHTML = L(T.realText); $("how").innerHTML = L(T.how); $("who").innerHTML = L(T.who); $("first").innerHTML = L(T.first); $("nextText").innerHTML = L(T.nextText); $("lang").textContent = L(T.other); $("sound").textContent = mute ? "🔇" : "🔊"; $("sound").setAttribute("aria-pressed", !mute); $("sound").setAttribute("aria-label", L(T.sound));
+  $("realText").innerHTML = L(T.realText); $("counted").innerHTML = COUNTING ? L(T.counted) : ""; $("how").innerHTML = L(T.how); $("who").innerHTML = L(T.who); $("first").innerHTML = L(T.first); $("nextText").innerHTML = L(T.nextText); $("lang").textContent = L(T.other); $("sound").textContent = mute ? "🔇" : "🔊"; $("sound").setAttribute("aria-pressed", !mute); $("sound").setAttribute("aria-label", L(T.sound));
   $("proud").hidden = done.size < MISSIONS.length; $("proud").innerHTML = `${L(T.proud)} ${postLink(L(T.proudPost))}`; $("like").innerHTML = `${L(T.like)} ${postLink(L(T.likePost))}`;
   $("stamps").textContent = `${L(T.stamps)} ${done.size} / ${MISSIONS.length}`; $("title").textContent = `${mission.icon} ${MISSIONS.indexOf(mission) + 1}. ${L(mission.title)}`;
   const [file, en, ja] = mission.doc.split(":"), path = { tutorial: "TUTORIAL", more: "docs/more_sketches" }[file];
@@ -249,4 +259,4 @@ function selftest() {
 }
 newCheck(); choose(MISSIONS.find((m) => m.id === (query.get("mission") || store.get("last", ""))) || MISSIONS[0]);
 if (query.has("selftest")) { window.RESULT = selftest(); $("text").textContent = window.RESULT.map((r) => `${r.ok ? "OK" : "NG"} ${r.id} ${r.answered ? "with the answer" : "as it starts"} ${r.ms} ms ${r.err}`).join("\n"); }
-else requestAnimationFrame(frame);
+else { count(); requestAnimationFrame(frame); }

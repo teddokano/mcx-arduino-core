@@ -157,8 +157,11 @@ only looks for the word `JUMP` in that text. It doesn't know or care whether the
 
 - **The editor** is an ordinary text box with transparent letters, on top of a colored copy of the same text.
 - **The plotter** draws the first number in each line, for the last 150 lines.
-- **Nothing is sent anywhere.** Your sketches and finished missions are kept in the browser's `localStorage`.
-  "Post on X" is an ordinary link: it opens X with a text filled in, and nothing is posted until you press the button there.
+- **Your sketches stay with you.** They and your finished missions are kept in the browser's `localStorage`, and are sent nowhere.
+- **Only the opening of the page is counted**, with [GoatCounter](https://www.goatcounter.com/help/privacy). The page loads a
+  picture of one dot from there, and its address says two things: the language of the page, and the site you came from. From
+  the request itself GoatCounter tells the country and the browser; it doesn't store your IP address, and sets no cookie.
+- **"Post on X"** is an ordinary link: it opens X with a text filled in, and nothing is posted until you press the button there.
 
 ## Look inside while it runs
 
