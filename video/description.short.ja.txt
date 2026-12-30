@@ -3,6 +3,9 @@ FRDM-MCXのボードを、Arduino IDEで。スケッチを書いて、ボタン1
 「mcx-arduino-core」で検索してください。
 https://github.com/teddokano/mcx-arduino-core
 
+■ はじめ方（入門チュートリアル）
+https://github.com/teddokano/mcx-arduino-core/blob/main/TUTORIAL.ja.md
+
 ■ Additional boards manager URLs に貼り付けるURL
 https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/package_nxp_mcx_index.json
 

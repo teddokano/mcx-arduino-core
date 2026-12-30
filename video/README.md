@@ -33,6 +33,8 @@ On YouTube:
 | `start` | [ByjYE5n3A0k](https://youtu.be/ByjYE5n3A0k) | [LaySKRQh7mo](https://youtu.be/LaySKRQh7mo) |
 | `sketches` | [opG_TXLK_rw](https://youtu.be/opG_TXLK_rw) | [AUmUq4kav94](https://youtu.be/AUmUq4kav94) |
 
+YouTube makes no link of a Short clickable, neither in its description nor in the picture. So `short` and `play` end with a QR code, and in YouTube Studio each gets a "related video", which can be tapped: `intro`, whose description has the links.
+
 README, TUTORIAL, more_sketches and docs/README link to them. A video can't be replaced on YouTube: a new version gets a
 new address, so these links change with it.
 
@@ -47,7 +49,7 @@ It needs macOS with Google Chrome (`CHROME` in `render.py`), ffmpeg and Python 3
 | `ide.js` | The Arduino IDE's window, its menus, the pointer and the red marks |
 | `engine.js` | The timeline: every property is a function of the time, so any frame can be drawn on its own |
 | `boards.js` | The five boards (made by `make_boards.py`; the places of the RGB LEDs and of the small ones, power and MCU-Link, are in that file) |
-| `qr.js` | QR codes of the tutorial's address |
+| `qr.js` | QR codes of the addresses: the tutorial, the Playground |
 | `description.*.txt` | The texts for the videos' descriptions: the URL and the sketches the video tells people to copy |
 
 Open `index.html?lang=en` in a browser to watch it without rendering, `&v=intro` for another video, `&t=60&play` to start at 60 s.

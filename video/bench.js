@@ -55,5 +55,5 @@ function wave(parent, box, duty, hz, color, label) {
   extra.push((t) => { const n = hz(t), d = duty(t); if (!n || d <= 0.004 || d >= 0.996) { const v = n && d >= 0.996 ? hi : lo; p.setAttribute("d", `M0 ${v}H${w}`); return; } const step = w / n, shift = (t * 60) % step; let s = `M${-shift} ${lo}`; for (let a = -shift; a < w; a += step) s += `V${hi}H${a + step * d}V${lo}H${a + step}`; p.setAttribute("d", s); });
   return c;
 }
-const qr = (parent, x, y, m = 11) => { const q = QR[LANG]; return el(parent, "", { left: x, top: y, width: q.length * m, height: q.length * m }, `<svg width="${q.length * m}" height="${q.length * m}" shape-rendering="crispEdges"><path d="${q.map((row, b) => [...row].map((v, a) => (v == "1" ? `M${a * m} ${b * m}h${m}v${m}h-${m}z` : "")).join("")).join("")}" fill="#000"/></svg>`); };
+const qr = (parent, x, y, m = 11, name = LANG) => { const q = QR[name]; return el(parent, "", { left: x, top: y, width: q.length * m, height: q.length * m }, `<svg width="${q.length * m}" height="${q.length * m}" shape-rendering="crispEdges"><path d="${q.map((row, b) => [...row].map((v, a) => (v == "1" ? `M${a * m} ${b * m}h${m}v${m}h-${m}z` : "")).join("")).join("")}" fill="#000"/></svg>`); };
 const PLAY = "teddokano.github.io/mcx-arduino-core/play";

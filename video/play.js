@@ -112,7 +112,7 @@ part(2, TEAL, (s, t) => {
 // ================================================================ closing
 part(3, DARK, (s, t) => {
   words(s, { ja: "今すぐ、<br><b>ブラウザーで。</b>", en: "Now, in<br><b>your browser.</b>" }, 175, JA ? 118 : 122, 0);
-  at({ s: 0.59, x: 257, y: 505, o: 1 }, t - 0.001, 0);
+  at({ s: 0.48, x: 60, y: 560, o: 1 }, t - 0.001, 0); const c = box(s, 560, 585, 440, 440, { borderRadius: "28px" }); qr(c, 38.5, 38.5, 11, "play");
   const k = track([[0, 60], [1.5, 1000], [3, 100], [4.5, 1000], [6, 300]]); act(t, 7, "dimmer", { events: [[0, RUN]], each: (x, b, set) => set(Math.round(k(x))) });
   const f = box(s, 60, 1135, 960, 176, { borderRadius: "40px" }); el(f, "ctr", { left: 0, top: 14, width: 960, fontSize: 60, fontWeight: 800, lineHeight: "74px", color: "#00797f" }, "teddokano.github.io/<br>mcx-arduino-core/play"); pop(f, t + 0.5);
   words(s, { ja: "無料・登録なし。スマホでもOK", en: "Free, no sign-up. Phones too" }, 1335, 60, t + 1.2, { color: "#ffd34d" });

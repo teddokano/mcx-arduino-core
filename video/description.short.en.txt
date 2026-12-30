@@ -3,6 +3,9 @@ NXP's FRDM-MCX boards in the Arduino IDE: write a sketch, press one button.
 Search for "mcx-arduino-core".
 https://github.com/teddokano/mcx-arduino-core
 
+Start here: the tutorial
+https://github.com/teddokano/mcx-arduino-core/blob/main/TUTORIAL.md
+
 URL for "Additional boards manager URLs"
 https://raw.githubusercontent.com/teddokano/mcx-arduino-core/main/package_nxp_mcx_index.json
 

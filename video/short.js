@@ -80,11 +80,11 @@ part(2, LIGHT, (s, t) => {
 // ================================================================ closing; the last picture leads back to the first
 part(3, DARK, (s, t) => {
   words(s, { ja: "あなたのFRDMも、<br><b>Arduino</b>に。", en: "Make your FRDM<br>an <b>Arduino.</b>" }, 200, JA ? 102 : 108, 0);
-  const k = 5.2, b = board(s, "A153", (1080 - 53.34 * k) / 2, 560, k); blink(glow(b, b.lamp, 115, ...GREEN), t, t + 9, 0.5); lights(b, -9);
+  const k = 5.2, b = board(s, "A153", 170, 560, k); blink(glow(b, b.lamp, 115, ...GREEN), t, t + 9, 0.5); lights(b, -9); const c = box(s, 525, 556, 450, 500, { borderRadius: "28px" }); qr(c, 40, 40, 10); el(c, "ctr", { left: 0, top: 428, width: 450, fontSize: 40, fontWeight: 800, color: "#00797f" }, L({ ja: "入門チュートリアル", en: "Tutorial" }));
   const f = el(s, "", { left: 90, top: 1085, width: 900, height: 132, background: "#fff", borderRadius: "66px", lineHeight: "132px", paddingLeft: 130, fontSize: 60, fontWeight: 800, color: "#12302f", whiteSpace: "nowrap" }), name = "mcx-arduino-core";
   el(s, "", { left: 128, top: 1119, width: 64, height: 64 }, '<svg width="64" height="64" fill="none" stroke="#00797f" stroke-width="8" stroke-linecap="round"><circle cx="27" cy="27" r="19"/><path d="M42 42l15 15"/></svg>');
   for (let i = 0; i <= name.length; i++) setHTML(f, i ? t + .6 + i * .06 : -1, name.slice(0, i)); sfx(t + .66, "key"); sfx(t + 1.1, "key"); sfx(t + 1.6, "done");
-  words(s, { ja: "無料・オープンソース", en: "Free and open source" }, 1255, 66, t + 1.8, { color: "#ffd34d" });
-  words(s, { ja: "個人が始めたコミュニティのプロジェクトです。<br>ArduinoやNXPの製品ではありません。", en: "An independent community project,<br>not a product of Arduino or NXP." }, 1365, 34, 0, { fontWeight: 600, color: "#9fc6c0", lineHeight: "1.45" });
+  words(s, { ja: "ケーブル1本で、今日から。", en: "One cable. Start today." }, 1255, 66, t + 1.8, { color: "#ffd34d" });
+  words(s, { ja: "無料・オープンソース。個人が始めたコミュニティの<br>プロジェクトです。ArduinoやNXPの製品ではありません。", en: "Free and open source. An independent community<br>project, not a product of Arduino or NXP." }, 1365, 34, 0, { fontWeight: 600, color: "#9fc6c0", lineHeight: "1.45" });
 }, true);
 music();
