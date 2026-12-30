@@ -31,6 +31,7 @@
 | 使い方の入門（短く保つ。ボードとケーブル1本だけで進む範囲） | [TUTORIAL.md](TUTORIAL.md) / [TUTORIAL.ja.md](TUTORIAL.ja.md) |
 | 動画（入門・紹介・作例）と、文書の動く絵（`img/motion/`）の作り方 | [video/README.md](video/README.md) |
 | ブラウザーで学ぶページMCX Playground（`docs/play/`。2026-12-30に`main`へ出して公開した。直したら`main`にも入れる） | [docs/play/README.md](docs/play/README.md)。しくみの解説は[HOW_IT_WORKS.ja.md](docs/play/HOW_IT_WORKS.ja.md)（英語と対） |
+| 動画とMCX Playgroundの記録（経緯・決定・残っていること。この2つの記録は`DEVELOPMENT_LOG.md`や`pending_tasks.md`ではなく、ここに書く） | [docs/dev_notes/playground_and_videos.md](docs/dev_notes/playground_and_videos.md) |
 | コードを書いたことがない人向けの書き方の説明（Playgroundの各ミッションからリンク。ミッションの題名・番号やエラーの文を変えたら、ここの表も直す） | [docs/beginner/first_code.md](docs/beginner/first_code.md) / [docs/beginner/first_code.ja.md](docs/beginner/first_code.ja.md) |
 | 初心者向けの、ボードと部品の選び方・ブレッドボードの基本 / 段階とヒント付きの5つの作品（スケッチを直したら、日英の両方と、Playgroundでの動き・5ボードのビルドを確かめる） | [docs/beginner/parts_and_wiring.md](docs/beginner/parts_and_wiring.md) / [docs/beginner/projects.md](docs/beginner/projects.md)（どちらも`.ja.md`と対） |
 | 機能ごとの作例・配線図、USB、症状別の困ったとき（2026-12-24にTUTORIALから分けた。どれも`.ja.md`と対） | [docs/more_sketches.md](docs/more_sketches.md) / [docs/usb_guide.md](docs/usb_guide.md) / [docs/troubleshooting.md](docs/troubleshooting.md) |

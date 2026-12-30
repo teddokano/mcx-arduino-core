@@ -32,10 +32,12 @@ On YouTube:
 | `intro` | [xpF3iPea3Yk](https://youtu.be/xpF3iPea3Yk) | [8sRKxRNXJhk](https://youtu.be/8sRKxRNXJhk) |
 | `start` | [ByjYE5n3A0k](https://youtu.be/ByjYE5n3A0k) | [LaySKRQh7mo](https://youtu.be/LaySKRQh7mo) |
 | `sketches` | [opG_TXLK_rw](https://youtu.be/opG_TXLK_rw) | [AUmUq4kav94](https://youtu.be/AUmUq4kav94) |
+| `short` | [WR0TjZF1TJ0](https://youtube.com/shorts/WR0TjZF1TJ0) | [UxmBoPe-udE](https://youtube.com/shorts/UxmBoPe-udE) |
+| `play` | [A1_EqJxbdXE](https://youtube.com/shorts/A1_EqJxbdXE) | [90XsdXZISdI](https://youtube.com/shorts/90XsdXZISdI) |
 
 YouTube makes no link of a Short clickable, neither in its description nor in the picture. So `short` and `play` end with a QR code, and in YouTube Studio each gets a "related video", which can be tapped: `intro`, whose description has the links.
 
-README, TUTORIAL, more_sketches and docs/README link to them. A video can't be replaced on YouTube: a new version gets a
+README, TUTORIAL, more_sketches and docs/README link to the first three. A video can't be replaced on YouTube: a new version gets a
 new address, so these links change with it.
 
 It needs macOS with Google Chrome (`CHROME` in `render.py`), ffmpeg and Python 3; no Python packages.
